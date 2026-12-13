@@ -36,6 +36,7 @@ tracks/<track>/L<n>-<level>/<nnn>-<slug>/  one lesson
   video/assets/
 news/<yyyy>/W<ww>.md                       weekly tech news and trending repos
 news/repos/<category>/<owner>__<repo>.md    deep notes on one repo (copy templates/repo-notes.md; index in news/repos/README.md)
+video-engine/brand/                        avatar, host character (mascot/), sample frame
 video-engine/scenes/                       2D HyperFrames scenes
 video-engine/scenes-3d/                    few Three.js scenes, only where 3D helps
 voice/                                     TTS and subtitles (models stay out of git)

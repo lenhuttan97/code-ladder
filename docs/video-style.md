@@ -198,6 +198,59 @@ TikTok chỉ giữ: Mồi, một ý Giải thích, Chốt.
 Mỗi file `news/<yyyy>/W<ww>.md` có thể thành một video 5–10 phút, kiểu
 tổng hợp hằng tháng của kênh Claude: mỗi tin một cảnh, có nguồn trên màn hình.
 
+## Nhận diện kênh và người dẫn
+
+Avatar và người dẫn (màu: ink `#1F2328`, coral `#D9653B`, peach `#F1DCC9`,
+straw `#E8C07D`) gộp bốn nguồn: Claude (nền kem, màu cam đất, tối giản;
+không lấy logo hay hình sao), manga (nét mực đậm, chấm tram, đường tốc độ),
+anime (nhân vật chibi mắt to có đốm sáng), Việt Nam (nón lá). Khung hình video
+thì theo phong cách tech (xem bên dưới).
+
+Mọi file nằm trong `video-engine/brand/`:
+
+| File | Dùng cho |
+|---|---|
+| `avatar.svg` | ảnh đại diện kênh (xuất PNG 800×800 bằng Chromium; ImageMagick không vẽ được mask) |
+| `mascot/<biểu cảm>.svg` | người dẫn trong video, nền trong suốt |
+| `build_mascot.py` | sinh lại hai mục trên; sửa nhân vật ở đây, không sửa tay file SVG |
+| `frame-sample.html` | khung hình mẫu 1920×1080 cho video `tech` |
+
+**Người dẫn:** cậu bé chibi đội nón lá có chữ `</>`, đeo kính vuông to, má
+ửng bằng nét `///`. Xuất hiện nhỏ ở góc phải dưới; lời nói nằm ở phụ đề.
+
+| Biểu cảm | Khi nào |
+|---|---|
+| `neutral` | đứng chờ, nghe |
+| `talk` | đang đọc lời; đổi qua lại với `neutral` theo nhịp giọng đọc |
+| `happy` | chốt ý, code chạy đúng |
+| `surprised` | phần Mồi, kết quả bất ngờ (như cái bẫy `split("\n")` của Node.js) |
+| `thinking` | đặt câu hỏi, trước phần so sánh X và Y |
+| `oops` | phần Lỗi hay gặp, bản code sai |
+
+**Khung hình:** phong cách tech kiểu ByteByteGo. Chất anime, manga và màu kem,
+cam đất chỉ nằm ở avatar và người dẫn, không dùng cho khung hình.
+
+Màu khung hình (dùng đúng các mã này; một màu cho một ý nghĩa suốt video):
+
+| Màu | Viền / chữ | Nền nhạt | Ý nghĩa |
+|---|---|---|---|
+| ink | `#111827` | `#FFFFFF` (nền video) | chữ, mũi tên |
+| blue | `#2563EB` | `#EFF4FF` | đầu vào: request, query, nhãn bài |
+| red | `#DC2626` | `#FEF2F2` | cách chậm, cách sai, lỗi |
+| green | `#16A34A` | `#F0FDF4` | cách nhanh, cách đúng, kết quả |
+| muted | `#6B7280` | | chú thích, nhãn phụ |
+
+- Nền trắng. Không chấm tram, không đường tốc độ, không bóng đổ.
+- Nhãn bài: ô xanh dương chữ trắng `TRACK #nnn` phía trên tiêu đề.
+- Mỗi cảnh một ý. Sơ đồ đọc từ trái sang phải: đầu vào → các nhánh → kết quả.
+- Khối bo góc 8–16px, nền nhạt, viền cùng màu đậm. Khối đang nói tới tô đặc.
+- Dữ liệu trên sơ đồ là giá trị thật (key, id, số bước), không để ô trống.
+- Đánh số bước ①②③ và ghi độ phức tạp (`O(N)`, `O(log N)`) khi có.
+- Người dẫn nhỏ ở góc phải dưới; lời nói nằm ở phụ đề.
+- Phụ đề: chữ trắng trên dải ink bo góc, giữa đáy màn hình.
+- Chữ: Noto Sans (đủ dấu tiếng Việt); code và giá trị: DejaVu Sans Mono.
+- Video `beginner` dùng cùng người dẫn và màu, ít chữ hơn, không có code.
+
 ## Nguồn
 
 - Trang YouTube của 7 kênh trên (danh sách video, đọc ngày 2026-12-13).
