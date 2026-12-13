@@ -1,0 +1,22 @@
+# secrets
+.env
+.env.*
+.claude/settings.local.json
+
+# dependencies and environments
+node_modules/
+.venv/
+__pycache__/
+
+# models and generated media
+voice/models/
+*.wav
+*.mp3
+*.mp4
+*.srt
+video-engine/out/
+
+# tool output
+.taste-skill/
+shots/
+graphify-out/
