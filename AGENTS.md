@@ -35,6 +35,7 @@ tracks/<track>/L<n>-<level>/<nnn>-<slug>/  one lesson
   video/youtube.md  video/tiktok.md        scripts derived from lesson.md
   video/assets/
 news/<yyyy>/W<ww>.md                       weekly tech news and trending repos
+news/repos/<category>/<owner>__<repo>.md    deep notes on one repo (copy templates/repo-notes.md; index in news/repos/README.md)
 video-engine/scenes/                       2D HyperFrames scenes
 video-engine/scenes-3d/                    few Three.js scenes, only where 3D helps
 voice/                                     TTS and subtitles (models stay out of git)
@@ -90,9 +91,18 @@ Installed tools:
 | Skills | `.claude/skills/<name>/SKILL.md` | same folder (read natively) |
 | Agents | `.claude/agents/` | `.opencode/agents/` |
 | Commands | `.claude/commands/` | `.opencode/commands/` |
+| Plugins / MCP | `.claude/settings.json` (`enabledPlugins`) | MCP only: `opencode.json` (`mcp.servers`) |
 
 Write each skill once in `.claude/skills/`. Do not create empty skill stubs:
 both tools load them as real skills.
+
+Claude Code plugins do not load in OpenCode. When a plugin ships an MCP server
+(for example `context7`), add the same server for OpenCode with
+`opencode mcp add <name> --url <url>`. Output-style plugins
+(`learning-output-style`, `explanatory-output-style`) stay Claude-only: they
+change how Claude talks to Q, not how a worker does a task. OpenCode loads
+skills, MCP and config when it starts: restart a running OpenCode to see new
+ones.
 
 ## Lead and worker (hc)
 
