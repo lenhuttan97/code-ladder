@@ -1,6 +1,6 @@
 ---
 title: ""
-track: java            # java | python | llm | nodejs | react | react-native
+track: java            # java | python | llm | nodejs | react | react-native | database | queue
 level: L0              # L0 | L1 | L2 | L3 | L4
 prereqs: []            # lesson paths this one builds on
 status: draft          # draft | verified | scripted | recorded | published

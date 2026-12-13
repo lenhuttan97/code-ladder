@@ -23,7 +23,7 @@ from Q.
    skills, agents and commands live for each tool.
 4. Skills live once in `.claude/skills/`; OpenCode reads that path natively
    (no symlink, no copy).
-5. Folders exist (kept with `.gitkeep`): `roadmap/`, `tracks/{java,python,llm,nodejs,react,react-native}/`,
+5. Folders exist (kept with `.gitkeep`): `roadmap/`, `tracks/{java,python,llm,nodejs,react,react-native,database,queue}/`,
    `news/`, `video-engine/{scenes,scenes-3d}/`, `voice/`, `tools/`,
    `.claude/{skills,agents,commands}/`, `.opencode/{agents,commands}/`.
 6. `templates/lesson.md` defines the lesson front matter (track, level,

@@ -6,7 +6,7 @@ file; Claude Code reads it through `CLAUDE.md`).
 ## Purpose
 
 1. Learn technology: Java, Python, LLM, Node.js (with JavaScript), React,
-   React Native.
+   React Native, with their frameworks, databases and message queues.
 2. Follow tech news and trending GitHub repositories.
 3. Turn what is learned into YouTube and TikTok videos, to understand it
    better and to share it with learners from beginner to master.
@@ -43,9 +43,11 @@ templates/                                 file templates
 docs/specs/                                specs and plans
 ```
 
-Tracks: `java`, `python`, `llm`, `nodejs`, `react`, `react-native`.
+Tracks: `java`, `python`, `llm`, `nodejs`, `react`, `react-native`, `database`,
+`queue`.
 `nodejs` covers JavaScript itself and the Node.js runtime; it comes before
-`react`.
+`react`. `database` (PostgreSQL, MySQL, SQLite) and `queue` are
+language-independent; language tracks link to them as prerequisites.
 
 ## Lesson rules
 
@@ -58,14 +60,28 @@ Tracks: `java`, `python`, `llm`, `nodejs`, `react`, `react-native`.
 
 ## Video pipeline
 
-lesson → YouTube script (8–15 min) and TikTok script (30–60 s, hook in the
+lesson → YouTube script (5–15 min, never shorter than 5) and TikTok script (30–60 s, hook in the
 first 3 s) → voice-over (TTS) → subtitles → HyperFrames render → publish.
 
+- Step by step, with commands: `docs/video-workflow.md`.
+- Style and required segments: `docs/video-style.md`. L0 lessons get
+  `beginner` videos (everyday analogies, no code); L1–L4 get `tech` videos
+  (deeper each level; abstract ideas shown with animated diagrams; real code,
+  X-vs-Y and Java/Python/Node.js comparisons).
 - The machine has no discrete GPU: TTS, subtitles and rendering run on CPU.
 - Three.js scenes must render from a given time `t` (seekable), never from a
   free-running `requestAnimationFrame` loop.
 - Each tool (`ffmpeg`, HyperFrames, `three`, TTS models) is installed only
   with Q's approval, when first needed.
+
+Installed tools:
+
+| Step | Tool | Where / how |
+|---|---|---|
+| Render 2D | HyperFrames | skills in `.claude/skills/` (`skills-lock.json`); CLI via `npx hyperframes`; check with `npx hyperframes doctor` |
+| Encode | FFmpeg | system package |
+| Voice-over (Vietnamese) | VieNeu-TTS | `voice/tts.py`: `uv run python tts.py <in.txt> <out.wav> --voice <name>` from `voice/`; model cached in `~/.cache/huggingface` |
+| Subtitles | whisper.cpp | used by `npx hyperframes transcribe` |
 
 ## Agent files
 

@@ -5,7 +5,8 @@ thành video YouTube và TikTok.
 
 ## Mục đích
 
-1. Học Java, Python, LLM, Node.js (kèm JavaScript), React và React Native.
+1. Học Java, Python, LLM, Node.js (kèm JavaScript), React và React Native,
+   cùng framework (Spring, Hibernate, FastAPI, Express), database và queue.
 2. Theo dõi tin công nghệ và các repo GitHub đang trending.
 3. Làm video để hiểu sâu hơn và chia sẻ cho người học ở mọi trình độ.
 
@@ -24,9 +25,15 @@ tiếng Anh.
 
 ## Các track
 
-`java`, `python`, `llm`, `nodejs`, `react`, `react-native`.
+`java`, `python`, `llm`, `nodejs`, `react`, `react-native`, `database`, `queue`.
 
 Track `nodejs` gồm cả JavaScript và runtime Node.js. Nên học nó trước `react`.
+
+Track `database` (PostgreSQL, MySQL, SQLite) và `queue` không gắn với ngôn ngữ
+nào. Các track ngôn ngữ chỉ có bài kết nối tới database và queue, và ghi bài
+của hai track này là bài học trước.
+
+Lộ trình chi tiết của từng track nằm trong `roadmap/<track>.md`.
 
 ## Cấu trúc thư mục
 
@@ -59,11 +66,13 @@ Trạng thái bài học: `draft` → `verified` → `scripted` → `recorded` �
 ## Quy trình làm video
 
 ```
-lesson.md → kịch bản YouTube (8–15 phút) và TikTok (30–60 giây)
+lesson.md → kịch bản YouTube (5–15 phút) và TikTok (30–60 giây)
           → giọng đọc (TTS) → phụ đề → render HyperFrames → đăng
 ```
 
 Máy không có GPU rời, nên TTS, phụ đề và render đều chạy trên CPU.
+
+Các bước chi tiết, kèm lệnh: [`docs/video-workflow.md`](docs/video-workflow.md).
 
 ## Làm việc với AI agent
 
