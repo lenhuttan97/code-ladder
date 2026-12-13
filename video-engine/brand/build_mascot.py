@@ -1,7 +1,8 @@
 """Build the channel avatar and the host's expression set as SVG.
 
 Run from anywhere: python3 video-engine/brand/build_mascot.py
-Writes avatar.svg (with background) and mascot/<expression>.svg (transparent).
+Writes avatar.svg (with background), mascot/<expression>.svg (head only) and
+mascot/full/<pose>.svg (whole body), all transparent except the avatar.
 """
 
 import math
@@ -13,6 +14,8 @@ CORAL = "#D9653B"
 STRAW = "#E8C07D"
 SKIN = "#FFF4E6"
 PEACH = "#F1DCC9"
+HOODIE = "#34495E"
+JEANS = "#3D5A80"
 
 LEFT_EYE, RIGHT_EYE, EYE_Y = 318, 482, 420
 
@@ -25,6 +28,18 @@ EXPRESSIONS = {
     "oops": {"eyes": "squeeze", "mouth": "wavy", "mark": "sweat"},
 }
 
+SHOULDERS = ((285, 700), (515, 700))
+
+# pose: expression, then (elbow, hand) for the left and right arm
+POSES = {
+    "stand": ("neutral", ((245, 840), (255, 960)), ((555, 840), (545, 960))),
+    "wave": ("happy", ((245, 840), (255, 960)), ((650, 640), (700, 520))),
+    "point": ("talk", ((200, 735), (120, 700)), ((555, 840), (545, 960))),
+    "think": ("thinking", ((245, 840), (255, 960)), ((600, 860), (500, 690))),
+    "cheer": ("happy", ((170, 620), (110, 500)), ((630, 620), (690, 500))),
+    "shrug": ("oops", ((180, 800), (120, 700)), ((620, 800), (680, 700))),
+}
+
 
 def main():
     out = Path(__file__).parent
@@ -32,10 +47,16 @@ def main():
     (out / "avatar.svg").write_text(svg(background() + head(**EXPRESSIONS["neutral"]) + sparkles()))
     for name, parts in EXPRESSIONS.items():
         (out / "mascot" / f"{name}.svg").write_text(svg(head(**parts)))
+    (out / "mascot" / "full").mkdir(exist_ok=True)
+    for name, (expression, left, right) in POSES.items():
+        body = legs() + torso() + head(**EXPRESSIONS[expression]) + arm(SHOULDERS[0], *left) + arm(SHOULDERS[1], *right)
+        if name == "point":
+            body += finger(left[1], (-1, 0))
+        (out / "mascot" / "full" / f"{name}.svg").write_text(svg(body, height=1300))
 
 
-def svg(body):
-    return f'<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">{body}</svg>\n'
+def svg(body, height=800):
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="800" height="{height}" viewBox="0 0 800 {height}">{body}</svg>\n'
 
 
 def head(eyes, mouth, mark=None):
@@ -66,6 +87,8 @@ def background():
 
 def face():
     return (
+        f'<g fill="{SKIN}" stroke="{INK}" stroke-width="14"><ellipse cx="192" cy="440" rx="30" ry="44"/>'
+        '<ellipse cx="608" cy="440" rx="30" ry="44"/></g>'
         f'<path d="M190 330 Q190 640 400 650 Q610 640 610 330 Z" fill="{SKIN}" stroke="{INK}" '
         'stroke-width="16" stroke-linejoin="round"/>'
         '<path d="M190 345 L190 270 L610 270 L610 345 L575 318 L548 372 L515 322 L470 362 L440 318 '
@@ -144,6 +167,47 @@ def hat():
         f'<path d="M400 70 L420 86" stroke="{CORAL}" stroke-width="10" stroke-linecap="round"/>'
         f'<text x="400" y="250" font-family="DejaVu Sans Mono" font-weight="bold" font-size="54" '
         f'fill="{INK}" text-anchor="middle">&lt;/&gt;</text>'
+    )
+
+
+def legs():
+    leg = f'fill="{JEANS}" stroke="{INK}" stroke-width="14" stroke-linejoin="round"'
+    shoe = f'fill="{INK}" stroke="{INK}" stroke-width="8"'
+    return (
+        f'<path d="M300 940 L300 1190 L390 1190 L395 940 Z" {leg}/>'
+        f'<path d="M405 940 L410 1190 L500 1190 L500 940 Z" {leg}/>'
+        f'<ellipse cx="335" cy="1210" rx="70" ry="32" {shoe}/><ellipse cx="465" cy="1210" rx="70" ry="32" {shoe}/>'
+        '<g stroke="#fff" stroke-width="8" stroke-linecap="round"><line x1="282" y1="1230" x2="388" y2="1230"/>'
+        '<line x1="412" y1="1230" x2="518" y2="1230"/></g>'
+    )
+
+
+def torso():
+    return (
+        f'<path d="M300 640 Q255 655 250 720 L240 975 Q400 1000 560 975 L550 720 Q545 655 500 640 Z" '
+        f'fill="{HOODIE}" stroke="{INK}" stroke-width="14" stroke-linejoin="round"/>'
+        f'<path d="M320 880 L480 880 L470 950 L330 950 Z" fill="none" stroke="{INK}" stroke-width="8" opacity=".5"/>'
+        f'<g stroke="{CORAL}" stroke-width="8" stroke-linecap="round"><line x1="370" y1="660" x2="365" y2="740"/>'
+        '<line x1="430" y1="660" x2="435" y2="740"/></g>'
+    )
+
+
+def arm(shoulder, elbow, hand):
+    path = f'M{shoulder[0]} {shoulder[1]} L{elbow[0]} {elbow[1]} L{hand[0]} {hand[1]}'
+    return (
+        f'<path d="{path}" fill="none" stroke="{INK}" stroke-width="82" stroke-linecap="round" stroke-linejoin="round"/>'
+        f'<path d="{path}" fill="none" stroke="{HOODIE}" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>'
+        f'<circle cx="{hand[0]}" cy="{hand[1]}" r="38" fill="{SKIN}" stroke="{INK}" stroke-width="12"/>'
+    )
+
+
+def finger(hand, direction):
+    x, y = hand
+    dx, dy = direction
+    return (
+        f'<line x1="{x}" y1="{y}" x2="{x + 66 * dx}" y2="{y + 66 * dy}" stroke="{INK}" stroke-width="42" stroke-linecap="round"/>'
+        f'<line x1="{x}" y1="{y}" x2="{x + 66 * dx}" y2="{y + 66 * dy}" stroke="{SKIN}" stroke-width="20" stroke-linecap="round"/>'
+        f'<circle cx="{x}" cy="{y}" r="32" fill="{SKIN}"/>'
     )
 
 
