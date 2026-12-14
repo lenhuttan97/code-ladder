@@ -46,10 +46,13 @@ docs/specs/                                specs and plans
 ```
 
 Tracks: `java`, `python`, `llm`, `nodejs`, `react`, `react-native`, `database`,
-`queue`.
+`queue`, `dsa`.
 `nodejs` covers JavaScript itself and the Node.js runtime; it comes before
 `react`. `database` (PostgreSQL, MySQL, SQLite) and `queue` are
 language-independent; language tracks link to them as prerequisites.
+`dsa` (data structures and algorithms) teaches one pattern per lesson through
+LeetCode problems, with Java and Python solutions. Link each problem and
+paraphrase it; never copy LeetCode statement text.
 
 ## Lesson rules
 

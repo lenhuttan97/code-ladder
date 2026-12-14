@@ -39,6 +39,7 @@ Mục tiêu bậc: đọc và chạy được chương trình Java đơn giản.
 
 | # | Bài | Mục tiêu | Học trước | Nguồn |
 |---|---|---|---|---|
+| 000 | `what-is-java` — Java là gì | Giải thích Java, JVM, triết lý, lịch sử, ưu và nhược điểm | — | https://www.oracle.com/java/technologies/language-environment.html |
 | 001 | `jdk-setup` — Cài JDK và IDE | Cài JDK, mở IntelliJ và tạo project Java đầu tiên | — | https://www.freecodecamp.org/news/the-java-handbook/ |
 | 002 | `hello-world` — Chương trình đầu tiên | Viết, biên dịch bằng `javac` và chạy bằng `java` | 001 | https://www.freecodecamp.org/news/the-java-handbook/ |
 | 003 | `variables-and-types` — Biến và kiểu dữ liệu | Khai báo biến, phân biệt kiểu nguyên thủy và `final` | 002 | https://www.freecodecamp.org/news/the-java-handbook/ |
