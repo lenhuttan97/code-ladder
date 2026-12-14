@@ -3,7 +3,7 @@ title: "Java là gì? Sinh ra để giải bài toán nào, và giải bằng c�
 track: java
 level: L0
 prereqs: []
-status: verified
+status: scripted
 scene3d: null
 sources:
   - https://www.oracle.com/java/technologies/language-environment.html
@@ -24,6 +24,8 @@ sources:
   - https://www.oracle.com/news/announcement/oracle-releases-java-27-and-strengthens-post-quantum-cryptography-support-2026-09-15/
   - https://www.infoq.com/news/2026/09/java27-released/
   - https://dev.java/learn/
+  - https://www.infoq.com/news/2023/10/java-at-netflix-bakker/
+  - https://developer.android.com/guide/components/fundamentals
 video:
   youtube: null
   tiktok: null
@@ -269,6 +271,12 @@ như chính là triết lý của Java:
    trăm người vẫn đọc được code của nhau.
 8. **Công cụ chẩn đoán tốt.** JDK có sẵn công cụ xem bộ nhớ, luồng, hiệu năng
    khi hệ thống đang chạy (ví dụ JDK Flight Recorder).
+
+Trong thực tế:
+
+- **Netflix** dùng Java cho hệ thống backend; kỹ sư Netflix trình bày cách họ
+  dùng Java (kiến trúc, kế hoạch lên JDK 21) tại QCon San Francisco 2023.
+- **Android**: app Android viết được bằng Kotlin, Java hoặc C++.
 
 ## 6. Ưu và nhược điểm
 

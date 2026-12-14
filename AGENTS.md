@@ -62,7 +62,7 @@ language-independent; language tracks link to them as prerequisites.
 
 ## Video pipeline
 
-lesson → YouTube script (5–15 min, never shorter than 5) and TikTok script (30–60 s, hook in the
+lesson → YouTube script (5–15 min; 15 is an average, not a hard cap; never shorter than 5) and TikTok/vertical script (a summary of the lesson, over 1 min, at most 5 min, hook in the
 first 3 s) → voice-over (TTS) → subtitles → HyperFrames render → publish.
 
 - Step by step, with commands: `docs/video-workflow.md`.

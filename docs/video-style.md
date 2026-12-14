@@ -23,10 +23,14 @@ video gần nhất).
 ### Độ dài
 
 - YouTube: **5–15 phút, không được ngắn hơn 5 phút.** Gọn như ByteByteGo,
-  không dài như freeCodeCamp. Dài hơn 15 phút thì tách thành hai bài; ngắn hơn
-  5 phút thì bổ sung ví dụ, so sánh hoặc lỗi hay gặp, hoặc gộp với bài kế bên.
+  không dài như freeCodeCamp. 15 phút là mức trung bình, không phải giới hạn
+  cứng: vượt một chút vẫn được nếu nội dung cần. Chỉ tách thành hai bài khi
+  video dài hẳn ra, mỗi phần đứng riêng được. Ngắn hơn 5 phút thì bổ sung ví
+  dụ, so sánh hoặc lỗi hay gặp, hoặc gộp với bài kế bên.
   Nội dung dưới 5 phút chỉ làm TikTok.
-- TikTok: 30–60 giây, một ý, giống cách làm của minutephysics.
+- TikTok hay video dọc: **hơn 1 phút, tối đa 5 phút.** Là bản tóm tắt của cả
+  bài: lướt qua các ý chính, mỗi ý vài câu, gọn như minutephysics; câu mồi
+  trong 3 giây đầu.
 - Một track là một playlist. Bài đánh số theo `nnn` của roadmap, ví dụ
   "Java #001".
 
@@ -45,7 +49,7 @@ Loại video đi theo `level` của bài, không chọn riêng:
 | Mở đầu | một chuyện đời thường ("Tại sao Google tìm nhanh vậy?") | một lỗi hoặc một câu hỏi kỹ thuật ("Vì sao câu SELECT này chậm?") |
 | Cách giải thích | so sánh với đời thường; thuật ngữ nào cũng phải giải nghĩa ngay | khái niệm trừu tượng giải thích bằng sơ đồ và chuyển động; phần cụ thể bằng code thật và kết quả chạy thật |
 | Code trên màn hình | không có, hoặc tối đa một dòng để minh hoạ | bắt buộc, lấy từ `code/` |
-| Độ dài | 5–15 phút | 5–15 phút |
+| Độ dài | 5–15 phút (trung bình) | 5–15 phút (trung bình) |
 
 Cùng một chủ đề có thể xuất hiện ở cả hai mức. Ví dụ, chủ đề index trong
 database:
@@ -172,7 +176,7 @@ Không giật tít sai sự thật.
 | Lỗi hay gặp | 30–60 s | Lấy từ "Lỗi hay gặp" của `lesson.md` |
 | Chốt | 15–30 s | Tóm lại một câu, rồi giới thiệu bài tiếp theo trong roadmap |
 
-TikTok chỉ giữ: Mồi, một ý Giải thích, Chốt.
+TikTok giữ: Mồi, tóm tắt các ý chính của phần Giải thích, Chốt.
 
 ### Hình ảnh
 

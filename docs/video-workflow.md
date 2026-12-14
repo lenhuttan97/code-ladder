@@ -1,7 +1,7 @@
 # Quy trình làm một video
 
-Áp dụng cho một bài học. Mỗi bài cho ra hai video: YouTube (5–15 phút, không ngắn hơn 5 phút, 1920×1080)
-và TikTok (30–60 giây, 1080×1920, câu mồi trong 3 giây đầu). Hai video làm theo
+Áp dụng cho một bài học. Mỗi bài cho ra hai video: YouTube (5–15 phút, 15 là mức trung bình, không ngắn hơn 5 phút, 1920×1080)
+và TikTok hay video dọc (hơn 1 phút, tối đa 5 phút, 1080×1920, câu mồi trong 3 giây đầu). Hai video làm theo
 cùng các bước dưới đây.
 
 Phong cách (độ dài, tiêu đề, cấu trúc, hình ảnh): `docs/video-style.md`.
@@ -65,7 +65,7 @@ Chia kịch bản theo cảnh, mỗi cảnh ghi:
   `code/`, không viết code mới trong video.
 - **Thời lượng ước tính.**
 
-TikTok chỉ giữ một ý chính của bài. 3 giây đầu là câu mồi: một câu hỏi hoặc một
+TikTok là bản tóm tắt của cả bài: lướt qua các ý chính theo đúng thứ tự của `lesson.md`, mỗi ý vài câu. 3 giây đầu là câu mồi: một câu hỏi hoặc một
 lỗi hay gặp.
 
 Q duyệt kịch bản, rồi đổi `status: scripted`.
