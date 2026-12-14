@@ -50,15 +50,20 @@ public class ArraysAndHashing {
         check(containsDuplicate(new int[] {1, 2, 3, 1}), "containsDuplicate [1,2,3,1]");
         check(!containsDuplicate(new int[] {1, 2, 3}), "containsDuplicate [1,2,3]");
         check(!containsDuplicate(new int[] {}), "containsDuplicate []");
+        check(containsDuplicate(new int[] {1, 1}), "containsDuplicate [1,1]");
+        check(containsDuplicate(new int[] {1, 2, 3, 3}), "containsDuplicate duplicate at end");
 
         check(isAnagram("listen", "silent"), "isAnagram listen/silent");
         check(!isAnagram("rat", "car"), "isAnagram rat/car");
         check(!isAnagram("ab", "abc"), "isAnagram ab/abc");
         check(isAnagram("", ""), "isAnagram empty");
+        check(!isAnagram("aab", "abb"), "isAnagram same letters, different counts");
 
         check(Arrays.equals(twoSum(new int[] {2, 7, 11, 15}, 9), new int[] {0, 1}), "twoSum 9");
         check(Arrays.equals(twoSum(new int[] {3, 3}, 6), new int[] {0, 1}), "twoSum duplicates");
         check(Arrays.equals(twoSum(new int[] {-1, -2, -3, -4}, -6), new int[] {1, 3}), "twoSum negatives");
+        check(Arrays.equals(twoSum(new int[] {3, 2, 4}, 6), new int[] {1, 2}), "twoSum no self-pairing");
+        check(twoSum(new int[] {1, 2}, 10).length == 0, "twoSum no answer");
 
         System.out.println("Java: all checks passed");
     }

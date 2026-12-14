@@ -4,7 +4,7 @@
 
 **Goal:** Add track `dsa` (theory first, then LeetCode patterns; 60 lessons 000–059) with its roadmap and one verified sample lesson.
 
-**Architecture:** Same shape as other tracks: `roadmap/dsa.md` + `tracks/dsa/L<n>-<level>/<nnn>-<slug>/`. Solutions are single-file Java (run with `java File.java`, JEP 330) and plain Python, each self-checking with asserts; `code/run.sh` runs them all and prints `PASS`.
+**Architecture:** Same shape as other tracks: `roadmap/dsa.md` + `tracks/dsa/L<n>-<level>/<nnn>-<slug>/`. Solutions are single-file Java (run with `java File.java`, JEP 330) and plain Python, each self-checking (Python `assert`, Java a `check()` helper that throws `AssertionError`); `code/run.sh` runs them all and prints `PASS`.
 
 **Tech Stack:** OpenJDK 21 (installed), Python 3.14 (installed), bash. No new dependency.
 
@@ -24,14 +24,14 @@
 - Negative numbers and duplicates in Two Sum: correct pair indices. Cover in Task 3.
 - Anagram with different lengths: returns false early. Cover in Task 3.
 - Java and Python give the same results for the same cases: `run.sh` runs both on identical case lists.
-- `run.sh` exits non-zero on any failed assert (`set -euo pipefail`; Java run with `-ea`).
+- `run.sh` exits non-zero on any failed check (`set -euo pipefail`; Java uses `check()`, not `assert`, so no `-ea` is needed).
 
 ---
 
 ### Task 1: Register the track
 
 **Files:**
-- Modify: `AGENTS.md` (Layout block comment if any, `Tracks:` line, sentence on `dsa` as language-independent with Java/Python solutions)
+- Modify: `AGENTS.md` (Layout block comment if any, `Tracks:` line, sentence on `dsa`: one pattern per lesson, Java and Python solutions, never copy LeetCode text)
 - Modify: `templates/lesson.md` (`track:` comment adds `dsa`)
 - Create: `tracks/dsa/.gitkeep`
 
@@ -63,14 +63,14 @@ Problems: 217 Contains Duplicate, 242 Valid Anagram, 1 Two Sum.
 - Create: `code/ArraysAndHashing.java`, `code/arrays_and_hashing.py`, `code/run.sh`
 
 **Interfaces (same names in both languages):**
-- Java: `static boolean containsDuplicate(int[] nums)`, `static boolean isAnagram(String s, String t)`, `static int[] twoSum(int[] nums, int target)` — `main` runs asserts.
+- Java: `static boolean containsDuplicate(int[] nums)`, `static boolean isAnagram(String s, String t)`, `static int[] twoSum(int[] nums, int target)` — `main` runs `check()` calls.
 - Python: `contains_duplicate(nums: list[int]) -> bool`, `is_anagram(s: str, t: str) -> bool`, `two_sum(nums: list[int], target: int) -> list[int]` — `if __name__ == "__main__":` runs asserts.
 
 - [ ] Step 1: Write asserts first (both files), stubs returning wrong values. Cases:
   - `containsDuplicate([1,2,3,1]) == true`, `([1,2,3]) == false`, `([]) == false`
   - `isAnagram("listen","silent") == true`, `("rat","car") == false`, `("ab","abc") == false`, `("","") == true`
   - `twoSum([2,7,11,15],9) == [0,1]`, `([3,3],6) == [0,1]`, `([-1,-2,-3,-4],-6) == [1,3]`
-- [ ] Step 2: Write `code/run.sh` (pattern of `tracks/java/L0-beginner/000-what-is-java/code/run.sh`): `set -euo pipefail`, `java -ea ArraysAndHashing.java`, `python3 arrays_and_hashing.py`, then `echo PASS`. Run: `bash code/run.sh` → FAIL (assert error).
+- [ ] Step 2: Write `code/run.sh` (pattern of `tracks/java/L0-beginner/000-what-is-java/code/run.sh`): `set -euo pipefail`, `java ArraysAndHashing.java`, `python3 arrays_and_hashing.py`, then `echo PASS`. Run: `bash code/run.sh` → FAIL (`AssertionError`).
 - [ ] Step 3: Implement optimal solutions: HashSet; int[26] counts; HashMap value→index (one pass).
 - [ ] Step 4: Run `bash code/run.sh` → `PASS`.
 - [ ] Step 5: Write `lesson.md`: Mục tiêu; Giải thích (pattern: when a hash set/map turns O(n²) into O(n)); Ví dụ (per problem: link, Vietnamese summary, brute force → optimal, complexity); Lỗi hay gặp; Tóm tắt. Code snippets copied from `code/`.

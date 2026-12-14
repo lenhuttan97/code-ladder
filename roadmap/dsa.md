@@ -18,8 +18,7 @@ Track có 60 bài, lý thuyết đi trước LeetCode:
 - **Phần C — LeetCode (018–058, cuối L1 tới L4):** mỗi bài học là một **dạng bài (pattern)**, giải qua vài bài LeetCode từ dễ tới khó; cột "Học trước" chỉ tới bài lý thuyết tương ứng.
 - **059 — tổng hợp toàn khóa.**
 
-Phần C:
-Lời giải viết bằng Java và Python, có test. Không chép nguyên văn đề LeetCode:
+Lời giải (Phần B và C) viết bằng Java và Python, có test. Không chép nguyên văn đề LeetCode:
 chỉ đặt link và tóm tắt bằng tiếng Việt.
 
 Ghi chú:

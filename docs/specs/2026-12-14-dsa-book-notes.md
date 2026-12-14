@@ -112,26 +112,26 @@ Sources cited in lesson header: Grokking 1st ed. ch. 5 hash tables (Manning link
 
 | Lesson claim | Location in lesson | Supported by | Book basis |
 |---|---|---|---|
-| Hash-table lookup average O(1) | §Giải thích, line 35–38; §Lỗi hay gặp line 172–173 | Yes | Grokking ch.5 p.88–89 ("average case O(1) for everything"); CLRS ch.11 p.258–259 Theorems 11.1/11.2 (Θ(1+α) average) |
-| Hash table not always O(1); average only; worst case (many collisions) slower | §Lỗi hay gặp line 172–174 | Yes | Grokking ch.5 p.90 ("worst case O(n)… for everything"); CLRS ch.11 p.258 (all n keys to one slot -> Θ(n)) |
-| Brute force = nested loops, about n² steps for n elements | §Giải thích line 32–33 | Partially (general) | O(n²) appears for selection sort (Grokking ch.1 p.15; ch.2), but these books do not analyze contains-duplicate/two-sum brute force specifically |
-| Hash-table approach O(n) time, O(n) memory; "bộ nhớ lấy thời gian" trade-off | §Giải thích line 40–41 | Yes | Storage Θ(|K|) (CLRS ch.11 p.256); memory-for-speed trade-off is the standard framing (Grokking ch.5 p.88–89) |
-| Sorted-then-scan O(n log n) | §217 line 61 | Partially | O(n log n) = quicksort (Grokking ch.1 p.15); not a contains-duplicate analysis in these books |
-| Use hash table to block duplicate entries (Grokking ch.5) | §Giải thích line 36 (source pointer) | Yes | Grokking ch.5 "Preventing duplicate entries" pp.81–85 (voting booth) |
+| Hash-table lookup average O(1) | §Giải thích; §Lỗi hay gặp | Yes | Grokking ch.5 p.88–89 ("average case O(1) for everything"); CLRS ch.11 p.258–259 Theorems 11.1/11.2 (Θ(1+α) average) |
+| Hash table not always O(1); average only; worst case (many collisions) slower | §Lỗi hay gặp | Yes | Grokking ch.5 p.90 ("worst case O(n)… for everything"); CLRS ch.11 p.258 (all n keys to one slot -> Θ(n)) |
+| Brute force = nested loops, about n² steps for n elements | §Giải thích | Partially (general) | O(n²) appears for selection sort (Grokking ch.1 p.15; ch.2), but these books do not analyze contains-duplicate/two-sum brute force specifically |
+| Hash-table approach O(n) time, O(n) memory; "bộ nhớ lấy thời gian" trade-off | §Giải thích | Yes | Storage Θ(|K|) (CLRS ch.11 p.256); memory-for-speed trade-off is the standard framing (Grokking ch.5 p.88–89) |
+| Sorted-then-scan O(n log n) | §217 | Partially | O(n log n) = quicksort (Grokking ch.1 p.15); not a contains-duplicate analysis in these books |
+| Use hash table to block duplicate entries (Grokking ch.5) | §Giải thích (source pointer) | Yes | Grokking ch.5 "Preventing duplicate entries" pp.81–85 (voting booth) |
 
 ### Claims NOT directly supported by these two books (not necessarily wrong)
 
 | Lesson claim | Location | Assessment |
 |---|---|---|
-| Java `HashSet`/`HashMap`, Python `set`/`dict` give average O(1) | §Giải thích line 35 | Books support hash-table average O(1) conceptually (Grokking ch.5 p.88–89; CLRS ch.11 p.258–259), but neither book covers Java HashMap internals. Grokking shows Python `dict` syntax only (pp.77–79, 83–84). Language-specific O(1) claims come from the language docs cited in the header, not from these books. |
-| Valid Anagram O(1) memory because alphabet has only 26 letters | §242 line 93 | Reasonable (fixed-size array = O(1) space), but these books do not analyze this specific problem or bounded-alphabet space. |
+| Java `HashSet`/`HashMap`, Python `set`/`dict` give average O(1) | §Giải thích | Books support hash-table average O(1) conceptually (Grokking ch.5 p.88–89; CLRS ch.11 p.258–259), but neither book covers Java HashMap internals. Grokking shows Python `dict` syntax only (pp.77–79, 83–84). Language-specific O(1) claims come from the language docs cited in the header, not from these books. |
+| Valid Anagram O(1) memory because alphabet has only 26 letters | §242 | Reasonable (fixed-size array = O(1) space), but these books do not analyze this specific problem or bounded-alphabet space. |
 | Brute force / sorted complexity for each LeetCode problem (Contains Duplicate O(n²), etc.) | §217, §242, §1 | General algorithm facts; not derived from or analyzed in these books. |
-| "Ask before write" ordering in Two Sum to avoid self-pairing ([3,3], target=6) | §1 line 158–160, §Lỗi hay gặp line 164–167 | LeetCode-specific implementation detail; not in these books. Not contradicted by them. |
+| "Ask before write" ordering in Two Sum to avoid self-pairing ([3,3], target=6) | §1, §Lỗi hay gặp | LeetCode-specific implementation detail; not in these books. Not contradicted by them. |
 
 ### Wrong claims
 None found. Every lesson statement about hash-table complexity (average O(1), worst case O(n) with collisions, memory–time trade-off) is consistent with Grokking Algorithms ch. 5 and CLRS ch. 11.
 
-### Summary for the L0 lessons (000 big-o, 001 arrays-and-strings, 002 hash-table)
+### Summary for the L0 lessons (000 what-is-dsa-and-big-o, 001 array-vs-linked-list, 003 hash-table)
 Useful Grokking anchors:
 - Big O: worst-case growth in operations, O(log n)/O(n)/O(n log n)/O(n²)/O(n!) — ch.1 pp.10–15.
 - Arrays vs linked lists: contiguous vs linked memory; random access O(1) read for arrays; O(1) insert/delete only at known position; shifting/copying costs — ch.2 pp.24–31.

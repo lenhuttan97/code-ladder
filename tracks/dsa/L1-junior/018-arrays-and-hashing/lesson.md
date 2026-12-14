@@ -3,7 +3,6 @@ title: "Mảng và băm: đổi O(n²) thành O(n) bằng một cái túi nhớ"
 track: dsa
 level: L1
 prereqs:
-  - tracks/dsa/L0-beginner/003-hash-table
   - tracks/dsa/L1-junior/011-hash-map-impl
 status: verified
 scene3d: null

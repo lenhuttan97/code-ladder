@@ -23,8 +23,8 @@
    ghi 3 trước rồi tra `6 - 3 = 3` sẽ trả `[0, 0]`, trong khi đáp án đúng là `[1, 2]`.
 5. Chỉ có 26 chữ thường, nên mảng 26 ô cho bộ nhớ O(1), không cần tính hash và
    nhanh hơn. Khi đầu vào có thể chứa ký tự bất kỳ (Unicode) thì dùng `HashMap`.
-6. Có: sắp xếp rồi so hai phần tử kề nhau. O(n log n) thời gian, bộ nhớ thêm O(1)
-   nếu sắp xếp tại chỗ (nhưng làm thay đổi mảng đầu vào).
+6. Có: sắp xếp rồi so hai phần tử kề nhau. O(n log n) thời gian. Bộ nhớ thêm nhỏ
+   (O(log n) tới O(n) tùy hàm sort của ngôn ngữ), và làm thay đổi mảng đầu vào.
 7. Vị trí `0` là falsy, nên cặp có phần tử đầu mảng bị bỏ qua. Phải viết
    `if j is not None`.
 8. Đúng ở trường hợp trung bình, khi hàm băm phân tán đều. Trường hợp xấu nhất

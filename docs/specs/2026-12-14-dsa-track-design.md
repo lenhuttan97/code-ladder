@@ -41,7 +41,8 @@ the other tracks.
   problem: link to the LeetCode page, a short Vietnamese summary of the
   problem, solution from brute force to optimal, time/space complexity,
   common mistakes.
-- `code/`: solutions in Java and Python, each with assert-based self-checks,
+- `code/`: solutions in Java and Python, each with self-checks (Python `assert`,
+  Java a `check()` helper because `assert` needs `-ea`),
   run by `code/run.sh` (the Java track's pattern; no JUnit or pytest, so no
   new dependency). Node.js optional, added only when Q asks.
 - `AGENTS.md` track list and `templates/lesson.md` `track:` comment include `dsa`.
