@@ -1,0 +1,264 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--night, #0f1b2d);
+      color: var(--text, #e8eef7);
+      font-family: var(--font-body, "Inter", system-ui, sans-serif);
+    }
+    #terminal-clip {
+      position: absolute;
+      inset: 0;
+      background: var(--night, #0f1b2d);
+      overflow: hidden;
+    }
+    .content-column {
+      position: absolute;
+      left: 120px;
+      top: 240px;
+      width: 840px;
+      height: 1140px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    #terminal-kicker {
+      flex: none;
+      height: 38px;
+      margin: 0 0 20px 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55em;
+      font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+      font-weight: 500;
+      font-size: 38px;
+      line-height: 1;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted, #93a6c2);
+      white-space: nowrap;
+    }
+    #terminal-kicker .kicker-star {
+      color: var(--accent, #4fc3f7);
+    }
+    .t-card {
+      position: relative;
+      box-sizing: border-box;
+      background: var(--code, #0a1422);
+      border: 4px solid rgba(147, 166, 194, 0.55);
+      border-radius: 18px;
+      box-shadow: var(--shadow, 0 2px 6px rgba(0, 0, 0, 0.25));
+      overflow: hidden;
+      font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+      font-weight: 500;
+      font-variant-ligatures: none;
+    }
+    .t-label {
+      height: 56px;
+      line-height: 56px;
+      font-size: 28px;
+      letter-spacing: 0.06em;
+      color: var(--muted, #93a6c2);
+      padding: 0 28px;
+      white-space: nowrap;
+    }
+    #src-card {
+      flex: none;
+      margin-bottom: 24px;
+      padding: 14px 0 20px 0;
+    }
+    #src-body {
+      padding: 0 24px;
+    }
+    .src-line {
+      height: 62px;
+      line-height: 62px;
+      font-size: 28px;
+      color: var(--syn-default, #d4d4d4);
+      white-space: pre;
+    }
+    #term-card {
+      flex: 1;
+      min-height: 0;
+      padding: 14px 0 0 0;
+    }
+    #term-body {
+      padding: 14px 28px 20px 28px;
+    }
+    .term-line {
+      font-size: 40px;
+      line-height: 56px;
+      min-height: 56px;
+      margin-bottom: 26px;
+      color: var(--text, #e8eef7);
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .term-prompt {
+      color: var(--muted, #93a6c2);
+    }
+    .term-prompt.on {
+      color: var(--accent, #4fc3f7);
+    }
+    .term-cursor {
+      display: inline-block;
+      width: 0.55em;
+      height: 1em;
+      margin-left: 4px;
+      vertical-align: -0.12em;
+      background: var(--text, #e8eef7);
+      opacity: 0;
+    }
+    .out-line {
+      font-size: 40px;
+      line-height: 56px;
+      margin-bottom: 14px;
+      color: var(--text, #e8eef7);
+      white-space: pre-wrap;
+      word-break: break-word;
+      opacity: 0;
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="terminal"
+    data-width="1080"
+    data-height="1920"
+    data-composition-variables='[{"id":"terminal-command","type":"string","label":"Terminal command","default":"javac Hello.java && java Hello"},{"id":"terminal-stdout","type":"string","label":"Program stdout","default":"Xin chào các bạn\nĐây là chương trình đầu tiên"}]'
+  >
+    <div id="terminal-clip" class="clip" data-start="0" data-duration="8" data-track-index="0" data-track-kind="graphics">
+      <div class="content-column">
+        <div id="terminal-kicker" class="kicker">
+          <svg class="kicker-star" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2L4.2 19.8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+          </svg>
+          <span>CHẠY THỬ</span>
+        </div>
+        <div id="src-card" class="t-card">
+          <div class="t-label">Hello.java</div>
+          <div id="src-body"></div>
+        </div>
+        <div id="term-card" class="t-card">
+          <div class="t-label">terminal</div>
+          <div id="term-body"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      var hyperframes = window.__hyperframes;
+      var vars =
+        hyperframes && typeof hyperframes.getVariables === "function" ? hyperframes.getVariables() : {};
+      var pick = function (key, fallback) {
+        var value = vars[key];
+        return value === undefined || value === null || value === "" ? fallback : String(value);
+      };
+
+      // Source of demo/Hello.java (the program whose stdout is the default slot value).
+      var source = [
+        "public class Hello {",
+        "  public static void main(String[] args) {",
+        "    System.out.println(",
+        '      "Xin chào các bạn");',
+        "    System.out.println(",
+        '      "Đây là chương trình đầu tiên");',
+        "  }",
+        "}",
+      ].join("\n");
+
+      var commands = pick("terminal-command", "javac Hello.java && java Hello")
+        .split("&&")
+        .map(function (c) {
+          return c.trim();
+        })
+        .filter(Boolean);
+      var stdout = pick("terminal-stdout", "Xin chào các bạn\nĐây là chương trình đầu tiên")
+        .replace(/\r\n?/g, "\n")
+        .split("\n");
+
+      function highlight(text) {
+        if (window.HFSyntax && typeof window.HFSyntax.highlight === "function") {
+          return window.HFSyntax.highlight(text, "java");
+        }
+        return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      var srcBody = document.getElementById("src-body");
+      source.split("\n").forEach(function (line) {
+        var el = document.createElement("div");
+        el.className = "src-line";
+        el.innerHTML = highlight(line);
+        srcBody.appendChild(el);
+      });
+
+      var termBody = document.getElementById("term-body");
+      var rows = commands.map(function (cmd) {
+        var row = document.createElement("div");
+        row.className = "term-line";
+        var prompt = document.createElement("span");
+        prompt.className = "term-prompt";
+        prompt.textContent = "$ ";
+        var text = document.createElement("span");
+        var cursor = document.createElement("span");
+        cursor.className = "term-cursor";
+        row.appendChild(prompt);
+        row.appendChild(text);
+        row.appendChild(cursor);
+        row.style.opacity = "0";
+        termBody.appendChild(row);
+        return { row: row, prompt: prompt, text: text, cursor: cursor, cmd: cmd };
+      });
+      var outEls = stdout.map(function (line) {
+        var el = document.createElement("div");
+        el.className = "out-line";
+        el.textContent = line;
+        termBody.appendChild(el);
+        return el;
+      });
+
+      var tl = gsap.timeline({ paused: true });
+      var t = 0.4;
+      var perChar = 0.07;
+      rows.forEach(function (r, i) {
+        var dur = Math.max(0.5, r.cmd.length * perChar);
+        var state = { n: 0 };
+        tl.set(r.row, { opacity: 1 }, t);
+        tl.set(r.prompt, { className: "term-prompt on" }, t);
+        if (i > 0) tl.set(rows[i - 1].prompt, { className: "term-prompt" }, t);
+        tl.set(r.cursor, { opacity: 1 }, t);
+        tl.fromTo(
+          state,
+          { n: 0 },
+          {
+            n: r.cmd.length,
+            duration: dur,
+            ease: "none",
+            immediateRender: false,
+            onUpdate: function () {
+              r.text.textContent = r.cmd.slice(0, Math.round(state.n));
+            },
+          },
+          t + 0.15,
+        );
+        t += 0.15 + dur;
+        if (i < rows.length - 1) tl.set(r.cursor, { opacity: 0 }, t + 0.3);
+        t += 0.7;
+      });
+      outEls.forEach(function (el, i) {
+        tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", immediateRender: false }, t + i * 0.6);
+      });
+
+      // frame 0: first prompt visible with its accent, so the scene is never empty
+      if (rows.length) {
+        rows[0].row.style.opacity = "1";
+        rows[0].prompt.className = "term-prompt on";
+      }
+      window.__timelines["terminal"] = tl;
+    })();
+  </script>
+</template>
