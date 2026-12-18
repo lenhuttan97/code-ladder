@@ -1,6 +1,6 @@
 """Vietnamese voice-over with VieNeu-TTS, on CPU.
 
-Usage (from voice/):
+Usage (from video-engine/voice/):
     uv run python tts.py --list-voices
     uv run python tts.py <script.txt> <out.wav> [--voice "Hải Đăng"] [--temperature 0.8]
 """
