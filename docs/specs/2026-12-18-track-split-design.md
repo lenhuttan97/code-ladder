@@ -1,7 +1,7 @@
 # Tách track: lõi ngôn ngữ và framework riêng (spec light)
 
 - Ngày: 2026-12-18
-- Trạng thái: Q duyệt 2026-12-18; làm trên `master`. Đã chuyển đủ: java, python, nodejs, database, queue (roadmap cũ đã xóa); react, react-native, llm còn là khung.
+- Trạng thái: Q duyệt 2026-12-18; làm trên `master`. Đã chuyển đủ: java, python, nodejs, database, queue (roadmap cũ đã xóa); react, react-native, llm viết đủ.
 - Mức SDD: light (Q chọn)
 - Nguồn: `docs/specs/2026-12-18-youtube-curriculum-research.md` (mục 3–4, danh
   sách chủ đề roadmap.sh), `roadmap/*.md` hiện có.
