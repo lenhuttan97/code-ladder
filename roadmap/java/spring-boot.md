@@ -16,7 +16,7 @@
   - https://www.baeldung.com/ (UNVERIFIED — cộng đồng, chỉ tham khảo)
   - https://github.com/Snailclimb/JavaGuide (UNVERIFIED — cộng đồng, chỉ tham khảo)
 
-Track `database` và `queue` là track chung; bài Spring Boot dùng lại kiến thức ở đó (transaction, queue). Track spring-boot **không dạy lại** nội dung `java/core` và `java/spring`: nó trỏ sang bài lõi trong cột "Học trước" (ví dụ `java/spring#001` spring-context, `database/core#011` kết nối CSDL). Các bài framework-level (IoC/DI, bean lifecycle, AOP, Spring MVC cơ bản, transaction, security nền) nằm ở track `java/spring`, không nằm ở đây.
+Track `database` và `queue` là track chung; bài Spring Boot dùng lại kiến thức ở đó (transaction, queue). Track spring-boot **không dạy lại** nội dung `java/core` và `java/spring`: nó trỏ sang bài lõi trong cột "Học trước" (ví dụ `java/spring#001` spring-context, `database/core#024` SQL từ code). Các bài framework-level (IoC/DI, bean lifecycle, AOP, Spring MVC cơ bản, transaction, security nền) nằm ở track `java/spring`, không nằm ở đây.
 
 Mỗi khối 3–6 bài kết thúc bằng một mini-project nhỏ chạy được (theo spec §4.3).
 
