@@ -1,0 +1,1 @@
+Khi get, Java gọi hashCode để chọn ngăn chứa key. Mã băm quyết định key nằm ở đâu, nên tìm kiếm không phải quét hết mảng.

@@ -4,14 +4,14 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: var(--night, #0f1b2d);
+      background: var(--scene-bg, var(--night, #0f1b2d));
       color: var(--text, #e8eef7);
       font-family: var(--font-body, "Inter", system-ui, sans-serif);
     }
     #compare-clip {
       position: absolute;
       inset: 0;
-      background: var(--night, #0f1b2d);
+      background: var(--scene-bg, var(--night, #0f1b2d));
       overflow: hidden;
     }
     .content-column {
@@ -62,8 +62,8 @@
       flex: 1 1 0;
       min-height: 0;
       box-sizing: border-box;
-      background: var(--card, #17283f);
-      border: 4px solid rgba(147, 166, 194, 0.55);
+      background: color-mix(in srgb, var(--side-c) 10%, var(--card, #17283f));
+      border: 4px solid color-mix(in srgb, var(--side-c) 40%, transparent);
       border-radius: 18px;
       box-shadow: var(--shadow, 0 2px 6px rgba(0, 0, 0, 0.25));
       padding: 18px 68px 18px 28px;
@@ -73,7 +73,11 @@
       align-items: stretch;
     }
     #compare-card-left {
-      border-color: var(--accent, #4fc3f7);
+      --side-c: var(--c-5, #ff9f43);
+      border-color: var(--side-c);
+    }
+    #compare-card-right {
+      --side-c: var(--c-1, #4fa8ff);
     }
     .compare-card-head {
       flex: none;
@@ -89,10 +93,7 @@
       font-size: 30px;
       line-height: 1;
       letter-spacing: 0.12em;
-      color: var(--muted, #93a6c2);
-    }
-    #compare-index-left {
-      color: var(--accent, #4fc3f7);
+      color: var(--side-c);
     }
     .compare-icon {
       width: 72px;
@@ -107,7 +108,6 @@
       display: block;
       width: 100%;
       height: 100%;
-      filter: grayscale(1) brightness(0) invert(1);
       opacity: 1;
     }
     .compare-main {
@@ -126,12 +126,9 @@
       font-size: 120px;
       line-height: 1.15;
       letter-spacing: -0.02em;
-      color: var(--text, #e8eef7);
+      color: var(--side-c);
       overflow-wrap: anywhere;
       overflow: hidden;
-    }
-    #compare-name-left {
-      color: var(--accent, #4fc3f7);
     }
     .compare-body {
       flex: none;
@@ -193,7 +190,7 @@
     data-height="1920"
     data-composition-variables='[{"id":"compare-left","type":"string","label":"Left name and content","default":"Java\nclass Hello {\n  public static void main(String[] a) {\n    System.out.println(\"Hello\");\n  }\n}"},{"id":"compare-right","type":"string","label":"Right name and content","default":"Python\ndef main():\n    print(\"Hello\")\n\nif __name__ == \"__main__\":\n    main()"},{"id":"compare-icon-left","type":"string","label":"Left icon asset","default":""},{"id":"compare-icon-right","type":"string","label":"Right icon asset","default":""},{"id":"compare-verdict","type":"string","label":"Verdict line","default":"Dùng Java khi cần kiểu chặt, dùng Python khi cần viết nhanh"}]'
   >
-    <div id="compare-clip" class="clip" data-start="0" data-duration="8.7" data-track-index="0" data-track-kind="graphics">
+    <div id="compare-clip" class="clip" data-start="0" data-duration="9.1" data-track-index="0" data-track-kind="graphics">
       <div class="content-column">
         <div id="compare-head">
           <div id="compare-kicker" class="kicker">
@@ -398,10 +395,10 @@
       renderIcon(leftIcon, pick("compare-icon-left", ""));
       renderIcon(rightIcon, pick("compare-icon-right", ""));
 
-      var leftName = document.getElementById("compare-name-left");
-      var rightName = document.getElementById("compare-name-right");
       var leftCard = document.getElementById("compare-card-left");
       var rightCard = document.getElementById("compare-card-right");
+      var leftName = document.getElementById("compare-name-left");
+      var rightName = document.getElementById("compare-name-right");
       var leftIndex = document.getElementById("compare-index-left");
       var rightIndex = document.getElementById("compare-index-right");
       var verdictEl = document.getElementById("compare-verdict");
@@ -412,6 +409,17 @@
       } else {
         verdictEl.style.display = "none";
       }
+
+      var sideColor = function (el) {
+        return getComputedStyle(el).getPropertyValue("--side-c").trim() || "#4fa8ff";
+      };
+      var LEFT = sideColor(leftCard);
+      var RIGHT = sideColor(rightCard);
+      var DIM = "rgba(147, 166, 194, 0.3)";
+      var NO_GLOW = "0 0 0px rgba(0, 0, 0, 0)";
+      var glow = function (color) {
+        return "0 0 40px " + color;
+      };
 
       var MUTED = "#93a6c2";
       var BORDER = "rgba(147, 166, 194, 0.55)";
@@ -435,7 +443,7 @@
         tl.fromTo(verdictEl, { opacity: 0 }, { opacity: 1, ...opts }, 2.5);
       }
 
-      tl.fromTo(".content-column", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.035, duration: 8.7, ease: "none", immediateRender: false }, 0);
+      tl.fromTo(".content-column", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.035, duration: 9.1, ease: "none", immediateRender: false }, 0);
       window.__timelines["compare"] = tl;
     })();
   </script>

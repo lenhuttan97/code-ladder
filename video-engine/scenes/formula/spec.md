@@ -6,10 +6,10 @@ Một cảnh mẫu trong danh mục (`video-engine/schema/scene-catalog.json`). 
 Hiển thị công thức toán biến hình từng ký hiệu, đồ thị toán (render bằng ManimCE và đặt vào cảnh dưới dạng lớp video).
 
 ## Engine
-`manim` (ManimCE 0.22.1, Cairo, CPU, tại `video-engine/clips/manim/`). Chưa có LaTeX: `Tex`/`MathTex` thất bại cho tới khi Q duyệt cài TeX Live, nên công thức phải vẽ bằng các đối tượng Manim thuần (Text, MathTex thay thế bằng VGroup+Text nếu cần) và xuất `.mov` có kênh alpha.
+`manim` (ManimCE 0.22.1, Cairo, CPU, tại `video-engine/clips/manim/`). Chưa có LaTeX: `Tex`/`MathTex` thất bại cho tới khi Q duyệt cài TeX Live, nên công thức phải vẽ bằng các đối tượng Manim thuần (Text, MathTex thay thế bằng VGroup+Text nếu cần) và xuất `.webm` (VP9, có alpha; Chromium không phát alpha của `.mov`).
 
 ## Slots (from catalog)
-- `formula.clip` — `path`, bắt buộc, đường dẫn tệp clip `.mov` đã render (có alpha), mẫu: `"video-engine/clips/manim/outputs/formula_quadratic.mov"`.
+- `formula.clip` — `path`, bắt buộc, đường dẫn tệp clip `.webm` đã render (có alpha), mẫu: `"assets/formula_hash_index.webm" (WebM VP9 có alpha: `uv run manim -qh --transparent --format webm <file> <Scene>`)`.
 
 ## Layout 9:16 (TikTok, 1080×1920)
 - Nền tràn khung 1080×1920: màu `night` (`#0F1B2D`) phủ kín.

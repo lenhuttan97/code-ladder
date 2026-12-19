@@ -4,14 +4,14 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: var(--night, #0f1b2d);
+      background: var(--scene-bg, var(--night, #0f1b2d));
       color: var(--text, #e8eef7);
       font-family: var(--font-body, "Inter", system-ui, sans-serif);
     }
     #hook-clip {
       position: absolute;
       inset: 0;
-      background: var(--night, #0f1b2d);
+      background: var(--scene-bg, var(--night, #0f1b2d));
       overflow: hidden;
     }
     .content-column {
@@ -59,7 +59,8 @@
       font-size: 560px;
       line-height: 0.82;
       letter-spacing: -0.06em;
-      color: var(--accent, #4fc3f7);
+      color: var(--c-6, #ffd23f);
+      text-shadow: 0 0 80px color-mix(in srgb, var(--c-6, #ffd23f) 35%, transparent);
     }
     #hook-number-unit {
       font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
@@ -82,15 +83,39 @@
     #hook-question .hook-word {
       display: inline-block;
     }
+    .is-wide .content-column {
+      left: 160px;
+      top: 110px;
+      width: 1600px;
+      height: 760px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-content: center;
+      align-items: center;
+      column-gap: 80px;
+      row-gap: 28px;
+    }
+    .is-wide .kicker {
+      grid-column: 1 / -1;
+      justify-self: start;
+      margin: 0;
+    }
+    .is-wide #hook-question {
+      max-width: 1500px;
+      font-size: 150px;
+    }
+    .is-wide #hook-number-value {
+      font-size: 420px;
+    }
   </style>
   <div
     id="root"
     data-composition-id="hook"
     data-width="1080"
     data-height="1920"
-    data-composition-variables='[{"id":"hook-text","type":"string","label":"Hook text","default":"Vì sao 90% thời gian Java chạy trong JVM?"},{"id":"hook-number","type":"number","label":"Hook number","default":90},{"id":"hook-icon","type":"string","label":"Hook icon","default":""}]'
+    data-composition-variables='[{"id":"hook-text","type":"string","label":"Hook text","default":"Vì sao 90% thời gian Java chạy trong JVM?"},{"id":"hook-number","type":"string","label":"Hook number (empty: no number)","default":""},{"id":"hook-icon","type":"string","label":"Hook icon","default":""}]'
   >
-    <div id="hook-clip" class="clip" data-start="0" data-duration="8" data-track-index="0" data-track-kind="graphics">
+    <div id="hook-clip" class="clip" data-start="0" data-duration="8.2" data-track-index="0" data-track-kind="graphics">
       <div class="content-column">
         <div id="hook-kicker" class="kicker">
           <svg class="kicker-star" viewBox="0 0 24 24" aria-hidden="true">
@@ -102,7 +127,7 @@
               stroke-linecap="round"
             />
           </svg>
-          <span>CON SỐ</span>
+          <span id="hook-kicker-text">CON SỐ</span>
         </div>
         <div id="hook-number-wrap">
           <div id="hook-number-value">90</div>
@@ -115,6 +140,10 @@
   <script>
     (function () {
       window.__timelines = window.__timelines || {};
+      // 16:9 projects mark the scene clip so the .is-wide rules below take over the 9:16 layout.
+      var wideHost = document.querySelector('[data-composition-id="hook"]');
+      var wide = !!wideHost && Number(wideHost.getAttribute("data-width")) > Number(wideHost.getAttribute("data-height"));
+      if (wide) document.getElementById("hook-clip").classList.add("is-wide");
       var hyperframes = window.__hyperframes;
       var vars =
         hyperframes && typeof hyperframes.getVariables === "function"
@@ -127,9 +156,14 @@
 
       var questionText = pick("hook-text", "Vì sao 90% thời gian Java chạy trong JVM?");
       var numberEl = document.getElementById("hook-number-value");
-      var target = Number(pick("hook-number", "90"));
-      if (!Number.isFinite(target)) target = 90;
-      numberEl.textContent = String(target);
+      var rawNumber = pick("hook-number", "");
+      var target = Number(rawNumber);
+      var hasNumber = rawNumber !== "" && Number.isFinite(target);
+      if (hasNumber) numberEl.textContent = String(target);
+      else {
+        document.getElementById("hook-number-wrap").style.display = "none";
+        document.getElementById("hook-kicker-text").textContent = "CÂU HỎI";
+      }
 
       var question = document.getElementById("hook-question");
       var qWords = questionText.trim().split(/\s+/);
@@ -156,18 +190,23 @@
 
       var unit = document.getElementById("hook-number-unit");
       var wrap = document.getElementById("hook-number-wrap");
+      var cssVar = function (name, fallback) {
+        var value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        return value || fallback;
+      };
+      var HIGHLIGHT = cssVar("--c-6", "#ffd23f");
       var tl = gsap.timeline({ paused: true });
       if (numberWord) {
         tl.fromTo(
           numberEl,
-          { color: "#4fc3f7" },
+          { color: HIGHLIGHT },
           { color: "#e8eef7", duration: 0.4, ease: "power2.out", immediateRender: false },
           1.5,
         );
         tl.fromTo(
           numberWord,
           { color: "#e8eef7" },
-          { color: "#4fc3f7", duration: 0.4, ease: "power2.out", immediateRender: false },
+          { color: HIGHLIGHT, duration: 0.4, ease: "power2.out", immediateRender: false },
           1.5,
         );
       }
@@ -175,7 +214,7 @@
         if (numberWord) {
           tl.fromTo(
             numberWord,
-            { color: "#4fc3f7" },
+            { color: HIGHLIGHT },
             { color: "#e8eef7", duration: 0.4, ease: "power2.out", immediateRender: false },
             3.5,
           );
@@ -183,19 +222,19 @@
         tl.fromTo(
           lastWord,
           { color: "#e8eef7" },
-          { color: "#4fc3f7", duration: 0.4, ease: "power2.out", immediateRender: false },
+          { color: HIGHLIGHT, duration: 0.4, ease: "power2.out", immediateRender: false },
           3.5,
         );
         tl.fromTo(
           lastWord,
-          { color: "#4fc3f7" },
+          { color: HIGHLIGHT },
           { color: "#e8eef7", duration: 0.4, ease: "power2.out", immediateRender: false },
           5.5,
         );
       } else if (numberWord) {
         tl.fromTo(
           numberWord,
-          { color: "#4fc3f7" },
+          { color: HIGHLIGHT },
           { color: "#e8eef7", duration: 0.4, ease: "power2.out", immediateRender: false },
           3.5,
         );
@@ -203,7 +242,7 @@
       tl.fromTo(
         numberEl,
         { color: "#e8eef7" },
-        { color: "#4fc3f7", duration: 0.4, ease: "power2.out", immediateRender: false },
+        { color: HIGHLIGHT, duration: 0.4, ease: "power2.out", immediateRender: false },
         5.5,
       );
       tl.fromTo(
@@ -219,6 +258,10 @@
         5.5,
       );
 
+      // Camera: slow drift over the whole clip so a held frame never sits still.
+      var driftClip = document.getElementById("hook-clip");
+      tl.fromTo(document.querySelector('[data-composition-id="hook"] .content-column'), { scale: 1, transformOrigin: "50% 50%" },
+        { scale: 1.035, duration: Number(driftClip.getAttribute("data-duration")), ease: "none", immediateRender: false }, 0);
       window.__timelines["hook"] = tl;
     })();
   </script>

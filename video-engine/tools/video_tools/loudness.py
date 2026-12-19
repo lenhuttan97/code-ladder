@@ -1,7 +1,7 @@
 """Do va chuan hoa am luong bai video (FFmpeg ebur128 + loudnorm).
 
 - measure_loudness(path) -> Loudness(i_lufs, tp_dbtp) qua ebur128.
-- master(src, dst) -> Loudness: hai-pass loudnorm den -14 LUFS, TP <= -1.5 dBTP.
+- master(src, dst) -> Loudness: loudnorm tuyen tinh (co limiter truoc neu can) den -14 LUFS, TP <= -1.5 dBTP.
 - CLI: `uv run python -m video_tools.loudness master <in> <out>`, thoat 1 neu
   ket qua ngoai -14 +/- 1 hoac TP > -1.5, thoat 2 neu dau vao/dau ra khong hop le
   (khong in traceback).
@@ -74,27 +74,65 @@ def measure_loudness(path: Path) -> Loudness:
     return Loudness(i_lufs=i_lufs, tp_dbtp=tp)
 
 
-def master(src: Path, dst: Path) -> Loudness:
-    """Hai-pass loudnorm: pass 1 do gia tri dau vao, pass 2 chuan hoa.
+_LOUDNORM = "loudnorm=I=-14:TP=-1.5:LRA=20"
+# Linear gain to -14 LUFS needs peak - loudness <= 12.5 dB (TP -1.5). Stop at 11 dB:
+# the AAC encoder adds up to ~0.5 dB of peak after mastering.
+_MAX_PLR_DB = 11.0
+_LIMIT_PASSES = 6
 
+
+def _limiter(limit_db: float) -> str:
+    """Oversampled limiter chain; alimiter accepts limit only in [0.0625, 1]."""
+    limit = min(1.0, max(0.0625, 10 ** (limit_db / 20)))
+    return (f"aresample=192000,alimiter=limit={limit:.4f}:level=false:attack=1:release=50,"
+            "aresample=48000,")
+
+
+def _loudnorm_stats(src: Path, pre: str) -> dict:
+    stderr = _ffmpeg_stderr(
+        ["ffmpeg", "-hide_banner", "-i", str(src), "-af",
+         f"{pre}{_LOUDNORM}:print_format=json", "-f", "null", "-"]
+    )
+    m = re.search(r"\{[^}]*\}", stderr)
+    if not m:
+        raise RuntimeError(f"loudnorm khong tra ve JSON cho {src}")
+    return json.loads(m.group(0))
+
+
+def _fit_limiter(src: Path) -> tuple[str, dict]:
+    """Find the pre-limiter (or none) that leaves room for a linear gain to -14 LUFS.
+
+    SFX transients leave no headroom otherwise; loudnorm then falls back to dynamic
+    mode and misses both I and TP. The limiter also lowers I, so lower the ceiling
+    by the remaining excess until peak - loudness fits. Returns (filter prefix, stats).
+    """
+    pre, stats = "", _loudnorm_stats(src, "")
+    limit_db = float(stats["input_i"]) + 12.0
+    for _ in range(_LIMIT_PASSES):
+        excess = float(stats["input_tp"]) - float(stats["input_i"]) - _MAX_PLR_DB
+        if excess <= 0:
+            break
+        pre = _limiter(limit_db)
+        stats = _loudnorm_stats(src, pre)
+        limit_db -= max(excess, 0.5)
+    return pre, stats
+
+
+def master(src: Path, dst: Path) -> Loudness:
+    """Loudnorm tuyen tinh den -14 LUFS sau mot limiter truoc (neu can).
+
+    Do goc, tim limiter vua du headroom, roi pass 2 voi gia tri da do.
     Ket qua: I ≈ -14 LUFS, true peak <= -1.5 dBTP. Tra ve Loudness cua dst.
     Ngat neu dau vao khong hop le hoac bat buoc trinh bao loi ffmpeg.
     """
     if not src.is_file():
         raise RuntimeError(f"khong tim thay file dau vao: {src}")
 
-    # Pass 1: doc input_i / input_lra / input_tp tu JSON cua loudnorm.
-    p1 = _ffmpeg_stderr(
-        ["ffmpeg", "-hide_banner", "-i", str(src), "-af",
-         "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"]
-    )
-    m = re.search(r"\{[^}]*\}", p1)
-    if not m:
-        raise RuntimeError(f"loudnorm pass 1 khong tra ve JSON cho {src}")
-    data = json.loads(m.group(0))
+    pre, data = _fit_limiter(src)
     measured_i = float(data["input_i"])
     measured_lra = float(data["input_lra"])
     measured_tp = float(data["input_tp"])
+    measured_thresh = float(data["input_thresh"])
 
     # Xoa dst neu da ton tai: khong do luong file cu (stale) sau pass 2.
     if dst.exists():
@@ -103,8 +141,9 @@ def master(src: Path, dst: Path) -> Loudness:
     # Pass 2: chuan hoa voi gia tri da doc (giu du lieu am thanh, khong chuyen mono).
     _ffmpeg_stderr(
         ["ffmpeg", "-hide_banner", "-y", "-i", str(src), "-af",
-         (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={measured_i}"
-          f":measured_LRA={measured_lra}:measured_TP={measured_tp}:linear=true"),
+         (f"{pre}{_LOUDNORM}:measured_I={measured_i}"
+          f":measured_LRA={measured_lra}:measured_TP={measured_tp}"
+          f":measured_thresh={measured_thresh}:linear=true"),
          "-ar", "48000", "-ac", "2", str(dst)]
     )
     return measure_loudness(dst)

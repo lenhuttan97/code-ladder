@@ -4,14 +4,14 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: var(--night, #0f1b2d);
+      background: var(--scene-bg, var(--night, #0f1b2d));
       color: var(--text, #e8eef7);
       font-family: var(--font-body, "Inter", system-ui, sans-serif);
     }
     #cta-clip {
       position: absolute;
       inset: 0;
-      background: var(--night, #0f1b2d);
+      background: var(--scene-bg, var(--night, #0f1b2d));
       overflow: hidden;
     }
     .content-column {
@@ -203,11 +203,16 @@
       });
 
       var arrow = document.getElementById("cta-arrow");
+      var cssVar = function (name, fallback) {
+        var value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        return value || fallback;
+      };
+      var BRAND = cssVar("--brand", "#4fc3f7");
       var tl = gsap.timeline({ paused: true });
       if (lessonKey) {
         tl.fromTo(
           arrow,
-          { color: "#4fc3f7" },
+          { color: BRAND },
           { color: "#93a6c2", duration: 0.4, ease: "power2.out", immediateRender: false },
           1.5,
         );
@@ -220,12 +225,12 @@
         tl.fromTo(
           lessonKey,
           { color: "#e8eef7" },
-          { color: "#4fc3f7", duration: 0.4, ease: "power2.out", immediateRender: false },
+          { color: BRAND, duration: 0.4, ease: "power2.out", immediateRender: false },
           1.5,
         );
         tl.fromTo(
           lessonKey,
-          { color: "#4fc3f7" },
+          { color: BRAND },
           { color: "#e8eef7", duration: 0.4, ease: "power2.out", immediateRender: false },
           3.5,
         );
@@ -234,12 +239,12 @@
         tl.fromTo(
           headlineKey,
           { color: "#e8eef7" },
-          { color: "#4fc3f7", duration: 0.4, ease: "power2.out", immediateRender: false },
+          { color: BRAND, duration: 0.4, ease: "power2.out", immediateRender: false },
           3.5,
         );
         tl.fromTo(
           headlineKey,
-          { color: "#4fc3f7" },
+          { color: BRAND },
           { color: "#e8eef7", duration: 0.4, ease: "power2.out", immediateRender: false },
           5.5,
         );
@@ -247,7 +252,7 @@
       tl.fromTo(
         arrow,
         { color: "#93a6c2" },
-        { color: "#4fc3f7", duration: 0.4, ease: "power2.out", immediateRender: false },
+        { color: BRAND, duration: 0.4, ease: "power2.out", immediateRender: false },
         5.5,
       );
       tl.fromTo(
@@ -257,6 +262,10 @@
         5.5,
       );
 
+      // Camera: slow drift over the whole clip so a held frame never sits still.
+      var driftClip = document.getElementById("cta-clip");
+      tl.fromTo(document.querySelector('[data-composition-id="cta"] .content-column'), { scale: 1, transformOrigin: "50% 50%" },
+        { scale: 1.035, duration: Number(driftClip.getAttribute("data-duration")), ease: "none", immediateRender: false }, 0);
       window.__timelines["cta"] = tl;
     })();
   </script>

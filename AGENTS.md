@@ -92,6 +92,11 @@ snippets. Link each problem and paraphrase it; never copy LeetCode statement tex
 
 lesson → scaffold → STORYBOARD.md + build list → `check_storyboard` → Q review → library → voice (TTS) → transcribe → fill scenes → `check` → `frame_check` → `loudness master` → Q preview → render.
 
+Every video runs the 22-step process of `docs/specs/2026-12-19-video-skills.md`
+as a full SDD run, tracked in `video-engine/productions/<group>/<track>/<nnn>-<slug>/PLAN-<fmt>.md`
+(template `video-engine/templates/video-plan.md`). Use the skills in order:
+`video-script` (Steps 1–4), `video-storyboard` (5–11), `video-build` (12–22).
+
 - Step by step, with commands: `docs/video-workflow.md`.
 - Style and required segments: `docs/video-style.md`. L0 lessons get `beginner` videos (everyday analogies, no code); L1–L4 get `tech` videos (deeper each level; abstract ideas shown with animated diagrams; real code, X-vs-Y and Java/Python/Node.js comparisons).
 - The machine has no discrete GPU: TTS, subtitles and rendering run on CPU.
@@ -108,6 +113,9 @@ Installed tools:
 | Encode / loudness | FFmpeg | system package; `uv run python -m video_tools.loudness master <in> <out>` |
 | Voice-over (Vietnamese) | VieNeu-TTS | `video-engine/voice/tts.py`: `uv run python tts.py <in.txt> <out.wav> --voice <name>` from `video-engine/voice/`; model cached in `~/.cache/huggingface` |
 | Subtitles | whisper.cpp | used by `npx hyperframes transcribe` |
+| Cut silences between scenes | `video_tools.retime` | `uv run python -m video_tools.retime <project> [--words <json>] --tail 0.8 --last-tail 2.5` from `video-engine/tools/` |
+| Crossfade every cut + whoosh | `video_tools.xfade` | `uv run python -m video_tools.xfade <project>` from `video-engine/tools/` (after `retime`, once) |
+| Subtitle file (long video) | `video_tools.srt` | `uv run python -m video_tools.srt <index.html or words.json> <out.srt>` from `video-engine/tools/` |
 | Math / formula clips | ManimCE 0.22.1 (Cairo, CPU) | `video-engine/clips/manim/`: `uv run manim -qh --transparent <scene.py> <Scene>`; outputs `.mov` with alpha, placed in a HyperFrames scene as a video layer. No LaTeX yet: `Tex`/`MathTex` fail until Q approves a TeX Live install |
 | Storyboard / library / frame check | `video_tools` | `uv run python -m video_tools.check_storyboard`, `video_tools.library check`, `video_tools.frame_check` from `video-engine/tools/` |
 

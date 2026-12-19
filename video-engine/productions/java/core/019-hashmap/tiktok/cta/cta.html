@@ -4,14 +4,14 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: var(--night, #0f1b2d);
+      background: var(--scene-bg, var(--night, #0f1b2d));
       color: var(--text, #e8eef7);
       font-family: var(--font-body, "Inter", system-ui, sans-serif);
     }
     #cta-clip {
       position: absolute;
       inset: 0;
-      background: var(--night, #0f1b2d);
+      background: var(--scene-bg, var(--night, #0f1b2d));
       overflow: hidden;
     }
     .content-column {
@@ -128,7 +128,7 @@
     data-height="1920"
     data-composition-variables='[{"id":"cta-next-lesson","type":"string","label":"Next lesson","default":"Bài tiếp: Vòng lặp trong Java"}]'
   >
-    <div id="cta-clip" class="clip" data-start="0" data-duration="6.65" data-track-index="0" data-track-kind="graphics">
+    <div id="cta-clip" class="clip" data-start="0" data-duration="6.34" data-track-index="0" data-track-kind="graphics">
       <div class="content-column">
         <div id="cta-kicker" class="kicker">
           <svg class="kicker-star" viewBox="0 0 24 24" aria-hidden="true">
@@ -206,11 +206,16 @@
       });
 
       var arrow = document.getElementById("cta-arrow");
+      var cssVar = function (name, fallback) {
+        var value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        return value || fallback;
+      };
+      var BRAND = cssVar("--brand", "#4fc3f7");
       var tl = gsap.timeline({ paused: true });
       if (lessonKey) {
         tl.fromTo(
           arrow,
-          { color: "#4fc3f7" },
+          { color: BRAND },
           { color: "#93a6c2", duration: 0.4, ease: "power2.out", immediateRender: false },
           1.5,
         );
@@ -223,12 +228,12 @@
         tl.fromTo(
           lessonKey,
           { color: "#e8eef7" },
-          { color: "#4fc3f7", duration: 0.4, ease: "power2.out", immediateRender: false },
+          { color: BRAND, duration: 0.4, ease: "power2.out", immediateRender: false },
           1.5,
         );
         tl.fromTo(
           lessonKey,
-          { color: "#4fc3f7" },
+          { color: BRAND },
           { color: "#e8eef7", duration: 0.4, ease: "power2.out", immediateRender: false },
           3.5,
         );
@@ -237,12 +242,12 @@
         tl.fromTo(
           headlineKey,
           { color: "#e8eef7" },
-          { color: "#4fc3f7", duration: 0.4, ease: "power2.out", immediateRender: false },
+          { color: BRAND, duration: 0.4, ease: "power2.out", immediateRender: false },
           3.5,
         );
         tl.fromTo(
           headlineKey,
-          { color: "#4fc3f7" },
+          { color: BRAND },
           { color: "#e8eef7", duration: 0.4, ease: "power2.out", immediateRender: false },
           5.5,
         );
@@ -250,7 +255,7 @@
       tl.fromTo(
         arrow,
         { color: "#93a6c2" },
-        { color: "#4fc3f7", duration: 0.4, ease: "power2.out", immediateRender: false },
+        { color: BRAND, duration: 0.4, ease: "power2.out", immediateRender: false },
         5.5,
       );
       tl.fromTo(
@@ -266,7 +271,6 @@
       var ctaMascot = document.getElementById("cta-mascot");
       tl.fromTo(ctaMascot, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 0);
       tl.fromTo(ctaMascot, { opacity: 0 }, { opacity: 0, duration: 0.3, ease: "power2.in", immediateRender: false }, 6.3);
-
       window.__timelines["cta"] = tl;
     })();
   </script>

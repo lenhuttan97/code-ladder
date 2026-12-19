@@ -152,8 +152,8 @@ def check_storyboard(
             )
 
         # Thời lượng cảnh nằm trong khoảng định nghĩa của định dạng.
-        # Cảnh ngắn nội dung (hook, react) được miễn vì thiết kế ngắn theo spec.
-        if sc.type not in ("hook", "react") and not (dur_lo <= sc.duration_s <= dur_hi):
+        # Cảnh ngắn theo thiết kế (hook, react, intro kênh 1,5 s / 3,6 s) được miễn.
+        if sc.type not in ("hook", "react", "intro") and not (dur_lo <= sc.duration_s <= dur_hi):
             issues.append(
                 Issue(
                     "error",

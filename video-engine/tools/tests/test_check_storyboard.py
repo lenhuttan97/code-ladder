@@ -252,6 +252,13 @@ class TestCheckStoryboard(unittest.TestCase):
             1,
         )
 
+    def test_intro_short_and_long_durations_allowed(self):
+        short = sb([scene(1, "I", "intro", 1.5, slots={"intro.mode": "short"})])
+        long_ = sb([scene(1, "I", "intro", 3.6, slots={"intro.mode": "long"})], fmt="youtube")
+        self.assertNotIn("scene_duration_out_of_range", codes(short))
+        self.assertNotIn("scene_duration_out_of_range", codes(long_))
+        self.assertNotIn("unknown_scene_type", codes(short))
+
     def test_sfx_too_dense(self):
         self.assertEqual(
             codes(

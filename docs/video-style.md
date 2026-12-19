@@ -22,12 +22,12 @@ video gần nhất).
 
 ### Độ dài
 
-- YouTube: **5–15 phút, không được ngắn hơn 5 phút.** Gọn như ByteByteGo,
+- Video dài (YouTube): **5–15 phút, không được ngắn hơn 5 phút.** Gọn như ByteByteGo,
   không dài như freeCodeCamp. 15 phút là mức trung bình, không phải giới hạn
   cứng: vượt một chút vẫn được nếu nội dung cần. Chỉ tách thành hai bài khi
   video dài hẳn ra, mỗi phần đứng riêng được. Ngắn hơn 5 phút thì bổ sung ví
   dụ, so sánh hoặc lỗi hay gặp, hoặc gộp với bài kế bên.
-  Nội dung dưới 5 phút chỉ làm TikTok.
+  Nội dung dưới 5 phút chỉ làm video ngắn.
 - TikTok hay video dọc: **hơn 1 phút, tối đa 5 phút.** Là bản tóm tắt của cả
   bài: lướt qua các ý chính, mỗi ý vài câu, gọn như minutephysics; câu mồi
   trong 3 giây đầu.
@@ -165,7 +165,7 @@ Viết tiếng Việt, như lời nói, hứa một điều cụ thể:
 
 Không giật tít sai sự thật.
 
-### Cấu trúc một video YouTube (16:9)
+### Cấu trúc một video dài (YouTube, 16:9)
 
 Cập nhật 2026-12-18 theo `docs/specs/2026-12-18-video-style-trends.md`: các
 video nhiều view nhất (Kurzgesagt, Fireship, 3Blue1Brown) đều faceless, vào
@@ -182,15 +182,20 @@ thẳng vấn đề, hình đổi theo lời đọc, code đi kèm kết quả c
 | Thử ngay | 15–30 s | Một bài tập nhỏ người xem tự làm với code vừa học (mini-project của khối, kiểu Bro Code) | `code` |
 | Chốt | 15–30 s | Tóm lại 3–4 ý, rồi bài tiếp theo trong roadmap | `summary` → `cta` |
 
-### Cấu trúc một video TikTok / Shorts (9:16)
+### Cấu trúc một video ngắn (TikTok / Shorts, 9:16)
 
-TikTok là **mồi dẫn sang video YouTube** (Q, 2026-12-18), nhưng **phải nguyên
+Gọi tên: **video ngắn** (khổ dọc, đăng TikTok / Shorts) và **video dài** (khổ
+ngang, đăng YouTube); tên định dạng trong code vẫn là `tiktok` / `youtube`.
+
+Video ngắn là **mồi dẫn sang video dài** (Q, 2026-12-18), nhưng **phải nguyên
 vẹn**: giải quyết trọn một vấn đề, người xem xem xong là hiểu và dùng được ngay
 điều đó, không phải đoạn cắt dở dang hay chỉ giới thiệu suông. Không quá ngắn:
 đủ thời gian cho câu hỏi, lời giải thích và câu trả lời (thường 60–120 s). Chỉ
 chọn **một** vấn đề và kể bằng hình, ít code. Phần mở rộng (thêm trường hợp,
-code đầy đủ, chạy thử) để dành cho YouTube. Kết thúc bằng câu trả lời rõ cho
-câu hỏi ở giây đầu, rồi mời xem bản đầy đủ.
+code đầy đủ, chạy thử) để dành cho video dài. Kết thúc bằng câu trả lời rõ cho
+câu hỏi ở giây đầu, rồi nói bản đầy đủ có link trong mô tả và bình luận.
+Không nói "xem đầy đủ trên YouTube" hay nhắc tên nền tảng khác (Q,
+2026-12-19).
 
 | Phần | Thời lượng | Nội dung | Cảnh (catalog) |
 |---|---|---|---|
@@ -198,19 +203,20 @@ câu hỏi ở giây đầu, rồi mời xem bản đầy đủ.
 | Bối cảnh | 3–10 s | Vì sao điều này đáng biết, một câu | `title` hoặc `diagram` |
 | Ý chính | phần lớn video | 2–3 ý bằng hình (sơ đồ, ví dụ đời thường, so sánh), mỗi ý 10–25 s | `diagram` / `analogy` / `compare` / `stat` |
 | Cú lật | 5–15 s | Một cái bẫy hoặc kết quả bất ngờ, kèm phản ứng mascot | `mistake` + `react` |
-| Chốt | 5–10 s | Trả lời câu hỏi ở giây đầu bằng một câu; mời xem bản đầy đủ trên YouTube | `summary` / `cta` |
+| Chốt | 5–10 s | Trả lời câu hỏi ở giây đầu bằng một câu; nói "bản đầy đủ trong mô tả và bình luận" (không nhắc YouTube) | `summary` / `cta` |
 
-Code trên TikTok: **tối đa 1–2 cảnh**, mỗi cảnh vài dòng (≤ 8 dòng), chỉ phần
+Code trong video ngắn: **tối đa 1–2 cảnh**, mỗi cảnh vài dòng (≤ 8 dòng), chỉ phần
 đắt nhất (thường là chỗ sai trong `mistake` hoặc kết quả bất ngờ). Phần giảng
-code đầy đủ, `terminal`, "Thử ngay" để dành cho YouTube. Cấu trúc YouTube ở
-trên giữ nguyên.
+code đầy đủ, `terminal`, "Thử ngay" để dành cho video dài. Cấu trúc video dài
+ở trên giữ nguyên.
 
 Tổng 60–180 s là vừa; tối đa 5 phút. Phụ đề luôn bật (3–5 từ mỗi trang, từ
-đang đọc màu accent), vì nhiều người xem tắt tiếng.
+đang đọc màu vàng `c-6`), vì nhiều người xem tắt tiếng. Đây là phụ đề đốt vào
+hình của video ngắn; video dài không đốt phụ đề, xem mục âm thanh và phụ đề bên dưới.
 
 ### Nhịp hình
 
-| | YouTube | TikTok |
+| | Video dài | Video ngắn |
 |---|---|---|
 | Một cảnh dài | 10–25 s | 6–12 s |
 | Khung đứng yên tối đa | 4 s | 3 s |
@@ -218,6 +224,15 @@ Tổng 60–180 s là vừa; tối đa 5 phút. Phụ đề luôn bật (3–5 t
 
 (Số đo nhịp cắt thật của các kênh tham khảo: mục "Nhịp cắt đo được" trong
 `docs/specs/2026-12-18-video-style-trends.md`.)
+
+Camera:
+
+- Mọi cảnh nội dung trôi chậm (drift) `scale 1 → 1,035` suốt cảnh; có sẵn
+  trong các scene gốc, đọc thời lượng từ clip của chính scene.
+- Punch-in (phóng vào một dòng code, một node) khi lời đọc chỉ vào đúng chi
+  tiết đó; ease `power2.inOut`; tween trên wrapper bên trong clip.
+- Không hai tween trên cùng một thuộc tính (một scene đã có zoom riêng thì bỏ
+  drift).
 
 ### Tiêu đề và thumbnail
 
@@ -240,8 +255,19 @@ Tổng 60–180 s là vừa; tối đa 5 phút. Phụ đề luôn bật (3–5 t
 - Bố cục từng cảnh (vùng an toàn, cỡ chữ, hình chính ≥ 60%, vị trí ô) được
   định nghĩa trong `video-engine/scenes/<id>/spec.md` (theo spec §5.3), không
   lặp lại ở đây.
-- Âm thanh và chuyển cảnh theo spec §5.4 (mức âm, BGM dưới giọng 18–20 dB,
-  whoosh 400–500 ms đỉnh đúng khung cắt, tối đa 1 SFX mỗi 4–5 s).
+- Âm thanh và chuyển cảnh theo spec §5.4 (whoosh 400–500 ms đỉnh đúng khung
+  cắt, tối đa 1 SFX mỗi 4–5 s). Không dùng nhạc nền (BGM): chỉ giọng đọc và SFX.
+- Video dài (YouTube) không đốt phụ đề vào hình: bỏ host `captions`, xuất file
+  `.srt` bằng `video_tools.srt` để tải lên khi đăng.
+- Lời đầu tiên bắt đầu sau ít nhất 0,2 s, để không mất âm đầu.
+- Intro chồng lên cảnh trước và cảnh sau: host intro bắt đầu 0,2 s trước khi
+  hook kết thúc và cảnh sau bắt đầu ngay khi intro mờ ra (z-index của intro cao hơn).
+- Mọi điểm cắt khác cũng hoà cảnh (crossfade 0,4 s): host cảnh sau bắt đầu 0,4 s
+  trước khi cảnh trước hết, `z-index` cao hơn, và timeline gốc (`main`) tween
+  `opacity` của host đó 0→1 trong 0,4 s; kèm whoosh tại điểm bắt đầu.
+- Mỗi cảnh dài bằng lời đọc của nó + 0,8 s (cảnh cuối thêm thời gian đọc kết
+  quả). Không để khoảng lặng > 1 s giữa hai câu. Thời lượng `clip` trong scene
+  phải bằng thời lượng host, nếu không nội dung tắt sớm và để lại khung trống.
 
 ### Giọng và lời
 
@@ -331,8 +357,46 @@ xanh trời là "điện áp" (dùng tiết kiệm), vàng hổ phách chỉ cho
 | code | `#0A1422` | — | khối code và terminal |
 | text | `#E8EEF7` | 14.8:1 | chữ chính |
 | muted | `#93A6C2` | 7.0:1 | chữ phụ, nhãn mũi tên, viền mảnh (text 12–20%) |
-| accent | `#4FC3F7` | 8.6:1 | **một** điểm nhấn mỗi khung: thứ đang nói tới, con số kết quả, từ đang đọc trong phụ đề |
-| warn | `#FFC857` | 11.2:1 | chỉ cảnh `mistake`, lỗi, cảnh báo |
+| brand | theo track (mặc định `#4FC3F7`) | — | ngôi sao kicker, pill kicker cảnh `title`, quầng sáng sau mỗi cảnh, con số chính |
+| warn | `#FFC857` | 11.2:1 | cảnh báo |
+
+Cập nhật 2026-12-19 (Q: "thiếu màu nên đơn điệu, kém thu hút"): bỏ luật một
+accent mỗi khung. Nghiên cứu 6 video (KodeKloud, SuperSimpleDev, Programming
+with Mosh, Đất, Gia Huy Code, Learn-AI-with-Walid): cả 6 đều giữ nền tối, rồi
+dùng 4–6 màu có nghĩa, tô đặc pill/thẻ hoặc viền màu, giữ logo màu thật, có
+quầng sáng nhẹ, và đổi màu node khi trạng thái đổi (lỗi đỏ, đã sửa xanh lá).
+Bảng màu mới kết hợp hai cách:
+
+| Màu | Mã | Dùng cho |
+|---|---|---|
+| c-1 blue | `#4FA8FF` | màu xoay vòng thứ 1 |
+| c-2 mint | `#2EE6B0` | màu xoay vòng thứ 2, dấu nhắc terminal, hình trong cảnh analogy |
+| c-3 violet | `#B18CFF` | màu xoay vòng thứ 3 |
+| c-4 pink | `#FF6FAE` | màu xoay vòng thứ 4, từ nhấn trong cảnh `react` |
+| c-5 orange | `#FF9F43` | màu xoay vòng thứ 5, bên trái cảnh `compare` |
+| c-6 yellow | `#FFD23F` | màu xoay vòng thứ 6, số lớn cảnh `hook`, từ đang đọc trong phụ đề |
+| ok | `#3DDC84` | đúng, đã sửa (thẻ "SỬA" của `mistake`) |
+| err | `#FF5C6C` | sai, lỗi (thẻ "SAI" của `mistake`) |
+
+- Xoay vòng `c-1…c-6` theo thứ tự cho các mục cùng loại trong một cảnh: node
+  sơ đồ, cột biểu đồ, dòng tóm tắt, bước trong tiêu đề. Một thứ giữ một màu
+  suốt cảnh (mũi tên và chấm chạy mang màu của node đích).
+- `ok` / `err` chỉ dùng cho đúng / sai, không dùng để xoay vòng.
+- Màu thương hiệu theo track: đặt `data-track="<nhóm>/<track>"` trên `<html>`
+  của project. java `#FF8A3D`, python `#FFD23F`, nodejs `#6CC24A`, database
+  `#4FA8FF`, queue `#FF6FAE`, react `#61DAFB`, react-native `#B18CFF`, llm
+  `#2EE6B0`.
+- Nền mỗi cảnh là `--scene-bg`: nền night cộng quầng sáng màu brand ở trên và
+  quầng tím nhạt ở góc dưới.
+- Logo công nghệ giữ màu gốc, không chuyển trắng đen.
+
+Intro kênh (cảnh `intro`, Q 2026-12-19): một cửa sổ terminal gõ lệnh
+`./code-ladder`, Enter, rồi in ra tên kênh (phần sau dấu `-` mang màu brand).
+Âm thanh: tiếng gõ phím (`sfx__foley__typing-loop__v1`) khi gõ, tiếng click khi
+Enter, rồi `brand/intro-sting.wav` (bản dài) hoặc `brand/intro-sting-short.wav`
+(bản 1,5 s đã cắt, có fade-out) khi tên kênh hiện ra. Video ngắn: `intro.mode = short`, 1,5 s, đặt ngay sau
+câu mồi (3 giây đầu là để giữ người xem). Video dài: `intro.mode = long`,
+3,6 s, có thêm khẩu hiệu, đặt sau phần Hứa.
 
 Màu cú pháp trong khối code (Q, 2026-12-18): giống VS Code của Q (theme mặc
 định Dark Modern, màu token lấy từ `dark_plus.json` của VS Code đã cài). Chỉ
@@ -353,8 +417,7 @@ là accent của khung.
 | comment | `#6A9955` | `// ghi chú` |
 
 Dòng đang nói tới trong khối code không đổi màu chữ (để giữ màu cú pháp): nó có
-dải nền `card-strong` và vạch accent 6 px ở lề trái; đó là accent duy nhất của
-khung.
+dải nền `card-strong` và vạch brand 6 px ở lề trái.
 
 Avatar kênh và mascot vẫn giữ màu cũ (coral, straw) cho tới khi Q quyết định
 đổi.
@@ -369,8 +432,8 @@ Font (bản đầy đủ, đủ dấu tiếng Việt, giấy phép OFL) nằm tr
 | thân bài | Inter | lời giải thích, nhãn thẻ, phụ đề |
 | chỉ mục | JetBrains Mono | nhãn bài, kicker, đơn vị của con số, code |
 
-- Viền mảnh 1px (ink 12%), nhiều nhất một bóng mờ ấm. Không bóng đậm, không
-  phát sáng, không gradient trên nội dung.
+- Viền mảnh hoặc viền màu theo bảng trên. Quầng sáng chỉ cho thứ đang được
+  nhấn (node đang nói, thẻ đang so sánh, số lớn); không gradient trên chữ.
 - Kicker: JetBrains Mono viết hoa, 2–5 chữ, mở đầu bằng dấu ✱ màu san hô.
   Font không có ký tự ✱: vẽ dấu này bằng SVG.
 - Nhãn bài: kicker `✱ JAVA #000` phía trên tiêu đề.

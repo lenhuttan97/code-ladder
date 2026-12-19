@@ -1,0 +1,1 @@
+Mình duyệt qua từng từ trong câu. Với mỗi từ, mình gọi merge: nếu từ chưa có trong map, đặt giá trị là một; nếu đã có, cộng thêm một vào giá trị cũ.

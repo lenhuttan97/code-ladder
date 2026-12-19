@@ -1,4 +1,4 @@
-/* HyperFrames kit for code-ladder: fonts, palette "night", 9:16 content zone,
+/* HyperFrames kit for code-ladder: fonts, palette "night" + semantic colors, 9:16 content zone,
    captions and kicker. Copy kit.css to the production project root; font paths
    resolve from there. */
 
@@ -41,8 +41,36 @@
   --code: #0a1422;
   --text: #e8eef7;
   --muted: #93a6c2;
-  --accent: #4fc3f7;
   --warn: #ffc857;
+
+  /* Semantic palette (Q, 2026-12-19): dark night background, several meaningful
+     colors instead of one accent. Cycle --c-1..--c-6 over items of one kind
+     (diagram nodes, bars, pills); --ok / --err / --warn are fixed meanings. */
+  --c-1: #4fa8ff; /* blue */
+  --c-2: #2ee6b0; /* mint */
+  --c-3: #b18cff; /* violet */
+  --c-4: #ff6fae; /* pink */
+  --c-5: #ff9f43; /* orange */
+  --c-6: #ffd23f; /* yellow */
+  --ok: #3ddc84;
+  --err: #ff5c6c;
+  --ink-on-color: #0b1220;
+
+  /* Track brand color: kicker star, glow behind each scene, focus marks.
+     Set data-track on <html>; the default is the old cyan. */
+  --brand: #4fc3f7;
+  --accent: var(--brand);
+  --scene-bg: radial-gradient(
+      120% 70% at 50% 8%,
+      color-mix(in srgb, var(--brand) 22%, transparent) 0%,
+      transparent 62%
+    ),
+    radial-gradient(
+      90% 50% at 100% 100%,
+      color-mix(in srgb, var(--c-3) 14%, transparent) 0%,
+      transparent 70%
+    ),
+    var(--night);
 
   /* VS Code Dark Modern syntax tokens (dark_plus.json, docs/video-style.md). */
   --syn-default: #d4d4d4;
@@ -72,6 +100,26 @@
   --caption-top: 1400px;
   --caption-height: 120px;
 }
+
+/* 16:9 (1920x1080): content x 160-1760, y 110-870; captions y 905-1015. Scenes
+   switch their own layout with an .is-wide class set by their script. */
+html[data-resolution="landscape"] {
+  --content-left: 160px;
+  --content-top: 110px;
+  --content-width: 1600px;
+  --content-height: 760px;
+  --caption-top: 905px;
+  --caption-height: 110px;
+}
+
+html[data-track^="java"] { --brand: #ff8a3d; }
+html[data-track^="python"] { --brand: #ffd23f; }
+html[data-track^="nodejs"] { --brand: #6cc24a; }
+html[data-track^="database"] { --brand: #4fa8ff; }
+html[data-track^="queue"] { --brand: #ff6fae; }
+html[data-track^="react/"] { --brand: #61dafb; }
+html[data-track^="react-native"] { --brand: #b18cff; }
+html[data-track^="llm"] { --brand: #2ee6b0; }
 
 /* Content column: x 120-960, y 240-1380 (center x 540). Readable text must stay x <= 888. */
 .content-column {
@@ -135,9 +183,9 @@
   color: var(--text);
 }
 
-/* Active word is the single accent point in the caption. */
+/* Active word: yellow, the usual short-video caption highlight. */
 .caption-word.is-active {
-  color: var(--accent);
+  color: var(--c-6);
 }
 
 .caption-word.is-spoken {

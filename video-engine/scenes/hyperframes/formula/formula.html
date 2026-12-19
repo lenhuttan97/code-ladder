@@ -1,0 +1,82 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--scene-bg, var(--night, #0f1b2d));
+      color: var(--text, #e8eef7);
+      font-family: var(--font-body, "Inter", system-ui, sans-serif);
+    }
+    #formula-clip {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    /* 9:16: everything readable stays in the platform safe area (y 288-1248, x 120-888). */
+    #formula-kicker {
+      position: absolute;
+      left: 120px;
+      top: 300px;
+      font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+      font-size: 30px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted, #93a6c2);
+    }
+    #formula-kicker::before {
+      content: "✳ ";
+      color: var(--brand, #4fc3f7);
+    }
+    #formula-card {
+      position: absolute;
+      left: 120px;
+      top: 380px;
+      width: 768px;
+      height: 520px;
+      box-sizing: border-box;
+      border: 1px solid var(--hairline, rgba(147, 166, 194, 0.22));
+      border-radius: 18px;
+      background: var(--card, #17283f);
+    }
+    #formula-video {
+      position: absolute;
+      left: 120px;
+      top: 424px;
+      width: 768px;
+      height: 432px;
+      object-fit: contain;
+    }
+    .is-wide #formula-kicker { left: 160px; top: 110px; }
+    .is-wide #formula-card { left: 160px; top: 190px; width: 1600px; height: 780px; }
+    .is-wide #formula-video { left: 260px; top: 240px; width: 1400px; height: 680px; }
+  </style>
+  <div
+    id="root"
+    data-composition-id="formula"
+    data-width="1080"
+    data-height="1920"
+    data-composition-variables='[{"id":"formula-kicker","type":"string","label":"Kicker above the formula","default":"CÔNG THỨC"},{"id":"formula-clip","type":"string","label":"ManimCE clip (transparent VP9 WebM) in assets/","default":"assets/formula_hash_index.webm"}]'
+  >
+    <div id="formula-clip" class="clip" data-start="0" data-duration="8" data-track-index="0" data-track-kind="graphics">
+      <div id="formula-kicker" data-var-text="formula-kicker">CÔNG THỨC</div>
+      <div id="formula-card"></div>
+    </div>
+    <!-- The clip is the formula's own animation; it is timed here, never inside the timed wrapper. -->
+    <video id="formula-video" class="clip" data-start="0.3" data-track-index="1" muted playsinline
+      src="assets/formula_hash_index.webm" data-var-src="formula-clip"></video>
+  </div>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      var root = document.querySelector('[data-composition-id="formula"]');
+      var wide = !!root && Number(root.getAttribute("data-width")) > Number(root.getAttribute("data-height"));
+      if (root) root.classList.toggle("is-wide", wide);
+
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#formula-kicker", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0);
+      tl.fromTo("#formula-card", { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, 0.05);
+      window.__timelines["formula"] = tl;
+    })();
+  </script>
+</template>

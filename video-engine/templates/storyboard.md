@@ -10,6 +10,8 @@ catalog_version: 1
 - type: hook
 - duration: 8s
 - transition_in: cut
+- layout: kicker y 300; số lớn + câu hỏi trong x 120–888 (vùng an toàn 9:16 là hướng dẫn, phá thì ghi lý do)
+- camera: drift
 - voiceover: "Hơn 3 tỷ thiết bị đang chạy Java. Vì sao lại là Java?"
 - slots: {"hook.text": "3 tỷ thiết bị", "hook.number": 3}
 - beats: "3 tỷ" → hiện số lớn; "thiết bị" → zoom nhẹ
@@ -19,7 +21,9 @@ catalog_version: 1
 
 - type: code
 - duration: 10s
-- transition_in: slide
+- transition_in: xfade
+- layout: thẻ code x 120–888, output bên dưới
+- camera: drift; punch-in dòng 9 tại "đầu tiên"
 - voiceover: "Chúng ta viết chương trình Java đầu tiên."
 - slots: {"code.file": "tracks/java/L1-basics/001-hello-world/code/Main.java", "code.highlight": "3-5,9", "code.lang": "java"}
 - beats: "viết" → hiện dòng 3-5; "đầu tiên" → highlight dòng 9
@@ -27,11 +31,10 @@ catalog_version: 1
 
 ## Build list
 
-Tất cả dòng dưới là tài nguyên đã có trong kho (`video-engine/library/index.json`). Mỗi `NEW:` đã được dựng, thêm vào kho, rồi thay thế bằng id thực.
+Không nhạc nền: chỉ giọng và SFX. Tất cả dòng dưới là tài nguyên đã có trong kho (`video-engine/library/index.json`). Mỗi `NEW:` đã được dựng, thêm vào kho, rồi thay thế bằng id thực.
 
 - DONE: SFX whoosh chuyển phần đầu video (sfx__transition__whoosh__v1) — đã vào kho
 - DONE: SFX click bấm nút giao diện (sfx__ui__click__v1) — đã vào kho
-- DONE: Nhạc nền không lời dưới giọng (bgm__instrumental__insistent__v1) — đã vào kho
 
 ## Sound cue sheet
 

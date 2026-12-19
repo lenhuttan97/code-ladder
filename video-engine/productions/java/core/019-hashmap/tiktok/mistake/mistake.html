@@ -4,14 +4,14 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: var(--night, #0f1b2d);
+      background: var(--scene-bg, var(--night, #0f1b2d));
       color: var(--text, #e8eef7);
       font-family: var(--font-body, "Inter", system-ui, sans-serif);
     }
     #mistake-clip {
       position: absolute;
       inset: 0;
-      background: var(--night, #0f1b2d);
+      background: var(--scene-bg, var(--night, #0f1b2d));
       overflow: hidden;
     }
     .content-column {
@@ -66,7 +66,11 @@
       align-items: stretch;
     }
     #mistake-wrong-card {
-      border-color: var(--warn, #ffc857);
+      border-color: var(--err, #ff5c6c);
+      background: color-mix(in srgb, var(--err, #ff5c6c) 8%, var(--code, #0a1422));
+    }
+    #mistake-fix-card {
+      background: color-mix(in srgb, var(--ok, #3ddc84) 6%, var(--code, #0a1422));
     }
     .mistake-card-head {
       flex: none;
@@ -85,7 +89,10 @@
       color: var(--muted, #93a6c2);
     }
     #mistake-wrong-tag {
-      color: var(--warn, #ffc857);
+      color: var(--err, #ff5c6c);
+    }
+    #mistake-fix-tag {
+      color: var(--ok, #3ddc84);
     }
     .mistake-file {
       font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
@@ -117,7 +124,7 @@
       position: absolute;
       inset: 0;
       background: var(--card-strong, #1e3350);
-      box-shadow: inset 6px 0 0 var(--accent, #4fc3f7);
+      box-shadow: inset 6px 0 0 var(--ok, #3ddc84);
       opacity: 0;
       pointer-events: none;
     }
@@ -167,7 +174,7 @@
     data-height="1920"
     data-composition-variables='[{"id":"mistake-code-wrong","type":"string","label":"Wrong code file path or source","default":"video-engine/scenes/mistake/demo/Wrong.java"},{"id":"mistake-error","type":"string","label":"Error message","default":"Index 3 out of bounds for length 3"},{"id":"mistake-code-fix","type":"string","label":"Fixed code file path or source","default":"video-engine/scenes/mistake/demo/Fix.java"}]'
   >
-    <div id="mistake-clip" class="clip" data-start="0" data-duration="11.25" data-track-index="0" data-track-kind="graphics">
+    <div id="mistake-clip" class="clip" data-start="0" data-duration="11.65" data-track-index="0" data-track-kind="graphics">
       <div class="content-column">
         <div id="mistake-head">
           <div id="mistake-kicker" class="kicker">
@@ -306,8 +313,12 @@
 
       var MUTED = "#93a6c2";
       var BORDER = "rgba(147, 166, 194, 0.55)";
-      var WARN = "#ffc857";
-      var ACCENT = "#4fc3f7";
+      var cssVar = function (name, fallback) {
+        var value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        return value || fallback;
+      };
+      var WARN = cssVar("--err", "#ff5c6c");
+      var ACCENT = cssVar("--ok", "#3ddc84");
       var TEXT = "#e8eef7";
 
       var tl = gsap.timeline({ paused: true });
@@ -329,7 +340,7 @@
         tl.fromTo(fixHl, { opacity: 0 }, { opacity: 1, ...opts }, 9.6);
       }
 
-      tl.fromTo(".content-column", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.035, duration: 11.25, ease: "none", immediateRender: false }, 0);
+      tl.fromTo(".content-column", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.035, duration: 11.65, ease: "none", immediateRender: false }, 0);
       window.__timelines["mistake"] = tl;
     })();
   </script>
