@@ -1,0 +1,1 @@
+Giống như là tủ gửi đồ ở siêu thị. Bạn gửi đồ, nhận tấm thẻ số. Đưa đúng thẻ là mở đúng ngăn. Key là tấm thẻ, value là món đồ trong ngăn.

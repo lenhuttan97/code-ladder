@@ -4,14 +4,14 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: var(--night, #0f1b2d);
+      background: var(--scene-bg, var(--night, #0f1b2d));
       color: var(--text, #e8eef7);
       font-family: var(--font-body, "Inter", system-ui, sans-serif);
     }
     #analogy-clip {
       position: absolute;
       inset: 0;
-      background: var(--night, #0f1b2d);
+      background: var(--scene-bg, var(--night, #0f1b2d));
       overflow: hidden;
     }
     .content-column {
@@ -76,6 +76,30 @@
       transform-box: fill-box;
       transform-origin: center;
     }
+    .is-wide .content-column {
+      left: 160px;
+      top: 110px;
+      width: 1600px;
+      height: 760px;
+      display: grid;
+      grid-template-columns: 640px 1fr;
+      align-content: center;
+      align-items: center;
+      column-gap: 80px;
+      row-gap: 28px;
+    }
+    .is-wide .kicker {
+      grid-column: 1 / -1;
+      justify-self: start;
+      margin: 0;
+    }
+    .is-wide #analogy-label {
+      margin: 0;
+    }
+    .is-wide #analogy-hero {
+      min-height: 0;
+      height: 600px;
+    }
   </style>
   <div
     id="root"
@@ -84,7 +108,7 @@
     data-height="1920"
     data-composition-variables='[{"id":"analogy-illustration","type":"string","label":"Analogy illustrations JSON","default":"[\"hop-nhan\"]"},{"id":"analogy-label","type":"string","label":"Analogy label","default":"Biến như hộp dán nhãn"},{"id":"analogy-kicker","type":"string","label":"Analogy kicker (spoken teaching phrase)","default":"Ví dụ"}]'
   >
-    <div id="analogy-clip" class="clip" data-start="0" data-duration="7.75" data-track-index="0" data-track-kind="graphics">
+    <div id="analogy-clip" class="clip" data-start="0" data-duration="8.45" data-track-index="0" data-track-kind="graphics">
       <div class="content-column">
         <div id="analogy-kicker" class="kicker">
           <svg class="kicker-star" viewBox="0 0 24 24" aria-hidden="true">
@@ -106,6 +130,10 @@
   <script>
     (function () {
       window.__timelines = window.__timelines || {};
+      // 16:9 projects mark the scene clip so the .is-wide rules below take over the 9:16 layout.
+      var wideHost = document.querySelector('[data-composition-id="analogy"]');
+      var wide = !!wideHost && Number(wideHost.getAttribute("data-width")) > Number(wideHost.getAttribute("data-height"));
+      if (wide) document.getElementById("analogy-clip").classList.add("is-wide");
       var hyperframes = window.__hyperframes;
       var vars =
         hyperframes && typeof hyperframes.getVariables === "function"
@@ -124,7 +152,7 @@
         '<text x="380" y="500" font-family="Inter" font-weight="800" font-size="150" fill="#0f1b2d" text-anchor="middle">10</text>' +
         "</g>" +
         '<g id="analogy-sticker">' +
-        '<rect x="160" y="90" width="380" height="150" rx="18" fill="#4fc3f7" stroke="#0f1b2d" stroke-width="5"/>' +
+        '<rect x="160" y="90" width="380" height="150" rx="18" style="fill: var(--c-2, #2ee6b0)" stroke="#0f1b2d" stroke-width="5"/>' +
         '<text x="350" y="190" font-family="JetBrains Mono" font-weight="700" font-size="72" fill="#0f1b2d" text-anchor="middle">x = 10</text>' +
         "</g>" +
         "</svg>";
@@ -138,7 +166,7 @@
           '<text x="380" y="500" font-family="Inter" font-weight="800" font-size="150" fill="#0f1b2d" text-anchor="middle">10</text>' +
           "</g>" +
           '<g id="analogy-sticker">' +
-          '<rect x="160" y="90" width="380" height="150" rx="18" fill="#4fc3f7" stroke="#0f1b2d" stroke-width="5"/>' +
+          '<rect x="160" y="90" width="380" height="150" rx="18" style="fill: var(--c-2, #2ee6b0)" stroke="#0f1b2d" stroke-width="5"/>' +
           '<text x="350" y="190" font-family="JetBrains Mono" font-weight="700" font-size="72" fill="#0f1b2d" text-anchor="middle">x = 10</text>' +
           "</g>" +
           "</svg>",
@@ -214,7 +242,7 @@
         );
       }
 
-      tl.fromTo(".content-column", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.035, duration: 7.75, ease: "none", immediateRender: false }, 0);
+      tl.fromTo(".content-column", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.035, duration: 8.45, ease: "none", immediateRender: false }, 0);
       window.__timelines["analogy"] = tl;
     })();
   </script>

@@ -6,4 +6,4 @@ Class Point thiếu equals và hashCode. Bỏ vào Point một hai, lấy bằng
 Hai Point giống hệt nhau mà?
 Không có equals, Java so hai object theo địa chỉ, nên hai Point mới là hai thứ khác nhau. Record thì so theo giá trị x và y.
 Nhớ ba điều: hashCode chọn ngăn, equals tìm đúng key, và key nên là thứ không đổi.
-Bản đầy đủ có đếm từ bằng Java, Python, Node.js trên YouTube. Hẹn gặp bạn ở đó.
+Bản đầy đủ có đếm từ bằng Java, Python, Node.js, link ở mô tả và bình luận nhé.

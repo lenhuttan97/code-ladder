@@ -1,0 +1,1 @@
+HashMap lưu cặp key và value. Tìm theo key, không duyệt từ đầu như ArrayList. Đây là cấu trúc dữ liệu quan trọng bậc nhất trong Java, dùng xuyên suốt mọi dự án.
