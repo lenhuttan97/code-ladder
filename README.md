@@ -1,14 +1,30 @@
 # code-ladder
 
-Học công nghệ từng bậc, từ người mới đến master, rồi biến những gì học được
-thành video YouTube và TikTok.
+Dự án tự học lập trình của một người mới, học cùng AI theo lộ trình cá nhân:
+học công nghệ từng bậc, rồi ghi lại những gì học được thành bài viết và video.
+
+> **Miễn trừ trách nhiệm**
+>
+> - Đây là ghi chép học tập cá nhân, không phải giáo trình chính thức hay tài
+>   liệu của chuyên gia. Người viết đang học, nên nội dung có thể sai, thiếu
+>   hoặc đã cũ.
+> - Phần lớn nội dung (bài học, code ví dụ, kịch bản, hình minh họa) được soạn
+>   với sự hỗ trợ của AI. Đã cố kiểm tra bằng test và nguồn trích dẫn, nhưng
+>   không bảo đảm chính xác tuyệt đối.
+> - Lộ trình được sắp theo nhu cầu riêng của người viết, không phải lộ trình
+>   chuẩn cho mọi người.
+> - Hãy đối chiếu với tài liệu chính thức trước khi dùng cho công việc thật.
+>   Người viết không chịu trách nhiệm cho thiệt hại phát sinh từ việc dùng nội
+>   dung trong repo này.
+> - Tên sách, sản phẩm và thương hiệu được nhắc đến thuộc về chủ sở hữu của
+>   chúng; repo chỉ trích dẫn nguồn, không chép nội dung sách.
 
 ## Mục đích
 
 1. Học Java, Python, LLM, Node.js (kèm JavaScript), React và React Native,
    cùng framework (Spring, Hibernate, FastAPI, Express), database và queue.
 2. Theo dõi tin công nghệ và các repo GitHub đang trending.
-3. Làm video để hiểu sâu hơn và chia sẻ cho người học ở mọi trình độ.
+3. Làm video để tự hiểu sâu hơn, và chia sẻ cho ai đang học cùng hướng.
 
 Nội dung viết bằng tiếng Việt. Code, tên file và commit message viết bằng
 tiếng Anh.
@@ -71,7 +87,7 @@ Trạng thái bài học: `draft` → `verified` → `scripted` → `recorded` �
 ## Quy trình làm video
 
 ```
-lesson.md → kịch bản YouTube (5–15 phút) và TikTok (30–60 giây)
+lesson.md → kịch bản video dài (5–15 phút) và video ngắn (30–60 giây)
           → giọng đọc (TTS) → phụ đề → render HyperFrames → đăng
 ```
 
