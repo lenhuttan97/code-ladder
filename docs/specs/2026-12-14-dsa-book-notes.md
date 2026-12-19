@@ -2,9 +2,9 @@
 
 Sources consulted (read-only, local PDFs):
 - Grokking Algorithms, 1st ed. (2016), Aditya Y. Bhargava, Manning. Local PDF:
-  /home/tan-le/Documents/myBooks/Grokking Algorithms.pdf (258 pages).
+  /home/tan-le/Documents/myBooks/dsa/Grokking Algorithms.pdf (258 pages).
 - Introduction to Algorithms, 3rd ed. (CLRS), Cormen/Leiserson/Rivest/Stein, MIT Press.
-  Local PDF: /home/tan-le/Documents/myBooks/Introduction to algorithms.pdf (1313 pages).
+  Local PDF: /home/tan-le/Documents/myBooks/dsa/Introduction to algorithms.pdf (1313 pages).
 
 All book text below is paraphrased (no verbatim sentence beyond a short phrase). Citations give book, edition, chapter/section, printed page.
 
@@ -103,9 +103,9 @@ All book text below is paraphrased (no verbatim sentence beyond a short phrase).
 
 ---
 
-## 3. Claim check — tracks/dsa/L1-junior/018-arrays-and-hashing/lesson.md
+## 3. Claim check — tracks/dsa/core/L1-junior/018-arrays-and-hashing/lesson.md
 
-Lesson file: tracks/dsa/L1-junior/018-arrays-and-hashing/lesson.md (status: verified).
+Lesson file: tracks/dsa/core/L1-junior/018-arrays-and-hashing/lesson.md (status: verified).
 Sources cited in lesson header: Grokking 1st ed. ch. 5 hash tables (Manning link); LeetCode 217/242/1; NeetCode; Java HashMap docs; Python dict docs.
 
 ### Claims supported by the books
