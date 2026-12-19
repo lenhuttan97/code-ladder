@@ -1,6 +1,6 @@
 # Spec (light): DSA track based on LeetCode
 
-Date: 2026-12-14 · Level: light · Status: approved
+Date: 2026-12-14 · Level: light · Status: done (2026-12-20, PR #1)
 
 ## Goal
 
