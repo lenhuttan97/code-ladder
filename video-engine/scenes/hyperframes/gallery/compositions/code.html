@@ -4,14 +4,14 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: var(--night, #0f1b2d);
+      background: var(--scene-bg, var(--night, #0f1b2d));
       color: var(--text, #e8eef7);
       font-family: var(--font-body, "Inter", system-ui, sans-serif);
     }
     #code-clip {
       position: absolute;
       inset: 0;
-      background: var(--night, #0f1b2d);
+      background: var(--scene-bg, var(--night, #0f1b2d));
       overflow: hidden;
     }
     .content-column {
@@ -176,6 +176,37 @@
     .code-output-line {
       min-height: 40px;
     }
+    .is-wide .content-column {
+      left: 160px;
+      top: 110px;
+      width: 1600px;
+      height: 760px;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      align-content: center;
+      align-items: center;
+      column-gap: 80px;
+      row-gap: 28px;
+    }
+    .is-wide .kicker {
+      grid-column: 1 / -1;
+      justify-self: start;
+      margin: 0;
+    }
+    .is-wide #code-head {
+      grid-column: 1 / -1;
+      margin: 0;
+    }
+    .is-wide #code-card {
+      height: 660px;
+    }
+    .is-wide .code-line {
+      font-size: 28px;
+    }
+    .is-wide #code-output {
+      align-self: start;
+      margin-top: 0;
+    }
   </style>
   <div
     id="root"
@@ -216,6 +247,10 @@
   <script>
     (function () {
       window.__timelines = window.__timelines || {};
+      // 16:9 projects mark the scene clip so the .is-wide rules below take over the 9:16 layout.
+      var wideHost = document.querySelector('[data-composition-id="code"]');
+      var wide = !!wideHost && Number(wideHost.getAttribute("data-width")) > Number(wideHost.getAttribute("data-height"));
+      if (wide) document.getElementById("code-clip").classList.add("is-wide");
       var hyperframes = window.__hyperframes;
       var vars =
         hyperframes && typeof hyperframes.getVariables === "function"
@@ -290,6 +325,8 @@
         var cardInner = 1082 - 18 - panelHeight - 60;
         MAX_LINES = Math.max(6, Math.min(15, Math.floor(cardInner / 66)));
       }
+      // 16:9 card: 680 px tall minus 52 px padding fits 9 lines of 66 px.
+      if (wide) MAX_LINES = 9;
 
       function parseRanges(raw, maxLine) {
         var value = Array.isArray(raw) ? raw.join(",") : String(raw || "").trim();
@@ -472,6 +509,10 @@
         currentIdx = nextIdx;
       });
 
+      // Camera: slow drift over the whole clip so a held frame never sits still.
+      var driftClip = document.getElementById("code-clip");
+      tl.fromTo(document.querySelector('[data-composition-id="code"] .content-column'), { scale: 1, transformOrigin: "50% 50%" },
+        { scale: 1.035, duration: Number(driftClip.getAttribute("data-duration")), ease: "none", immediateRender: false }, 0);
       window.__timelines["code"] = tl;
     })();
   </script>

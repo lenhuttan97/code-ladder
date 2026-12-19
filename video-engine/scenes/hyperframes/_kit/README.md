@@ -11,7 +11,7 @@ project stays self-contained and renders without network access.
 | `kit.css` | `@font-face` for EB Garamond, Inter and JetBrains Mono from `assets/fonts/`; color tokens from `docs/video-style.md`; `.safe` box for 1080×1920; `.caption-band` and caption styles; `.kicker` + `.kicker-star`. |
 | `transitions.js` | `fadeThrough(tl, outSel, inSel, at)`, `slideIn(tl, sel, at, dir)`, `whipPanCut(tl, outSel, inSel, at)`. Every tween is `gsap.fromTo`. |
 | `syntax.js` | Regex tokenizer for Java, Python and JavaScript. `HFSyntax.highlight(source, lang)` returns escaped `<span class="tok-…">` markup; `detectLanguage(source)` guesses the language for scenes without a language slot. |
-| `captions.html` | Captions sub-composition with composition id `captions`. Reads word timings from a `captions` JSON variable, paginates 3–5 words per group, and colors the active word `#CC785C`. |
+| `captions.html` | Captions sub-composition with composition id `captions`. Reads word timings from a `captions` JSON variable, paginates 3–5 words per group, and colors the active word yellow `--c-6` (`#FFD23F`). |
 
 ## Copy into a production project
 
@@ -43,6 +43,20 @@ In `index.html`:
 root, so keep `kit.css` at the project root. Copy only fonts from
 `video-engine/brand/fonts/`; do not use the bundled preset fonts.
 
+## 16:9 layout (1920×1080)
+
+- Put `data-resolution="landscape"` on `<html>` of the project; `kit.css` then moves the
+  content zone to x 160–1760, y 110–870 and the caption band to y 905–1015.
+- In the project's copy of each scene, set the scene root to `data-width="1920"
+  data-height="1080"`. Each scene script reads that value from its own
+  `[data-composition-id]` and adds `.is-wide` to its clip; the scene's `.is-wide` rules
+  switch the column to a two-column grid (kicker on top). Scene CSS is scoped, so
+  `html[...]` selectors inside a scene do not apply; CSS variables from `kit.css` do.
+- Done for hook, title, analogy, diagram (a plain chain runs left to right; a fan keeps the
+  vertical layout), code (9 lines a page, output on the right) and terminal (terminal only;
+  the code scene before it shows the source). Intro is centered and fits both. Other scenes
+  still use the 9:16 layout. Sample: `video-engine/productions/java/core/019-hashmap/youtube/`.
+
 ## 9:16 layout (1080×1920)
 
 Q's channel layout (2026-12-18) replaces the old strict safe box:
@@ -52,10 +66,14 @@ Q's channel layout (2026-12-18) replaces the old strict safe box:
 - `.content-column` is that box: `left: 120px; top: 240px; width: 840px; height: 1140px`.
 - `.caption-band` sits at `x 120–960`, `y 1400–1520`, centered.
 - `y 0–240` and `y 1540–1920` are background only.
-- Palette "night": night `#0F1B2D` full-bleed background; card `#17283F` / card-strong
-  `#1E3350`; code `#0A1422`; text `#E8EEF7`; muted `#93A6C2`; accent `#4FC3F7` (one
-  accent per frame); warn `#FFC857` (mistakes only). One solid background per scene,
-  no side rails or decorative bands; beats come from content. Nothing readable under
+- Palette "night": night `#0F1B2D`; card `#17283F` / card-strong `#1E3350`; code
+  `#0A1422`; text `#E8EEF7`; muted `#93A6C2`; warn `#FFC857`. Semantic colors (2026-12-19):
+  `--c-1`…`--c-6` (blue, mint, violet, pink, orange, yellow) cycle over items of one kind;
+  `--ok` `#3DDC84` and `--err` `#FF5C6C` mean right and wrong. `--brand` comes from
+  `data-track` on `<html>` (java, python, nodejs, database, queue, react, react-native,
+  llm; default cyan) and `--accent` follows it. Scenes paint `--scene-bg`: night plus a
+  brand glow. Scripts read these with `getComputedStyle(document.documentElement)`.
+  No side rails or decorative bands; beats come from content. Nothing readable under
   28 px.
 
 ## Kicker with SVG star
@@ -104,7 +122,7 @@ be `captions`. The `captions` variable is a JSON string of word objects:
 Each word has `id`, `text`, `start` and `end` in seconds. Pages hold 3–5 words and
 break early after sentence punctuation or a pause of at least 150 ms. The group
 opens at its first word's start (at least 0.1 s), the current word gets class
-`is-active` (color `#CC785C`), spoken words get `is-spoken`, and the group fades
+`is-active` (color `--c-6`, `#FFD23F`), spoken words get `is-spoken`, and the group fades
 out and hides at its last word's end.
 
 ## Transitions
@@ -138,7 +156,7 @@ Supported languages: `java`, `python`, `javascript` (aliases `js`, `node`,
 `py`). For scenes without a language slot, `HFSyntax.detectLanguage(source)`
 returns `java`, `python` or `javascript`. A spoken code line keeps its syntax
 colors; mark it with a `--card-strong` background band and a 6 px `--accent`
-bar on the left (the only accent in the frame).
+bar on the left.
 
 Run the tokenizer self-check from the repository root or from this folder:
 
@@ -149,8 +167,9 @@ node video-engine/scenes/hyperframes/_kit/syntax.test.mjs
 ## Demo
 
 `../gallery/` is a working 1080×1920 project that copies these files and uses
-them in every scene template (title, hook, diagram, analogy, summary, cta, code,
-mistake, compare).
+them in every scene template (intro long and short, title, hook, diagram, analogy,
+summary, cta, code, mistake, compare, stat, terminal, react). Render:
+`npx hyperframes render -o ../../../out/gallery.mp4`.
 Check it with:
 
 ```bash

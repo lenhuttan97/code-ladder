@@ -63,7 +63,9 @@
       "levels": ["L1", "L2", "L3", "L4"],
       "slots": [
         { "name": "terminal.command", "type": "text", "required": true },
-        { "name": "terminal.stdout", "type": "text", "required": false }
+        { "name": "terminal.stdout", "type": "text", "required": false },
+        { "name": "terminal.file", "type": "text", "required": false },
+        { "name": "terminal.source", "type": "path", "required": false }
       ]
     },
     "compare": {
@@ -107,8 +109,8 @@
       "engine": "three",
       "levels": ["L0", "L1", "L2", "L3", "L4"],
       "slots": [
-        { "name": "scene-3d.model", "type": "path", "required": true },
-        { "name": "scene-3d.params", "type": "json", "required": false }
+        { "name": "scene-3d.title", "type": "text", "required": true },
+        { "name": "scene-3d.layers", "type": "json", "required": true }
       ]
     },
     "summary": {
@@ -123,6 +125,15 @@
       "levels": ["L0", "L1", "L2", "L3", "L4"],
       "slots": [
         { "name": "cta.next_lesson", "type": "text", "required": true }
+      ]
+    },
+    "intro": {
+      "engine": "hyperframes",
+      "levels": ["L0", "L1", "L2", "L3", "L4"],
+      "slots": [
+        { "name": "intro.mode", "type": "enum", "options": ["short", "long"], "required": true },
+        { "name": "intro.name", "type": "text", "required": false },
+        { "name": "intro.tag", "type": "text", "required": false }
       ]
     }
   }

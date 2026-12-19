@@ -4,14 +4,14 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: var(--night, #0f1b2d);
+      background: var(--scene-bg, var(--night, #0f1b2d));
       color: var(--text, #e8eef7);
       font-family: var(--font-body, "Inter", system-ui, sans-serif);
     }
     #diagram-clip {
       position: absolute;
       inset: 0;
-      background: var(--night, #0f1b2d);
+      background: var(--scene-bg, var(--night, #0f1b2d));
       overflow: hidden;
     }
     #diagram-column {
@@ -92,7 +92,8 @@
     .diagram-node--fan .diagram-node-index {
       width: auto;
       height: auto;
-      border-radius: 0;
+      padding: 4px 16px;
+      border-radius: 999px;
       background: transparent;
       font-size: 30px;
     }
@@ -129,6 +130,34 @@
     .diagram-edge-label--fan {
       left: 0;
       width: 840px;
+      text-align: center;
+    }
+    .is-wide #diagram-kicker {
+      left: 160px;
+      top: 80px;
+    }
+    .is-wide #diagram-column {
+      left: 160px;
+      top: 150px;
+      width: 1600px;
+      height: 740px;
+    }
+    .is-wide #diagram-svg {
+      width: 1600px;
+      height: 740px;
+    }
+    .diagram-node--col {
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+      padding: 24px;
+      text-align: center;
+    }
+    .diagram-node--col .diagram-node-label {
+      flex: none;
+    }
+    .diagram-edge-label--row {
+      transform: translateX(-50%);
       text-align: center;
     }
     .diagram-edge-chip {
@@ -215,6 +244,13 @@
       var FAN_W = 264;
       var FAN_GAP = 24;
       var column = document.getElementById("diagram-column");
+      var host = document.querySelector('[data-composition-id="diagram"]');
+      var wide = !!host && Number(host.getAttribute("data-width")) > Number(host.getAttribute("data-height"));
+      if (wide) {
+        COL_W = 1600;
+        COL_H = 740;
+        document.getElementById("diagram-clip").classList.add("is-wide");
+      }
 
       var indexById = {};
       nodes.forEach(function (node, index) {
@@ -311,9 +347,11 @@
           rowTop[node.id] = fanTop;
         });
       } else {
-        mainGap = (COL_H - totalRows * NODE_H) / (totalRows - 1);
+        // Keeps the first node clear of the kicker above the column.
+        var LIN_OFFSET = 60;
+        mainGap = (COL_H - LIN_OFFSET - totalRows * NODE_H) / (totalRows - 1);
         mainNodes.forEach(function (node, index) {
-          rowTop[node.id] = index * (NODE_H + mainGap);
+          rowTop[node.id] = LIN_OFFSET + index * (NODE_H + mainGap);
         });
       }
 
@@ -326,6 +364,31 @@
         });
       }
 
+      var cssVar = function (name, fallback) {
+        var value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        return value || fallback;
+      };
+      var PALETTE = ["--c-1", "--c-2", "--c-3", "--c-4", "--c-5", "--c-6"].map(function (name, i) {
+        return cssVar(name, ["#4fa8ff", "#2ee6b0", "#b18cff", "#ff6fae", "#ff9f43", "#ffd23f"][i]);
+      });
+      var INK = cssVar("--ink-on-color", "#0b1220");
+      var nodeColor = {};
+
+      // 16:9: a plain chain runs left to right in one row.
+      // shortcut: a fan diagram in 16:9 keeps the vertical layout squeezed into 740 px; add a wide fan layout when a lesson needs one.
+      var inRow = wide && !hasFan;
+      var NODE_W = 0;
+      var leftOf = {};
+      if (inRow) {
+        var ROW_GAP = 150;
+        NODE_H = 220;
+        NODE_W = (COL_W - (nodes.length - 1) * ROW_GAP) / nodes.length;
+        nodes.forEach(function (node, index) {
+          leftOf[node.id] = index * (NODE_W + ROW_GAP);
+          rowTop[node.id] = (COL_H - NODE_H) / 2;
+        });
+      }
+
       var nodeEls = {};
       nodes.forEach(function (node, index) {
         var isFan = hasFan && fanSet[node.id];
@@ -335,12 +398,24 @@
         el.style.top = rowTop[node.id] + "px";
         if (isFan) el.style.left = fanLeft[node.id] + "px";
         else el.style.left = "0px";
+        if (inRow) {
+          el.classList.add("diagram-node--col");
+          el.style.left = leftOf[node.id] + "px";
+          el.style.width = NODE_W + "px";
+          el.style.height = NODE_H + "px";
+        }
+        nodeColor[node.id] = PALETTE[index % PALETTE.length];
         if (index > 0) el.classList.add("diagram-node--muted");
+        else el.style.borderColor = nodeColor[node.id];
 
         var idx = document.createElement("div");
         idx.className = "diagram-node-index";
         idx.id = "diagram-index-" + node.id;
         idx.textContent = (index < 9 ? "0" : "") + (index + 1);
+        if (index === 0) {
+          idx.style.backgroundColor = nodeColor[node.id];
+          idx.style.color = INK;
+        }
         el.appendChild(idx);
 
         var label = document.createElement("div");
@@ -380,7 +455,12 @@
         var y1 = bottomOf(fromId);
         var x2 = centerOf(toId);
         var y2 = topOf(toId);
-        if (y2 < y1) {
+        if (inRow) {
+          x1 = leftOf[fromId] + NODE_W;
+          y1 = rowTop[fromId] + NODE_H / 2;
+          x2 = leftOf[toId];
+          y2 = y1;
+        } else if (y2 < y1) {
           x1 = centerOf(toId);
           y1 = topOf(toId);
           x2 = centerOf(fromId);
@@ -424,7 +504,7 @@
             (tipY - uy * wing - ux * half),
         );
         arrow.setAttribute("fill", "none");
-        arrow.setAttribute("stroke", "var(--muted, #93a6c2)");
+        arrow.setAttribute("stroke", nodeColor[edge.to] || "#93a6c2");
         arrow.setAttribute("stroke-width", "6");
         arrow.setAttribute("stroke-linecap", "round");
         arrow.setAttribute("stroke-linejoin", "round");
@@ -435,7 +515,7 @@
         dot.setAttribute("cx", String(x1));
         dot.setAttribute("cy", String(y1));
         dot.setAttribute("r", "24");
-        dot.setAttribute("fill", "#4fc3f7");
+        dot.setAttribute("fill", nodeColor[edge.to] || "#4fc3f7");
         dot.setAttribute("stroke", "#0f1b2d");
         dot.setAttribute("stroke-width", "4");
         dot.style.opacity = "0";
@@ -451,7 +531,11 @@
           chip.className = isFanEdge ? "diagram-edge-chip" : "";
           chip.textContent = edge.label;
           labelEl.appendChild(chip);
-          if (isFanEdge) {
+          if (inRow) {
+            labelEl.classList.add("diagram-edge-label--row");
+            labelEl.style.left = (x1 + x2) / 2 + "px";
+            labelEl.style.top = y1 - 96 + "px";
+          } else if (isFanEdge) {
             var midY = (y1 + y2) / 2;
             labelEl.style.top = midY - 30 + "px";
           } else {
@@ -491,8 +575,25 @@
         );
         tl.fromTo(
           "#diagram-index-" + nodeId,
-          { color: "#93a6c2" },
-          { color: "#e8eef7", duration: 0.35, ease: "power3.out", immediateRender: false },
+          { color: "#93a6c2", backgroundColor: "#1e3350" },
+          {
+            color: INK,
+            backgroundColor: nodeColor[nodeId],
+            duration: 0.35,
+            ease: "power3.out",
+            immediateRender: false,
+          },
+          at,
+        );
+        tl.fromTo(
+          "#diagram-node-" + nodeId,
+          { borderColor: "rgba(147, 166, 194, 0.55)" },
+          {
+            borderColor: nodeColor[nodeId],
+            duration: 0.35,
+            ease: "power3.out",
+            immediateRender: false,
+          },
           at,
         );
       };
@@ -559,17 +660,12 @@
         var highlightAt = 5.35;
         tl.fromTo(
           "#diagram-node-" + jvmNode,
+          { boxShadow: "0 0 0 0px rgba(0, 0, 0, 0), 0 0 0px rgba(0, 0, 0, 0)" },
           {
-            backgroundColor: "var(--card, #17283f)",
-            borderColor: "var(--hairline, rgba(147, 166, 194, 0.22))",
-            boxShadow: "0 0 0 0px rgba(79, 195, 247, 0)",
-          },
-          {
-            backgroundColor: "var(--card-strong, #1e3350)",
-            borderColor: "#4fc3f7",
-            boxShadow: "0 0 0 5px #4fc3f7",
+            boxShadow: "0 0 0 5px " + nodeColor[jvmNode] + ", 0 0 64px " + nodeColor[jvmNode],
             duration: 0.4,
             ease: "power2.out",
+            immediateRender: false,
           },
           highlightAt,
         );
@@ -579,33 +675,12 @@
           { color: "#ffffff", duration: 0.4, ease: "power2.out" },
           highlightAt,
         );
-        tl.fromTo(
-          "#diagram-index-" + jvmNode,
-          { backgroundColor: "var(--card-strong, #1e3350)", color: "#e8eef7" },
-          {
-            backgroundColor: "#4fc3f7",
-            color: "#0f1b2d",
-            duration: 0.4,
-            ease: "power2.out",
-            immediateRender: false,
-          },
-          highlightAt,
-        );
-        fanNodes.forEach(function (node, index) {
-          tl.fromTo(
-            "#diagram-node-" + node.id,
-            { borderColor: "var(--hairline, rgba(147, 166, 194, 0.22))" },
-            {
-              borderColor: "var(--text, #e8eef7)",
-              duration: 0.3,
-              ease: "power2.out",
-              immediateRender: false,
-            },
-            6.45 + index * 0.35,
-          );
-        });
       }
 
+      // Camera: slow drift over the whole clip so a held frame never sits still.
+      var driftClip = document.getElementById("diagram-clip");
+      tl.fromTo(document.querySelector('[data-composition-id="diagram"] #diagram-column'), { scale: 1, transformOrigin: "50% 50%" },
+        { scale: 1.035, duration: Number(driftClip.getAttribute("data-duration")), ease: "none", immediateRender: false }, 0);
       window.__timelines["diagram"] = tl;
     })();
   </script>

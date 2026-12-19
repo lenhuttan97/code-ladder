@@ -4,14 +4,14 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: var(--night, #0f1b2d);
+      background: var(--scene-bg, var(--night, #0f1b2d));
       color: var(--text, #e8eef7);
       font-family: var(--font-body, "Inter", system-ui, sans-serif);
     }
     #stat-clip {
       position: absolute;
       inset: 0;
-      background: var(--night, #0f1b2d);
+      background: var(--scene-bg, var(--night, #0f1b2d));
       overflow: hidden;
     }
     .content-column {
@@ -337,6 +337,13 @@
         );
         if (!(maxValue > 0)) maxValue = 0;
 
+        var cssVarBar = function (name, fallback) {
+          var value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+          return value || fallback;
+        };
+        var BAR_COLORS = ["--c-1", "--c-2", "--c-3", "--c-4", "--c-5", "--c-6"].map(function (name, i) {
+          return cssVarBar(name, ["#4fa8ff", "#2ee6b0", "#b18cff", "#ff6fae", "#ff9f43", "#ffd23f"][i]);
+        });
         data.forEach(function (item, index) {
           var col = document.createElement("div");
           col.className = "stat-col";
@@ -347,6 +354,7 @@
 
           var barEl = document.createElement("div");
           barEl.className = "stat-bar";
+          barEl.style.background = BAR_COLORS[index % BAR_COLORS.length];
 
           col.appendChild(valueEl);
           col.appendChild(barEl);
@@ -355,6 +363,7 @@
           var labelEl = document.createElement("div");
           labelEl.className = "stat-label";
           labelEl.textContent = item.label;
+          labelEl.style.color = BAR_COLORS[index % BAR_COLORS.length];
           labelsEl.appendChild(labelEl);
 
           var pct = maxValue > 0 ? Math.max(0, (item.value / maxValue) * 100) : 0;
@@ -372,9 +381,9 @@
         column.classList.add("is-number-only");
       }
 
-      var ACCENT = "#4fc3f7";
+      var ACCENT =
+        getComputedStyle(document.documentElement).getPropertyValue("--brand").trim() || "#4fc3f7";
       var TEXT = "#e8eef7";
-      var MUTED = "#93a6c2";
       var opts = { ease: "power2.out", immediateRender: false };
 
       tl.fromTo(
@@ -413,18 +422,16 @@
         );
         tl.fromTo(
           topItem.bar,
-          { backgroundColor: MUTED },
-          { backgroundColor: ACCENT, duration: 0.4, ...opts },
-          4.6,
-        );
-        tl.fromTo(
-          topItem.label,
-          { color: MUTED },
-          { color: TEXT, duration: 0.4, ...opts },
+          { boxShadow: "0 0 0px rgba(255, 255, 255, 0)" },
+          { boxShadow: "0 0 56px rgba(255, 255, 255, 0.35)", duration: 0.4, ...opts },
           4.6,
         );
       }
 
+      // Camera: slow drift over the whole clip so a held frame never sits still.
+      var driftClip = document.getElementById("stat-clip");
+      tl.fromTo(document.querySelector('[data-composition-id="stat"] .content-column'), { scale: 1, transformOrigin: "50% 50%" },
+        { scale: 1.035, duration: Number(driftClip.getAttribute("data-duration")), ease: "none", immediateRender: false }, 0);
       window.__timelines["stat"] = tl;
     })();
   </script>

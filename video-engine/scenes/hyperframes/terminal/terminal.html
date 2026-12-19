@@ -4,14 +4,14 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: var(--night, #0f1b2d);
+      background: var(--scene-bg, var(--night, #0f1b2d));
       color: var(--text, #e8eef7);
       font-family: var(--font-body, "Inter", system-ui, sans-serif);
     }
     #terminal-clip {
       position: absolute;
       inset: 0;
-      background: var(--night, #0f1b2d);
+      background: var(--scene-bg, var(--night, #0f1b2d));
       overflow: hidden;
     }
     .content-column {
@@ -101,7 +101,7 @@
       color: var(--muted, #93a6c2);
     }
     .term-prompt.on {
-      color: var(--accent, #4fc3f7);
+      color: var(--c-2, #2ee6b0);
     }
     .term-cursor {
       display: inline-block;
@@ -121,13 +121,40 @@
       word-break: break-word;
       opacity: 0;
     }
+    .is-wide .content-column {
+      left: 160px;
+      top: 110px;
+      width: 1600px;
+      height: 760px;
+      display: grid;
+      grid-template-columns: 1fr;
+      align-content: center;
+      align-items: center;
+      column-gap: 80px;
+      row-gap: 28px;
+    }
+    .is-wide .kicker {
+      grid-column: 1 / -1;
+      justify-self: start;
+      margin: 0;
+    }
+    /* 16:9 shows the terminal alone: the code scene before it already shows the source. */
+    .is-wide #src-card {
+      display: none;
+    }
+    .is-wide #term-card {
+      height: 660px;
+    }
+    .is-wide .term-line {
+      margin-bottom: 12px;
+    }
   </style>
   <div
     id="root"
     data-composition-id="terminal"
     data-width="1080"
     data-height="1920"
-    data-composition-variables='[{"id":"terminal-command","type":"string","label":"Terminal command","default":"javac Hello.java && java Hello"},{"id":"terminal-stdout","type":"string","label":"Program stdout","default":"Xin chào các bạn\nĐây là chương trình đầu tiên"}]'
+    data-composition-variables='[{"id":"terminal-command","type":"string","label":"Terminal command","default":"javac Hello.java && java Hello"},{"id":"terminal-stdout","type":"string","label":"Program stdout","default":"Xin chào các bạn\nĐây là chương trình đầu tiên"},{"id":"terminal-file","type":"string","label":"Source file name","default":"Hello.java"},{"id":"terminal-source","type":"string","label":"Source code shown above the terminal","default":""}]'
   >
     <div id="terminal-clip" class="clip" data-start="0" data-duration="8" data-track-index="0" data-track-kind="graphics">
       <div class="content-column">
@@ -138,7 +165,7 @@
           <span>CHẠY THỬ</span>
         </div>
         <div id="src-card" class="t-card">
-          <div class="t-label">Hello.java</div>
+          <div id="src-label" class="t-label">Hello.java</div>
           <div id="src-body"></div>
         </div>
         <div id="term-card" class="t-card">
@@ -151,6 +178,10 @@
   <script>
     (function () {
       window.__timelines = window.__timelines || {};
+      // 16:9 projects mark the scene clip so the .is-wide rules below take over the 9:16 layout.
+      var wideHost = document.querySelector('[data-composition-id="terminal"]');
+      var wide = !!wideHost && Number(wideHost.getAttribute("data-width")) > Number(wideHost.getAttribute("data-height"));
+      if (wide) document.getElementById("terminal-clip").classList.add("is-wide");
       var hyperframes = window.__hyperframes;
       var vars =
         hyperframes && typeof hyperframes.getVariables === "function" ? hyperframes.getVariables() : {};
@@ -160,7 +191,7 @@
       };
 
       // Source of demo/Hello.java (the program whose stdout is the default slot value).
-      var source = [
+      var defaultSource = [
         "public class Hello {",
         "  public static void main(String[] args) {",
         "    System.out.println(",
@@ -170,6 +201,8 @@
         "  }",
         "}",
       ].join("\n");
+      var source = pick("terminal-source", defaultSource).replace(/\r\n?/g, "\n");
+      document.getElementById("src-label").textContent = pick("terminal-file", "Hello.java");
 
       var commands = pick("terminal-command", "javac Hello.java && java Hello")
         .split("&&")
@@ -258,6 +291,10 @@
         rows[0].row.style.opacity = "1";
         rows[0].prompt.className = "term-prompt on";
       }
+      // Camera: slow drift over the whole clip so a held frame never sits still.
+      var driftClip = document.getElementById("terminal-clip");
+      tl.fromTo(document.querySelector('[data-composition-id="terminal"] .content-column'), { scale: 1, transformOrigin: "50% 50%" },
+        { scale: 1.035, duration: Number(driftClip.getAttribute("data-duration")), ease: "none", immediateRender: false }, 0);
       window.__timelines["terminal"] = tl;
     })();
   </script>

@@ -4,14 +4,14 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: var(--night, #0f1b2d);
+      background: var(--scene-bg, var(--night, #0f1b2d));
       color: var(--text, #e8eef7);
       font-family: var(--font-body, "Inter", system-ui, sans-serif);
     }
     #summary-clip {
       position: absolute;
       inset: 0;
-      background: var(--night, #0f1b2d);
+      background: var(--scene-bg, var(--night, #0f1b2d));
       overflow: hidden;
     }
     .content-column {
@@ -147,23 +147,37 @@
         .slice(0, 5);
       if (points.length === 0) points = defaults;
 
+      var cssVar = function (name, fallback) {
+        var value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        return value || fallback;
+      };
+      var COLORS = ["--c-1", "--c-2", "--c-3", "--c-4", "--c-5", "--c-6"].map(function (name, i) {
+        return cssVar(name, ["#4fa8ff", "#2ee6b0", "#b18cff", "#ff6fae", "#ff9f43", "#ffd23f"][i]);
+      });
+      var tint = function (hex) {
+        var n = parseInt(hex.slice(1), 16);
+        return "rgba(" + (n >> 16) + ", " + ((n >> 8) & 255) + ", " + (n & 255) + ", 0.2)";
+      };
+      var colorOf = function (index) {
+        return COLORS[index % COLORS.length];
+      };
+
       var list = document.getElementById("summary-list");
       var rows = [];
-      var indexes = [];
       points.forEach(function (point, index) {
         var row = document.createElement("div");
         row.className = "summary-row";
         row.id = "summary-row-" + index;
         if (index === 0) {
-          row.style.borderColor = "#4fc3f7";
-          row.style.backgroundColor = "#1e3350";
+          row.style.borderColor = colorOf(0);
+          row.style.backgroundColor = tint(colorOf(0));
         }
 
         var idx = document.createElement("div");
         idx.className = "summary-index";
         idx.id = "summary-index-" + index;
         idx.textContent = (index < 9 ? "0" : "") + (index + 1);
-        if (index === 0) idx.style.color = "#4fc3f7";
+        idx.style.color = colorOf(index);
 
         var text = document.createElement("div");
         text.className = "summary-text";
@@ -173,7 +187,6 @@
         row.appendChild(text);
         list.appendChild(row);
         rows.push(row);
-        indexes.push(idx);
       });
 
       var tl = gsap.timeline({ paused: true });
@@ -184,7 +197,7 @@
         if (next === active) return;
         tl.fromTo(
           rows[active],
-          { borderColor: "#4fc3f7", backgroundColor: "#1e3350" },
+          { borderColor: colorOf(active), backgroundColor: tint(colorOf(active)) },
           {
             borderColor: "rgba(147, 166, 194, 0.22)",
             backgroundColor: "#17283f",
@@ -195,32 +208,24 @@
           at,
         );
         tl.fromTo(
-          indexes[active],
-          { color: "#4fc3f7" },
-          { color: "#93a6c2", duration: 0.4, ease: "power2.out", immediateRender: false },
-          at,
-        );
-        tl.fromTo(
           rows[next],
           { borderColor: "rgba(147, 166, 194, 0.22)", backgroundColor: "#17283f" },
           {
-            borderColor: "#4fc3f7",
-            backgroundColor: "#1e3350",
+            borderColor: colorOf(next),
+            backgroundColor: tint(colorOf(next)),
             duration: 0.4,
             ease: "power2.out",
             immediateRender: false,
           },
           at,
         );
-        tl.fromTo(
-          indexes[next],
-          { color: "#93a6c2" },
-          { color: "#4fc3f7", duration: 0.4, ease: "power2.out", immediateRender: false },
-          at,
-        );
         active = next;
       });
 
+      // Camera: slow drift over the whole clip so a held frame never sits still.
+      var driftClip = document.getElementById("summary-clip");
+      tl.fromTo(document.querySelector('[data-composition-id="summary"] .content-column'), { scale: 1, transformOrigin: "50% 50%" },
+        { scale: 1.035, duration: Number(driftClip.getAttribute("data-duration")), ease: "none", immediateRender: false }, 0);
       window.__timelines["summary"] = tl;
     })();
   </script>

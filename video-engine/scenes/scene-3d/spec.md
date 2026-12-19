@@ -6,11 +6,11 @@ Một cảnh mẫu trong danh mục (`video-engine/schema/scene-catalog.json`). 
 Hiển thị một khối 3D (mô hình, hình thể) khi 2D không đủ để giải thích không gian (ví dụ cấu trúc dữ liệu 3D, mô phỏng không gian).
 
 ## Engine
-`three` (Three.js). Chưa cài: chỉ cài khi có cảnh đầu tiên cần, với sự duyệt của Q.
+`three` (Three.js 0.184, nạp từ CDN như GSAP, chạy ngay trong trang HyperFrames và vẽ theo thời gian của timeline nên render ổn định). Scene: `video-engine/scenes/hyperframes/scene-3d/scene-3d.html`, dựng từ block registry `exploded-stack` (chồng lớp tách ra, nhãn từng lớp, rồi gộp lại). Hiện chỉ có bố cục 16:9.
 
 ## Slots (from catalog)
-- `scene-3d.model` — `path`, bắt buộc, đường dẫn tệp mô hình/clip 3D, mẫu: `"video-engine/clips/three/outputs/stack.mov"`.
-- `scene-3d.params` — `json`, không bắt buộc, tham số điều khiển (ví dụ xoay, zoom), mẫu: `{"rotate": true, "duration": 8}`.
+- `scene-3d.title` — `text`, bắt buộc: biến `title`, mẫu `"JVM chạy Java"`.
+- `scene-3d.layers` — `json`, bắt buộc: bốn biến `layer_1`..`layer_4` (trên xuống dưới), mẫu `{"layer_1": "Mã nguồn .java", "layer_2": "Bytecode .class", "layer_3": "JVM", "layer_4": "Hệ điều hành"}`; màu `accent` = `--brand` của track.
 
 ## Layout 9:16 (TikTok, 1080×1920)
 - Nền tràn khung 1080×1920: màu `night` (`#0F1B2D`) phủ kín.
