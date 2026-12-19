@@ -1,7 +1,7 @@
 # Roadmap: DSA (cấu trúc dữ liệu và giải thuật)
 
-- Track: `dsa`
-- Học trước: biết viết vòng lặp, hàm, mảng trong Java hoặc Python (`java` L0 hoặc `python` L0)
+- Track: `dsa/core`
+- Học trước: biết viết vòng lặp, list, hàm trong Python (`python/core#009`, `#010`, `#012`)
 - Nguồn chính:
   - Aditya Bhargava, *Grokking Algorithms*, 1st ed., Manning, 2016 — sách nhập môn cho L0: https://www.manning.com/books/grokking-algorithms
     (code mẫu chính thức của tác giả: https://github.com/egonSchiele/grokking_algorithms)
@@ -14,11 +14,13 @@
 Track có 60 bài, lý thuyết đi trước LeetCode:
 
 - **Phần A — lý thuyết, không code (000–007, L0):** cấu trúc dữ liệu và thuật toán cơ bản bằng ví dụ đời thường.
-- **Phần B — lý thuyết có code (008–017, đầu L1):** tự cài từng cấu trúc và thuật toán bằng Java và Python, rồi so với thư viện chuẩn.
+- **Phần B — lý thuyết có code (008–017, đầu L1):** tự cài từng cấu trúc và thuật toán bằng Python, rồi so với thư viện chuẩn.
 - **Phần C — LeetCode (018–058, cuối L1 tới L4):** mỗi bài học là một **dạng bài (pattern)**, giải qua vài bài LeetCode từ dễ tới khó; cột "Học trước" chỉ tới bài lý thuyết tương ứng.
 - **059 — tổng hợp toàn khóa.**
 
-Lời giải (Phần B và C) viết bằng Java và Python, có test. Không chép nguyên văn đề LeetCode:
+Lý thuyết và lời giải (Phần B và C) dùng Python làm chính, có test. Chỗ Java hoặc
+Node.js làm khác (thư viện, hành vi API, bẫy hay gặp) có mục "Khác ở Java và
+Node.js" trong bài, kèm đoạn code ngắn. Không chép nguyên văn đề LeetCode:
 chỉ đặt link và tóm tắt bằng tiếng Việt.
 
 Ghi chú:

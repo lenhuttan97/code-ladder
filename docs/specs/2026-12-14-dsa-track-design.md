@@ -20,8 +20,8 @@ the other tracks.
 
 ## Design
 
-- Track id `dsa`; roadmap `roadmap/dsa.md`; lessons in
-  `tracks/dsa/L<n>-<level>/<nnn>-<pattern-slug>/`.
+- Track id `dsa/core` (group `dsa`, track `core`); roadmap `roadmap/dsa/core.md`; lessons in
+  `tracks/dsa/core/L<n>-<level>/<nnn>-<pattern-slug>/`.
 - Roadmap order follows NeetCode 150 / Blind 75 pattern groups (verify the
   current lists before writing the roadmap; cite URLs).
 - Theory comes before LeetCode (changed 2026-12-14 at Q's request). 60 lessons
@@ -30,7 +30,7 @@ the other tracks.
     stack and queue, hash table, recursion, trees, graphs, searching and
     sorting ideas. Main source: *Grokking Algorithms* 1st ed., CLRS 3rd ed.
   - Part B, start of L1 (008–017): theory with code — implement each basic
-    structure and algorithm from scratch in Java and Python, then compare
+    structure and algorithm from scratch in Python, then compare
     with the standard library.
   - Part C, end of L1 to L4 (018–058): LeetCode patterns, 150 problems
     (NeetCode 150). Easy in L1, Medium in L2, Hard/graph/2-D DP in L3,
@@ -41,10 +41,12 @@ the other tracks.
   problem: link to the LeetCode page, a short Vietnamese summary of the
   problem, solution from brute force to optimal, time/space complexity,
   common mistakes.
-- `code/`: solutions in Java and Python, each with self-checks (Python `assert`,
-  Java a `check()` helper because `assert` needs `-ea`),
-  run by `code/run.sh` (the Java track's pattern; no JUnit or pytest, so no
-  new dependency). Node.js optional, added only when Q asks.
+- Python is the main language for theory and code (changed 2026-12-19 at Q's
+  request). Where Java or Node.js differs (library, API behaviour, a trap),
+  `lesson.md` adds a section "Khác ở Java và Node.js": prose plus short
+  snippets of only the differing lines. No runnable Java or JavaScript files.
+- `code/`: Python solutions with `assert` self-checks, run by `code/run.sh`
+  (no pytest, so no new dependency).
 - `AGENTS.md` track list and `templates/lesson.md` `track:` comment include `dsa`.
 
 ## Constraints
@@ -56,11 +58,11 @@ the other tracks.
 
 ## Acceptance criteria
 
-1. `roadmap/dsa.md` exists with 60 lessons (000–059), same shape as other roadmaps (sources, L0–L4
+1. `roadmap/dsa/core.md` exists with 60 lessons (000–059), same shape as other roadmaps (sources, L0–L4
    tables with #, lesson, goal, prereqs, sources), every LeetCode problem linked.
-2. `tracks/dsa/` exists; `AGENTS.md` and `templates/lesson.md` list `dsa`.
-3. One sample lesson (first LeetCode pattern, 018) with `lesson.md`, `quiz.md`, and
-   Java + Python solutions whose tests pass.
+2. `tracks/dsa/core/` exists; `AGENTS.md` and `templates/lesson.md` list `dsa/core`.
+3. One sample lesson (first LeetCode pattern, 018) with `lesson.md`, `quiz.md`,
+   Python solutions whose tests pass, and a "Khác ở Java và Node.js" section.
 
 ## Out of scope
 
