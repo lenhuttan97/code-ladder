@@ -3,10 +3,19 @@
 Mỗi file tìm hiểu sâu một repo: là gì, cách hoạt động, cài đặt, so sánh, hạn chế,
 dùng được gì cho code-ladder, và ý tưởng video. Mẫu: `templates/repo-notes.md`.
 
-Nguồn danh sách: GitHub trending tuần 2026-W50 (`news/2026/W50.md`). Chỉ đọc README,
-docs và source, không chạy code của repo. Số sao là số lúc đọc.
+Nguồn danh sách: GitHub trending tuần 2026-W50 (`news/2026/W50.md`), cộng thêm các repo
+chọn tay ngày 2026-12-14 làm công cụ video (motion, công thức toán, quay terminal) và nguồn
+bài giảng (nhóm `learning`). Chỉ đọc README, docs và source, không chạy code của repo. Số sao
+là số lúc đọc.
 
-46 repo, 43 có ý tưởng video.
+52 repo, 49 có ý tưởng video.
+
+## learning: Nguồn bài giảng (2)
+
+| Repo | Là gì | Video |
+|---|---|---|
+| [rasbt/LLMs-from-scratch](learning/rasbt__LLMs-from-scratch.md) | Code của sách *Build a Large Language Model (From Scratch)*: tự viết GPT bằng PyTorch từ tokenizer tới finetune. | tech L2: Attention là gì? Tự viết bằng 30 dòng PyTorch |
+| [Snailclimb/JavaGuide](learning/Snailclimb__JavaGuide.md) | Bộ tài liệu Java và backend (tiếng Trung) dạng điểm kiến thức + câu phỏng vấn, có phân tích mã nguồn JDK. | tech L3: HashMap bên trong: từ mảng, danh sách tới cây đỏ đen |
 
 ## local-llm: Chạy và train LLM trên máy cá nhân (10)
 
@@ -73,10 +82,14 @@ docs và source, không chạy code của repo. Số sao là số lúc đọc.
 | [thesysdev/openui](ui-design/thesysdev__openui.md) | OpenUI là framework Generative UI full-stack, không lệ thuộc framework, được xây dựng xung quanh một ngôn ngữ gọn gàng, ưu tiên streaming gọi là OpenUI Lang. | tech L2: Giao diện sinh từ AI stream theo OpenUI Lang |
 | [tt-a1i/archify](ui-design/tt-a1i__archify.md) | Archify biến bất cứ ý tưởng, câu hỏi hoặc kế hoạch nào bạn muốn hiểu, lên kế hoạch hoặc chia sẻ thành một bản minh họa tương tác (HTML). | tech L2: Vẽ kiến trúc phần mềm tương tác từ mô tả bằng Archify |
 
-## media: Video, FFmpeg, Blender (3)
+## media: Video, motion, công thức toán, FFmpeg, Blender (7)
 
 | Repo | Là gì | Video |
 |---|---|---|
+| [greensock/GSAP](media/greensock__GSAP.md) | Thư viện animation JS dựa trên timeline; là runtime motion mà HyperFrames đang dùng cho mọi scene 2D. | tech L2: Timeline là gì? Vì sao animation web cần tua được như video |
+| [3b1b/manim](media/3b1b__manim.md) | Engine animation Python của 3Blue1Brown cho video toán; công thức LaTeX biến hình từng ký hiệu (có bản cộng đồng ManimCE). | tech L2: Video toán kiểu 3Blue1Brown được làm bằng Python thế nào? |
+| [motion-canvas/motion-canvas](media/motion-canvas__motion-canvas.md) | Thư viện TypeScript dùng generator để làm animation giải thích, có editor xem trước, node `Latex` (MathJax) và `Code`. | tech L2: Generator trong JavaScript làm được cả… video |
+| [charmbracelet/vhs](media/charmbracelet__vhs.md) | Quay terminal bằng file kịch bản `.tape`, xuất MP4/WebM/GIF, chạy code thật lúc render. | tech L1: Quay terminal bằng code: demo không bao giờ gõ sai |
 | [arjun988/blender-skills](media/arjun988__blender-skills.md) | Blender Skills là gói 95 kỹ năng chuyên biệt dành cho nghệ sĩ Blender, biến Cursor, Claude Code, Kiro và Codex thành nhóm kỹ thuật mỹ thuật cao cấp — không p… | beginner L1: Tạo asset 3D trong Blender bằng agent qua Blender Skills |
 | [kajisho5/ffmpeg-skill](media/kajisho5__ffmpeg-skill.md) | ffmpeg-skill là kỹ năng agent (Agent Skills) cho Claude Code, Cursor, Codex và mọi khách MCP đọc `SKILL.md`: "Cho agent code của bạn một trình biên tập video… | beginner L1: Cho agent code một trình biên tập video cục bộ với ffmpeg-skill |
 | [lemomo-ai/lemo-opuscar](media/lemomo-ai__lemo-opuscar.md) | Lemo-Opuscar là kỹ năng để agent lập trình làm phim: "99 kiểu phim cho agent code của bạn. | beginner L1: Làm phim ngắn hoàn toàn bằng mã với Lemo-Opuscar |

@@ -20,6 +20,7 @@ hỏng).
 | [Spring Data JPA](https://spring.io/projects/spring-data-jpa) | Chính thức | truy cập database bằng repository JPA |
 | [Hibernate ORM docs](https://hibernate.org/orm/documentation/) | Chính thức | mapping entity, quan hệ, tuning |
 | *Effective Java*, Joshua Bloch | Sách | thói quen viết Java tốt (L2–L4) |
+| [JavaGuide](https://github.com/Snailclimb/JavaGuide) | Cộng đồng (tiếng Trung) | checklist độ phủ, phân tích mã nguồn JDK (L2–L4); chỉ tham khảo, không chép |
 
 ## Python
 
@@ -66,6 +67,12 @@ hỏng).
 | [Redis docs](https://redis.io/docs/) | Chính thức | Redis Streams, cache |
 | [BullMQ docs](https://docs.bullmq.io/) | Chính thức | queue job trong Node.js |
 | [Transactional outbox](https://microservices.io/patterns/data/transactional-outbox.html) | Pattern, uy tín | gửi message an toàn cùng transaction DB (L4) |
+
+## LLM
+
+| Tài liệu | Loại | Dùng khi |
+|---|---|---|
+| [LLMs-from-scratch](https://github.com/rasbt/LLMs-from-scratch) | Code của sách, Apache-2.0 | tự viết tokenizer, attention, GPT, finetune (L2–L3) |
 
 ## Lộ trình tham khảo
 
