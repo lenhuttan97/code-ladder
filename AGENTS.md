@@ -66,11 +66,16 @@ own `nnn` numbering and levels.
 | `react` | `core`, `nextjs` |
 | `react-native` | `core`, `expo` |
 | `llm` | `core` |
+| `dsa` | `core` |
 
 A framework track never re-teaches its core track: it links to core lessons as
 prerequisites (`java/core#017`). Shared content of PostgreSQL and MySQL lives in
 `database/core`; the product tracks teach only what differs. `nodejs/javascript`
 comes before `react/core`; `database` and `queue` are language-independent.
+`dsa/core` (data structures and algorithms) teaches one pattern per lesson
+through LeetCode problems. Python is the main language; where Java or Node.js
+differs, the lesson adds a "Khác ở Java và Node.js" section with short
+snippets. Link each problem and paraphrase it; never copy LeetCode statement text.
 
 ## Lesson rules
 
