@@ -1,10 +1,15 @@
 # Quy trình làm một video
 
-Áp dụng cho một bài học. Mỗi bài cho ra hai video: YouTube (5–15 phút, 15 là mức trung bình, không ngắn hơn 5 phút, 1920×1080) và TikTok hay video dọc (hơn 1 phút, tối đa 5 phút, 1080×1920, câu mồi trong 3 giây đầu). Hai video làm theo cùng các bước dưới đây; có thể làm chỉ một định dạng (xem mục (h) bên dưới).
+Áp dụng cho một bài học. Mỗi bài cho ra hai video: video dài, đăng YouTube (5–15 phút, 15 là mức trung bình, không ngắn hơn 5 phút, 1920×1080) và video ngắn, khổ dọc, đăng TikTok / Shorts (hơn 1 phút, tối đa 5 phút, 1080×1920, câu mồi trong 3 giây đầu; chốt bằng "bản đầy đủ trong mô tả và bình luận", không nhắc YouTube). Tên định dạng trong lệnh và thư mục vẫn là `youtube` / `tiktok`. Hai video làm theo cùng các bước dưới đây; có thể làm chỉ một định dạng (xem mục (h) bên dưới).
 
 Phong cách (độ dài, tiêu đề, cấu trúc, hình ảnh): `docs/video-style.md`.
 
 Mọi thứ chạy local trên CPU. Công cụ đã cài được ghi trong `AGENTS.md`, mục "Installed tools".
+
+
+> Quy trình chính thức (22 step, luật chuyển bước, PLAN theo video) nằm ở
+> `docs/specs/2026-12-19-video-skills.md` và ba skill `video-script`,
+> `video-storyboard`, `video-build`. Khi file này khác với spec, spec đúng.
 
 ## Tóm tắt
 
@@ -115,6 +120,8 @@ npx hyperframes transcribe ../assets/voice-tiktok.wav --model small --language v
 
 - Bắt buộc ghi `--model small --language vi`.
 - So transcript với kịch bản: sửa tên thuật ngữ, tên hàm bị nhận sai. Kịch bản là bản đúng.
+- Video dài: không đốt phụ đề. Sau khi điền captions (bước 7), xuất `.srt` rồi bỏ host `captions` khỏi `index.html`:
+  `uv run python -m video_tools.srt <production>/youtube/index.html video-engine/out/<track>-<nnn>-<slug>-youtube.srt` (chạy trong `video-engine/tools/`).
 
 ## 7. Điền biến vào cảnh
 
@@ -146,7 +153,7 @@ uv run python -m video_tools.frame_check "$OUT/<group>-<track>-<nnn>-<format>-dr
 uv run python -m video_tools.loudness master <voice-mix.wav> <voice-mix-mastered.wav>
 ```
 
-- `<in.wav>` là file âm thanh cuối cùng đã trộn (giọng + nhạc nền + SFX, xuất từ dự án HyperFrames); `<out.wav>` là file đã master, dùng để thay thế file đầu vào trong lane âm thanh của project.
+- `<in.wav>` là file âm thanh cuối cùng đã trộn (giọng + SFX, không nhạc nền, xuất từ dự án HyperFrames); `<out.wav>` là file đã master, dùng để thay thế file đầu vào trong lane âm thanh của project.
 - Kết quả: `I ≈ -14 LUFS ± 1`, `TP ≤ -1.5 dBTP`. Ngoài ngưỡng thì thoát mã 1.
 
 ## 11. Xem trước
