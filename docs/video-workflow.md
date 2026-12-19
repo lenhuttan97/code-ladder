@@ -1,194 +1,176 @@
 # Quy trình làm một video
 
-Áp dụng cho một bài học. Mỗi bài cho ra hai video: YouTube (5–15 phút, không ngắn hơn 5 phút, 1920×1080)
-và TikTok (30–60 giây, 1080×1920, câu mồi trong 3 giây đầu). Hai video làm theo
-cùng các bước dưới đây.
+Áp dụng cho một bài học. Mỗi bài cho ra hai video: YouTube (5–15 phút, 15 là mức trung bình, không ngắn hơn 5 phút, 1920×1080) và TikTok hay video dọc (hơn 1 phút, tối đa 5 phút, 1080×1920, câu mồi trong 3 giây đầu). Hai video làm theo cùng các bước dưới đây; có thể làm chỉ một định dạng (xem mục (h) bên dưới).
 
 Phong cách (độ dài, tiêu đề, cấu trúc, hình ảnh): `docs/video-style.md`.
 
-Mọi thứ chạy local trên CPU. Công cụ đã cài được ghi trong `AGENTS.md`, mục
-"Installed tools".
+Mọi thứ chạy local trên CPU. Công cụ đã cài được ghi trong `AGENTS.md`, mục "Installed tools".
 
 ## Tóm tắt
 
-| Bước | Việc | Ai làm | Kết quả | Trạng thái bài |
+| Bước | Việc | Lệnh (chạy trong `video-engine/tools/` trừ khi ghi khác) | Kết quả | Trạng thái bài |
 |---|---|---|---|---|
-| 0 | Bài học đã kiểm chứng | agent | `lesson.md`, `code/` chạy được, test pass | `verified` |
-| 1 | Viết kịch bản | agent, Q duyệt | `video/youtube.md`, `video/tiktok.md` | `scripted` |
-| 2 | Thu giọng đọc | agent | `video/assets/voice-<format>.wav` | |
-| 3 | Làm phụ đề | agent, Q soát | transcript có mốc thời gian từng từ | |
-| 4 | Dựng cảnh | agent | project HyperFrames trong `video/<format>/` | |
-| 5 | Kiểm tra | agent | `check` không còn lỗi, ảnh snapshot | |
-| 6 | Xem trước | Q duyệt | link preview | |
-| 7 | Render | agent | `video-engine/out/<track>-<nnn>-<format>.mp4` | `recorded` |
-| 8 | Đăng | Q | link video trong `lesson.md` | `published` |
+| 0 | Bài học đã kiểm chứng | — | `lesson.md`, `code/` chạy được, test pass | `verified` |
+| 1 | Tạo khung video (scaffold) | `uv run python -m video_tools.scaffold <track> <slug> <fmt>` (ví dụ `java/core 000-what-is-java tiktok`) | `STORYBOARD.md` + `<fmt>/` dự án HyperFrames | `verified` (giữ) |
+| 1b | Viết STORYBOARD.md + danh sách cần dựng | đọt tay `STORYBOARD.md` (mẫu `video-engine/templates/storyboard.md`); điền ô, SFX, chuyển cảnh, `NEW:` cho tài sản chưa dựng | `STORYBOARD.md` đã điền | `verified` |
+| 2 | Kiểm tra storyboard | `uv run python -m video_tools.check_storyboard STORYBOARD.md [--final] [--voice <giọng>.wav]` | báo lỗi/cảnh báo (id không có trong kho, `NEW:` chưa dựng, `monetized_ok: false`, giọng vs storyboard chênh lệch > 10%) | `verified` |
+| 3 | Q duyệt storyboard | Q xem bảng storyboard trên giấy trước khi thu giọng | duyệt hoặc yêu cầu sửa | `scripted` |
+| 4 | Dựng tài sản vào kho | thêm file vào `video-engine/library/` theo `index.json`, đọc giấy phép nguồn, ghi `last_verified` | mục lục `index.json` cập nhật | `scripted` |
+|  | Kiểm tra kho tài sản | `uv run python -m video_tools.library check` | `OK: N tài sản, không lỗi` | `scripted` |
+| 5 | Thu giọng đọc (VieNeu-TTS) | `cd video-engine/voice && uv run python tts.py ../productions/<track>/<slug>/assets/voice-tiktok.txt ../productions/<track>/<slug>/assets/voice-tiktok.wav --voice "Hải Đăng"` | `assets/voice-tiktok.wav` (lưu cạnh `assets/voice-tiktok.txt` trong production) | `scripted` |
+| 6 | Làm phụ đề | `npx hyperframes transcribe ../assets/voice-tiktok.wav --model small --language vi` (chạy trong `<format>/` của production) | transcript có mốc thời gian từng từ | `scripted` |
+| 7 | Điền biến vào cảnh | điền `data-variable-values` của mỗi scene từ transcript + slots trong `STORYBOARD.md` | dự án `<format>/` sẵn sàng render | `scripted` |
+| 8 | Render bản thảo | `npx hyperframes render --quality draft -o "$(git rev-parse --show-toplevel)/video-engine/out/<group>-<track>-<nnn>-<format>-draft.mp4"` | file MP4 draft | `scripted` |
+| 9 | Kiểm tra khung hình | `uv run python -m video_tools.frame_check <draft.mp4> --format <format>` | không có khung trống, frame 0 không trống, coverage hình chính ≥ 0.60, không đứng yên quá lâu | `scripted` |
+| 10 | Master âm lượng | `uv run python -m video_tools.loudness master <voice-mix.wav> <voice-mix-mastered.wav>` | `I ≈ -14 LUFS ± 1`, `TP ≤ -1.5 dBTP`; file mastered thay file giọng trộn trong project | `scripted` |
+| 11 | Xem trước | `npx hyperframes preview --background` (chạy trong `<format>/`) | link preview, Q duyệt | `scripted` |
+| 12 | Render chính thức | `npx hyperframes render --quality delivery -o "$(git rev-parse --show-toplevel)/video-engine/out/<group>-<track>-<nnn>-<format>.mp4"` | file MP4, `ffprobe` đúng thời lượng và kích thước (1920×1080 hoặc 1080×1920) | `recorded` |
+| 13 | Đăng | Q đăng, ghi link vào front matter `lesson.md` (`video:`) | link video | `published` |
 
-`<format>` là `youtube` hoặc `tiktok`. Thư mục bài học:
-`tracks/<track>/L<n>-<level>/<nnn>-<slug>/`.
+`<track>` là tên đầy đủ `<nhóm>/<track>` (ví dụ `java/core`, `database/postgresql`); trong tên file render, `/` đổi thành `-` (`java-core-000-tiktok.mp4`). `<format>` là `youtube` hoặc `tiktok`. `<nnn>` là số bài học theo roadmap (ví dụ `000`). Thư mục bài học: `tracks/<track>/L<n>-<level>/<nnn>-<slug>/`. Thư mục production: `video-engine/productions/<track>/<nnn>-<slug>/`.
 
-Thư mục chạy lệnh: bước 2 chạy trong `voice/`; bước 3 chạy trong thư mục bài
-học; bước 4 chạy `init` trong thư mục bài học; bước 5–7 chạy trong
-`video/<format>/` của bài.
+### (h) Làm chỉ một định dạng
+Nếu chỉ làm TikTok (hoặc chỉ YouTube), hãy chạy các bước cho định dạng đó mà bỏ qua định dạng kia. `status` đổi thành `recorded` sau khi bản render chính thức của định dạng đang làm xong (bước 12); đổi `published` sau khi Q đăng (bước 13). Không cần đợi định dạng khác nếu không làm.
 
 ## 0. Điều kiện bắt đầu
 
-- `status: verified` trong front matter của `lesson.md`: mọi ví dụ trong `code/`
-  chạy được và test pass.
-- Video `tech` có cảnh so sánh giữa các ngôn ngữ thì `code/` có
-  `code/java/`, `code/python/`, `code/nodejs/`, mỗi thư mục chạy được và có
-  test.
-- Chỉ làm video từ `lesson.md`. Thấy sai trong lúc làm video thì sửa
-  `lesson.md` trước, rồi làm lại kịch bản.
+- `status: verified` trong front matter của `lesson.md`: mọi ví dụ trong `code/` chạy được và test pass.
+- Video `tech` có cảnh so sánh giữa các ngôn ngữ thì `code/` có `code/java/`, `code/python/`, `code/nodejs/`, mỗi thư mục chạy được và có test.
+- Chỉ làm video từ `lesson.md`. Thấy sai trong lúc làm video thì sửa `lesson.md` trước, rồi làm lại kịch bản.
 
-## 1. Viết kịch bản
+## 1. Tạo khung video (scaffold)
 
-Sinh `video/youtube.md` và `video/tiktok.md` từ `lesson.md`, theo
-`docs/video-style.md`:
-
-1. Xác định loại video theo `level` của bài: L0 là `beginner`, L1–L4 là
-   `tech`.
-2. Đặt tiêu đề theo các mẫu trong `docs/video-style.md`.
-3. Theo cấu trúc: Mồi → Hứa → Giải thích → Code (chỉ `tech`) → Lỗi hay gặp →
-   Chốt.
-4. Kiểm danh sách phần bắt buộc:
-   - `tech`: sơ đồ động cho mọi khái niệm trừu tượng; ví dụ code cụ thể có
-     kết quả chạy; ít nhất một cảnh so sánh
-     "X và Y"; cảnh so sánh Java/Python/Node.js khi chủ đề có ở nhiều track.
-   - `beginner`: so sánh đời thường cho mỗi khái niệm; giải nghĩa mọi thuật
-     ngữ; một cảnh "trong thực tế" có nguồn.
-
-Chia kịch bản theo cảnh, mỗi cảnh ghi:
-
-- **Lời đọc:** câu sẽ đưa vào TTS. Viết thuần tiếng Việt, câu ngắn. Thuật ngữ
-  tiếng Anh giữ nguyên (`class`, `async`), không phiên âm.
-- **Hình:** cái hiện trên màn hình (code, sơ đồ, chữ nhấn mạnh). Code lấy từ
-  `code/`, không viết code mới trong video.
-- **Thời lượng ước tính.**
-
-TikTok chỉ giữ một ý chính của bài. 3 giây đầu là câu mồi: một câu hỏi hoặc một
-lỗi hay gặp.
-
-Q duyệt kịch bản, rồi đổi `status: scripted`.
-
-## 2. Thu giọng đọc (VieNeu-TTS)
-
-Gộp phần "Lời đọc" của mọi cảnh vào `video/assets/voice-<format>.txt`, rồi chạy
-script `voice/tts.py` từ `voice/`:
+Từ thư mục `video-engine/tools/`:
 
 ```sh
-cd voice
-uv run python tts.py --list-voices
-uv run python tts.py ../tracks/<track>/L<n>-<level>/<nnn>-<slug>/video/assets/voice-youtube.txt \
-  ../tracks/<track>/L<n>-<level>/<nnn>-<slug>/video/assets/voice-youtube.wav
+uv run python -m video_tools.scaffold <track> <slug> <fmt>
 ```
 
-- Giọng mặc định: **Hải Đăng** (nam, Bắc, tự nhiên). Có 25 giọng mẫu; đổi bằng
-  `--voice "<tên>"`.
-- `--temperature`: dùng **0.8** (mặc định) cho toàn bộ lời đọc. Hai mức khác
-  để dành, xem mục "Quyết định giọng đọc" bên dưới.
-- Viết lời đọc theo kiểu văn nói, vì dấu câu quyết định chỗ nghỉ: dòng trống
-  nghỉ 0.70 s, hết câu 0.50 s, dấu phẩy 0.30 s.
-  - Câu ngắn, mỗi câu một ý. Thêm dấu phẩy ở chỗ người thật sẽ ngừng.
-  - Nói với người xem: "các bạn", "mình".
-  - Đọc code thành chữ: `System.out.println` viết thành "System chấm out chấm
-    println"; `Hello.java` thành "Hello chấm java".
-  - Ví dụ:
+Ví dụ:
 
-    ```text
-    Xin chào các bạn, mình là code ladder.
-    Hôm nay, mình cùng các bạn học bài đầu tiên của track Java. Đó là chương trình Hello World.
+```sh
+uv run python -m video_tools.scaffold java 000-what-is-java tiktok
+```
 
-    Mọi chương trình Java, đều bắt đầu từ hàm main. Trong hàm main, ta gọi System chấm out chấm println, để in một dòng chữ ra màn hình.
-    ```
-- Văn bản dài được tự cắt thành đoạn 256 ký tự.
-- Đo trên máy này: 375 ký tự cho ra 22.7 giây audio, mất 16.4 giây, dùng tối đa
-  khoảng 1.5 GB RAM. Lần chạy đầu tải model (khoảng 581 MB) vào
-  `~/.cache/huggingface`.
-- Nghe lại. Đọc sai thuật ngữ thì sửa cách viết trong file `.txt` rồi chạy lại.
+Lệnh này:
+- Tạo `video-engine/productions/<track>/<slug>/STORYBOARD.md` từ mẫu `video-engine/templates/storyboard.md`, điền đường dẫn `lesson` nếu `tracks/<track>/L<...>/<slug>/lesson.md` tồn tại (ngược lại báo lỗi).
+- Tạo `<fmt>/` là dự án HyperFrames chạy được: `index.html` (kích thước theo fmt: tiktok 1080×1920, youtube 1920×1080), `hyperframes.json`, `package.json`, `meta.json`, `transitions.js`, `kit.css`, thư mục `_kit`, mọi thư mục cảnh trong `video-engine/scenes/hyperframes/` (trừ `_kit` và `gallery`), font vào `assets/fonts/`.
+- Báo lỗi nếu thư mục đã tồn tại, định dạng không hỗ trợ, hoặc không tìm thấy `lesson.md`.
+
+Scaffold chỉ tạo khung; `status` vẫn là `verified`. Chỉ đổi thành `scripted` sau bước 3 (Q duyệt storyboard).
+
+## 1b. Viết STORYBOARD.md + danh sách cần dựng
+
+Điền `STORYBOARD.md` theo mẫu: frontmatter (`format`, `lesson`, `level`, `catalog_version: 1`), mỗi cảnh là `## Scene N — Title` với `type`, `duration`, `transition_in`, `voiceover`, `slots` (JSON), `beats`, `sound` (danh sách cue `id @ offset` hoặc `id @ "từ neo"`). Cuối bảng là **Danh sách cần dựng** = mọi `NEW:`. Dựng xong thì vào kho, thay `NEW:` bằng id thực.
+
+## 2. Kiểm tra storyboard
+
+```sh
+uv run python -m video_tools.check_storyboard STORYBOARD.md [--final] [--voice <giọng>.wav]
+```
+
+- `--final`: đánh dấu `NEW:` chưa dựng thành lỗi (mặc định chỉ cảnh báo). Dùng khi tất cả `NEW:` đã được dựng vào kho và đang chuẩn bị render.
+- `--voice`: đường dẫn file WAV giọng đọc (lưu ở `video-engine/productions/<track>/<slug>/assets/voice-<format>.wav`); nếu tổng thời lượng storyboard chênh lệch so với giọng đọc quá 10% thì báo cảnh báo `voice_length_mismatch`.
+
+Sửa hết lỗi (error) trước khi tiếp tục. Cảnh báo (warning) được giữ nếu Q chấp nhận.
+
+## 3. Q duyệt storyboard
+
+Q xem bảng storyboard trên giấy trước khi thu giọng, thấy ngay danh sách cần dựng của bài. Chỉ sau đó mới sang bước thu giọng và dựng cảnh. Khi Q duyệt, đổi `status: scripted`.
+
+## 4. Dựng tài sản vào kho + kiểm tra kho
+
+Mọi tài nguyên dùng trong storyboard (SFX, BGM, icon, …) phải có mục trong `video-engine/library/index.json` và giấy phép đã đọc từ trang nguồn (`last_verified`). Thêm file vào `video-engine/library/`, cập nhật `index.json`. Không sửa đè file đã có; thay bản mới thì tăng `v`.
+
+```sh
+uv run python -m video_tools.library check
+```
+
+Phải ra `OK: N tài sản, không lỗi` trước khi dùng tài sản trong storyboard (`--final`).
+
+(Lần kiểm tra này là duy nhất; không lặp lại sau này trừ khi tài sản thay đổi.)
+
+## 5. Thu giọng đọc (VieNeu-TTS)
+
+Gộp phần "Lời đọc" của mọi cảnh vào `video-engine/productions/<track>/<slug>/assets/voice-<format>.txt`, rồi chạy từ `video-engine/voice/`:
+
+```sh
+cd video-engine/voice
+uv run python tts.py ../productions/<track>/<slug>/assets/voice-tiktok.txt \
+  ../productions/<track>/<slug>/assets/voice-tiktok.wav --voice "Hải Đăng"
+```
+
+- Giọng mặc định: **Hải Đăng** (nam, Bắc, tự nhiên). Đổi bằng `--voice "<tên>"`.
+- `--temperature`: dùng **0.8** (mặc định).
 - File `.wav` không vào git (`.gitignore`). Chỉ commit file `.txt`.
+- File `voice-<format>.wav` và `voice-<format>.txt` nằm cùng thư mục `assets/` của production (cạnh nhau), không nằm trong thư mục `<format>/` HyperFrames.
 
-### Quyết định giọng đọc (2026-12-13)
+## 6. Làm phụ đề
 
-Q đã nghe so sánh 7 giọng và 3 mức temperature, rồi chọn:
-
-| Mức | Dùng khi | Trạng thái |
-|---|---|---|
-| **0.8**, văn nói, Hải Đăng | toàn bộ lời đọc, mặc định | đang dùng |
-| 0.95 | đoạn cần nhấn mạnh (câu mồi, cảnh báo lỗi hay gặp, kết luận) | để dành. Đọc có hồn hơn nhưng **đọc sai một số từ**: phải sửa trước khi dùng (ví dụ bằng `phoneme_dict` của VieNeu, hoặc viết lại từ đó) |
-| 0.65 | một số đoạn hợp với giọng đều, phẳng; chọn đoạn cụ thể khi làm video thật | để dành |
-
-Trộn nhiều mức trong một video: tách đoạn đó ra file `.txt` riêng, chạy
-`tts.py` với `--temperature` tương ứng, rồi đặt từng file `.wav` thành một
-`<audio>` riêng trong HyperFrames.
-
-## 3. Làm phụ đề
+Chạy trong thư mục `<format>/` của production (ví dụ `video-engine/productions/<track>/<slug>/tiktok/`):
 
 ```sh
-npx hyperframes transcribe video/assets/voice-youtube.wav --model small --language vi
+npx hyperframes transcribe ../assets/voice-tiktok.wav --model small --language vi
 ```
 
-- Bắt buộc ghi `--model small --language vi`. Model mặc định `small.en` sẽ dịch
-  tiếng Việt sang tiếng Anh mà không báo.
-- Cần `whisper.cpp` (`sudo apt install whisper.cpp`).
-- So transcript với kịch bản: sửa tên thuật ngữ, tên hàm bị nhận sai. Kịch bản
-  là bản đúng.
-- Cách hiện phụ đề trong video: đọc `.claude/skills/hyperframes/references/captions.md`.
+- Bắt buộc ghi `--model small --language vi`.
+- So transcript với kịch bản: sửa tên thuật ngữ, tên hàm bị nhận sai. Kịch bản là bản đúng.
 
-## 4. Dựng cảnh (HyperFrames)
+## 7. Điền biến vào cảnh
 
-Agent làm theo skill `/hyperframes`. Tạo project trong thư mục bài học:
+Điền `data-variable-values` của mỗi sub-composition từ transcript (mốc từng từ) và các slot trong `STORYBOARD.md`. Phụ đề lấy chữ từ kịch bản, chỉ lấy mốc thời gian từ transcript.
+
+Bước 7 phụ thuộc vào bước 6 (cần transcript), không chạy song song với bước 6.
+
+## 8. Render bản thảo
+
+Trong thư mục `<format>/` của production:
 
 ```sh
-npx hyperframes init video/youtube --skip-skills
+OUT="$(git rev-parse --show-toplevel)/video-engine/out"
+npx hyperframes render --quality draft -o "$OUT/<group>-<track>-<nnn>-<format>-draft.mp4"
 ```
 
-- Mỗi cảnh của kịch bản là một sub-composition trong `compositions/`.
-- Đặt voice-over là một `<audio>` có `id` trong composition gốc. Độ dài video
-  (`data-duration`) bằng độ dài file voice.
-- Tìm hiệu ứng, chuyển cảnh, kiểu phụ đề trong registry (`/hyperframes-registry`)
-  trước khi tự viết.
-- Cảnh dùng lại cho nhiều bài thì đặt trong `video-engine/scenes/`.
-- Cảnh 3D chỉ khi `scene3d` trong `lesson.md` khác `null`. Cảnh đó phải vẽ
-  được từ một thời điểm `t` bất kỳ (tua được), không chạy vòng
-  `requestAnimationFrame` tự do.
-
-## 5. Kiểm tra
+## 9. Kiểm tra khung hình
 
 ```sh
-npx hyperframes lint
-npx hyperframes check --json
-npx hyperframes snapshot
+uv run python -m video_tools.frame_check "$OUT/<group>-<track>-<nnn>-<format>-draft.mp4" --format <format>
 ```
 
-- Sửa hết lỗi của `check`, rồi mới chạy tiếp.
-- Mở ảnh trong `.hyperframes/artifacts/snapshots/` và xem từng cảnh: code đọc
-  được không, chữ có tràn khung không, phụ đề có khớp lời không.
+- `frame_check` hỗ trợ `--format tiktok` (khổ dọc, max_still_s = 3) và `--format youtube` (khổ ngang, max_still_s = 4).
+- Không có khung trống, frame 0 không trống, coverage hình chính ≥ 0.60, không đứng yên quá lâu.
 
-## 6. Xem trước
+## 10. Master âm lượng
+
+```sh
+uv run python -m video_tools.loudness master <voice-mix.wav> <voice-mix-mastered.wav>
+```
+
+- `<in.wav>` là file âm thanh cuối cùng đã trộn (giọng + nhạc nền + SFX, xuất từ dự án HyperFrames); `<out.wav>` là file đã master, dùng để thay thế file đầu vào trong lane âm thanh của project.
+- Kết quả: `I ≈ -14 LUFS ± 1`, `TP ≤ -1.5 dBTP`. Ngoài ngưỡng thì thoát mã 1.
+
+## 11. Xem trước
 
 ```sh
 npx hyperframes preview --background
 ```
 
-Gửi link cho Q. Q xem, góp ý, agent sửa và kiểm tra lại (bước 5). Chỉ render
-khi Q duyệt.
+Chạy trong thư mục `<format>/` của production. Gửi link cho Q. Q xem, góp ý, agent sửa và kiểm tra lại (bước 4–9). Chỉ render khi Q duyệt.
 
-## 7. Render
+## 12. Render chính thức
+
+Trong thư mục `<format>/` của production:
 
 ```sh
 OUT="$(git rev-parse --show-toplevel)/video-engine/out"
-npx hyperframes render --quality draft -o "$OUT/<track>-<nnn>-youtube.mp4"
-npx hyperframes render --quality delivery -o "$OUT/<track>-<nnn>-youtube.mp4"
+npx hyperframes render --quality delivery -o "$OUT/<group>-<track>-<nnn>-<format>.mp4"
 ```
 
-- Dùng `draft` khi đang chỉnh, `delivery` cho bản cuối.
-- Lần render đầu tiên tải `chrome-headless-shell`.
-- Kiểm tra file: `ffprobe` phải báo đúng thời lượng và kích thước (1920×1080
-  hoặc 1080×1920).
+- Dùng `draft` khi đang chỉnh (bước 8), `delivery` cho bản cuối (bước 12).
+- Kiểm tra file: `ffprobe` phải báo đúng thời lượng và kích thước (1920×1080 hoặc 1080×1920).
 - `video-engine/out/` và `*.mp4` không vào git.
-- Render xong cả hai bản thì đổi `status: recorded`.
 
-## 8. Đăng
+## 13. Đăng
 
 Q đăng video. Sau đó ghi link vào front matter của `lesson.md`:
 
@@ -202,6 +184,4 @@ Rồi đổi `status: published`.
 
 ## Giao cho worker
 
-Lead (Claude Code) có thể giao từng bước cho worker (OpenCode) qua `hc`. Ví dụ:
-một worker thu giọng (bước 2) trong lúc worker kia dựng cảnh (bước 4). Mỗi
-worker chỉ làm một video của một bài. Báo cáo về bằng `hc send`.
+Lead (Claude Code) có thể giao từng bước cho worker (OpenCode) qua `hc`. Ví dụ: một worker thu giọng (bước 5) trong khi worker khác dựng tài sản vào kho (bước 4) — hai bước này độc lập. Nhưng bước 7 (điền biến vào cảnh) phụ thuộc vào bước 6 (làm phụ đề), không được chạy song song với bước 6. Mỗi worker chỉ làm một video của một bài. Báo cáo về bằng `hc send`.

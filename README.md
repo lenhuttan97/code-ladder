@@ -33,29 +33,34 @@ Track `database` (PostgreSQL, MySQL, SQLite) và `queue` không gắn với ngô
 nào. Các track ngôn ngữ chỉ có bài kết nối tới database và queue, và ghi bài
 của hai track này là bài học trước.
 
-Lộ trình chi tiết của từng track nằm trong `roadmap/<track>.md`.
+Mỗi nhóm có một track lõi và các track framework riêng (ví dụ `java/core`,
+`java/spring`, `java/spring-boot`). Lộ trình chi tiết của từng track nằm trong
+`roadmap/<nhóm>/<track>.md`; danh sách track ở `AGENTS.md`.
 
 ## Cấu trúc thư mục
 
 ```
-roadmap/<track>.md                         lộ trình của từng track
-tracks/<track>/L<n>-<level>/<nnn>-<slug>/  một bài học
+roadmap/<nhóm>/<track>.md                  lộ trình của từng track
+tracks/<nhóm>/<track>/L<n>-<level>/<nnn>-<slug>/  một bài học
   lesson.md                                nguồn gốc duy nhất (copy từ templates/lesson.md)
   code/                                    ví dụ chạy được, kèm test
   quiz.md                                  câu hỏi ôn tập
-  video/youtube.md  video/tiktok.md        kịch bản video, sinh từ lesson.md
 news/<yyyy>/W<ww>.md                       tin công nghệ và repo trending theo tuần
-video-engine/                              cảnh 2D (HyperFrames) và vài cảnh 3D (Three.js)
-voice/                                     TTS và phụ đề
+video-engine/                              package video tự chứa: productions/, scenes/, brand/, clips/, voice/
+video-engine/productions/                  kịch bản video, asset, project HyperFrames của từng bài
+video-engine/scenes/                       cảnh 2D dùng lại (HyperFrames)
+video-engine/clips/                        clip Manim/Three.js khi bài cần
+video-engine/voice/                        TTS và phụ đề (model không vào git)
 tools/                                     script hỗ trợ
 templates/                                 file mẫu
-docs/specs/                                spec và plan
+docs/specs/                                spec (thiết kế)
+docs/plans/                                plan (kế hoạch thực hiện)
 ```
 
 ## Viết một bài học
 
 1. Copy `templates/lesson.md` vào
-   `tracks/<track>/L<n>-<level>/<nnn>-<slug>/lesson.md`.
+   `tracks/<nhóm>/<track>/L<n>-<level>/<nnn>-<slug>/lesson.md`.
 2. Điền front matter (`track`, `level`, `prereqs`, `sources`) và nội dung.
 3. Viết ví dụ trong `code/`, kèm test.
 4. Bài chuyển sang `verified` chỉ khi mọi ví dụ chạy được và test đều pass.

@@ -1,0 +1,9 @@
+Bỏ vào HashMap rồi, lấy ra lại được null. Vì sao?
+Hôm nay mình gỡ đúng lỗi này, trong chưa tới hai phút.
+Giống như là tủ gửi đồ ở siêu thị. Gửi đồ, bạn nhận tấm thẻ có số; đưa đúng thẻ là mở đúng ngăn. Key là tấm thẻ, value là món đồ.
+Khi get, Java làm hai bước: hashCode để chọn ngăn, rồi equals để tìm đúng key trong ngăn. Sai một bước là ra null.
+Class Point thiếu equals và hashCode. Bỏ vào Point một hai, lấy bằng Point một hai mới: nhận về null. Đổi thành record, Java tự sinh hai hàm đó, và lấy ra được A.
+Hai Point giống hệt nhau mà?
+Không có equals, Java so hai object theo địa chỉ, nên hai Point mới là hai thứ khác nhau. Record thì so theo giá trị x và y.
+Nhớ ba điều: hashCode chọn ngăn, equals tìm đúng key, và key nên là thứ không đổi.
+Bản đầy đủ có đếm từ bằng Java, Python, Node.js trên YouTube. Hẹn gặp bạn ở đó.

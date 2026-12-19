@@ -27,31 +27,53 @@ messages are in English.
 ## Layout
 
 ```
-roadmap/<track>.md                         learning path per track
-tracks/<track>/L<n>-<level>/<nnn>-<slug>/  one lesson
+roadmap/<group>/<track>.md                 learning path per track
+tracks/<group>/<track>/L<n>-<level>/<nnn>-<slug>/  one lesson
   lesson.md                                source of truth (copy templates/lesson.md)
   code/                                    runnable examples with tests
   quiz.md                                  retrieval questions
-  video/youtube.md  video/tiktok.md        scripts derived from lesson.md
-  video/assets/
 news/<yyyy>/W<ww>.md                       weekly tech news and trending repos
 news/repos/<category>/<owner>__<repo>.md    deep notes on one repo (copy templates/repo-notes.md; index in news/repos/README.md)
+video-engine/productions/<group>/<track>/<nnn>-<slug>/  video scripts, assets, HyperFrames projects
+video-engine/scenes/                       reusable 2D HyperFrames scenes
+video-engine/clips/manim/                  ManimCE formula clips
+video-engine/clips/three/                  Three.js clips, only where 3D helps
+video-engine/voice/                        TTS and subtitles (models stay out of git)
 video-engine/brand/                        avatar, host character (mascot/), sample frame
-video-engine/scenes/                       2D HyperFrames scenes
-video-engine/scenes-3d/                    few Three.js scenes, only where 3D helps
-voice/                                     TTS and subtitles (models stay out of git)
+video-engine/library/                      cumulative asset library and index
+video-engine/schema/                       storyboard schema and scene catalog
+video-engine/templates/                    storyboard and scene-spec templates
+video-engine/tools/                        video check tools
+video-engine/out/                          rendered output (gitignored)
 tools/                                     helper scripts
 templates/                                 file templates
-docs/specs/                                specs and plans
+docs/specs/                                specs (design docs)
+docs/plans/                                implementation plans
 ```
 
-Tracks: `java`, `python`, `llm`, `nodejs`, `react`, `react-native`, `database`,
-`queue`, `dsa`.
-`nodejs` covers JavaScript itself and the Node.js runtime; it comes before
-`react`. `database` (PostgreSQL, MySQL, SQLite) and `queue` are
-language-independent; language tracks link to them as prerequisites.
-`dsa` (data structures and algorithms) teaches one pattern per lesson through
-LeetCode problems, with Java and Python solutions. Link each problem and
+Tracks are grouped: a core track per language or system, plus one track per
+framework or product (spec `docs/specs/2026-12-18-track-split-design.md`).
+A track's full name is `<group>/<track>`; each track is one playlist with its
+own `nnn` numbering and levels.
+
+| Group | Tracks |
+|---|---|
+| `java` | `core`, `spring`, `spring-boot` |
+| `python` | `core`, `fastapi`, `django` |
+| `nodejs` | `javascript`, `core` (runtime), `express`, `nestjs` |
+| `database` | `core` (SQL, practised on SQLite), `postgresql`, `mysql`, `redis` |
+| `queue` | `core`, `rabbitmq`, `kafka` |
+| `react` | `core`, `nextjs` |
+| `react-native` | `core`, `expo` |
+| `llm` | `core` |
+| `dsa` | `core` |
+
+A framework track never re-teaches its core track: it links to core lessons as
+prerequisites (`java/core#017`). Shared content of PostgreSQL and MySQL lives in
+`database/core`; the product tracks teach only what differs. `nodejs/javascript`
+comes before `react/core`; `database` and `queue` are language-independent.
+`dsa/core` (data structures and algorithms) teaches one pattern per lesson
+through LeetCode problems, with Java and Python solutions. Link each problem and
 paraphrase it; never copy LeetCode statement text.
 
 ## Lesson rules
@@ -62,31 +84,36 @@ paraphrase it; never copy LeetCode statement text.
 - A lesson becomes `verified` only when every example in `code/` runs and its
   tests pass.
 - Set `scene3d` only when a 3D scene explains something 2D cannot.
+- Video scripts live in `video-engine/productions/<track>/<nnn>-<slug>/`;
+  `tracks/` holds only `lesson.md`, `quiz.md`, `code/`.
 
 ## Video pipeline
 
-lesson → YouTube script (5–15 min, never shorter than 5) and TikTok script (30–60 s, hook in the
-first 3 s) → voice-over (TTS) → subtitles → HyperFrames render → publish.
+lesson → scaffold → STORYBOARD.md + build list → `check_storyboard` → Q review → library → voice (TTS) → transcribe → fill scenes → `check` → `frame_check` → `loudness master` → Q preview → render.
 
 - Step by step, with commands: `docs/video-workflow.md`.
-- Style and required segments: `docs/video-style.md`. L0 lessons get
-  `beginner` videos (everyday analogies, no code); L1–L4 get `tech` videos
-  (deeper each level; abstract ideas shown with animated diagrams; real code,
-  X-vs-Y and Java/Python/Node.js comparisons).
+- Style and required segments: `docs/video-style.md`. L0 lessons get `beginner` videos (everyday analogies, no code); L1–L4 get `tech` videos (deeper each level; abstract ideas shown with animated diagrams; real code, X-vs-Y and Java/Python/Node.js comparisons).
 - The machine has no discrete GPU: TTS, subtitles and rendering run on CPU.
-- Three.js scenes must render from a given time `t` (seekable), never from a
-  free-running `requestAnimationFrame` loop.
-- Each tool (`ffmpeg`, HyperFrames, `three`, TTS models) is installed only
-  with Q's approval, when first needed.
+- HyperFrames is the compositor: keeps timeline, voice, background music, SFX, captions, transitions between scenes. Remotion, ManimCE, Three.js, VHS are clip generators: render a scene to a clip (with alpha channel when needed), HyperFrames places the clip into the scene as a video layer. Engine chosen per scene type, not per track (default `hyperframes`; `formula` = ManimCE, `scene-3d` = Three.js), see `video-engine/schema/scene-catalog.json`.
+- Three.js scenes must render from a given time `t` (seekable), never from a free-running `requestAnimationFrame` loop.
+- Each tool (`ffmpeg`, HyperFrames, `three`, TTS models) is installed only when needed, with Q's approval.
 
 Installed tools:
 
 | Step | Tool | Where / how |
 |---|---|---|
-| Render 2D | HyperFrames | skills in `.claude/skills/` (`skills-lock.json`); CLI via `npx hyperframes`; check with `npx hyperframes doctor` |
-| Encode | FFmpeg | system package |
-| Voice-over (Vietnamese) | VieNeu-TTS | `voice/tts.py`: `uv run python tts.py <in.txt> <out.wav> --voice <name>` from `voice/`; model cached in `~/.cache/huggingface` |
+| Scaffold | `video_tools.scaffold` | `uv run python -m video_tools.scaffold <track> <slug> <fmt>` from `video-engine/tools/` |
+| Render 2D / preview / check | HyperFrames | skills in `.claude/skills/` (`skills-lock.json`); CLI via `npx hyperframes`; check with `npx hyperframes doctor` |
+| Encode / loudness | FFmpeg | system package; `uv run python -m video_tools.loudness master <in> <out>` |
+| Voice-over (Vietnamese) | VieNeu-TTS | `video-engine/voice/tts.py`: `uv run python tts.py <in.txt> <out.wav> --voice <name>` from `video-engine/voice/`; model cached in `~/.cache/huggingface` |
 | Subtitles | whisper.cpp | used by `npx hyperframes transcribe` |
+| Math / formula clips | ManimCE 0.22.1 (Cairo, CPU) | `video-engine/clips/manim/`: `uv run manim -qh --transparent <scene.py> <Scene>`; outputs `.mov` with alpha, placed in a HyperFrames scene as a video layer. No LaTeX yet: `Tex`/`MathTex` fail until Q approves a TeX Live install |
+| Storyboard / library / frame check | `video_tools` | `uv run python -m video_tools.check_storyboard`, `video_tools.library check`, `video_tools.frame_check` from `video-engine/tools/` |
+
+Candidate tools (not installed): when a scene needs motion, math formulas or
+a terminal demo, suggest the matching tool from `docs/video-workflow.md`,
+"Công cụ gợi ý theo nhu cầu". When a lesson needs sources, check
+`docs/references.md` (it includes LLMs-from-scratch and JavaGuide).
 
 ## Agent files
 

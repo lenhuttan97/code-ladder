@@ -23,10 +23,14 @@ video gần nhất).
 ### Độ dài
 
 - YouTube: **5–15 phút, không được ngắn hơn 5 phút.** Gọn như ByteByteGo,
-  không dài như freeCodeCamp. Dài hơn 15 phút thì tách thành hai bài; ngắn hơn
-  5 phút thì bổ sung ví dụ, so sánh hoặc lỗi hay gặp, hoặc gộp với bài kế bên.
+  không dài như freeCodeCamp. 15 phút là mức trung bình, không phải giới hạn
+  cứng: vượt một chút vẫn được nếu nội dung cần. Chỉ tách thành hai bài khi
+  video dài hẳn ra, mỗi phần đứng riêng được. Ngắn hơn 5 phút thì bổ sung ví
+  dụ, so sánh hoặc lỗi hay gặp, hoặc gộp với bài kế bên.
   Nội dung dưới 5 phút chỉ làm TikTok.
-- TikTok: 30–60 giây, một ý, giống cách làm của minutephysics.
+- TikTok hay video dọc: **hơn 1 phút, tối đa 5 phút.** Là bản tóm tắt của cả
+  bài: lướt qua các ý chính, mỗi ý vài câu, gọn như minutephysics; câu mồi
+  trong 3 giây đầu.
 - Một track là một playlist. Bài đánh số theo `nnn` của roadmap, ví dụ
   "Java #001".
 
@@ -45,7 +49,7 @@ Loại video đi theo `level` của bài, không chọn riêng:
 | Mở đầu | một chuyện đời thường ("Tại sao Google tìm nhanh vậy?") | một lỗi hoặc một câu hỏi kỹ thuật ("Vì sao câu SELECT này chậm?") |
 | Cách giải thích | so sánh với đời thường; thuật ngữ nào cũng phải giải nghĩa ngay | khái niệm trừu tượng giải thích bằng sơ đồ và chuyển động; phần cụ thể bằng code thật và kết quả chạy thật |
 | Code trên màn hình | không có, hoặc tối đa một dòng để minh hoạ | bắt buộc, lấy từ `code/` |
-| Độ dài | 5–15 phút | 5–15 phút |
+| Độ dài | 5–15 phút (trung bình) | 5–15 phút (trung bình) |
 
 Cùng một chủ đề có thể xuất hiện ở cả hai mức. Ví dụ, chủ đề index trong
 database:
@@ -161,18 +165,67 @@ Viết tiếng Việt, như lời nói, hứa một điều cụ thể:
 
 Không giật tít sai sự thật.
 
-### Cấu trúc một video YouTube
+### Cấu trúc một video YouTube (16:9)
 
-| Phần | Thời lượng | Nội dung |
+Cập nhật 2026-12-18 theo `docs/specs/2026-12-18-video-style-trends.md`: các
+video nhiều view nhất (Kurzgesagt, Fireship, 3Blue1Brown) đều faceless, vào
+thẳng vấn đề, hình đổi theo lời đọc, code đi kèm kết quả chạy.
+
+| Phần | Thời lượng | Nội dung | Cảnh (catalog) |
+|---|---|---|---|
+| Mồi | 0–5 s | Vào thẳng: một câu hỏi, một nghịch lý, một con số, hoặc một lỗi ai cũng gặp. Không chào, không "hôm nay chúng ta sẽ…", không giới thiệu kênh. Khung 0 đã có hình và chữ | `hook` (`stat` nếu mồi là con số) |
+| Hứa | 5–20 s | Một câu: xem xong bạn làm được gì (từ "Mục tiêu" của `lesson.md`), kèm tên bài | `title` |
+| Khối 1…N | phần lớn video | Mỗi khối một ý: dựng sơ đồ theo lời đọc → code thật → kết quả chạy. Một khối 1–3 phút | `diagram` / `analogy` → `code` → `terminal` |
+| Nhịp nghỉ | mỗi 60–90 s | Một phản ứng của mascot (biểu cảm + một câu chữ ngắn) ngay sau một kết quả bất ngờ hoặc một cái bẫy; 2–3 s | `react` |
+| So sánh X và Y | 30–60 s | Hai bên có nội dung thật, rồi một dòng "dùng X khi…, dùng Y khi…" | `compare` |
+| Lỗi hay gặp | 30–60 s | Sai → lỗi thật → sửa (từ "Lỗi hay gặp" của `lesson.md`) | `mistake` |
+| Thử ngay | 15–30 s | Một bài tập nhỏ người xem tự làm với code vừa học (mini-project của khối, kiểu Bro Code) | `code` |
+| Chốt | 15–30 s | Tóm lại 3–4 ý, rồi bài tiếp theo trong roadmap | `summary` → `cta` |
+
+### Cấu trúc một video TikTok / Shorts (9:16)
+
+TikTok là **mồi dẫn sang video YouTube** (Q, 2026-12-18), nhưng **phải nguyên
+vẹn**: giải quyết trọn một vấn đề, người xem xem xong là hiểu và dùng được ngay
+điều đó, không phải đoạn cắt dở dang hay chỉ giới thiệu suông. Không quá ngắn:
+đủ thời gian cho câu hỏi, lời giải thích và câu trả lời (thường 60–120 s). Chỉ
+chọn **một** vấn đề và kể bằng hình, ít code. Phần mở rộng (thêm trường hợp,
+code đầy đủ, chạy thử) để dành cho YouTube. Kết thúc bằng câu trả lời rõ cho
+câu hỏi ở giây đầu, rồi mời xem bản đầy đủ.
+
+| Phần | Thời lượng | Nội dung | Cảnh (catalog) |
+|---|---|---|---|
+| Mồi | 0–3 s | Khung 0 là "poster": chữ lớn nêu câu hỏi hoặc con số, đọc ngay câu mồi; không chào | `hook` |
+| Bối cảnh | 3–10 s | Vì sao điều này đáng biết, một câu | `title` hoặc `diagram` |
+| Ý chính | phần lớn video | 2–3 ý bằng hình (sơ đồ, ví dụ đời thường, so sánh), mỗi ý 10–25 s | `diagram` / `analogy` / `compare` / `stat` |
+| Cú lật | 5–15 s | Một cái bẫy hoặc kết quả bất ngờ, kèm phản ứng mascot | `mistake` + `react` |
+| Chốt | 5–10 s | Trả lời câu hỏi ở giây đầu bằng một câu; mời xem bản đầy đủ trên YouTube | `summary` / `cta` |
+
+Code trên TikTok: **tối đa 1–2 cảnh**, mỗi cảnh vài dòng (≤ 8 dòng), chỉ phần
+đắt nhất (thường là chỗ sai trong `mistake` hoặc kết quả bất ngờ). Phần giảng
+code đầy đủ, `terminal`, "Thử ngay" để dành cho YouTube. Cấu trúc YouTube ở
+trên giữ nguyên.
+
+Tổng 60–180 s là vừa; tối đa 5 phút. Phụ đề luôn bật (3–5 từ mỗi trang, từ
+đang đọc màu accent), vì nhiều người xem tắt tiếng.
+
+### Nhịp hình
+
+| | YouTube | TikTok |
 |---|---|---|
-| Mồi | 0–15 s | Một câu hỏi, một nghịch lý, hoặc một lỗi ai cũng gặp |
-| Hứa | 15–30 s | Một câu: xem xong bạn sẽ làm được gì (lấy từ "Mục tiêu" của `lesson.md`) |
-| Giải thích | phần lớn video | Dựng sơ đồ từng bước theo lời đọc |
-| Code | 1–3 phút | Chạy ví dụ thật trong `code/`. Code to, tô sáng từng dòng đang nói |
-| Lỗi hay gặp | 30–60 s | Lấy từ "Lỗi hay gặp" của `lesson.md` |
-| Chốt | 15–30 s | Tóm lại một câu, rồi giới thiệu bài tiếp theo trong roadmap |
+| Một cảnh dài | 10–25 s | 6–12 s |
+| Khung đứng yên tối đa | 4 s | 3 s |
+| Có thay đổi trên màn hình | mỗi 3–5 s | mỗi 1,5–3 s |
 
-TikTok chỉ giữ: Mồi, một ý Giải thích, Chốt.
+(Số đo nhịp cắt thật của các kênh tham khảo: mục "Nhịp cắt đo được" trong
+`docs/specs/2026-12-18-video-style-trends.md`.)
+
+### Tiêu đề và thumbnail
+
+- Tiêu đề theo các mẫu ở mục "Tiêu đề" phía trên; thêm mẫu "X chạy thế nào
+  bên trong?" và "Lỗi … mà ai cũng gặp".
+- Thumbnail: nền night, tối đa 4 chữ cỡ lớn, một hình chính (logo ngôn ngữ,
+  một dòng code nổi bật hoặc con số), một điểm accent. Không mặt người. Chữ trên
+  thumbnail không lặp lại nguyên văn tiêu đề.
 
 ### Hình ảnh
 
@@ -184,6 +237,11 @@ TikTok chỉ giữ: Mồi, một ý Giải thích, Chốt.
 - Một màn hình chỉ có một ý. Chữ ít, to.
 - Tìm sơ đồ, biểu đồ, chuyển cảnh, kiểu phụ đề có sẵn trong
   `/hyperframes-registry` trước khi tự vẽ.
+- Bố cục từng cảnh (vùng an toàn, cỡ chữ, hình chính ≥ 60%, vị trí ô) được
+  định nghĩa trong `video-engine/scenes/<id>/spec.md` (theo spec §5.3), không
+  lặp lại ở đây.
+- Âm thanh và chuyển cảnh theo spec §5.4 (mức âm, BGM dưới giọng 18–20 dB,
+  whoosh 400–500 ms đỉnh đúng khung cắt, tối đa 1 SFX mỗi 4–5 s).
 
 ### Giọng và lời
 
@@ -192,6 +250,10 @@ TikTok chỉ giữ: Mồi, một ý Giải thích, Chốt.
 - Gần gũi, có thể đùa nhẹ (kiểu VFacts, Vui Vẻ), nhưng **đúng trước, vui
   sau**: mọi chi tiết kỹ thuật phải khớp `lesson.md` và nguồn của nó.
 - Xưng "mình", gọi "các bạn".
+- Không dùng từ "ví von", cả trong lời đọc lẫn chữ trên màn hình. Khi so sánh
+  với đời thường, dùng cụm từ giảng dạy tự nhiên, đổi theo ngữ cảnh, không cố
+  định một từ: "Ví dụ", "Giống như là", "Có thể hiểu là", "Tương tự như"…
+  Nhãn của cảnh `analogy` lấy từ slot `analogy.kicker` (mặc định "Ví dụ").
 
 ### Video tin tuần
 
@@ -204,7 +266,7 @@ Avatar và người dẫn (màu: ink `#1F2328`, coral `#D9653B`, peach `#F1DCC9`
 straw `#E8C07D`) gộp bốn nguồn: Claude (nền kem, màu cam đất, tối giản;
 không lấy logo hay hình sao), manga (nét mực đậm, chấm tram, đường tốc độ),
 anime (nhân vật chibi mắt to có đốm sáng), Việt Nam (nón lá). Khung hình video
-thì theo phong cách tech (xem bên dưới).
+theo bộ `code-editorial` (xem bên dưới).
 
 Mọi file nằm trong `video-engine/brand/`:
 
@@ -214,7 +276,8 @@ Mọi file nằm trong `video-engine/brand/`:
 | `mascot/<biểu cảm>.svg` | chỉ phần đầu của người dẫn, nền trong suốt |
 | `mascot/full/<tư thế>.svg` | người dẫn cả người (800×1300), nền trong suốt |
 | `build_mascot.py` | sinh lại hai mục trên; sửa nhân vật ở đây, không sửa tay file SVG |
-| `frame-sample.html` | khung hình mẫu 1920×1080 cho cảnh sơ đồ của video `tech` (không có người dẫn) |
+| `frame-sample.html` | khung hình mẫu cũ (kiểu ByteByteGo, không dùng nữa) |
+| `fonts/` | EB Garamond, Inter, JetBrains Mono bản đầy đủ, kèm giấy phép OFL |
 
 **Người dẫn:** cậu bé chibi đội nón lá có chữ `</>`, đeo kính vuông to, má
 ửng bằng nét `///`, mặc hoodie và quần jean. Lời nói nằm ở phụ đề.
@@ -228,10 +291,16 @@ Mọi file nằm trong `video-engine/brand/`:
 | `thinking` | đặt câu hỏi, trước phần so sánh X và Y |
 | `oops` | phần Lỗi hay gặp, bản code sai |
 
-Người dẫn xuất hiện **ít**: cảnh mở đầu (`wave`), cảnh kết thúc (`wave`) và
-tối đa một hai khoảnh khắc trong video (ví dụ `shrug` ở phần Lỗi hay gặp).
-Không đặt người dẫn trong cảnh sơ đồ hay cảnh code: ở đó chỉ có nội dung kỹ
-thuật.
+Kênh giữ **faceless** (Q, 2026-12-18): không quay mặt người, mascot không
+làm người dẫn trên khung. Mascot xuất hiện ở ba chỗ:
+
+- Mở đầu: `wave` ở góc dưới khung, tối đa 1,5 s, chạy **cùng lúc** với cảnh
+  `hook` (không đứng trước nó, để câu mồi vẫn vào trong 3 giây đầu).
+- Kết thúc: `wave` trong cảnh `cta`.
+- Cảnh `react`: khoảnh khắc hài hoặc bất ngờ, khoảng mỗi 60–90 s ở YouTube và
+  một lần ở TikTok, 2–3 s, một biểu cảm kèm một câu chữ ngắn. Không dùng meme hay ảnh, clip của bên thứ ba
+(bản quyền; repo và kênh công khai). Không đặt mascot trong cảnh sơ đồ hay
+cảnh code: ở đó chỉ có nội dung kỹ thuật.
 
 Tư thế (mỗi tư thế đã gắn sẵn một biểu cảm):
 
@@ -244,27 +313,74 @@ Tư thế (mỗi tư thế đã gắn sẵn một biểu cảm):
 | `cheer` | `happy` | code chạy đúng, chốt ý |
 | `shrug` | `oops` | phần Lỗi hay gặp |
 
-**Khung hình:** phong cách tech kiểu ByteByteGo. Chất anime, manga và màu kem,
-cam đất chỉ nằm ở avatar và người dẫn, không dùng cho khung hình.
+**Khung hình:** bộ `code-editorial` của HyperFrames (Q chọn ngày 2026-12-15,
+sau khi bản draft TikTok đầu tiên kiểu ByteByteGo bị chê đơn điệu). Thông số gốc:
+`.claude/skills/hyperframes/assets/frame-presets/code-editorial/FRAME.md`. Mỗi
+project video trong `video-engine/productions/<track>/<nnn>-<slug>/<format>/`
+chép file đó thành `frame.md` ở gốc project, rồi đọc theo
+`.claude/skills/hyperframes/references/look.md`.
 
-Màu khung hình: đen, xám và **một** màu nhấn. Không dùng đỏ hay xanh lá để
-phân biệt hai cách; khác biệt nằm ở nội dung (số bước, Big-O), không ở màu.
+Bảng màu "xanh đêm" (Q chọn phương án A ngày 2026-12-18, thay bảng kem/san hô
+cũ; gần kiểu Fireship, 3Blue1Brown, Kurzgesagt). Nền tối liền với khối code;
+xanh trời là "điện áp" (dùng tiết kiệm), vàng hổ phách chỉ cho lỗi và cảnh báo.
 
-| Màu | Mã | Dùng cho |
+| Màu | Mã | Tương phản với nền | Dùng cho |
+|---|---|---|---|
+| night | `#0F1B2D` | — | nền mặc định, phủ kín khung |
+| card / card-strong | `#17283F` / `#1E3350` | — | node, thẻ, vùng gom nội dung |
+| code | `#0A1422` | — | khối code và terminal |
+| text | `#E8EEF7` | 14.8:1 | chữ chính |
+| muted | `#93A6C2` | 7.0:1 | chữ phụ, nhãn mũi tên, viền mảnh (text 12–20%) |
+| accent | `#4FC3F7` | 8.6:1 | **một** điểm nhấn mỗi khung: thứ đang nói tới, con số kết quả, từ đang đọc trong phụ đề |
+| warn | `#FFC857` | 11.2:1 | chỉ cảnh `mistake`, lỗi, cảnh báo |
+
+Màu cú pháp trong khối code (Q, 2026-12-18): giống VS Code của Q (theme mặc
+định Dark Modern, màu token lấy từ `dark_plus.json` của VS Code đã cài). Chỉ
+dùng bên trong khối code và terminal; đây là màu của nội dung code, không tính
+là accent của khung.
+
+| Token | Mã | Ví dụ |
 |---|---|---|
-| ink | `#111827` | chữ chính, dải phụ đề |
-| gray | `#6B7280` / `#9CA3AF` | chú thích, mũi tên, viền khối |
-| line / panel | `#E5E7EB` / `#F9FAFB` | viền và nền nhạt của vùng nhóm |
-| blue (nhấn) | `#2563EB` | chỉ cho thứ đang nói tới: kết quả, cách tốt hơn, nhãn bài |
+| chữ thường, dấu câu | `#D4D4D4` | `{ } ( ) ;` |
+| keyword, storage | `#569CD6` | `public static int def class` |
+| control | `#C586C0` | `if for while return import` |
+| string | `#CE9178` | `"Hello"` |
+| number | `#B5CEA8` | `42` |
+| function | `#DCDCAA` | `println` `main` |
+| type, class | `#4EC9B0` | `String System Integer` |
+| variable, parameter | `#9CDCFE` | `x args` |
+| constant | `#4FC1FF` | `MAX_SIZE` |
+| comment | `#6A9955` | `// ghi chú` |
 
-- Nền trắng. Không chấm tram, không đường tốc độ, không bóng đổ.
-- Nhãn bài: chữ xanh dương `TRACK #nnn` phía trên tiêu đề.
-- Mỗi cảnh một ý. Sơ đồ đọc từ trái sang phải: đầu vào → các nhánh → kết quả.
-- Khối bo góc 8–12px, nền trắng, viền xám. Chỉ khối đang nói tới tô đặc xanh dương.
+Dòng đang nói tới trong khối code không đổi màu chữ (để giữ màu cú pháp): nó có
+dải nền `card-strong` và vạch accent 6 px ở lề trái; đó là accent duy nhất của
+khung.
+
+Avatar kênh và mascot vẫn giữ màu cũ (coral, straw) cho tới khi Q quyết định
+đổi.
+
+Font (bản đầy đủ, đủ dấu tiếng Việt, giấy phép OFL) nằm trong
+`video-engine/brand/fonts/`. Không dùng font đi kèm bộ preset: chúng thiếu
+`ă đ ơ ư` và các dấu đi kèm.
+
+| Giọng | Font | Dùng cho |
+|---|---|---|
+| tiêu đề | EB Garamond 400 (và Italic) | tiêu đề, câu trích, con số lớn; viết hoa đầu câu, không viết hoa cả chữ |
+| thân bài | Inter | lời giải thích, nhãn thẻ, phụ đề |
+| chỉ mục | JetBrains Mono | nhãn bài, kicker, đơn vị của con số, code |
+
+- Viền mảnh 1px (ink 12%), nhiều nhất một bóng mờ ấm. Không bóng đậm, không
+  phát sáng, không gradient trên nội dung.
+- Kicker: JetBrains Mono viết hoa, 2–5 chữ, mở đầu bằng dấu ✱ màu san hô.
+  Font không có ký tự ✱: vẽ dấu này bằng SVG.
+- Nhãn bài: kicker `✱ JAVA #000` phía trên tiêu đề.
+- Con số lớn: số bằng EB Garamond, đơn vị bằng JetBrains Mono (`677` `ms`).
+- Mỗi cảnh một hình chính, đủ lớn để lấp khung. Sơ đồ lớn dần: mỗi phần hiện
+  đúng lúc lời đọc nhắc tới, không hiện cả sơ đồ một lúc.
 - Dữ liệu trên sơ đồ là giá trị thật (key, id, số bước), không để ô trống.
-- Đánh số bước (1, 2, 3, màu xám) và ghi độ phức tạp (`O(N)`, `O(log N)`) khi có.
-- Phụ đề: chữ trắng trên dải ink bo góc, giữa đáy màn hình.
-- Chữ: Noto Sans (đủ dấu tiếng Việt); code và giá trị: DejaVu Sans Mono.
+- Phụ đề: Inter trên dải tile hoặc ink bo góc, ngắt theo dấu câu của kịch bản.
+- Khổ dọc 1080×1920: theo `references/types/vertical.md` của skill
+  `hyperframes` (vùng an toàn, chữ to hơn khổ ngang, nhịp nhanh hơn).
 - Video `beginner` dùng cùng người dẫn và màu, ít chữ hơn, không có code.
 
 ## Nguồn

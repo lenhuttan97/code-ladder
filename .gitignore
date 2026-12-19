@@ -9,7 +9,7 @@ node_modules/
 __pycache__/
 
 # models and generated media
-voice/models/
+video-engine/voice/models/
 *.wav
 *.mp3
 *.mp4
@@ -17,6 +17,22 @@ voice/models/
 video-engine/out/
 
 # tool output
+.hyperframes/
+*.egg-info/
 .taste-skill/
 shots/
 graphify-out/
+
+# asset library: media stays local (licenses may forbid redistribution); only metadata is committed
+video-engine/library/**/*.wav
+video-engine/library/**/*.mp3
+video-engine/library/**/*.ogg
+video-engine/library/**/*.svg
+video-engine/library/**/*.png
+video-engine/library/**/*.jpg
+video-engine/library/**/*.webp
+video-engine/library/**/*.mov
+video-engine/library/archive/
+
+# Java build output
+*.class

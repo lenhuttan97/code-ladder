@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="vi" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="transitions.js"></script>
+    <script src="syntax.js"></script>
+    <link rel="stylesheet" href="kit.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--night, #0f1b2d);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: var(--night, #0f1b2d);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="91"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div
+        id="title"
+        data-composition-id="title"
+        data-composition-src="compositions/title.html"
+        data-start="0"
+        data-duration="8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        data-variable-values='{"title-kicker":"JAVA #001","title-title":"Bytecode là gì?","title-sub":"Hello.java → bytecode → JVM"}'
+      ></div>
+      <div
+        id="hook"
+        data-composition-id="hook"
+        data-composition-src="compositions/hook.html"
+        data-start="8"
+        data-duration="8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        data-variable-values='{"hook-text":"Vì sao 90% thời gian Java chạy trong JVM?","hook-number":90,"hook-icon":""}'
+      ></div>
+      <div
+        id="diagram"
+        data-composition-id="diagram"
+        data-composition-src="compositions/diagram.html"
+        data-start="16"
+        data-duration="8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        data-variable-values='{"diagram-nodes":"[{\"id\":\"hello\",\"label\":\"Hello.java\"},{\"id\":\"javac\",\"label\":\"javac\"},{\"id\":\"bytecode\",\"label\":\"Bytecode (.class)\"},{\"id\":\"jvm\",\"label\":\"JVM\"},{\"id\":\"win\",\"label\":\"Windows\"},{\"id\":\"mac\",\"label\":\"macOS\"},{\"id\":\"linux\",\"label\":\"Linux\"}]","diagram-edges":"[{\"from\":\"hello\",\"to\":\"javac\",\"label\":\"biên dịch\"},{\"from\":\"javac\",\"to\":\"bytecode\",\"label\":\"tạo ra\"},{\"from\":\"bytecode\",\"to\":\"jvm\",\"label\":\"nạp\"},{\"from\":\"jvm\",\"to\":\"win\"},{\"from\":\"jvm\",\"to\":\"mac\",\"label\":\"chạy trên\"},{\"from\":\"jvm\",\"to\":\"linux\"}]","diagram-icon":""}'
+      ></div>
+      <div
+        id="analogy"
+        data-composition-id="analogy"
+        data-composition-src="compositions/analogy.html"
+        data-start="24"
+        data-duration="8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        data-variable-values='{"analogy-illustration":"[\"hop-nhan\"]","analogy-label":"Biến như hộp dán nhãn"}'
+      ></div>
+      <div
+        id="summary"
+        data-composition-id="summary"
+        data-composition-src="compositions/summary.html"
+        data-start="32"
+        data-duration="8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        data-variable-values='{"summary-points":"[\"Chạy trên mọi nền tảng\",\"Bộ nhớ được quản lý tự động\",\"Hiệu năng gần với mã gốc\",\"Hiểu JVM để tối ưu\"]"}'
+      ></div>
+      <div
+        id="cta"
+        data-composition-id="cta"
+        data-composition-src="compositions/cta.html"
+        data-start="40"
+        data-duration="8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        data-variable-values='{"cta-next-lesson":"Bài tiếp: Vòng lặp trong Java"}'
+      ></div>
+      <div
+        id="code"
+        data-composition-id="code"
+        data-composition-src="compositions/code.html"
+        data-start="48"
+        data-duration="8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        data-variable-values='{"code-file": "public class BytecodeDemo {\n  static int cong(int a, int b) {\n    return a + b;\n  }\n\n  static int tong(int n) {\n    int s = 0;\n    for (int i = 1; i <= n; i++) {\n      s += i;\n    }\n    return s;\n  }\n\n  public static void main(String[] a) {\n    int x = 10;\n    int y = 32;\n    int c = cong(x, y);\n    int t = tong(5);\n    System.out.println(\"tong: \" + t);\n    System.out.println(\"x+y: \" + c);\n    String os = System.getProperty(\n        \"os.name\");\n    String jv = System.getProperty(\n        \"java.version\");\n    System.out.println(\"OS: \" + os);\n    System.out.println(\"Java: \" + jv);\n    System.out.println(\"Chay JVM!\");\n    System.out.println(\"Xong!\");\n  }\n}", "code-highlight": "3,8-9,19-20,25-26", "code-lang": "java", "code-output": "tong: 15\nx+y: 42\nOS: Linux\nJava: 21.0.13.1\nChay JVM!\nXong!"}'
+      ></div>
+      <div
+        id="mistake"
+        data-composition-id="mistake"
+        data-composition-src="compositions/mistake.html"
+        data-start="56"
+        data-duration="8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        data-variable-values='{"mistake-code-wrong":"public class Wrong {\n  public static void main(String[] a) {\n    int[] d = {8, 9, 7};\n    for (int i = 0; i <= 3; i++)\n      System.out.println(d[i]);\n  }\n}","mistake-error":"Index 3 out of bounds for length 3","mistake-code-fix":"public class Fix {\n  public static void main(String[] a) {\n    int[] d = {8, 9, 7};\n    for (int i = 0; i < d.length; i++)\n      System.out.println(d[i]);\n  }\n}"}'
+      ></div>
+      <div
+        id="compare"
+        data-composition-id="compare"
+        data-composition-src="compositions/compare.html"
+        data-start="64"
+        data-duration="8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        data-variable-values='{"compare-left":"Java\nclass Hello {\n  public static void main(String[] a) {\n    System.out.println(\"Hello\");\n  }\n}","compare-right":"Python\ndef main():\n    print(\"Hello\")\n\nif __name__ == \"__main__\":\n    main()","compare-icon-left":"icon__tech__java__v1","compare-icon-right":"icon__tech__python__v1","compare-verdict":"Dùng Java khi cần kiểu chặt, dùng Python khi cần viết nhanh"}'
+      ></div>
+      <div
+        id="stat"
+        data-composition-id="stat"
+        data-composition-src="compositions/stat.html"
+        data-start="72"
+        data-duration="8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        data-variable-values='{"stat-number":85,"stat-unit":"%","stat-data":"[{\"label\":\"Java\",\"value\":85},{\"label\":\"Python\",\"value\":72},{\"label\":\"Node.js\",\"value\":61}]","stat-source":"dữ liệu mẫu — chỉ dùng làm demo"}'
+      ></div>
+      <div
+        id="terminal"
+        data-composition-id="terminal"
+        data-composition-src="compositions/terminal.html"
+        data-start="80"
+        data-duration="8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        data-variable-values='{"terminal-command": "javac Hello.java && java Hello", "terminal-stdout": "Xin chào các bạn\nĐây là chương trình đầu tiên"}'
+      ></div>
+      <div
+        id="react"
+        data-composition-id="react"
+        data-composition-src="compositions/react.html"
+        data-start="88"
+        data-duration="3"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        data-variable-values='{"react-pose": "cheer", "react-caption": "Chạy *rồi*!"}'
+      ></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

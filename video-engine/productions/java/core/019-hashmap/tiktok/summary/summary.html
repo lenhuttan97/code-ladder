@@ -1,0 +1,228 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--night, #0f1b2d);
+      color: var(--text, #e8eef7);
+      font-family: var(--font-body, "Inter", system-ui, sans-serif);
+    }
+    #summary-clip {
+      position: absolute;
+      inset: 0;
+      background: var(--night, #0f1b2d);
+      overflow: hidden;
+    }
+    .content-column {
+      position: absolute;
+      left: 120px;
+      top: 240px;
+      width: 840px;
+      height: 1140px;
+      box-sizing: border-box;
+      padding-right: 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      text-align: left;
+    }
+    #summary-head {
+      flex: none;
+      margin-bottom: 18px;
+    }
+    #summary-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55em;
+      margin: 0;
+      font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+      font-weight: 500;
+      font-size: 38px;
+      line-height: 1;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted, #93a6c2);
+      white-space: nowrap;
+    }
+    #summary-kicker .kicker-star {
+      color: var(--accent, #4fc3f7);
+    }
+    #summary-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      justify-content: space-between;
+      min-height: 0;
+      width: 100%;
+    }
+    .summary-row {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      box-sizing: border-box;
+      padding: 16px 24px;
+      background: var(--card, #17283f);
+      border: 3px solid var(--hairline, rgba(147, 166, 194, 0.22));
+      border-radius: 16px;
+      box-shadow: var(--shadow, 0 2px 6px rgba(0, 0, 0, 0.25));
+      overflow: hidden;
+      flex: 1;
+    }
+    .summary-index {
+      flex: none;
+      width: 74px;
+      font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+      font-weight: 600;
+      font-size: 56px;
+      line-height: 1.05;
+      letter-spacing: 0.01em;
+      color: var(--muted, #93a6c2);
+    }
+    .summary-text {
+      flex: 1;
+      font-family: var(--font-body, "Inter", system-ui, sans-serif);
+      font-weight: 650;
+      font-size: 62px;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      color: var(--text, #e8eef7);
+      overflow-wrap: break-word;
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="summary"
+    data-width="1080"
+    data-height="1920"
+    data-composition-variables='[{"id":"summary-points","type":"string","label":"Summary points JSON","default":"[\"Chạy trên mọi nền tảng\",\"Bộ nhớ được quản lý tự động\",\"Hiệu năng gần với mã gốc\",\"Hiểu JVM để tối ưu\"]"}]'
+  >
+    <div id="summary-clip" class="clip" data-start="0" data-duration="6.2" data-track-index="0" data-track-kind="graphics">
+      <div class="content-column">
+        <div id="summary-head">
+          <div id="summary-kicker" class="kicker">
+            <svg class="kicker-star" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2L4.2 19.8"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span>TÓM TẮT</span>
+          </div>
+        </div>
+        <div id="summary-list"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      var hyperframes = window.__hyperframes;
+      var vars =
+        hyperframes && typeof hyperframes.getVariables === "function"
+          ? hyperframes.getVariables()
+          : {};
+
+      var defaults = ["Chạy trên mọi nền tảng", "Bộ nhớ được quản lý tự động", "Hiệu năng gần với mã gốc", "Hiểu JVM để tối ưu"];
+      var raw = vars["summary-points"];
+      var points = [];
+      if (Array.isArray(raw)) {
+        points = raw.slice();
+      } else if (typeof raw === "string" && raw.trim()) {
+        try {
+          points = JSON.parse(raw);
+        } catch (error) {
+          points = [];
+        }
+      }
+      if (!Array.isArray(points)) points = [];
+      points = points
+        .filter(function (point) {
+          return typeof point === "string" && point.trim() !== "";
+        })
+        .slice(0, 5);
+      if (points.length === 0) points = defaults;
+
+      var list = document.getElementById("summary-list");
+      var rows = [];
+      var indexes = [];
+      points.forEach(function (point, index) {
+        var row = document.createElement("div");
+        row.className = "summary-row";
+        row.id = "summary-row-" + index;
+        if (index === 0) {
+          row.style.borderColor = "#4fc3f7";
+          row.style.backgroundColor = "#1e3350";
+        }
+
+        var idx = document.createElement("div");
+        idx.className = "summary-index";
+        idx.id = "summary-index-" + index;
+        idx.textContent = (index < 9 ? "0" : "") + (index + 1);
+        if (index === 0) idx.style.color = "#4fc3f7";
+
+        var text = document.createElement("div");
+        text.className = "summary-text";
+        text.textContent = point;
+
+        row.appendChild(idx);
+        row.appendChild(text);
+        list.appendChild(row);
+        rows.push(row);
+        indexes.push(idx);
+      });
+
+      var tl = gsap.timeline({ paused: true });
+      var beatTimes = [1.5, 3.5, 5.5];
+      var active = 0;
+      beatTimes.forEach(function (at, step) {
+        var next = Math.min(step + 1, rows.length - 1);
+        if (next === active) return;
+        tl.fromTo(
+          rows[active],
+          { borderColor: "#4fc3f7", backgroundColor: "#1e3350" },
+          {
+            borderColor: "rgba(147, 166, 194, 0.22)",
+            backgroundColor: "#17283f",
+            duration: 0.4,
+            ease: "power2.out",
+            immediateRender: false,
+          },
+          at,
+        );
+        tl.fromTo(
+          indexes[active],
+          { color: "#4fc3f7" },
+          { color: "#93a6c2", duration: 0.4, ease: "power2.out", immediateRender: false },
+          at,
+        );
+        tl.fromTo(
+          rows[next],
+          { borderColor: "rgba(147, 166, 194, 0.22)", backgroundColor: "#17283f" },
+          {
+            borderColor: "#4fc3f7",
+            backgroundColor: "#1e3350",
+            duration: 0.4,
+            ease: "power2.out",
+            immediateRender: false,
+          },
+          at,
+        );
+        tl.fromTo(
+          indexes[next],
+          { color: "#93a6c2" },
+          { color: "#4fc3f7", duration: 0.4, ease: "power2.out", immediateRender: false },
+          at,
+        );
+        active = next;
+      });
+
+      tl.fromTo(".content-column", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.035, duration: 6.2, ease: "none", immediateRender: false }, 0);
+      window.__timelines["summary"] = tl;
+    })();
+  </script>
+</template>

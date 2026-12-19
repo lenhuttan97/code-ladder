@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "formats": {
+    "tiktok": { "width": 1080, "height": 1920, "scene_s": [6, 12], "max_still_s": 3 },
+    "youtube": { "width": 1920, "height": 1080, "scene_s": [10, 25], "max_still_s": 4 }
+  },
+  "scenes": {
+    "hook": {
+      "engine": "hyperframes",
+      "levels": ["L0", "L1", "L2", "L3", "L4"],
+      "slots": [
+        { "name": "hook.text", "type": "text", "required": true },
+        { "name": "hook.number", "type": "number", "required": false },
+        { "name": "hook.icon", "type": "asset", "required": false }
+      ]
+    },
+    "title": {
+      "engine": "hyperframes",
+      "levels": ["L0", "L1", "L2", "L3", "L4"],
+      "slots": [
+        { "name": "title.kicker", "type": "text", "required": true },
+        { "name": "title.title", "type": "text", "required": true }
+      ]
+    },
+    "analogy": {
+      "engine": "hyperframes",
+      "levels": ["L0", "L1", "L2", "L3", "L4"],
+      "slots": [
+        { "name": "analogy.illustration", "type": "asset[]", "required": true },
+        { "name": "analogy.label", "type": "text", "required": false },
+        { "name": "analogy.kicker", "type": "text", "required": false }
+      ]
+    },
+    "diagram": {
+      "engine": "hyperframes",
+      "levels": ["L0", "L1", "L2", "L3", "L4"],
+      "slots": [
+        { "name": "diagram.nodes", "type": "json", "required": true },
+        { "name": "diagram.edges", "type": "json", "required": false },
+        { "name": "diagram.icon", "type": "asset", "required": false }
+      ]
+    },
+    "code": {
+      "engine": "hyperframes",
+      "levels": ["L1", "L2", "L3", "L4"],
+      "slots": [
+        { "name": "code.file", "type": "path", "required": true },
+        { "name": "code.highlight", "type": "ranges", "required": true },
+        { "name": "code.lang", "type": "enum", "options": ["java", "python", "javascript", "sql", "bash"], "required": true },
+        { "name": "code.output", "type": "text", "required": false }
+      ]
+    },
+    "react": {
+      "engine": "hyperframes",
+      "levels": ["L0", "L1", "L2", "L3", "L4"],
+      "slots": [
+        { "name": "react.pose", "type": "enum", "options": ["happy", "surprised", "thinking", "oops", "cheer", "shrug", "point", "think"], "required": true },
+        { "name": "react.caption", "type": "text", "required": true }
+      ]
+    },
+    "terminal": {
+      "engine": "hyperframes",
+      "levels": ["L1", "L2", "L3", "L4"],
+      "slots": [
+        { "name": "terminal.command", "type": "text", "required": true },
+        { "name": "terminal.stdout", "type": "text", "required": false }
+      ]
+    },
+    "compare": {
+      "engine": "hyperframes",
+      "levels": ["L0", "L1", "L2", "L3", "L4"],
+      "slots": [
+        { "name": "compare.left", "type": "text", "required": true },
+        { "name": "compare.right", "type": "text", "required": true },
+        { "name": "compare.icon_left", "type": "asset", "required": false },
+        { "name": "compare.icon_right", "type": "asset", "required": false },
+        { "name": "compare.verdict", "type": "text", "required": false }
+      ]
+    },
+    "mistake": {
+      "engine": "hyperframes",
+      "levels": ["L1", "L2", "L3", "L4"],
+      "slots": [
+        { "name": "mistake.code_wrong", "type": "path", "required": true },
+        { "name": "mistake.error", "type": "text", "required": true },
+        { "name": "mistake.code_fix", "type": "path", "required": true }
+      ]
+    },
+    "stat": {
+      "engine": "hyperframes",
+      "levels": ["L0", "L1", "L2", "L3", "L4"],
+      "slots": [
+        { "name": "stat.number", "type": "number", "required": true },
+        { "name": "stat.unit", "type": "text", "required": false },
+        { "name": "stat.data", "type": "json", "required": false },
+        { "name": "stat.source", "type": "text", "required": false }
+      ]
+    },
+    "formula": {
+      "engine": "manim",
+      "levels": ["L0", "L1", "L2", "L3", "L4"],
+      "slots": [
+        { "name": "formula.clip", "type": "path", "required": true }
+      ]
+    },
+    "scene-3d": {
+      "engine": "three",
+      "levels": ["L0", "L1", "L2", "L3", "L4"],
+      "slots": [
+        { "name": "scene-3d.model", "type": "path", "required": true },
+        { "name": "scene-3d.params", "type": "json", "required": false }
+      ]
+    },
+    "summary": {
+      "engine": "hyperframes",
+      "levels": ["L0", "L1", "L2", "L3", "L4"],
+      "slots": [
+        { "name": "summary.points", "type": "json", "required": true }
+      ]
+    },
+    "cta": {
+      "engine": "hyperframes",
+      "levels": ["L0", "L1", "L2", "L3", "L4"],
+      "slots": [
+        { "name": "cta.next_lesson", "type": "text", "required": true }
+      ]
+    }
+  }
+}
