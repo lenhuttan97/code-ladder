@@ -70,6 +70,15 @@
       "slots": [
         { "name": "cta.next_lesson", "type": "text", "required": true }
       ]
+    },
+    "intro": {
+      "engine": "hyperframes",
+      "levels": ["L0", "L1", "L2", "L3", "L4"],
+      "slots": [
+        { "name": "intro.mode", "type": "enum", "options": ["short", "long"], "required": true },
+        { "name": "intro.name", "type": "text", "required": false },
+        { "name": "intro.tag", "type": "text", "required": false }
+      ]
     }
   }
 }

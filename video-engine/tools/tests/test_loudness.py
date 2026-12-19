@@ -40,6 +40,47 @@ class TestLoudness(unittest.TestCase):
         self.assertLessEqual(loud.tp_dbtp, -1.5,
                              msg=f"true peak={loud.tp_dbtp} qua -1.5 dBTP")
 
+    def test_master_hits_target_with_loud_transients(self):
+        # Quiet bed with short near-0 dBFS bursts, like voice + SFX pops: no headroom
+        # for a plain linear gain, which made loudnorm fall back to dynamic mode.
+        src = self.tmp / "transients.wav"
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
+                "aevalsrc=0.9*sin(2*PI*1000*t)*lt(mod(t\\,1)\\,0.02)"
+                "+0.05*sin(2*PI*220*t):s=48000:d=8",
+                "-ac", "2", str(src),
+            ],
+            capture_output=True,
+            check=True,
+        )
+        dst = self.tmp / "out.wav"
+        loud = master(src, dst)
+        self.assertAlmostEqual(loud.i_lufs, -14.0, delta=1.0,
+                               msg=f"i_lufs={loud.i_lufs} khong gan -14")
+        self.assertLessEqual(loud.tp_dbtp, -1.5,
+                             msg=f"true peak={loud.tp_dbtp} qua -1.5 dBTP")
+
+    def test_master_leaves_codec_headroom_for_aac(self):
+        # Peak - loudness about 12 dB: linear gain alone fits -1.5 dBTP, but the AAC
+        # encoder adds up to ~0.5 dB of peak (seen on a real mix: -1.30 dBTP).
+        src = self.tmp / "near-limit.wav"
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-v", "error",
+                "-f", "lavfi", "-i", "anoisesrc=c=pink:a=0.1:s=48000:d=8:seed=7",
+                "-f", "lavfi", "-i",
+                "aevalsrc=0.06*sin(2*PI*3000*t)*lt(mod(t\\,1)\\,0.01):s=48000:d=8",
+                "-filter_complex", "amix=inputs=2:normalize=0", "-ac", "2", str(src),
+            ],
+            capture_output=True,
+            check=True,
+        )
+        loud = master(src, self.tmp / "out.m4a")
+        self.assertAlmostEqual(loud.i_lufs, -14.0, delta=1.0)
+        self.assertLessEqual(loud.tp_dbtp, -2.0,
+                             msg=f"true peak={loud.tp_dbtp}: khong du 0.5 dB cho codec")
+
     def test_measure_reports_peak(self):
         src = _write_sine(self.tmp, "in.wav", -20)
         loud = measure_loudness(src)
