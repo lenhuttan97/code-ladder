@@ -20,11 +20,11 @@ Mục tiêu bậc: xây được tính năng nhỏ với hướng dẫn.
 
 | # | Bài | Mục tiêu | Học trước | Nguồn |
 |---|---|---|---|---|
-| 001 | `tokens-and-embeddings` — Token và embedding | Giải thích token, tokenizer, vector nhúng (embedding) | python/core#020–037 | https://huggingface.co/docs/transformers/index |
-| 002 | `tokenizer-practice` — Thực hành tokenizer | Chia văn bản thành token bằng tokenizer của Hugging Face | 001 | https://huggingface.co/docs/transformers/index |
+| 001 | `tokens-and-embeddings` — Token và embedding | Giải thích token, tokenizer, vector nhúng (embedding) | python/core#020–037 | Build a Large Language Model (From Scratch) 1st ed. ch. 2; Hands-On Large Language Models 1st ed. ch. 2; https://huggingface.co/docs/transformers/index |
+| 002 | `tokenizer-practice` — Thực hành tokenizer | Chia văn bản thành token bằng tokenizer của Hugging Face | 001 | Build a Large Language Model (From Scratch) 1st ed. ch. 2; https://huggingface.co/docs/transformers/index |
 | 003 | `call-model-api` — Gọi API mô hình | Gọi API mô hình (OpenAI/Anthropic), đọc phản hồi | 001 | https://platform.openai.com/docs/guides/chat |
-| 004 | `prompting` — Prompt | Viết prompt rõ ràng, few-shot, system message | 003 | https://docs.anthropic.com/claude/docs |
-| 005 | `simple-eval` — Đánh giá đầu ra đơn giản | Đánh giá câu trả lời mô hình bằng quy tắc đơn giản | 004 | https://docs.anthropic.com/claude/docs |
+| 004 | `prompting` — Prompt | Viết prompt rõ ràng, few-shot, system message | 003 | AI Engineering 1st ed. ch. 5; Hands-On Large Language Models 1st ed. ch. 6; https://docs.anthropic.com/claude/docs |
+| 005 | `simple-eval` — Đánh giá đầu ra đơn giản | Đánh giá câu trả lời mô hình bằng quy tắc đơn giản | 004 | AI Engineering 1st ed. ch. 3–4; https://docs.anthropic.com/claude/docs |
 | 006 | `ollama-local` — Chạy mô hình cục bộ bằng Ollama | Tải và chạy mô hình mở cục bộ bằng Ollama | 003 | https://ollama.com/docs |
 | 007 | `context-window` — Cửa sổ ngữ cảnh (context window) | Giải thích giới hạn token đầu vào/ra, chi phí theo token | 003 | https://platform.openai.com/docs/guides/chat |
 | 008 | `model-cards` — Model cards | Đọc và hiểu model cards (năng lực, giới hạn, sai biệt) | 001 | https://huggingface.co/docs/transformers/index |
@@ -35,13 +35,13 @@ Mục tiêu bậc: tự xây và test được một tính năng.
 
 | # | Bài | Mục tiêu | Học trước | Nguồn |
 |---|---|---|---|---|
-| 010 | `text-splitting` — Chia văn bản | Chia văn bản lớn thành chunks cho RAG | 001 | https://python.langchain.com/docs/introduction/ |
-| 011 | `vector-search` — Tìm kiếm vector | Lưu và tra cứu embedding bằng vector DB (Pinecone) | 001, 010 | https://pinecone.io/docs/ |
-| 012 | `rag-citations` — RAG với trích dẫn | Xây pipeline RAG, trích dẫn nguồn trả lời | 010, 011 | https://python.langchain.com/docs/introduction/ |
+| 010 | `text-splitting` — Chia văn bản | Chia văn bản lớn thành chunks cho RAG | 001 | AI Engineering 1st ed. ch. 6; Hands-On Large Language Models 1st ed. ch. 8; https://python.langchain.com/docs/introduction/ |
+| 011 | `vector-search` — Tìm kiếm vector | Lưu và tra cứu embedding bằng vector DB (Pinecone) | 001, 010 | AI Engineering 1st ed. ch. 6; Hands-On Large Language Models 1st ed. ch. 8; https://pinecone.io/docs/ |
+| 012 | `rag-citations` — RAG với trích dẫn | Xây pipeline RAG, trích dẫn nguồn trả lời | 010, 011 | AI Engineering 1st ed. ch. 6; Hands-On Large Language Models 1st ed. ch. 8; https://python.langchain.com/docs/introduction/ |
 | 013 | `tool-calling` — Gọi công cụ (tool calling) | Dùng mô hình để gọi công cụ ngoài (API, cơ sở dữ liệu) | 003 | https://platform.openai.com/docs/guides/chat |
 | 014 | `embedding-comparison` — So sánh embedding | So sánh các mô hình embedding (kích thước, chất lượng tra cứu) | 001 | https://huggingface.co/docs/transformers/index |
-| 015 | `semantic-search` — Tìm kiếm ngữ nghĩa | Xây tìm kiếm ngữ nghĩa thay vì từ khóa bằng embedding | 011, 014 | https://pinecone.io/docs/ |
-| 016 | `eval-with-test` — Đánh giá có test | Viết test tự động đánh giá chất lượng câu trả lời | 005 | https://python.langchain.com/docs/introduction/ |
+| 015 | `semantic-search` — Tìm kiếm ngữ nghĩa | Xây tìm kiếm ngữ nghĩa thay vì từ khóa bằng embedding | 011, 014 | AI Engineering 1st ed. ch. 6; Hands-On Large Language Models 1st ed. ch. 8; https://pinecone.io/docs/ |
+| 016 | `eval-with-test` — Đánh giá có test | Viết test tự động đánh giá chất lượng câu trả lời | 005 | AI Engineering 1st ed. ch. 3–4; https://python.langchain.com/docs/introduction/ |
 | 017 | `mini-project-rag-doc` — Mini-project: chatbot trả lời từ tài liệu | Dùng RAG, vector search, trích dẫn, tool calling để xây chatbot trả lời từ tài liệu | 010, 011, 012, 013, 016 | https://pinecone.io/docs/ |
 
 ## L3 — Senior
@@ -49,11 +49,11 @@ Mục tiêu bậc: thiết kế được hệ thống và review người khác.
 
 | # | Bài | Mục tiêu | Học trước | Nguồn |
 |---|---|---|---|---|
-| 018 | `basic-finetuning` — Fine-tuning cơ bản | Huấn luyện lại mô hình nhỏ bằng LoRA/QLoRA | 001 | https://github.com/rasbt/LLMs-from-scratch |
+| 018 | `basic-finetuning` — Fine-tuning cơ bản | Huấn luyện lại mô hình nhỏ bằng LoRA/QLoRA | 001 | Build a Large Language Model (From Scratch) 1st ed. ch. 6–7; AI Engineering 1st ed. ch. 7; https://github.com/rasbt/LLMs-from-scratch |
 | 019 | `cost-latency-caching` — Chi phí, độ trễ, caching | Ước lượng chi phí, đo độ trễ, dùng cache cho câu trả lời | 003 | https://platform.openai.com/docs/guides/chat |
-| 020 | `safety-and-prompt-injection` — An toàn và prompt injection | Phòng chống prompt injection, ràng buộc đầu ra, an toàn mô hình | 004 | https://docs.anthropic.com/claude/docs |
+| 020 | `safety-and-prompt-injection` — An toàn và prompt injection | Phòng chống prompt injection, ràng buộc đầu ra, an toàn mô hình | 004 | AI Engineering 1st ed. ch. 5; https://docs.anthropic.com/claude/docs |
 | 021 | `structured-output` — Kết xuất có cấu trúc | Ép mô hình trả về JSON, schema có ràng buộc | 003 | https://platform.openai.com/docs/guides/chat |
-| 022 | `quantization` — Lượng hóa mô hình | Giảm kích thước mô hình bằng quantization (INT4, INT8) | 001 | https://github.com/rasbt/LLMs-from-scratch |
+| 022 | `quantization` — Lượng hóa mô hình | Giảm kích thước mô hình bằng quantization (INT4, INT8) | 001 | AI Engineering 1st ed. ch. 7; https://github.com/rasbt/LLMs-from-scratch |
 | 023 | `batch-inference` — Dự đoán批量 (batch inference) | Chạy dự đoán_batch cho nhiều prompt cùng lúc | 019 | https://pytorch.org/tutorials/ |
 | 024 | `agent-basics` — Nền tảng agent | Xây agent đơn giản có khả năng lập kế hoạch và gọi công cụ | 013, 021 | https://python.langchain.com/docs/introduction/ |
 | 025 | `mini-project-agent` — Mini-project: agent gọi công cụ | Dùng agent, tool calling, structured output để xây agent thực dụng | 018, 019, 020, 021, 024 | https://python.langchain.com/docs/introduction/ |
@@ -63,11 +63,11 @@ Mục tiêu bậc: giải thích được trade-off, internals và dạy lại �
 
 | # | Bài | Mục tiêu | Học trước | Nguồn |
 |---|---|---|---|---|
-| 026 | `transformer-from-scratch` — Kiến trúc transformer và attention từ đầu | Viết transformer, self-attention từ đầu bằng PyTorch | 001 | https://github.com/rasbt/LLMs-from-scratch |
+| 026 | `transformer-from-scratch` — Kiến trúc transformer và attention từ đầu | Viết transformer, self-attention từ đầu bằng PyTorch | 001 | Build a Large Language Model (From Scratch) 1st ed. ch. 3–4; Hands-On Large Language Models 1st ed. ch. 3; https://github.com/rasbt/LLMs-from-scratch |
 | 027 | `train-small-model` — Huấn luyện mô hình nhỏ | Huấn luyện mô hình ngôn ngữ nhỏ từ đầu hoặc pretrain | 026 | https://github.com/rasbt/LLMs-from-scratch |
 | 028 | `pytorch-training` — Huấn luyện bằng PyTorch | Vòng lặp huấn luyện, loss, optimizer, đánh giá | 027 | https://pytorch.org/tutorials/ |
 | 029 | `llm-tradeoffs` — Đánh giá trade-off mô hình | So sánh kích thước mô hình, chi phí, độ trễ, chất lượng | 019 | https://github.com/rasbt/LLMs-from-scratch |
-| 030 | `rlhf-basics` — Nền tảng RLHF | Giải thích Reinforcement Learning from Human Feedback | 020 | https://github.com/rasbt/LLMs-from-scratch |
+| 030 | `rlhf-basics` — Nền tảng RLHF | Giải thích Reinforcement Learning from Human Feedback | 020 | Nathan Lambert, *Reinforcement Learning from Human Feedback* (arXiv 2504.12501); https://rlhfbook.com/; https://github.com/rasbt/LLMs-from-scratch |
 | 031 | `model-merging` — Hợp nhất mô hình | Kết hợp các mô hình đã fine-tune khác nhau | 018 | https://github.com/rasbt/LLMs-from-scratch |
 | 032 | `capstone-teaching` — Dạy lại | Dựng ví dụ nhỏ và giải thích transformer hoặc RAG cho người mới | 026, 029 | https://github.com/rasbt/LLMs-from-scratch |
 

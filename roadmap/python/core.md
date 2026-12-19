@@ -44,7 +44,7 @@ Mục tiêu bậc: xây được tính năng nhỏ với hướng dẫn.
 | 016 | `modules-and-stdlib` — Module và thư viện chuẩn | Tách code thành module và dùng vài module chuẩn | 012 | https://docs.python.org/3/tutorial/modules.html |
 | 017 | `project-contact-book` — Mini-project: sổ liên lạc | Quản lý danh bạ trong dict, tách thành module, xử lý nhập sai | 012–016 | https://docs.python.org/3/tutorial/modules.html |
 | 018 | `file-io` — Đọc và ghi file | Dùng `open`, chế độ đọc/ghi và `pathlib` để thao tác đường dẫn | 015 | https://docs.python.org/3/tutorial/inputoutput.html |
-| 019 | `csv-and-json` — CSV và JSON | Đọc/ghi CSV bằng `csv`, đọc/ghi JSON bằng `json` | 018 | https://docs.python.org/3/library/csv.html |
+| 019 | `csv-and-json` — CSV và JSON | Đọc/ghi CSV bằng `csv`, đọc/ghi JSON bằng `json` | 018 | Automate the Boring Stuff 1st ed. ch. 14; https://docs.python.org/3/library/csv.html |
 | 020 | `datetime-zoneinfo` — Ngày giờ và múi giờ | Dùng `datetime`, `timedelta`, `zoneinfo`; tránh lỗi naive/aware | 016 | https://docs.python.org/3/library/datetime.html |
 | 021 | `virtualenv-and-pip` — venv và pip | Tạo môi trường ảo và cài package bằng pip | 016 | https://www.freecodecamp.org/news/how-to-setup-virtual-environments-in-python |
 | 022 | `uv-basics` — Làm quen uv | Tạo project, thêm dependency và chạy lệnh bằng `uv` thay venv + pip | 021 | https://docs.astral.sh/uv/getting-started/ |
@@ -59,15 +59,15 @@ Mục tiêu bậc: tự xây và test được một tính năng.
 | # | Bài | Mục tiêu | Học trước | Nguồn |
 |---|---|---|---|---|
 | 027 | `comprehensions` — Comprehension | Viết list/dict/set comprehension dễ đọc | 013, 025 | https://docs.python.org/3/tutorial/datastructures.html |
-| 028 | `iterators-generators` — Iterator và generator | Viết `__iter__`/`__next__`, hàm `yield` và generator expression; xử lý dữ liệu lười | 027 | https://docs.python.org/3/howto/functional.html |
-| 029 | `decorators` — Decorator | Viết decorator bọc hàm mà không đổi chữ ký (`functools.wraps`) | 014 | https://docs.python.org/3/library/functools.html |
-| 030 | `context-managers` — Context manager | Viết `with` bằng `__enter__/__exit__` và `contextlib` | 015, 029 | https://docs.python.org/3/library/contextlib.html |
-| 031 | `dunder-and-overloading` — Dunder method | Nạp chồng toán tử qua `__add__`, `__repr__` | 025 | https://docs.python.org/3/reference/datamodel.html |
+| 028 | `iterators-generators` — Iterator và generator | Viết `__iter__`/`__next__`, hàm `yield` và generator expression; xử lý dữ liệu lười | 027 | Fluent Python 1st ed. ch. 14; https://docs.python.org/3/howto/functional.html |
+| 029 | `decorators` — Decorator | Viết decorator bọc hàm mà không đổi chữ ký (`functools.wraps`) | 014 | Fluent Python 1st ed. ch. 7; Python Tricks ch. 3; https://docs.python.org/3/library/functools.html |
+| 030 | `context-managers` — Context manager | Viết `with` bằng `__enter__/__exit__` và `contextlib` | 015, 029 | Fluent Python 1st ed. ch. 15; Python Tricks ch. 2; https://docs.python.org/3/library/contextlib.html |
+| 031 | `dunder-and-overloading` — Dunder method | Nạp chồng toán tử qua `__add__`, `__repr__` | 025 | Fluent Python 1st ed. ch. 1, 13; https://docs.python.org/3/reference/datamodel.html |
 | 032 | `enums` — Enum | Thay hằng số rời rạc bằng `Enum`, `IntEnum`, `auto` | 025 | https://docs.python.org/3/library/enum.html |
 | 033 | `project-text-pipeline` — Mini-project: xử lý file log lớn | Đọc file lớn bằng generator, đếm và lọc dòng, không nạp hết vào RAM | 027–032 | https://docs.python.org/3/howto/functional.html |
 | 034 | `type-hints` — Type hint | Chú thích kiểu cho hàm và biến, đọc lỗi từ mypy | 012 | https://docs.python.org/3/library/typing.html |
 | 035 | `dataclasses` — Dataclass | Thay lớp dữ liệu thủ công bằng `@dataclass` | 034 | https://docs.python.org/3/library/dataclasses.html |
-| 036 | `pytest-basics` — Test với pytest | Viết test hàm, chạy pytest và đọc kết quả | 034 | https://docs.pytest.org/en/stable/getting-started.html |
+| 036 | `pytest-basics` — Test với pytest | Viết test hàm, chạy pytest và đọc kết quả | 034 | Mastering Python 2nd ed. ch. 10; https://docs.pytest.org/en/stable/getting-started.html |
 | 037 | `fixtures-and-parametrize` — Fixture và parametrize | Dùng fixture, marker và parametrize cho test lặp lại | 036 | https://docs.pytest.org/en/stable/how-to/fixtures.html |
 | 038 | `logging` — Logging | Dùng module `logging`: level, handler, formatter; không log dữ liệu nhạy cảm | 016 | https://docs.python.org/3/howto/logging.html |
 | 039 | `sqlite3-from-python` — SQL từ Python | Dùng `sqlite3` với tham số ràng buộc, đóng transaction đúng cách | 030, `database/core#024` | https://docs.python.org/3/library/sqlite3.html |
@@ -75,7 +75,7 @@ Mục tiêu bậc: tự xây và test được một tính năng.
 | 041 | `pyproject-toml` — pyproject.toml | Khai báo metadata, dependency và cấu hình công cụ trong `pyproject.toml` | 022, 036 | https://packaging.python.org/en/latest/guides/writing-pyproject-toml/ |
 | 042 | `build-and-publish` — Build và publish package | Build wheel/sdist, thử trên TestPyPI và biết quy trình lên PyPI | 041 | https://packaging.python.org/en/latest/tutorials/packaging-projects/ |
 | 043 | `poetry-vs-uv` — Poetry và uv | So sánh Poetry và uv: khóa dependency, lệnh, tốc độ; chọn theo tình huống | 022, 041 | https://www.freecodecamp.org/news/how-to-manage-your-python-projects-with-poetry |
-| 044 | `asyncio-basics` — async/await cơ bản | Viết coroutine, `await`, `asyncio.run`, `gather`; phân biệt với thread | 028, 030 | https://docs.python.org/3/library/asyncio-task.html |
+| 044 | `asyncio-basics` — async/await cơ bản | Viết coroutine, `await`, `asyncio.run`, `gather`; phân biệt với thread | 028, 030 | Fluent Python 1st ed. ch. 18 (ý tưởng; cú pháp `yield from` của bản 1e đã cũ); https://docs.python.org/3/library/asyncio-task.html |
 | 045 | `project-async-fetcher` — Mini-project: gọi nhiều tác vụ song song | Chạy 20 tác vụ giả lập chờ I/O bằng `asyncio` và đo thời gian so với tuần tự | 044 | https://docs.python.org/3/library/asyncio-task.html |
 
 ## L3 — Senior

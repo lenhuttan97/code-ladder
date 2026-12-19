@@ -5,6 +5,8 @@
 - Nguồn chính:
   - https://javascript.info/
   - https://developer.mozilla.org/en-US/docs/Web/JavaScript
+  - Marijn Haverbeke, *Eloquent JavaScript*, 3rd ed., 2018 (dùng bản 3rd, không dùng bản 2nd vì 2nd dạy ES5): https://eloquentjavascript.net/
+  - Kyle Simpson, *You Don't Know JS Yet* (miễn phí, CC BY-NC-ND 4.0): https://github.com/getify/You-Dont-Know-JS
   - https://www.freecodecamp.org/learn/javascript-v9
   - https://www.typescriptlang.org/docs/
 
@@ -26,7 +28,7 @@ Mục tiêu bậc: đọc và chạy được chương trình JavaScript đơn g
 | 006 | `comparison-logic` — So sánh và logic | Dùng `===`, `&&`, `\|\|`, `??` và hiểu giá trị truthy/falsy | 004, 005 | https://javascript.info/comparison |
 | 007 | `conditionals` — Rẽ nhánh | Dùng `if/else`, `switch` và toán tử ba ngôi | 006 | https://javascript.info/ifelse |
 | 008 | `loops` — Vòng lặp | Lặp bằng `for`, `while`, `for...of`, dùng `break`/`continue` | 007 | https://javascript.info/while-for |
-| 009 | `functions` — Hàm | Khai báo, gọi hàm, tham số mặc định, giá trị trả về, arrow function | 008 | https://javascript.info/function-basics |
+| 009 | `functions` — Hàm | Khai báo, gọi hàm, tham số mặc định, giá trị trả về, arrow function | 008 | Eloquent JavaScript 3rd ed. ch. 3; https://javascript.info/function-basics |
 | 010 | `project-calculator` — Mini-project: máy tính dòng lệnh | Đọc đối số, tính phép toán, in kết quả từ 3 hàm nhỏ | 001–009 | https://javascript.info/function-basics |
 
 ## L1 — Junior
@@ -38,7 +40,7 @@ Mục tiêu bậc: xây được tính năng nhỏ với hướng dẫn.
 | 012 | `array-methods` — Phương thức mảng | Dùng `slice`, `splice`, `find`, `includes`, `sort`, `join` | 011 | https://javascript.info/array-methods |
 | 013 | `higher-order-functions` — Hàm bậc cao | Dùng `map`, `filter`, `reduce`, `forEach` thay vòng lặp | 012 | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce |
 | 014 | `project-grade-report` — Mini-project: bảng điểm | Tính trung bình, xếp hạng, lọc học sinh từ mảng điểm | 011–013 | https://javascript.info/array-methods |
-| 015 | `objects` — Đối tượng | Tạo object, thuộc tính, phương thức, `Object.keys/entries` | 014 | https://javascript.info/object |
+| 015 | `objects` — Đối tượng | Tạo object, thuộc tính, phương thức, `Object.keys/entries` | 014 | Eloquent JavaScript 3rd ed. ch. 4; https://javascript.info/object |
 | 016 | `destructuring-spread` — Destructuring và spread | Tách giá trị bằng destructuring, sao chép và gộp bằng `...` | 015 | https://javascript.info/destructuring-assignment |
 | 017 | `strings-numbers` — Chuỗi và số | Dùng string method, template literal, `Number`, `Math` | 015 | https://javascript.info/string |
 | 018 | `json` — JSON | Dùng `JSON.parse` và `JSON.stringify`, nhận ra lỗi cú pháp | 015 | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON |
@@ -50,17 +52,17 @@ Mục tiêu bậc: tự xây và test được một tính năng.
 | # | Bài | Mục tiêu | Học trước | Nguồn |
 |---|---|---|---|---|
 | 020 | `scope-hoisting` — Phạm vi và hoisting | Phân biệt scope khối, hàm, toàn cục và hiểu hoisting | 019 | https://developer.mozilla.org/en-US/docs/Glossary/Hoisting |
-| 021 | `closures` — Closure | Giải thích closure và dùng nó để giữ trạng thái riêng | 020 | https://javascript.info/closure |
+| 021 | `closures` — Closure | Giải thích closure và dùng nó để giữ trạng thái riêng | 020 | Eloquent JavaScript 3rd ed. ch. 3; https://javascript.info/closure |
 | 022 | `this-binding` — `this` và `call/apply/bind` | Đoán đúng `this` trong từng cách gọi và gán lại bằng `bind` | 021 | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this |
-| 023 | `prototypes` — Prototype | Giải thích chuỗi prototype và kế thừa nguyên mẫu | 022 | https://javascript.info/prototype-inheritance |
-| 024 | `classes` — Class | Viết class, `constructor`, `extends`, `static`, trường private | 023 | https://javascript.info/classes |
+| 023 | `prototypes` — Prototype | Giải thích chuỗi prototype và kế thừa nguyên mẫu | 022 | Eloquent JavaScript 3rd ed. ch. 6; https://javascript.info/prototype-inheritance |
+| 024 | `classes` — Class | Viết class, `constructor`, `extends`, `static`, trường private | 023 | Eloquent JavaScript 3rd ed. ch. 6; https://javascript.info/classes |
 | 025 | `project-bank-account` — Mini-project: tài khoản ngân hàng | Mô hình hóa tài khoản bằng class, có kế thừa và kiểm tra số dư | 020–024 | https://javascript.info/class-inheritance |
-| 026 | `es-modules` — Module ES | Xuất và nhập bằng `import`/`export`, tách chương trình thành file | 024 | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules |
+| 026 | `es-modules` — Module ES | Xuất và nhập bằng `import`/`export`, tách chương trình thành file | 024 | Eloquent JavaScript 3rd ed. ch. 10; https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules |
 | 027 | `error-handling` — Xử lý lỗi | Dùng `try/catch/finally`, `throw`, tạo class lỗi riêng | 024 | https://javascript.info/error-handling |
-| 028 | `callbacks` — Callback | Viết hàm bất đồng bộ bằng callback và nhận ra "callback hell" | 027 | https://javascript.info/callbacks |
-| 029 | `promises` — Promise | Tạo và nối Promise, bắt lỗi bằng `.catch` | 028 | https://javascript.info/promise-basics |
-| 030 | `async-await` — `async/await` | Viết lại chuỗi Promise bằng `async/await` và `try/catch` | 029 | https://javascript.info/async-await |
-| 031 | `event-loop-basics` — Vòng lặp sự kiện (mức ngôn ngữ) | Dự đoán thứ tự `setTimeout`, microtask, macrotask | 030 | https://javascript.info/event-loop |
+| 028 | `callbacks` — Callback | Viết hàm bất đồng bộ bằng callback và nhận ra "callback hell" | 027 | Eloquent JavaScript 3rd ed. ch. 11; https://javascript.info/callbacks |
+| 029 | `promises` — Promise | Tạo và nối Promise, bắt lỗi bằng `.catch` | 028 | Eloquent JavaScript 3rd ed. ch. 11; https://javascript.info/promise-basics |
+| 030 | `async-await` — `async/await` | Viết lại chuỗi Promise bằng `async/await` và `try/catch` | 029 | Eloquent JavaScript 3rd ed. ch. 11; https://javascript.info/async-await |
+| 031 | `event-loop-basics` — Vòng lặp sự kiện (mức ngôn ngữ) | Dự đoán thứ tự `setTimeout`, microtask, macrotask | 030 | Eloquent JavaScript 3rd ed. ch. 11; https://javascript.info/event-loop |
 | 032 | `project-async-fetcher` — Mini-project: tải nhiều nguồn | Gọi nhiều tác vụ giả lập, xử lý lỗi và hiển thị kết quả theo thứ tự | 028–031 | https://javascript.info/async |
 | 033 | `map-set` — `Map`, `Set` và `WeakMap` | Chọn `Map`/`Set` thay object/mảng khi cần khóa bất kỳ hoặc giá trị duy nhất | 026 | https://javascript.info/map-set |
 | 034 | `iterators-generators` — Iterator và generator | Viết đối tượng duyệt được và generator `function*` | 033 | https://javascript.info/generators |

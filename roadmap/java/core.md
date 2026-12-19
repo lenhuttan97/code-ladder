@@ -15,6 +15,8 @@
   - https://www.oracle.com/java/technologies/language-environment.html
   - https://docs.oracle.com/javase/specs/
   - https://dev.java/learn/
+  - Allen Downey, Chris Mayfield, *Think Java*, 2nd ed., 2020 (miễn phí, CC BY-NC-SA 4.0): https://greenteapress.com/wp/think-java-2e/
+  - David J. Eck, *Introduction to Programming Using Java*, 9th ed., 2022 (miễn phí, CC BY-NC-SA 4.0): https://math.hws.edu/javanotes/
   - https://github.com/Snailclimb/JavaGuide (UNVERIFIED — cộng đồng, chỉ tham khảo, không chép)
   - https://www.baeldung.com/ (UNVERIFIED — cộng đồng, chỉ tham khảo, không chép)
   - https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps/java/content (UNVERIFIED — tập hợp chủ đề roadmap.sh, thứ tự tệp là alphabet, thứ tự hiển thị web chưa xác minh)
