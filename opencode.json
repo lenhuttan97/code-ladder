@@ -5,6 +5,14 @@
         "type": "remote",
         "url": "https://mcp.context7.com/mcp"
       }
+    },
+    "claude-video-vision": {
+      "type": "local",
+      "command": [
+        "node",
+        "{env:HOME}/.local/share/claude-video-vision/mcp-server/dist/index.js"
+      ],
+      "enabled": true
     }
   }
 }
