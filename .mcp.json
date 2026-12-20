@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "claude-video-vision": {
+      "command": "node",
+      "args": ["${HOME}/.local/share/claude-video-vision/mcp-server/dist/index.js"]
+    }
+  }
+}

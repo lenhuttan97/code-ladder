@@ -123,6 +123,20 @@ Installed tools:
 | Math / formula clips | ManimCE 0.22.1 (Cairo, CPU) | `video-engine/clips/manim/`: `uv run manim -qh --transparent <scene.py> <Scene>`; outputs `.mov` with alpha, placed in a HyperFrames scene as a video layer. No LaTeX yet: `Tex`/`MathTex` fail until Q approves a TeX Live install |
 | Storyboard / library / frame check | `video_tools` | `uv run python -m video_tools.check_storyboard`, `video_tools.library check`, `video_tools.frame_check` from `video-engine/tools/` |
 
+Footage tools (pinned, reviewed 2026-12-20; both are local, no cloud):
+
+| Need | Tool | Where / how |
+|---|---|---|
+| Cut, join, reframe, speed, silence removal, captions, loudness, platform export and checks on real footage or audio | `ffmpeg-skill` 4.40.43 (`kajisho5/ffmpeg-skill@69925be`) | `.claude/skills/ffmpeg-skill/` (Claude Code and OpenCode read it); `python3 .claude/skills/ffmpeg-skill/scripts/<tool>.py --json-brief`; `scripts/_contract.py doctor` only after a failure. Never run raw `ffmpeg` for an edit it covers; never overwrite a source file |
+| Understand an existing video (scene changes, silence, frames, YouTube URL with captions) before cutting it | `claude-video-vision` MCP (`jordanrendric/claude-video-vision@4a4f990`) | built in `~/.local/share/claude-video-vision/`; registered in `.mcp.json` (Claude Code, approve on first run) and `opencode.json` (OpenCode). Call `video_info`, then `video_analyze` for videos over 30 s, then `video_watch` / `video_detail` |
+
+Rules for both:
+
+- Footage workflow: find source (`media-use resolve`, or a footage the lesson names) → `video_analyze` to find the cut points → `ffmpeg-skill` to cut and join → place the clip in a HyperFrames scene as a video layer.
+- Cite the footage source and license in the production folder (`PLAN-<fmt>.md`); stock sites (Pexels, Pixabay) have no search tool yet.
+- `claude-video-vision` backends `gemini-api` and `openai` upload the video to a cloud service. Use `local` or `youtube-captions` unless Q approves the upload.
+- To update either tool, re-read the new version's code, then re-pin the commit here. Do not use `npx ...@latest`.
+
 Candidate tools (not installed): when a scene needs motion, math formulas or
 a terminal demo, suggest the matching tool from `docs/video-workflow.md`,
 "Công cụ gợi ý theo nhu cầu". When a lesson needs sources, check
