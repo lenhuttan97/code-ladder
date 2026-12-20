@@ -1,0 +1,3 @@
+-- SELECT ma, ten, gia FROM san_pham
+1 | Máy tính | 15000000.5
+2 | Chuột | 250000.0

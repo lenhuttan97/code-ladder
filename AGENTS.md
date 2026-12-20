@@ -84,6 +84,10 @@ snippets. Link each problem and paraphrase it; never copy LeetCode statement tex
 - Status flow: `draft` → `verified` → `scripted` → `recorded` → `published`.
 - A lesson becomes `verified` only when every example in `code/` runs and its
   tests pass.
+- Research, teaching skills and the acceptance checklist for every lesson:
+  `docs/lesson-workflow.md`. Read the books and current official docs
+  before writing; write and review with the `education-agent-skills`
+  teaching skills listed there (workers read their `SKILL.md` by path).
 - Set `scene3d` only when a 3D scene explains something 2D cannot.
 - Video scripts live in `video-engine/productions/<track>/<nnn>-<slug>/`;
   `tracks/` holds only `lesson.md`, `quiz.md`, `code/`.

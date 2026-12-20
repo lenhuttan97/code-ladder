@@ -4,7 +4,7 @@ track: dsa/core
 level: L0
 prereqs:
   - tracks/dsa/core/L0-beginner/002-stack-and-queue
-status: draft
+status: verified
 scene3d: null
 sources:
   - https://www.manning.com/books/grokking-algorithms  # Grokking Algorithms 1st ed., ch. 3 Recursion: base case and recursive case (pp. 37–41), the call stack with recursion (pp. 45–49), recap p. 50

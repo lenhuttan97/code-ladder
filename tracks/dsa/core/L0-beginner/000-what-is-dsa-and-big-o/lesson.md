@@ -3,7 +3,7 @@ title: "DSA là gì? Đo tốc độ thuật toán bằng Big-O"
 track: dsa/core
 level: L0
 prereqs: []
-status: draft
+status: verified
 scene3d: null
 sources:
   - https://www.manning.com/books/grokking-algorithms  # Grokking Algorithms 1st ed., ch. 1 (binary search, Big O, worst case), pp. 10–19
@@ -101,7 +101,7 @@ thời gian cho 10, còn kiểu tăng thì vẫn y nguyên.
 ## 4. Big-O: ký hiệu cho "kiểu tăng"
 
 **Big-O** viết kiểu tăng đó thành ký hiệu ngắn. `n` là kích thước dữ liệu (số
-số thí sinh trong danh sách, số phần tử trong danh sách).
+thí sinh trong danh sách, số phần tử trong danh sách).
 
 | Big-O | Đọc là | Ví dụ đời thường |
 |---|---|---|

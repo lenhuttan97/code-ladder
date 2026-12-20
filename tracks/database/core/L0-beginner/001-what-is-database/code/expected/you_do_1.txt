@@ -1,0 +1,3 @@
+-- SELECT * FROM mon_hoc
+101 | Lap trinh Python | 3
+102 | Co so du lieu | 4

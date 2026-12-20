@@ -1,0 +1,3 @@
+-- SELECT * FROM san_pham
+1 | May tinh xach tay | 15000000.5
+2 | Chuot | 250000.0

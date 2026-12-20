@@ -4,7 +4,7 @@ track: dsa/core
 level: L0
 prereqs:
   - tracks/dsa/core/L0-beginner/001-array-vs-linked-list
-status: draft
+status: verified
 scene3d: null
 sources:
   - https://www.manning.com/books/grokking-algorithms  # Grokking Algorithms 1st ed., ch. 5 Hash tables, pp. 73–93

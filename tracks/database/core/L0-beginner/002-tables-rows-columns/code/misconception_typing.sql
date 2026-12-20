@@ -1,0 +1,3 @@
+CREATE TABLE d (n INTEGER);
+INSERT INTO d VALUES ('abc');
+SELECT n, typeof(n) FROM d;

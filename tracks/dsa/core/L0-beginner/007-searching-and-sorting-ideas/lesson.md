@@ -5,7 +5,7 @@ level: L0
 prereqs:
   - tracks/dsa/core/L0-beginner/000-what-is-dsa-and-big-o
   - tracks/dsa/core/L0-beginner/004-recursion
-status: draft
+status: verified
 scene3d: null
 sources:
   - https://www.manning.com/books/grokking-algorithms  # Grokking Algorithms 1st ed., ch. 1 binary search, simple vs binary search run times (pp. 1–20); ch. 2 selection sort (pp. 32–36); ch. 4 divide and conquer, quicksort, worst vs average case (pp. 51–72)

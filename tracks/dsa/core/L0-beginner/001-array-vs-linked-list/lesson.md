@@ -4,7 +4,7 @@ track: dsa/core
 level: L0
 prereqs:
   - tracks/dsa/core/L0-beginner/000-what-is-dsa-and-big-o
-status: draft
+status: verified
 scene3d: null
 sources:
   - https://www.manning.com/books/grokking-algorithms  # Grokking Algorithms 1st ed., ch. 2 (arrays and linked lists), pp. 24–31

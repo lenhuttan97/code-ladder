@@ -1,0 +1,2 @@
+Name = "Lan"
+print(name)

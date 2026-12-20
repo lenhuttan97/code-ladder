@@ -1,0 +1,3 @@
+-- SELECT * FROM sach
+1 | Lap trinh Python | 120000
+2 | Co so du lieu | 95000

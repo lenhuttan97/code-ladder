@@ -1,0 +1,2 @@
+-- SELECT n, typeof(n) FROM d
+abc | text

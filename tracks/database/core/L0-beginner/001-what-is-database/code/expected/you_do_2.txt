@@ -1,0 +1,4 @@
+-- SELECT ten, tuoi FROM khach_hang
+Nguyen Van A | 25
+Tran Thi B | 30
+Le Van C | 22
