@@ -1,0 +1,11 @@
+let message = "Xin chào";
+let count = 5;
+let isReady = true;
+let nothing = null;
+let notSet;
+console.log(typeof message);
+console.log(typeof count);
+console.log(typeof isReady);
+console.log(typeof nothing);
+console.log(typeof notSet);
+console.log(typeof undeclaredName);

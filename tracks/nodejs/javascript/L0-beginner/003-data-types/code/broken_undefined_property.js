@@ -1,0 +1,2 @@
+let notSet;
+notSet.foo;

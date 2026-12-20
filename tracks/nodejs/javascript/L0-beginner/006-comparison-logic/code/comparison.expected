@@ -1,0 +1,22 @@
+5 > 3: true
+5 < 3: false
+5 >= 5: true
+3 <= 2: false
+'5' === 5: false
+5 === 5: true
+null === undefined: false
+0 == '': true
+true && false: false
+true || false: true
+!true: false
+Boolean(0): false
+Boolean(''): false
+Boolean(null): false
+Boolean(undefined): false
+Boolean(NaN): false
+0 || 10: 10
+0 ?? 10: 0
+'' || 'x': x
+'' ?? 'x': 
+Number(''): 0
+Number.isNaN(NaN): true
