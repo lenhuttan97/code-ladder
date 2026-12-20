@@ -1,0 +1,9 @@
+-- SELECT * FROM sach WHERE gia > 100000
+1 | Lập trình Python | Nguyễn Văn A | 120000.0 | Tin học | 2021
+5 | Hóa học cơ bản | Lê Văn C | 110000.0 | Khoa học | 2019
+7 | Python nâng cao | Nguyễn Văn A | 150000.0 | Tin học | 2022
+-- SELECT ma, tieu_de FROM sach WHERE loai = 'Văn học' AND gia < 80000
+4 | Dế Mười Phiêu Ký
+6 | Văn học thế giới
+-- SELECT ma, tieu_de FROM sach WHERE nam_xuat_ban IS NULL
+4 | Dế Mười Phiêu Ký

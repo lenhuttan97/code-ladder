@@ -1,0 +1,9 @@
+-- SELECT ma, tieu_de, tac_gia FROM sach ORDER BY tac_gia
+5 | Hóa học cơ bản | Lê Văn C
+8 | NULL | Lê Văn C
+3 | Tôi thấy hoa vàng trên cỏ xanh | Nguyễn Nhật Ánh
+1 | Lập trình Python | Nguyễn Văn A
+6 | Văn học thế giới | Nguyễn Văn A
+7 | Python nâng cao | Nguyễn Văn A
+2 | Cơ sở dữ liệu | Trần Thị B
+4 | Dế Mười Phiêu Ký | Tô Hoài

@@ -1,0 +1,25 @@
+-- SELECT ma, tieu_de, gia FROM sach ORDER BY gia ASC
+8 | NULL | 50000.0
+4 | Dế Mười Phiêu Ký | 60000.0
+6 | Văn học thế giới | 70000.0
+3 | Tôi thấy hoa vàng trên cỏ xanh | 85000.0
+2 | Cơ sở dữ liệu | 95000.0
+5 | Hóa học cơ bản | 110000.0
+1 | Lập trình Python | 120000.0
+7 | Python nâng cao | 150000.0
+-- SELECT ma, tieu_de, gia FROM sach ORDER BY gia DESC
+7 | Python nâng cao | 150000.0
+1 | Lập trình Python | 120000.0
+5 | Hóa học cơ bản | 110000.0
+2 | Cơ sở dữ liệu | 95000.0
+3 | Tôi thấy hoa vàng trên cỏ xanh | 85000.0
+6 | Văn học thế giới | 70000.0
+4 | Dế Mười Phiêu Ký | 60000.0
+8 | NULL | 50000.0
+-- SELECT ma, tieu_de, gia FROM sach ORDER BY gia LIMIT 3
+8 | NULL | 50000.0
+4 | Dế Mười Phiêu Ký | 60000.0
+6 | Văn học thế giới | 70000.0
+-- SELECT ma, tieu_de, gia FROM sach ORDER BY gia LIMIT 2 OFFSET 2
+6 | Văn học thế giới | 70000.0
+3 | Tôi thấy hoa vàng trên cỏ xanh | 85000.0
