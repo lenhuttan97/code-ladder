@@ -55,7 +55,7 @@ Books per track (all under `/home/tan-le/Documents/myBooks/`):
 | java/core | `java/Think Java - Allen Downey, Chris Mayfield - 2nd ed 2020.pdf`, `java/Introduction to Programming Using Java - David J. Eck - 9.0 JavaFX Edition.pdf` (both CC BY-NC-SA; not in catalog yet, use the PDF outline: `pdftotext -l 15`) |
 | nodejs/javascript | `nodejs/Eloquent Javascript A Modern Introduction to Programming.pdf` (check which edition: catalog has `eloquent-javascript-2e.md` and `-3e.md`) |
 | database/core | no SQL beginner book; use https://sqlite.org/docs.html pages listed in the roadmap |
-| llm/core | AI Fluency course PDFs (Anthropic Academy, Rick Dakan, Joseph Feller and Anthropic, CC BY-NC-SA 4.0) in `llm/anthropic-ai-fluency/` (Framework v1.5, summaries 1.2/1.3/1.5/1.8, DD1 and DD2 handouts, two vocabulary cheat sheets); `llm/AI Engineering - Building Applications with Foundation Models - Chip Huyen.pdf` ch. 1–2; `llm/Hands-On Large Language Models ...pdf` ch. 1–2; `llm/Build a Large Language Model (From Scratch) - Sebastian Raschka - 2025.pdf` ch. 1 |
+| llm/core | AI Fluency course PDFs (Anthropic Academy, Rick Dakan, Joseph Feller and Anthropic, CC BY-NC-SA 4.0) in `llm/anthropic-ai-fluency/` (summaries 1.2/1.3/1.5/1.8; the Framework PDF is NOT used (CC BY-NC-ND), DD1 and DD2 handouts, two vocabulary cheat sheets); `llm/AI Engineering - Building Applications with Foundation Models - Chip Huyen.pdf` ch. 1–2; `llm/Hands-On Large Language Models ...pdf` ch. 1–2; `llm/Build a Large Language Model (From Scratch) - Sebastian Raschka - 2025.pdf` ch. 1 |
 
 ## Step 2 — Write each lesson
 
