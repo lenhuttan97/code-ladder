@@ -51,7 +51,7 @@ Sau bài này, người học:
 **Java là một ngôn ngữ lập trình, đi kèm một máy ảo (JVM) để chạy chương trình
 viết bằng nó.**
 
-Ví von: bạn viết một cuốn sách bằng tiếng Việt và muốn người Nhật, người Pháp,
+Giống như là: bạn viết một cuốn sách bằng tiếng Việt và muốn người Nhật, người Pháp,
 người Đức đều đọc được.
 
 - Cách cũ (C, C++): dịch riêng cuốn sách sang từng thứ tiếng. Mỗi loại máy
@@ -62,7 +62,7 @@ người Đức đều đọc được.
   Virtual Machine, máy ảo Java). Phiên dịch viên đọc bytecode rồi nói lại bằng
   tiếng của máy đó.
 
-| Tên | Là gì | Ví von |
+| Tên | Là gì | Ví dụ |
 |---|---|---|
 | JVM | máy ảo chạy bytecode | phiên dịch viên |
 | JRE | JVM + thư viện chuẩn, đủ để **chạy** | phiên dịch viên + bộ từ điển |
@@ -150,7 +150,7 @@ Hello.java ──javac──> Hello.class ──java──> JVM ──> chạy t
 
 ### Bên trong JVM
 
-Ví von: JVM như một nhà máy nhận "bản vẽ" (file `.class`) và sản xuất theo
+Có thể hiểu là: JVM như một nhà máy nhận "bản vẽ" (file `.class`) và sản xuất theo
 bản vẽ đó.
 
 1. **Nạp lớp (class loading)**: **class loader** tìm và đọc file `.class` khi
@@ -176,14 +176,14 @@ bản vẽ đó.
      ưu mạnh tay.
    - **Garbage collector**: tự dọn những đối tượng không còn ai dùng.
 
-Ví von JIT: lần đầu đi đường mới, bạn vừa đi vừa nhìn bản đồ (thông dịch).
+Ví dụ về JIT: lần đầu đi đường mới, bạn vừa đi vừa nhìn bản đồ (thông dịch).
 Đường nào đi mỗi ngày thì bạn thuộc lòng, đi không cần bản đồ (mã máy đã dịch
 sẵn). Vì thế chương trình Java **càng chạy lâu càng nhanh** — rất hợp với
 server chạy liên tục hàng tháng.
 
 ### Bộ nhớ của JVM khi chạy
 
-| Vùng | Chứa gì | Ví von |
+| Vùng | Chứa gì | Ví dụ |
 |---|---|---|
 | Heap | mọi đối tượng (`new ...`); garbage collector dọn ở đây | nhà kho chung |
 | Stack (mỗi thread một stack) | biến cục bộ, lời gọi hàm đang chạy | bàn làm việc riêng của từng công nhân |

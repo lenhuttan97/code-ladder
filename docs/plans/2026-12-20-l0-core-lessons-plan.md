@@ -181,5 +181,7 @@ examples.
 - python 001–011 and java 001–009 were written under an older, looser
   standard: python We Do exercises are not faded skeletons; some java
   "Lỗi hay gặp" items have no real error output. Retrofit is a follow-up.
-- `java/core` 000 still uses the phrase "Ví von" (status `scripted`); fixing it
-  means regenerating the video script, so it is left for Q.
+- `java/core` 000: the phrase "Ví von" was replaced by "Giống như là", "Có thể hiểu là" and "Ví dụ" in
+  `lesson.md` (5 places). The YouTube and TikTok scripts under
+  `video-engine/productions/java/core/000-what-is-java/` already avoided the
+  phrase and every fact is unchanged, so they were checked, not rewritten.
