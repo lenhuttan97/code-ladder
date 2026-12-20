@@ -17,7 +17,7 @@ check_fail() {
     echo "FAIL: $file should fail" >&2
     exit 1
   fi
-  grep -q "$pattern" <<<"$out" || { echo "FAIL: $file missing '$pattern': $out" >&2; exit 1; }
+  grep -qF "$pattern" <<<"$out" || { echo "FAIL: $file missing '$pattern': $out" >&2; exit 1; }
 }
 
 check hello_variables.py $'Tên: Lan\nTuổi: 20\nThành phố: Hà Nội\nSang năm, tuổi: 21'

@@ -17,7 +17,7 @@ check_fail() {
     echo "FAIL: $file should fail" >&2
     exit 1
   fi
-  grep -q "$pattern" <<<"$out" || { echo "FAIL: $file missing '$pattern': $out" >&2; exit 1; }
+  grep -qF "$pattern" <<<"$out" || { echo "FAIL: $file missing '$pattern': $out" >&2; exit 1; }
 }
 
 check arithmetic_demo.py $'a + b = 9\na - b = 5\na * b = 14\na / b = 3.5\na // b = 3\na % b = 1\na ** b = 49\nCó ngoặc: 27\nKhông ngoặc: 13'

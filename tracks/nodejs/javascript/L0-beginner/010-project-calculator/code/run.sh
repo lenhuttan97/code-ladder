@@ -31,7 +31,9 @@ echo "== 5. calc abc + 2 (khong phai so) =="
 check calc.js abc + 2 'Lỗi: đối số không phải số'
 
 echo "== 6. calc khong truyen doi so =="
-check calc.js '' 'Lỗi: cần 3 đối số (số phép_tính số), ví dụ: node calc.js 6 + 3'
+out="$(node calc.js)"
+echo "$out"
+[[ "$out" == 'Lỗi: cần 3 đối số (số phép_tính số), ví dụ: node calc.js 6 + 3' ]] || { echo "FAIL: no-argument message mismatch: $out" >&2; exit 1; }
 
 echo "== 7. we_do_calc 10 / 4 =="
 check we_do_calc.js 10 / 4 'Kết quả: 2.5'
@@ -72,10 +74,10 @@ Lỗi: cần 3 đối số (số phép_tính số), ví dụ: node calc.js 6 + 3
 echo "== 16. Loi hay gap: phep * trong shell (chay trong thu muc rong co 2 file) =="
 calc_abs="$(pwd)/calc.js"
 tmpdir="$(mktemp -d)"
+trap 'rm -rf "$tmpdir"' EXIT
 touch "$tmpdir/a.txt" "$tmpdir/b.txt"
 out="$(cd "$tmpdir" && node "$calc_abs" 6 * 3)"
 echo "$out"
-rm -rf "$tmpdir"
 [[ "$out" == "Lỗi: đối số không phải số" ]] || { echo "FAIL: shell star expected 'Lỗi: đối số không phải số' got '$out'" >&2; exit 1; }
 
 echo "PASS"

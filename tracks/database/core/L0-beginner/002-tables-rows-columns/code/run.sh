@@ -49,4 +49,8 @@ echo "== 8. Kiem tra so luong fence trong lesson.md =="
 fence_count="$(grep -c '^```' ../lesson.md)"
 [[ $((fence_count % 2)) -eq 0 ]] || { echo "FAIL: lesson.md has odd number of fences ($fence_count)" >&2; exit 1; }
 
+echo "== extra. broken_dup_pk.sql va misconception_typing.sql =="
+check_fail broken_dup_pk.sql "UNIQUE constraint failed: sinh_vien.ma"
+check misconception_typing.sql expected/misconception_typing.txt
+
 echo "PASS"

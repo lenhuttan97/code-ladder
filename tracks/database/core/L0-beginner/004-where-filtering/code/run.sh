@@ -31,8 +31,8 @@ check you_do_3.sql expected/you_do_3.txt
 echo "== 6. Loi: WHERE cot = NULL khong tra hang nao =="
 out="$(python3 run_sql.py broken_equals_null.sql)"
 echo "$out"
-# Output should contain only the header line, no data rows (no ' | ' separator)
-echo "$out" | grep -q ' | ' && { echo "FAIL: broken_equals_null should have no data rows" >&2; exit 1; }
+# Only the header line may be printed: the query runs and returns no rows
+[[ "$out" == '-- SELECT * FROM sach WHERE nam_xuat_ban = NULL' ]] || { echo "FAIL: broken_equals_null should print only its header, got: $out" >&2; exit 1; }
 
 echo "== 7. Hieu lam: LIKE khong phan biet hoa thuong ASCII =="
 out="$(python3 run_sql.py misconception_like.sql)"
@@ -42,5 +42,10 @@ echo "$out" | grep -q "1 | Lập trình Python" || { echo "FAIL: misconception_l
 echo "== 8. Kiem tra so luong fence trong lesson.md =="
 fence_count="$(grep -c '^```' ../lesson.md)"
 [[ $((fence_count % 2)) -eq 0 ]] || { echo "FAIL: lesson.md has odd number of fences ($fence_count)" >&2; exit 1; }
+
+echo "== extra. broken_like_null.sql: = NULL tren cot chuoi cung khong tra hang =="
+out="$(python3 run_sql.py broken_like_null.sql)"
+echo "$out"
+[[ "$out" == '-- SELECT * FROM sach WHERE tac_gia = NULL' ]] || { echo "FAIL: broken_like_null should print only its header, got: $out" >&2; exit 1; }
 
 echo "PASS"

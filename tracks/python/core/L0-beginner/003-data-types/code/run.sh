@@ -17,7 +17,7 @@ check_fail() {
     echo "FAIL: $file should fail" >&2
     exit 1
   fi
-  grep -q "$pattern" <<<"$out" || { echo "FAIL: $file missing '$pattern': $out" >&2; exit 1; }
+  grep -qF "$pattern" <<<"$out" || { echo "FAIL: $file missing '$pattern': $out" >&2; exit 1; }
 }
 
 check data_types_demo.py $'20 <class \'int\'>\n19.5 <class \'float\'>\nMinh <class \'str\'>\nTrue <class \'bool\'>'

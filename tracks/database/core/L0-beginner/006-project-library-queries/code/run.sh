@@ -37,8 +37,8 @@ check you_do_2.sql expected/you_do_2.txt
 echo "== 3. Loi: WHERE cot = NULL khong tra hang nao (broken_equals_null.sql) =="
 out="$(python3 run_sql.py broken_equals_null.sql)"
 echo "$out"
-# Output should contain only the header line, no data rows (no ' | ' separator)
-echo "$out" | grep -q ' | ' && { echo "FAIL: broken_equals_null should have no data rows" >&2; exit 1; }
+# Only the header line may be printed: the query runs and returns no rows
+[[ "$out" == '-- SELECT * FROM sach WHERE nam_xuat_ban = NULL' ]] || { echo "FAIL: broken_equals_null should print only its header, got: $out" >&2; exit 1; }
 
 echo "== 4. Loi: LIMIT truoc ORDER BY (broken_clause_order.sql) =="
 check_fail broken_clause_order.sql "near \"ORDER\": syntax error"

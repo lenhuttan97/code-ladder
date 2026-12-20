@@ -2,6 +2,7 @@
 # Dich va chay bai 008; kiem tra loi vong lap vo han (thieu i++).
 set -euo pipefail
 cd "$(dirname "$0")"
+export LC_ALL=C.UTF-8  # java prints UTF-8 even when the caller locale is C/POSIX
 
 echo "== 1. Kiem tra phien ban JDK =="
 java_version="$(java -version 2>&1 | head -n 1)"

@@ -17,7 +17,7 @@ check_fail() {
     echo "FAIL: $file should fail" >&2
     exit 1
   fi
-  grep -q "$pattern" <<<"$out" || { echo "FAIL: $file missing '$pattern': $out" >&2; exit 1; }
+  grep -qF "$pattern" <<<"$out" || { echo "FAIL: $file missing '$pattern': $out" >&2; exit 1; }
 }
 
 check hello.py $'Xin chào, mình đang học Python!\nHôm nay mình chạy chương trình đầu tiên.'
