@@ -8,6 +8,18 @@ def collapse_ws(s):
     return re.sub(r'\s+', ' ', s).strip()
 
 
+def split_statements(script):
+    """Cat script thanh tung cau lenh; khong cat o dau ; nam trong chuoi."""
+    buffer = ""
+    for piece in script.split(";"):
+        buffer += piece + ";"
+        if sqlite3.complete_statement(buffer):
+            yield buffer.rstrip(";").strip()
+            buffer = ""
+    if buffer.rstrip(";").strip():
+        yield buffer.rstrip(";").strip()
+
+
 def run_sql(path):
     """Mo co so du lieu SQLite trong bo nho boi sqlite3 (truong trinh Python)
     chay tung lenh trong file .sql, in header '-- <cau lenh>' truoc tung
@@ -17,8 +29,7 @@ def run_sql(path):
     had_error = False
     with open(path, encoding="utf-8") as f:
         script = f.read()
-    for raw in script.split(";"):
-        stmt = raw.strip()
+    for stmt in split_statements(script):
         if not stmt:
             continue
         try:
@@ -28,7 +39,7 @@ def run_sql(path):
             print("-- ERROR:", e, file=sys.stderr)
             had_error = True
             continue
-        if stmt.lstrip().upper().startswith("SELECT"):
+        if cur.description is not None:
             print("-- " + collapse_ws(stmt))
             rows = cur.fetchall()
             for row in rows:
