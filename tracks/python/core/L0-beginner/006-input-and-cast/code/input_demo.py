@@ -1,0 +1,5 @@
+name = input("Tên bạn: ")
+age_text = input("Tuổi của bạn: ")
+age = int(age_text)
+print(f"Chào {name}!")
+print(f"Năm sau bạn {age + 1} tuổi.")

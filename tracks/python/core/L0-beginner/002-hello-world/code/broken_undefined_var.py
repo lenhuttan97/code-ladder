@@ -1,0 +1,1 @@
+print("Thành phố:", city)
