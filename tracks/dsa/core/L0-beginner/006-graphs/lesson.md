@@ -5,7 +5,7 @@ level: L0
 prereqs:
   - tracks/dsa/core/L0-beginner/002-stack-and-queue
   - tracks/dsa/core/L0-beginner/005-trees
-status: draft
+status: verified
 scene3d: null
 sources:
   - https://www.manning.com/books/grokking-algorithms  # Grokking Algorithms 1st ed., ch. 6 Breadth-first search: graphs, directed vs undirected, BFS, O(V+E) (pp. 105–114)

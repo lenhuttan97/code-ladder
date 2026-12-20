@@ -4,7 +4,7 @@ track: dsa/core
 level: L0
 prereqs:
   - tracks/dsa/core/L0-beginner/004-recursion
-status: draft
+status: verified
 scene3d: null
 sources:
   - https://mitpress.mit.edu/9780262033848/introduction-to-algorithms/  # CLRS 3rd ed., §10.4 Representing rooted trees (pp. 246–248); ch. 12 Binary search trees, §12.1–12.3 (pp. 286–298)
