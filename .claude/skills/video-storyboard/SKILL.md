@@ -52,6 +52,16 @@ Commands run from `video-engine/tools/` unless stated.
 - **Captions**: short video burns captions in; long video has none in the
   picture (an `.srt` is exported in Step 21).
 
+## Open visual choices (antialgorithm)
+
+For a choice `docs/video-style.md` leaves open (a new illustration, diagram look,
+thumbnail, an analogy picture), use the `antialgorithm` skill
+(`.claude/skills/antialgorithm/SKILL.md`; workers read it by path). The video
+style wins: palette, mascot, fonts, safe area and scene catalog are fixed and
+`antialgorithm` must not change them. Its scripts need `numpy` and `Pillow`
+(not installed; ask Q first) and only work on SVG, not on HyperFrames HTML.
+Record the one-sentence reason for each such choice in the plan Notes.
+
 ## Common mistakes
 
 | Mistake | Fix |

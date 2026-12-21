@@ -45,6 +45,7 @@ subagent. At ⛔ set `waiting-Q`.
   listener understands ("Point một hai", `__eq__` = "dunder eq"). List the
   readings you chose in the Step 4 message so Q approves them.
 - Numbers and claims come from the lesson; nothing invented.
+- Before Step 4, run the `humanizer` skill's ideas over `voice-<fmt>.txt` (it is written for English; for Vietnamese remove empty openers, forced triples, inflated claims and filler). Keep one line per scene, the hook, the CTA and every code reading unchanged in meaning.
 
 ## Common mistakes
 

@@ -32,6 +32,7 @@ Write and review every lesson with these skills from `education-agent-skills`:
 | `worked-example-fading-designer` | worked example, then completion problem, then exercises |
 | `erroneous-example-designer` | `# Lỗi hay gặp` |
 | `retrieval-practice-generator` | `quiz.md` |
+| `humanizer` (`.claude/skills/humanizer/`) | final prose pass on `lesson.md` and `quiz.md`: strip AI tells |
 
 - Claude Code: load each with the `Skill` tool
   (`education-agent-skills:<name>`).
@@ -39,6 +40,7 @@ Write and review every lesson with these skills from `education-agent-skills`:
   Find it with
   `find ~/.claude/plugins/synced -path '*/skills/*/<name>/SKILL.md'`.
 - When the lead hands a lesson task to a worker, the task names these skills.
+- `humanizer` is a project skill (`.claude/skills/humanizer/SKILL.md`): workers read it by path. It is written for English. For Vietnamese prose, apply its ideas (empty openers and closers, forced triples, inflated claims, filler) and keep its "What to protect" rules; do not translate English idioms. Never change code, numbers or quoted text.
 
 ## 3. Acceptance checklist
 
