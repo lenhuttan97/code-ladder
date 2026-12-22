@@ -31,11 +31,11 @@ check() {
 }
 
 echo "== 3. Chay DiscountCalc.java =="
-expected_discount=$'Gia giam: 20000\nGia sau giam: 80000'
+expected_discount=$'Tiền giảm: 20000\nGiá sau giảm: 80000'
 check DiscountCalc "$expected_discount"
 
 echo "== 4. Chay Remainder.java =="
-check Remainder "2 gio 5 phut"
+check Remainder "2 giờ 5 phút"
 
 echo "== 5. Chay Average.java =="
 check Average "8.0"

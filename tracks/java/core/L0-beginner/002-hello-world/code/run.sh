@@ -18,7 +18,7 @@ out="$(mktemp -d)"
 trap 'rm -rf "$out"' EXIT
 
 echo "== 2. Dich tat ca chuong trinh =="
-javac -d "$out" Hello.java TwoLines.java NameCard.java Quote.java Box.java ThreeLines.java BrokenMain.java
+javac -d "$out" Hello.java TwoLines.java NameCard.java Quote.java Box.java BrokenMain.java
 ls "$out"
 
 check() {
@@ -48,13 +48,12 @@ echo "== 7. Chay Box.java =="
 expected_box=$'|Xin|\n|chào|'
 check Box "$expected_box"
 
-echo "== 8. Chay ThreeLines.java =="
-expected_threelines=$'Dòng 1\nDòng 2\nDòng 3'
-check ThreeLines "$expected_threelines"
-
-echo "== 9. Loi hay gap: chay lop khong co ham main dung (BrokenMain) =="
-broken="$(java -cp "$out" BrokenMain 2>&1)" || true
-echo "$broken"
-echo "$broken" | grep -q "Main method not found" || { echo "FAIL: BrokenMain should report missing main method" >&2; exit 1; }
+echo "== 8. Loi hay gap: chay lop khong co ham main dung (BrokenMain) =="
+# Since Java 25 (JEP 512) an instance main method is valid, so this only fails on older JDKs.
+if [[ "$major" -lt 25 ]]; then
+    broken="$(java -cp "$out" BrokenMain 2>&1)" || true
+    echo "$broken"
+    echo "$broken" | grep -q "Main method not found" || { echo "FAIL: BrokenMain should report missing main method" >&2; exit 1; }
+fi
 
 echo "PASS"

@@ -4,6 +4,6 @@ public class EvenSum {
         for (int i = 2; i <= 10; i = i + 2) {
             sum = sum + i;
         }
-        System.out.println("Tong so chan tu 2 den 10 la " + sum);
+        System.out.println("Tổng số chẵn từ 2 đến 10 là " + sum);
     }
 }

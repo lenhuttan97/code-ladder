@@ -68,9 +68,9 @@ Kết quả:
 ```java
 import java.util.Arrays;
 
-int[] sapXep = {30, 10, 50, 20, 40};
-Arrays.sort(sapXep);          // {10, 20, 30, 40, 50}
-int[] saoChep = Arrays.copyOf(numbers, numbers.length);
+int[] sorted = {30, 10, 50, 20, 40};
+Arrays.sort(sorted);          // {10, 20, 30, 40, 50}
+int[] copied = Arrays.copyOf(numbers, numbers.length);
 ```
 
 `Arrays.sort` sắp xếp tại chỗ; `Arrays.copyOf` tạo mảng mới cùng giá trị.
@@ -115,7 +115,9 @@ Kết quả:
 
 ## We Do — cùng làm: sắp xếp mảng
 
-Tôi bắt đầu chương trình sắp xếp, để chỗ trống cho bạn điền:
+Sắp xếp `{30, 10, 50}` tăng dần rồi in ra `[10, 30, 50]`. Gợi ý: phương thức sắp xếp sửa ngay mảng cũ, không trả về mảng mới. Để in cả mảng, dùng `Arrays.toString(...)`: nó đổi mảng thành chữ dạng `[a, b, c]`.
+
+Chép khung dưới đây vào `SortArray.java` trong một thư mục riêng, điền các chỗ `____`, rồi dịch và chạy.
 
 ```java
 import java.util.Arrays;
@@ -123,27 +125,33 @@ import java.util.Arrays;
 public class SortArray {
     public static void main(String[] args) {
         int[] numbers = {30, 10, 50};
-        ____;                        // BẠN ĐIỀN: sắp xếp mảng numbers
+        ____;
+        System.out.println(____);
+    }
+}
+```
+
+Đáp án (`code/SortArray.java`):
+
+```java
+import java.util.Arrays;
+
+public class SortArray {
+    public static void main(String[] args) {
+        int[] numbers = {30, 10, 50};
+        Arrays.sort(numbers);
         System.out.println(Arrays.toString(numbers));
     }
 }
 ```
 
-**Gợi ý:** `Arrays.sort(numbers);`.
-
-Đáp án:
-
-```java
-        Arrays.sort(numbers);
-```
-
-Kết quả khi chạy:
+Kết quả:
 
 ```
 [10, 30, 50]
 ```
 
-**Kiểm tra trước khi tự làm:** Bạn đã biết `Arrays.sort` sắp xếp mảng tại chỗ? Nếu chưa, xem lại phần We Do.
+In thẳng `System.out.println(numbers)` không ra nội dung mảng mà ra một chuỗi kiểu `[I@1b6d3586`, nên cần `Arrays.toString`.
 
 ## You Do — tự làm (giải pháp trong `code/`, chạy bằng `run.sh`)
 
@@ -173,7 +181,7 @@ Kết quả khi chạy:
   - Sửa: `for (String name : names)`.
 
 - **Người mới học nghĩ `Arrays.sort` trả về mảng mới.**
-  - Sai: `int[] sapXep = Arrays.sort(numbers);` hy vọng gán kết quả.
+  - Sai: `int[] sorted = Arrays.sort(numbers);` hy vọng gán kết quả.
   - Thông báo lỗi thực: `error: incompatible types: void cannot be converted to int[]`.
   - Vì sao: `Arrays.sort` trả về `void`, sắp xếp tại chỗ.
   - Sửa: gọi `Arrays.sort(numbers);` rồi dùng `numbers`.

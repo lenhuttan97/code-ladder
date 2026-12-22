@@ -10,9 +10,9 @@
    ```java
    int score = 45;
    if (score >= 80) {
-       System.out.println("Đạt");
+       System.out.println("Giỏi");
    } else if (score >= 50) {
-       System.out.println("Trung bình");
+       System.out.println("Đạt");
    } else {
        System.out.println("Chưa đạt");
    }

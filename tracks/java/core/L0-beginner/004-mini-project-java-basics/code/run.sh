@@ -18,7 +18,7 @@ out="$(mktemp -d)"
 trap 'rm -rf "$out"' EXIT
 
 echo "== 2. Dich tat ca chuong trinh =="
-javac -d "$out" Invoice.java CircleArea.java Salary.java Discount.java Average.java
+javac -d "$out" Invoice.java CircleArea.java Salary.java Discount.java Average.java Invoice2.java
 ls "$out"
 
 check() {
@@ -46,5 +46,8 @@ check Discount "Giá sau giảm: 80000.0"
 
 echo "== 7. Chay Average.java =="
 check Average "Trung bình: 20.0"
+
+echo "== 8. Chay Invoice2.java =="
+check Invoice2 $'Tổng tiền hàng: 165000.0\nTiền phải trả: 178200.0'
 
 echo "PASS"

@@ -18,7 +18,7 @@ out="$(mktemp -d)"
 trap 'rm -rf "$out"' EXIT
 
 echo "== 2. Dich tat ca chuong trinh =="
-javac -d "$out" Calculator.java BrokenCalculator.java BrokenEquals.java BrokenHistory.java BrokenParse.java BrokenSwitch.java PowerCalculator.java HistoryAverage.java TokenCount.java ErrorCount.java
+javac -d "$out" Calculator.java BrokenCalculator.java BrokenEquals.java BrokenHistory.java BrokenParse.java BrokenSwitch.java PowerCalculator.java HistoryAverage.java TokenCount.java ErrorCount.java AddLoop.java
 ls "$out"
 
 check() {
@@ -82,5 +82,8 @@ check TokenCount $'5\n5 + 3\n10 / 0\nq\n' $'Lỗi: nhập thiếu hoặc sai đ�
 
 echo "== 16. Chay ErrorCount.java: dem so loi =="
 check ErrorCount $'5\n10 / 0\n8 # 3\n5 + 3\nq\n' $'Lỗi: nhập thiếu hoặc sai định dạng (cần: số phép_tính số)\nLỗi: chia cho 0\nLỗi: phép toán không hỗ trợ\nKết quả: 8.0\nSố lỗi: 3'
+
+echo "== 17. Chay AddLoop.java: cong don den khi nhap q =="
+check AddLoop $'10\n2.5\nq\n' 'Nhập số hoặc q để thoát: Nhập số hoặc q để thoát: Nhập số hoặc q để thoát: Tổng: 12.5'
 
 echo "PASS"

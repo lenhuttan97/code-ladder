@@ -6,6 +6,8 @@ prereqs: []
 status: verified
 scene3d: null
 sources:
+  - https://www.jetbrains.com/help/idea/installation-guide.html  # từ 2025.3 chỉ còn một bộ cài, phần lõi miễn phí
+  - https://adoptium.net/temurin/releases/  # có gói JDK và JRE
   - https://www.freecodecamp.org/news/the-java-handbook/  # freeCodeCamp The Java Handbook, getting started
   - https://adoptium.net/  # Adoptium Temurin OpenJDK download
   - https://www.oracle.com/java/technologies/java-se-support-roadmap.html  # Oracle Java SE support roadmap (LTS: 8, 11, 17, 21, 25)
@@ -26,7 +28,7 @@ Sau bài này, người học làm được:
 1. Giải thích khác nhau của JDK, JRE, JVM và nói tại sao viết code cần JDK.
 2. Tải và cài đặt JDK LTS (OpenJDK / Temurin), chọn phiên bản phù hợp.
 3. Kiểm tra cài đặt bằng `java -version` và `javac -version`.
-4. Mở IntelliJ IDEA Community, tạo project Java đầu tiên và chạy được.
+4. Mở IntelliJ IDEA, tạo project Java đầu tiên và chạy được.
 5. Dùng `jshell` để thử từng lệnh Java mà không cần tạo file.
 
 # Giải thích
@@ -45,7 +47,7 @@ Java không chỉ là ngôn ngữ, đi kèm máy ảo (JVM) để chạy bytecod
 
 Muốn **viết** code thì cần **JDK** (có `javac`). Chỉ cần **chạy** chương trình đã có thì JRE là đủ.
 
-Lưu ý: từ Java 11, Oracle và Adoptium không cung cấp riêng bộ JRE để người học cài — bạn tải **JDK** (có cả `javac` và `java`).
+Lưu ý: từ Java 11, Oracle không phát hành bộ JRE riêng nữa. Adoptium vẫn có gói JRE, nên khi tải hãy chọn đúng gói **JDK** (có cả `javac` và `java`).
 
 ## 2. Chọn phiên bản JDK
 
@@ -79,7 +81,7 @@ openjdk version "21.0.13.1" 2026-11-17
 javac 21.0.13.1
 ```
 
-Nếu thấy `Command not found: java`, Java chưa được cài, hoặc `PATH` chưa trỏ tới thư mục `bin` của JDK.
+Nếu thấy thông báo không tìm thấy lệnh `java` (`command not found` hoặc `not recognized`), Java chưa được cài, hoặc `PATH` chưa trỏ tới thư mục `bin` của JDK.
 
 ## 4. Lỗi thường gặp: nhiều JDK cùng lúc
 
@@ -93,11 +95,11 @@ Vì sao: `PATH` trỏ tới thư mục `bin` của JDK cũ trước, nên lệnh
 
 Sửa: kiểm tra `echo $PATH` (Linux/macOS) hoặc `%PATH%` (Windows), đưa thư mục `bin` của JDK mới lên đầu, rồi mở lại cửa sổ lệnh.
 
-## 5. IDE: IntelliJ IDEA Community Edition
+## 5. IDE: IntelliJ IDEA
 
-IntelliJ IDEA có phiên bản **Community** (miễn phí) đủ cho học tập. Bước đầu:
+Từ bản 2025.3, IntelliJ IDEA chỉ còn **một bộ cài**. Phần lõi miễn phí và đủ cho cả khóa học; gói Ultimate trả phí mở thêm tính năng nâng cao. Hướng dẫn cũ nhắc tới "Community Edition" thì nay là phần miễn phí này. Các bước đầu:
 
-1. Tải và cài IntelliJ IDEA Community.
+1. Tải và cài IntelliJ IDEA (https://www.jetbrains.com/idea/download/), không cần mua Ultimate.
 2. Mở → **New Project** → Java, chọn JDK đã cài (21 hoặc 25).
 3. Tạo lớp mới (ví dụ `Hello`), viết `main`, bấm chạy.
 4. IntelliJ tự động dịch (`javac`) và chạy (`java`) khi bạn bấm nút chạy, bạn không cần gõ lệnh tay.
@@ -142,44 +144,51 @@ Nếu thấy dòng trên, JDK đã cài đúng và bạn có thể viết, dịc
 
 ## We Do — cùng làm: in tên và tuổi
 
-Tôi bắt đầu một chương trình in tên và tuổi, để chỗ trống cho bạn điền:
+In tên và tuổi trên cùng một dòng: `Tên: An, tuổi: 15`. Gợi ý: số viết không cần nháy; muốn in một biến thì chỉ viết tên biến.
+
+Chép khung dưới đây vào `PersonInfo.java` trong một thư mục riêng, điền các chỗ `____`, rồi dịch và chạy.
 
 ```java
 public class PersonInfo {
     public static void main(String[] args) {
-        String name = "An";                // đã điền
-        int age = ____;                    // BẠN ĐIỀN: số tuổi (ví dụ 15)
-        System.out.print("Tên: ");         // đã điền
-        System.out.print(name);            // đã điền
-        System.out.print(", tuổi: ");      // đã điền
-        System.out.println(____);          // BẠN ĐIỀN: biến age
+        String name = "An";
+        int age = ____;
+        System.out.print("Tên: ");
+        System.out.print(name);
+        System.out.print(", tuổi: ");
+        System.out.println(____);
     }
 }
 ```
 
-**Gợi ý:** `age` là kiểu `int`, gán giá trị số không cần nháy. Lệnh in biến chỉ cần viết tên biến.
-
-Đáp án (điền vào hai chỗ `____`):
+Đáp án (`code/PersonInfo.java`):
 
 ```java
+public class PersonInfo {
+    public static void main(String[] args) {
+        String name = "An";
         int age = 15;
-        ...
+        System.out.print("Tên: ");
+        System.out.print(name);
+        System.out.print(", tuổi: ");
         System.out.println(age);
+    }
+}
 ```
 
-Kết quả khi chạy (với age = 15):
+Kết quả:
 
 ```
 Tên: An, tuổi: 15
 ```
 
-**Kiểm tra trước khi tự làm:** Bạn đã viết được tên và tuổi trên một dòng? Nếu chưa, xem lại phần We Do một lần nữa.
+`print` không xuống dòng nên bốn lệnh in nằm chung một dòng; `println` ở cuối mới xuống dòng. Bài 002 và 003 giải thích kỹ hơn về lệnh in và biến.
 
 ## You Do — tự làm (giải pháp trong `code/`, chạy bằng `run.sh`)
 
-1. Viết chương trình in ra chào bạn: `Chào bạn, [tên]!` với tên bạn gán vào biến `name`.
-2. Viết chương trình khai báo hai biến `int a = 7; int b = 3;` và in ra tổng `a + b`.
-3. Viết chương trình khai báo `double pi = 3.14;` và in ra chu vi đường tròn bán kính 5: `2 * pi * 5`.
+1. `HelloName.java`: in `Chào bạn, An!`, với tên gán vào biến `name`. Gợi ý: dấu `+` nối hai chuỗi.
+2. `Sum.java`: khai báo hai biến `int a = 7; int b = 3;` rồi in tổng `a + b` (kết quả `10`).
+3. `Circle.java`: khai báo `double pi = 3.14;` rồi in chu vi đường tròn bán kính 5: `2 * pi * 5` (kết quả gần `31.4`).
 4. (**Thử thách**) Dùng `jshell`: gõ `10 + 5 * 2` và xem kết quả, sau đó gõ `/exit` để thoát.
 
 # Lỗi hay gặp
@@ -204,10 +213,10 @@ Tên: An, tuổi: 15
 
 # Tóm tắt
 
-- JDK = JRE + công cụ viết/dịch (`javac`); JRE chỉ chạy; JVM chạy bytecode. Từ Java 11 không có bộ JRE riêng để cài — tải JDK.
+- JDK = JRE + công cụ viết/dịch (`javac`); JRE chỉ chạy; JVM chạy bytecode. Khi tải, chọn gói JDK, không chọn JRE.
 - Chọn LTS (Java 25 khuyến khích; Java 21 trên máy dự án cũng LTS). Java 27 là bản mới nhất (không LTS).
 - Kiểm tra: `java -version`, `javac -version`.
-- IDE miễn phí: IntelliJ IDEA Community Edition; thử nhanh: `jshell`.
+- IDE: IntelliJ IDEA (phần miễn phí là đủ); thử nhanh: `jshell`.
 - Tên file phải khớp tên lớp; mỗi lệnh kết thúc bằng `;`.
 
-Bài kế tiếp: `002-hello-world` — cấu trúc lớp/hàm `main` chi tiết, `javac` sau `java`, `print` vs `println`, ký tự thoát `\n` và `\"`.
+Bài kế tiếp: `002-hello-world` — cấu trúc lớp/hàm `main` chi tiết, `javac` rồi `java`, `print` vs `println`, ký tự thoát `\n` và `\"`.

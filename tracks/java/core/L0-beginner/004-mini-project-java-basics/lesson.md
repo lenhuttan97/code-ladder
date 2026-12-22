@@ -30,49 +30,19 @@ Sau bài này, người học làm được:
 
 Bài 003 đã học biến, kiểu dữ liệu, `final` và phép toán. Bài này áp dụng tất cả vào một **chương trình thực tế**: tính hóa đơn mua hàng (tiền hàng, thuế VAT, tiền trả). Đây là bước đầu tiên từ "một lệnh" sang "một chương trình có nhiều bước".
 
-## 1. Xây hóa đơn: bước đầu
+## 1. Chia bài toán thành bước
 
-Chương trình tính tổng tiền hai mặt hàng, thuế VAT 8% và tiền phải trả.
+Đừng viết code ngay. Trước hết, liệt kê cần tính gì, theo thứ tự nào:
 
-```java
-public class Invoice {
-    public static void main(String[] args) {
-        final double VAT = 0.08;
-        double bookPrice = 120000;
-        double penPrice = 15000;
-        double total = bookPrice + penPrice;
-        double tax = total * VAT;
-        double amountDue = total + tax;
-        System.out.println("Tiền sách: " + bookPrice);
-        System.out.println("Tiền bút: " + penPrice);
-        System.out.println("Tổng tiền hàng: " + total);
-        System.out.println("Thuế VAT: " + tax);
-        System.out.println("Tiền phải trả: " + amountDue);
-    }
-}
-```
+| Bước | Tính gì | Công thức | Tên biến |
+|---|---|---|---|
+| 1 | Tổng tiền hàng | tiền sách + tiền bút | `total` |
+| 2 | Thuế VAT 8% | tổng tiền hàng × thuế suất | `tax` |
+| 3 | Tiền phải trả | tổng tiền hàng + thuế | `amountDue` |
 
-**Lý do từng bước:**
+Bước sau dùng kết quả của bước trước, nên thứ tự các dòng code phải theo đúng bảng này. Tên biến nói rõ nội dung thì nhìn code là thấy lại được bảng.
 
-- `final double VAT = 0.08;` — thuế không đổi trong chương trình, dùng `final`.
-- `bookPrice`, `penPrice` — giá tiền, kiểu `double` (có phần thập phân).
-- `total = bookPrice + penPrice` — phép cộng.
-- `tax = total * VAT` — phép nhân.
-- `amountDue = total + tax` — tổng cuối cùng.
-- Mỗi `System.out.println` in một thông tin.
-- Nối chuỗi với số: dấu `+` giữa một chuỗi (`"Tiền sách: "`) và một số (`bookPrice`) ghép chúng thành một chuỗi văn bản, ví dụ với `double bookPrice = 120000;` thì `"Tiền sách: " + bookPrice` thành `"Tiền sách: 120000.0"`. Đây là cách Java tạo thông điệp xuất ra màn hình.
-
-Kết quả:
-
-```
-Tiền sách: 120000.0
-Tiền bút: 15000.0
-Tổng tiền hàng: 135000.0
-Thuế VAT: 10800.0
-Tiền phải trả: 145800.0
-```
-
-**Vì sao quan trọng?** Một chương trình thực tế là nhiều bước gom nhau, mọi bước dùng kết quả của bước trước. Việc đặt tên biến dễ hiểu (`bookPrice`, `amountDue`) giúp người đọc biết chương trình làm gì.
+Để in kết quả kèm nhãn, dùng dấu `+` giữa một chuỗi và một số: Java đổi số thành chữ rồi nối vào. Với `double bookPrice = 120000;`, biểu thức `"Tiền sách: " + bookPrice` cho `Tiền sách: 120000.0`. Đuôi `.0` xuất hiện vì `bookPrice` là `double`.
 
 ## 2. Thứ tự phép toán
 
@@ -112,7 +82,7 @@ public class Invoice {
 - `tax = total * VAT` — phép nhân.
 - `amountDue = total + tax` — tổng cuối cùng.
 - Mỗi `System.out.println` in một thông tin.
-- Dấu `+` giữa chuỗi và số ghép chúng thành văn bản (xem phần Giải thích trên).
+- Dấu `+` giữa chuỗi và số nối chúng thành văn bản (mục 1).
 
 Dịch và chạy:
 
@@ -133,7 +103,9 @@ Tiền phải trả: 145800.0
 
 ## We Do — cùng làm: thêm mặt hàng giấy
 
-Tôi bắt đầu chương trình thêm mặt hàng `paperPrice`, để chỗ trống cho bạn điền:
+Thêm giấy giá 30000 vào hóa đơn. Tổng tiền hàng phải là `165000.0`, tiền phải trả là `178200.0`. Gợi ý: đi lại đúng ba bước trong bảng ở mục 1; chỉ bước 1 thay đổi so với `Invoice.java`.
+
+Chép khung dưới đây vào `Invoice2.java` trong một thư mục riêng, điền các chỗ `____`, rồi dịch và chạy.
 
 ```java
 public class Invoice2 {
@@ -141,8 +113,26 @@ public class Invoice2 {
         final double VAT = 0.08;
         double bookPrice = 120000;
         double penPrice = 15000;
-        double paperPrice = ____;   // BẠN ĐIỀN: giá giấy (ví dụ 30000)
-        double total = ____;        // BẠN ĐIỀN: tổng ba mặt hàng
+        double paperPrice = ____;
+        double total = ____;
+        double tax = ____;
+        double amountDue = total + tax;
+        System.out.println("Tổng tiền hàng: " + total);
+        System.out.println("Tiền phải trả: " + amountDue);
+    }
+}
+```
+
+Đáp án (`code/Invoice2.java`):
+
+```java
+public class Invoice2 {
+    public static void main(String[] args) {
+        final double VAT = 0.08;
+        double bookPrice = 120000;
+        double penPrice = 15000;
+        double paperPrice = 30000;
+        double total = bookPrice + penPrice + paperPrice;
         double tax = total * VAT;
         double amountDue = total + tax;
         System.out.println("Tổng tiền hàng: " + total);
@@ -151,23 +141,14 @@ public class Invoice2 {
 }
 ```
 
-**Gợi ý:** `total = bookPrice + penPrice + paperPrice;`.
-
-Đáp án:
-
-```java
-        double paperPrice = 30000;
-        double total = bookPrice + penPrice + paperPrice;
-```
-
-Kết quả (với paperPrice 30000):
+Kết quả:
 
 ```
 Tổng tiền hàng: 165000.0
 Tiền phải trả: 178200.0
 ```
 
-**Kiểm tra trước khi tự làm:** Bạn đã biết sao cần `final` cho VAT và sao `*` thực hiện trước `+`? Nếu chưa, xem lại phần 1-2.
+Thêm một mặt hàng mà công thức tính thuế và tiền phải trả giữ nguyên, vì chúng dùng `total`, không dùng từng giá riêng lẻ.
 
 ## You Do — tự làm (giải pháp trong `code/`, chạy bằng `run.sh`)
 
@@ -196,16 +177,17 @@ Tiền phải trả: 178200.0
   - Vì sao: không có `final` thì biến có thể bị thay đổi.
   - Sửa: `final double VAT = 0.08;`.
 
-- **Chia lấy phần nguyên không ở dạng.**
-  - Sai: `double average = (10 + 20 + 30) / 3;` với toàn toán hạng int — ở đây kết quả `20` đúng, nhưng nếu đổi số lẻ có thể bị sai.
-  - Vì sao: chia int lấy phần nguyên.
-  - Sửa: dùng `double` cho toán hạng (ví dụ `10.0`).
+- **Tính trung bình bằng phép chia số nguyên.**
+  - Sai: `double average = (10 + 20 + 25) / 3;`.
+  - Thông báo: không có lỗi, nhưng kết quả là `18.0` thay vì `18.33…`.
+  - Vì sao: mọi toán hạng đều là `int`, nên phép chia bỏ phần lẻ trước khi gán vào `double`.
+  - Sửa: `(10 + 20 + 25) / 3.0`.
 
 # Tóm tắt
 
-- Chương trình console = lớp có `main`, nhiều bước tính toán liên lap.
+- Chương trình console = lớp có `main`, nhiều bước tính toán nối tiếp nhau.
 - Dùng `final` cho hằng số (VAT, pi…); `double` cho tiền và số thực.
 - `*`/`/` thực hiện trước `+`/`-`; dùng ngoặc nếu cần thứ tự khác.
 - Tên biến đặt dễ hiểu giúp người đọc (và bạn sau này) hiểu chương trình.
 
-Đây là bài cuối khoá L0 java/core. Bài kế tiếp (`005-operators`) học toán tử số học, gán, so sánh và logic.
+Bài kế tiếp: `005-operators` — toán tử số học, gán, so sánh và logic.

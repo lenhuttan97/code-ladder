@@ -72,11 +72,13 @@ String c = new String("Xin chào");
 System.out.println(a == c);   // false (đối tượng mới khác nhau)
 ```
 
+Chạy thử trong `StringEquals.java`.
+
 **Quan trọng:** Luôn dùng `a.equals(b)` để so sánh hai chuỗi, không dùng `a == b`.
 
 ## 4. Định dạng xuất ra màn hình
 
-`String.format` tạo chuỗi định dạng; `System.out.printf` in thay vì in thẳng.
+`String.format` tạo chuỗi định dạng; `System.out.printf` định dạng rồi in luôn ra màn hình.
 
 ```java
 String name = "An";
@@ -127,33 +129,39 @@ Tuổi: 15
 
 ## We Do — cùng làm: lấy tên đệm
 
-Tôi bắt đầu chương trình lấy tên đệm, để chỗ trống cho bạn điền:
+Từ `"Trần Thị Bình"`, lấy ra `Thị`. Gợi ý: viết chỉ số dưới từng ký tự, bắt đầu từ 0, đếm cả dấu cách. Nhớ rằng chỉ số thứ hai **không** được lấy.
+
+Chép khung dưới đây vào `MiddleName.java` trong một thư mục riêng, điền các chỗ `____`, rồi dịch và chạy.
 
 ```java
 public class MiddleName {
     public static void main(String[] args) {
         String fullName = "Trần Thị Bình";
-        String middleName = fullName.substring(____, ____);   // BẠN ĐIỀN: lấy "Thị"
+        String middleName = fullName.substring(____, ____);
+        System.out.println(____);
+    }
+}
+```
+
+Đáp án (`code/MiddleName.java`):
+
+```java
+public class MiddleName {
+    public static void main(String[] args) {
+        String fullName = "Trần Thị Bình";
+        String middleName = fullName.substring(5, 8);
         System.out.println(middleName);
     }
 }
 ```
 
-**Gợi ý:** "Trần" là 0–4, khoảng trắng là 4, "Thị" bắt đầu từ 5, kết thúc trước 8.
-
-Đáp án:
-
-```java
-        String middleName = fullName.substring(5, 8);
-```
-
-Kết quả khi chạy:
+Kết quả:
 
 ```
 Thị
 ```
 
-**Kiểm tra trước khi tự làm:** Bạn đã biết `substring(a, b)` lấy từ chỉ số `a` đến trước `b`? Nếu chưa, xem lại phần We Do.
+`Trần` chiếm chỉ số 0–3, dấu cách là 4, `Thị` là 5–7, nên viết `substring(5, 8)`. Độ dài đoạn lấy ra luôn bằng 8 − 5 = 3.
 
 ## You Do — tự làm (giải pháp trong `code/`, chạy bằng `run.sh`)
 
@@ -165,18 +173,18 @@ Thị
 # Lỗi hay gặp
 
 - **So sánh chuỗi bằng `==`.**
-  - Sai: `if (name == "An") {...}`.
+  - Sai: `if (name == "An") {...}` (câu lệnh `if` học ở bài 007; ở đây chỉ cần nhìn `==`; xem `StringEqualsBroken.java`).
   - Thông báo lỗi thực: không có lỗi trình biên dịch; nhưng kết quả sai (trả về `false` nếu hai chuỗi là đối tượng khác).
-  - Vì sao: `==` so sánh vùng nhớ, không phải Chuỗi.
+  - Vì sao: `==` so sánh vùng nhớ, không so sánh nội dung.
   - Sửa: `if (name.equals("An")) {...}`.
 
 - **`substring` ngoài phạm vi.**
   - Sai: `text.substring(0, 100)` với `text` có 5 ký tự.
-  - Thông báo lỗi thực: `java.lang.StringIndexOutOfBoundsException: begin 0, end 100, length 5`.
+  - Thông báo lỗi thực: `java.lang.StringIndexOutOfBoundsException: Range [0, 100) out of bounds for length 5`.
   - Vì sao: chỉ số `100` vượt quá độ dài chuỗi.
   - Sửa: chỉ dùng chỉ số trong phạm vi độ dài chuỗi.
 
-- **Nhập chuỗi không đổi thay đổi.**
+- **Tưởng `substring` sửa chuỗi gốc.**
   - Sai: `String s = "Xin"; s.substring(0, 1); System.out.println(s);` hy vọng in "X".
   - Thông báo lỗi thực: không có lỗi; in "Xin" (không thay đổi).
   - Vì sao: `String` không thể thay đổi (immutable); `substring` trả về chuỗi mới.
@@ -190,4 +198,4 @@ Thị
 - `printf` / `String.format` định dạng xuất ra (`%s` chuỗi, `%d` số nguyên, `%n` xuống dòng).
 - `String` không thể thay đổi sau khi tạo.
 
-Bài kế tiếp: `007-rẽ-nhánh` — `if/else` và `switch-case`.
+Bài kế tiếp: `007-conditionals` — `if/else` và `switch-case`.

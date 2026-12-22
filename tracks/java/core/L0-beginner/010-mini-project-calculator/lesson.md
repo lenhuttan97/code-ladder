@@ -45,7 +45,7 @@ Người dùng nhập `5 + 3` thì `line` nhận chuỗi `"5 + 3"`. Ý mới ở
 
 ## Bước 2: Tách dòng thành 3 phần (split, parseDouble)
 
-Chuỗi `"5 + 3"` tách bằng `line.split(" ")` (bài 006) thành mảng `{"5", "+", "3"}`. `Double.parseDouble("5")` chuyển chuỗi thành số thực.
+`split` là phương thức mới của `String`: `line.split(" ")` cắt chuỗi ở mỗi dấu cách và trả về một mảng. `"5 + 3"` thành mảng `{"5", "+", "3"}`. `Double.parseDouble("5")` chuyển chuỗi thành số thực.
 
 ```java
 String[] tokens = line.split(" ");
@@ -56,7 +56,7 @@ double b = Double.parseDouble(tokens[2]);
 
 Phải đảm bảo `tokens.length >= 3`, không thì nhập thiếu hoặc sai định dạng.
 
-## Bước 3: Chọn phép toán (switch, review bài 007)
+## Bước 3: Chọn phép toán (switch, bài 007)
 
 `switch (operator)` chọn nhánh theo giá trị chuỗi. `default` xử lý phép toán không hỗ trợ. Chia cho 0 phải kiểm tra `b == 0` trước khi chia.
 
@@ -141,7 +141,7 @@ public class Calculator {
 **Lý do từng bước:**
 
 - `while (true)` lặp liên tục cho đến khi gặp `break`.
-- Đọc từng dòng bằng `nextLine`, tách thành 3 phần: số, phép toán, số (dùng `split` từ bài 006, `parseDouble` chuyển số).
+- Đọc từng dòng bằng `nextLine`, tách thành 3 phần: số, phép toán, số (`split` cắt chuỗi, `parseDouble` đổi chuỗi thành số).
 - `switch` chọn phép toán; `default` và `chia cho 0` xử lý riêng rồi `continue` sang lượt tiếp theo.
 - `count++` đếm phép tính thành công; `history` lưu tối đa 5 kết quả.
 - Sau `q`, in mảng lịch sử (chỉ phần đã lưu) và tổng số phép tính.
@@ -162,28 +162,69 @@ Số phép tính đã thực hiện: 1
 
 Lưu ý: mỗi lần chạy cần có dòng `q` cuối cùng để thoát; nếu không, chương trình sẽ cố đọc thêm dòng và ném `NoSuchElementException`.
 
-## We Do — cùng làm: điều kiện lặp và thoát
+## We Do — cùng làm: cộng dồn đến khi gõ `q`
 
-Tôi bắt đầu chương trình, để chỗ trống cho bạn điền:
+Một chương trình nhỏ hơn máy tính nhưng dùng cùng bộ khung: đọc từng số, cộng dồn, gõ `q` thì dừng và in tổng. Gợi ý: xem lại bước 1, 2 và 4; dữ liệu đọc vào luôn là chuỗi.
 
-- Khai báo: `Scanner sc = new Scanner(System.in);`, `double[] history = new double[5];`, `int count = 0;`.
-- Vòng lặp: `while (____)` (BẠN ĐIỀN: điều kiện lặp liên tục).
-- Trong vòng lặp: in prompt, đọc `String line = sc.nextLine();`, rồi `if (____)` (BẠN ĐIỀN: kiểm tra thoát khi nhập `q`) có `break;`.
+Chép khung dưới đây vào `AddLoop.java` trong một thư mục riêng, điền các chỗ `____`, rồi dịch và chạy.
 
-**Gợi ý:** lặp vô gián đoạn cho đến khi có `break`; thoát khi dòng nhập bằng `"q"`.
+```java
+import java.util.Scanner;
 
-Đáp án:
+public class AddLoop {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        double sum = 0;
+        while (____) {
+            System.out.print("Nhập số hoặc q để thoát: ");
+            String line = sc.nextLine();
+            if (____) {
+                ____;
+            }
+            sum = sum + ____;
+        }
+        System.out.println("Tổng: " + sum);
+        sc.close();
+    }
+}
+```
 
-- Vòng lặp: `while (true) {`.
-- Thoát: `if (line.equals("q")) { break; }`.
+Đáp án (`code/AddLoop.java`):
 
-**Kiểm tra trước khi tự làm:** Bạn đã biết `while (true)` lặp mãi cho đến khi có `break`, và `line.equals("q")` so sánh chuỗi (không dùng `==`)? Nếu chưa, xem lại bài 008 và bài 006.
+```java
+import java.util.Scanner;
+
+public class AddLoop {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        double sum = 0;
+        while (true) {
+            System.out.print("Nhập số hoặc q để thoát: ");
+            String line = sc.nextLine();
+            if (line.equals("q")) {
+                break;
+            }
+            sum = sum + Double.parseDouble(line);
+        }
+        System.out.println("Tổng: " + sum);
+        sc.close();
+    }
+}
+```
+
+Kết quả khi chạy `printf '10\n2.5\nq\n' | java AddLoop`:
+
+```
+Nhập số hoặc q để thoát: Nhập số hoặc q để thoát: Nhập số hoặc q để thoát: Tổng: 12.5
+```
+
+Phải kiểm tra `q` **trước** khi đổi sang số. Đảo thứ tự thì `Double.parseDouble("q")` ném `NumberFormatException`.
 
 ## You Do — tự làm (giải pháp trong `code/`, chạy bằng `run.sh`)
 
 1. `PowerCalculator.java`: thêm phép lũy thừa `^` dùng vòng lặp `for` (bài 005, 008). Đọc nhập như `Calculator`.
 2. `HistoryAverage.java`: tính trung bình của mảng lịch sử và in ra sau khi nhập `q` (bài 009).
-3. `TokenCount.java`: từ chối nhập nếu ít hơn 3 giá trị, sau đó in số dòng bị từ chối (bài 006).
+3. `TokenCount.java`: từ chối nhập nếu ít hơn 3 giá trị, sau đó in số dòng bị từ chối (bước 2).
 4. `ErrorCount.java`: đếm số dòng lỗi (thiếu token, chia cho 0, phép toán không hỗ trợ) và in tổng kết (bài 005, 007, 009).
 
 # Lỗi hay gặp
@@ -216,7 +257,7 @@ Tôi bắt đầu chương trình, để chỗ trống cho bạn điền:
   - Sai: `Double.parseDouble(tokens[0])` khi `tokens[0]` là `"abc"` (xem `BrokenParse.java`).
   - Thông báo lỗi thực: `Exception in thread "main" java.lang.NumberFormatException: For input string: "abc"`.
   - Vì sao: `"abc"` không phải dạng số, `Double.parseDouble` không chuyển được.
-  - Sửa ở cấp L0: lesson chưa học `try/catch`, nên không thể bắt lỗi này trong chương trình. Hướng dẫn người học chỉ nhập số; xử lý đầy đủ dùng `try/catch` và được học ở L1 (bài ngoại lệ).
+  - Sửa: ở L0, chỉ nhập số. Muốn chương trình báo lỗi rồi hỏi lại thì cần `try/catch`, học ở bài 023 (`exceptions`).
 
 # Tóm tắt
 
@@ -226,4 +267,4 @@ Tôi bắt đầu chương trình, để chỗ trống cho bạn điền:
 - `while (true)` lặp liên tục, `break` thoát khi nhập `q`; so sánh chuỗi dùng `equals`.
 - `double[] history` kích thước 5 lưu kết quả; ngừng lưu khi đầy.
 
-Bài này kết thúc khoá L0 java/core. Bài kế tiếp: `java/core L1 011-methods` — tách logic thành phương thức.
+Bài này kết thúc khoá L0 java/core. Bài kế tiếp (L1): `011-methods` — tách logic thành phương thức.

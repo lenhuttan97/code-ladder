@@ -220,3 +220,17 @@ examples.
   checked with a script.
 - Goals that started with "Hiểu" or "Biết" now use observable verbs.
 - Book names stay in `sources` only; the lesson text does not name a book.
+
+## Update 2026-12-22: java/core L0 follows the new roadmap
+
+- The L0 list (000–010) did not change. Lesson 002 now covers the compact
+  `main` of Java 25 (JEP 512), as the roadmap asks; it cannot run on the JDK 21
+  used here, so it is not in `run.sh`.
+- The We Do part of 001–010 is a skeleton with more than one blank and hints
+  that do not give the answer. This closes the java half of the retrofit
+  follow-up. Every full code block now matches a file in `code/`.
+- Fixed facts: IntelliJ IDEA has one installer since 2025.3, Adoptium still
+  ships a JRE, `for-each` does not accept a `String`, and `split` is new in 010.
+- The compiler and runtime messages under "Lỗi hay gặp" that could be
+  reproduced with a short program were run on JDK 21 and corrected.
+- 000 is `scripted` and was not changed. L1 019 was not reviewed.

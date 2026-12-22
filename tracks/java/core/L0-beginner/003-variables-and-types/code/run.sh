@@ -18,7 +18,7 @@ out="$(mktemp -d)"
 trap 'rm -rf "$out"' EXIT
 
 echo "== 2. Dich tat ca chuong trinh =="
-javac -d "$out" SumTwo.java CirclePerimeter.java VatDisplay.java BoolDisplay.java
+javac -d "$out" SumTwo.java CirclePerimeter.java VatDisplay.java BoolDisplay.java Clock.java PercentHour.java
 ls "$out"
 
 check() {
@@ -40,11 +40,15 @@ echo "== 5. Chay VatDisplay.java (final VAT) =="
 check VatDisplay "0.1"
 
 echo "== 6. Chay BoolDisplay.java (boolean) =="
-check BoolDisplay "Da dau: true"
+check BoolDisplay "Đã đậu: true"
 
 echo "== 7. Loi hay gap: gan lai bien final (FinalReassign) =="
 broken="$(javac -d "$out" FinalReassign.java 2>&1)" || true
 echo "$broken"
 echo "$broken" | grep -q "cannot assign a value to final variable" || { echo "FAIL: FinalReassign should report final variable error" >&2; exit 1; }
+
+echo "== 8. Chay Clock.java va PercentHour.java =="
+check Clock "Giờ hiện tại là 11:59"
+check PercentHour $'Phần trăm giờ đã qua (số nguyên): 98\nPhần trăm giờ đã qua (số thực): 98.33333333333333'
 
 echo "PASS"

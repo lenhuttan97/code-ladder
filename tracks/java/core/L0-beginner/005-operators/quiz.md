@@ -2,10 +2,10 @@
 
 1. Toán tử `%` làm gì? Viết một ví dụ đưa kết quả `10 % 3`.
 2. Phân biệt `=` và `==`. Mỗi dấu dùng ở đâu?
-3. `7 / 3` với hai số `int` kết quả là bao nhieu? `7 % 3` kết quả là bao nhieu?
-4. `x += 1` tương đương với câu lệnh nào dạng toán?
+3. `7 / 3` với hai số `int` kết quả là bao nhiêu? `7 % 3` kết quả là bao nhiêu?
+4. `x += 1` tương đương với câu lệnh gán đầy đủ nào?
 5. `true && false` kết quả là gì? `true || false` kết quả là gì? `!false` kết quả là gì?
-6. `10 + 2 * 3` kết quả là bao nhieu? Nếu muốn kết quả `36`, viết lại biểu thức dùng ngoặc.
+6. `10 + 2 * 3` kết quả là bao nhiêu? Nếu muốn kết quả `36`, viết lại biểu thức dùng ngoặc.
 7. Dự đoán output:
    ```java
    int a = 7;

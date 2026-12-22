@@ -100,8 +100,8 @@ public class DiscountCalc {
         int discountPercent = 20;
         int discount = price * discountPercent / 100;
         int finalPrice = price - discount;
-        System.out.println("Gia giam: " + discount);
-        System.out.println("Gia sau giam: " + finalPrice);
+        System.out.println("Tiền giảm: " + discount);
+        System.out.println("Giá sau giảm: " + finalPrice);
     }
 }
 ```
@@ -122,40 +122,47 @@ java DiscountCalc
 Kết quả:
 
 ```
-Gia giam: 20000
-Gia sau giam: 80000
+Tiền giảm: 20000
+Giá sau giảm: 80000
 ```
 
-## We Do — cùng làm: tính chia lấy dư
+## We Do — cùng làm: đổi phút ra giờ
 
-Tôi bắt đầu chương trình tính số dư, để chỗ trống cho bạn điền:
+Đổi 125 phút thành `2 giờ 5 phút`. Gợi ý: một phép cho biết "được mấy giờ trọn", phép kia cho biết "còn lẻ mấy phút".
+
+Chép khung dưới đây vào `Remainder.java` trong một thư mục riêng, điền các chỗ `____`, rồi dịch và chạy.
 
 ```java
 public class Remainder {
     public static void main(String[] args) {
         int minutes = 125;
-        int hours = minutes / 60;   // đã điền
-        int leftover = ____;        // BẠN ĐIỀN: số phút còn lại sau khi chia cho 60
-        System.out.println(hours + " gio " + leftover + " phut");
+        int hours = ____;
+        int leftover = ____;
+        System.out.println(hours + " giờ " + leftover + " phút");
     }
 }
 ```
 
-**Gợi ý:** dùng toán tử `%` để lấy dư.
-
-Đáp án:
+Đáp án (`code/Remainder.java`):
 
 ```java
+public class Remainder {
+    public static void main(String[] args) {
+        int minutes = 125;
+        int hours = minutes / 60;
         int leftover = minutes % 60;
+        System.out.println(hours + " giờ " + leftover + " phút");
+    }
+}
 ```
 
-Kết quả khi chạy:
+Kết quả:
 
 ```
-2 gio 5 phut
+2 giờ 5 phút
 ```
 
-**Kiểm tra trước khi tự làm:** Bạn đã biết `%` lấy số dư sau khi chia? Nếu chưa, xem lại phần We Do.
+`/` và `%` hay đi cùng nhau: một cái lấy phần nguyên, một cái lấy phần còn lại. Kiểm tra lại: 2 × 60 + 5 = 125.
 
 ## You Do — tự làm (giải pháp trong `code/`, chạy bằng `run.sh`)
 
@@ -167,14 +174,14 @@ Kết quả khi chạy:
 # Lỗi hay gặp
 
 - **Nhầm `=` với `==`.**
-  - Sai: `if (x = 5) {...}`.
+  - Sai: `if (x = 5) {...}` (xem `AssignInIf.java`).
   - Thông báo lỗi thực: `error: incompatible types: int cannot be converted to boolean`.
   - Vì sao: `=` gán giá trị (kết quả là `int`), nhưng `if` cần điều kiện `boolean`; `==` mới so sánh.
   - Sửa: `if (x == 5) {...}`.
 
 - **Chia lấy phần nguyên khi muốn số thực.**
-  - Sai: `double avg = (7 + 8 + 9) / 3;` (kết quả `8.0`, không phải `8.0`… chính xác là `8.0` nhưng với số lẻ sẽ sai).
-  - Thông báo lỗi thực: không có lỗi trình biên dịch; lỗi sai logic (kết quả bị làm tròn).
+  - Sai: `double avg = (7 + 8 + 9) / 3;` cho `8.0`, trông có vẻ đúng, nhưng đổi 9 thành 8 thì ra `7.0` thay vì `7.66…`.
+  - Thông báo lỗi thực: không có lỗi trình biên dịch; kết quả mất phần lẻ.
   - Vì sao: chia hai `int` lấy phần nguyên.
   - Sửa: dùng toán hạng `double` (ví dụ `(7.0 + 8.0 + 9.0) / 3`).
 
@@ -184,11 +191,11 @@ Kết quả khi chạy:
   - Vì sao: `*` thực hiện trước `+`.
   - Sửa: `(10 + 2) * 3` nếu muốn `36`.
 
-- **Quen `!` trước điều kiện.**
-  - Sai: `!hasTicket == true` (khó đọc, dễ hiểu lầm).
-  - Thông báo lỗi thực: không có lỗi; nhưng dễ hiểu ngược.
-  - Vì sao: `!` phủ định, kết hợp với `==` dễ gây nhầm lẫn.
-  - Sửa: viết rõ `hasTicket == false` hoặc `!hasTicket`.
+- **So sánh ba số liền nhau như trong toán.**
+  - Sai: `boolean ok = 15 <= age <= 25;`.
+  - Thông báo lỗi thực: `error: bad operand types for binary operator '<='`.
+  - Vì sao: Java tính `15 <= age` trước, được một `boolean`, rồi không so được `boolean` với `25`.
+  - Sửa: `boolean ok = age >= 15 && age <= 25;`.
 
 # Tóm tắt
 

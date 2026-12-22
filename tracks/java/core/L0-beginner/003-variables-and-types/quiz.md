@@ -3,11 +3,11 @@
 1. Biến là gì? Mỗi biến có phải có kiểu không? Vì sao?
 2. Khai báo biến `int age;` rồi gán `age = 15;` là sao? Viết hai lệnh đó.
 3. Phân biệt `"A"` và `'A'`, và `"123"` và `123`.
-4. Có bao nhiểu kiểu nguyên thủy trong Java? Kể tên 4 kiểu.
+4. Có bao nhiêu kiểu nguyên thủy trong Java? Kể tên 4 kiểu.
 5. `final` có nghĩa là gì? Viết một ví dụ sử dụng `final`.
 6. `59 / 60` in ra gì? `59 * 100 / 60` in ra gì? Vì sao hai con số khác nhau?
 7. `double y = 1 / 3;` gán giá trị nào cho `y`? Vì sao không phải `0.333…`?
-8. Du đoán output:
+8. Dự đoán output:
    ```java
    int a = 7;
    int b = 3;

@@ -3,7 +3,7 @@
 1. Mảng là gì? Chỉ số bắt đầu từ mấy?
 2. Khai báo mảng `int[] numbers = {10, 20, 30, 40, 50};`. `numbers[0]` là giá trị nào? `numbers[4]` là giá trị nào?
 3. `numbers[5]` với mảng trên sẽ ra sao? Thông báo lỗi là gì?
-4. Duyệt mảng `{5, 10, 15}` bằng `for-each`, in từng phần tử. Viết code.
+4. Cho `int[] numbers = {5, 10, 15};`. Duyệt mảng bằng `for-each`, in từng phần tử. Viết code.
 5. `Arrays.sort` sắp xếp mảng ở đâu (tại chỗ hay trả về mảng mới)?
 6. `Arrays.copyOf` làm gì?
 7. Dự đoán output:

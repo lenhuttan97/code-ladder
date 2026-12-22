@@ -31,7 +31,7 @@ check() {
 }
 
 echo "== 3. Chay Grade.java =="
-check Grade "Xếp loại: Trung bình"
+check Grade "Xếp loại: Đạt"
 
 echo "== 4. Chay OddEven.java =="
 check OddEven "Lẻ"

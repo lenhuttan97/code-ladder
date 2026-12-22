@@ -99,42 +99,53 @@ Kết quả:
 Giờ hiện tại là 11:59
 ```
 
-## We Do — cùng làm: tỷ lệ phần trăm giờ đã qua
+## We Do — cùng làm: phần trăm giờ đã qua
 
-Tôi bắt đầu chương trình tính tỷ lệ giờ đã qua, để chỗ trống cho bạn điền:
+Đã 59 phút trôi qua, tức là bao nhiêu phần trăm của một giờ? In hai lần: lần đầu là số nguyên `98`, lần sau là số thực `98.33…`. Gợi ý: `minute / 60` cho `0`, nên phải nhân với 100 trước khi chia; muốn ra số thực thì một toán hạng phải là `double`.
+
+Chép khung dưới đây vào `PercentHour.java` trong một thư mục riêng, điền các chỗ `____`, rồi dịch và chạy.
 
 ```java
 public class PercentHour {
     public static void main(String[] args) {
         int minute = 59;
-        System.out.print("Tỷ lệ giờ đã qua: ");
-        System.out.println(____);   // BẠN ĐIỀN: biểu thức tính tỷ lệ (0–100)
+        System.out.print("Phần trăm giờ đã qua (số nguyên): ");
+        System.out.println(____);
+        System.out.print("Phần trăm giờ đã qua (số thực): ");
+        System.out.println(____);
     }
 }
 ```
 
-**Gợi ý:** tỷ lệ = `minute * 100 / 60` (nhân trước để tránh chia lấy phần nguyên bằng 0).
-
-Đáp án:
+Đáp án (`code/PercentHour.java`):
 
 ```java
+public class PercentHour {
+    public static void main(String[] args) {
+        int minute = 59;
+        System.out.print("Phần trăm giờ đã qua (số nguyên): ");
         System.out.println(minute * 100 / 60);
+        System.out.print("Phần trăm giờ đã qua (số thực): ");
+        System.out.println(minute * 100.0 / 60);
+    }
+}
 ```
 
 Kết quả:
 
 ```
-Tỷ lệ giờ đã qua: 98
+Phần trăm giờ đã qua (số nguyên): 98
+Phần trăm giờ đã qua (số thực): 98.33333333333333
 ```
 
-**Kiểm tra trước khi tự làm:** Bạn đã biết sao `59 / 60` lại cho `0` mà `59 * 100 / 60` lại cho `98`? Nếu chưa, xem lại phần 4.
+Hai biểu thức chỉ khác `100` và `100.0`, nhưng kết quả khác kiểu: chia hai `int` thì mất phần lẻ, có một `double` thì giữ lại.
 
 ## You Do — tự làm (giải pháp trong `code/`, chạy bằng `run.sh`)
 
 1. `SumTwo.java`: khai báo `int a = 7; int b = 3;` và in tổng `a + b` (kết quả `10`).
 2. `CirclePerimeter.java`: khai báo `double r = 5.0;` và in chu vi `2 * 3.14 * r` (kết quả `31.400000000000002` — kiểu `double` lưu số gần đúng, không chính xác tuyệt đối; chi tiết sau).
 3. `VatDisplay.java`: khai báo `final double VAT = 0.1;` và in `VAT` (kết quả `0.1`).
-4. `BoolDisplay.java`: khai báo `boolean passed = true;` và in `Đã đậu: true` (kết quả `Đã đậu: true`).
+4. `BoolDisplay.java`: khai báo `boolean passed = true;` và in kèm nhãn (kết quả `Đã đậu: true`).
 
 # Lỗi hay gặp
 
@@ -157,7 +168,7 @@ Tỷ lệ giờ đã qua: 98
   - Sửa: `int number = 123;` (số thực tế) hoặc `String number = "123";` (chuỗi).
 
 - **Gán lại biến final.**
-  - Sai:
+  - Sai (xem `FinalReassign.java`):
     ```java
     final double PI = 3.14;
     PI = 3.14159;
@@ -168,7 +179,7 @@ Tỷ lệ giờ đã qua: 98
 
 - **Tên biến là từ khóa.**
   - Sai: `int int = 5;` hoặc `int class = 1;`.
-  - Thông báo lỗi thực: `error: not a statement` (viết `int int = 5;`) hoặc `error: <identifier> expected` (viết `int class = 1;`).
+  - Thông báo lỗi thực: `error: not a statement`, kèm `error: ';' expected`.
   - Vì sao: `int`, `class`, … là từ khóa, không được dùng làm tên biến.
   - Sửa: đổi tên biến (ví dụ `int number = 5;`).
 

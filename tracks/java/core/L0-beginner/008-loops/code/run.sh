@@ -42,10 +42,10 @@ expected_times=$'5 x 1 = 5\n5 x 2 = 10\n5 x 3 = 15\n5 x 4 = 20\n5 x 5 = 25\n5 x 
 check TimesTable "$expected_times"
 
 echo "== 6. Chay Factorial.java =="
-check Factorial "Giai thua cua 5 la 120"
+check Factorial "Giai thừa của 5 là 120"
 
 echo "== 7. Chay EvenSum.java =="
-check EvenSum "Tong so chan tu 2 den 10 la 30"
+check EvenSum "Tổng số chẵn từ 2 đến 10 là 30"
 
 echo "== 8. Chay BreakDemo.java =="
 expected_break=$'1\n2\n3\n4\n5\n6'

@@ -4,7 +4,7 @@ public class DiscountCalc {
         int discountPercent = 20;
         int discount = price * discountPercent / 100;
         int finalPrice = price - discount;
-        System.out.println("Gia giam: " + discount);
-        System.out.println("Gia sau giam: " + finalPrice);
+        System.out.println("Tiền giảm: " + discount);
+        System.out.println("Giá sau giảm: " + finalPrice);
     }
 }

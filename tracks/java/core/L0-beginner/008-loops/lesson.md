@@ -20,7 +20,7 @@ video:
 Sau bài này, người học làm được:
 
 1. Viết vòng lặp `for` để lặp số lần biết trước.
-2. Viết vòng lặp `for-each` để duyệt từng phần tử của mảng/chuỗi.
+2. Viết vòng lặp `for-each` để duyệt từng phần tử của mảng.
 3. Viết vòng lặp `while` khi không biết trước số lần lặp.
 4. Viết vòng lặp `do-while` khi cần chạy ít nhất một lần.
 5. Dùng `break` và `continue` để điều khiển vòng lặp.
@@ -57,7 +57,7 @@ Lần 5
 
 ## 2. Vòng lặp `for-each`
 
-Dùng để duyệt từng phần tử của một mảng hoặc chuỗi, không cần biến chỉ số.
+**Mảng** là một dãy giá trị cùng kiểu, viết trong `{...}`; bài 009 học kỹ. `for-each` duyệt từng phần tử của mảng, không cần biến chỉ số. Nó không dùng trực tiếp được với `String`.
 
 ```java
 String[] names = {"An", "Bình", "Châu"};
@@ -179,12 +179,14 @@ Tổng từ 1 đến 5 là 15
 
 ## We Do — cùng làm: đếm ngược
 
-Tôi bắt đầu chương trình đếm ngược, để chỗ trống cho bạn điền:
+In 5, 4, 3, 2, 1 mỗi số một dòng, rồi in `Kết thúc!`. Gợi ý: `for` có ba phần là khởi tạo, điều kiện để **còn lặp**, và cập nhật. Lần này biến đếm giảm dần.
+
+Chép khung dưới đây vào `Countdown.java` trong một thư mục riêng, điền các chỗ `____`, rồi dịch và chạy.
 
 ```java
 public class Countdown {
     public static void main(String[] args) {
-        for (int i = ____; i >= 1; i--) {   // BẠN ĐIỀN: giá trị bắt đầu (ví dụ 5)
+        for (int i = ____; ____; ____) {
             System.out.println(i);
         }
         System.out.println("Kết thúc!");
@@ -192,15 +194,20 @@ public class Countdown {
 }
 ```
 
-**Gợi ý:** bắt đầu từ 5, giảm dần đến 1.
-
-Đáp án:
+Đáp án (`code/Countdown.java`):
 
 ```java
+public class Countdown {
+    public static void main(String[] args) {
         for (int i = 5; i >= 1; i--) {
+            System.out.println(i);
+        }
+        System.out.println("Kết thúc!");
+    }
+}
 ```
 
-Kết quả khi chạy:
+Kết quả:
 
 ```
 5
@@ -211,7 +218,7 @@ Kết quả khi chạy:
 Kết thúc!
 ```
 
-**Kiểm tra trước khi tự làm:** Bạn đã biết `for` có ba phần (khởi tạo, điều kiện, cập nhật)? Nếu chưa, xem lại phần We Do.
+Hai lỗi dễ gặp ở đây: viết `i > 1` thì thiếu số 1; viết `i++` thì `i` tăng mãi và điều kiện `i >= 1` luôn đúng.
 
 ## You Do — tự làm (giải pháp trong `code/`, chạy bằng `run.sh`)
 
@@ -223,7 +230,7 @@ Kết thúc!
 # Lỗi hay gặp
 
 - **Quên tăng biến đếm trong `while`.**
-  - Sai: `while (i <= 3) { System.out.println(i); }` (không có `i++`).
+  - Sai: `while (i <= 3) { System.out.println(i); }` (không có `i++`; xem `InfiniteWhile.java`, dừng bằng Ctrl+C).
   - Thông báo lỗi thực: không có lỗi trình biên dịch; chương trình lặp vĩnh viễn (in liên tục).
   - Vì sao: điều kiện `i <= 3` luôn đúng.
   - Sửa: thêm `i++;` trong vòng lặp.
@@ -249,9 +256,9 @@ Kết thúc!
 # Tóm tắt
 
 - `for`: biết trước số lần lặp.
-- `for-each`: duyệt từng phần tử mảng/chuỗi.
+- `for-each`: duyệt từng phần tử của mảng.
 - `while`: không biết trước số lần, kiểm tra điều kiện ở đầu.
 - `do-while`: chạy ít nhất một lần, kiểm tra điều kiện ở cuối.
 - `break` thoát vòng lặp; `continue` bỏ qua lần hiện tại.
 
-Bài kế tiếp: `009-mảng` — khai báo, duyệt, sắp xếp và sao chép mảng.
+Bài kế tiếp: `009-arrays` — khai báo, duyệt, sắp xếp và sao chép mảng.

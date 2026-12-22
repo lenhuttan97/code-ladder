@@ -17,12 +17,12 @@
 1. `+` nối hai chuỗi thành một chuỗi. Ví dụ `"Xin " + "chào" = "Xin chào"`.
 2. Lấy phần từ chỉ số `a` đến trước chỉ số `b` (không bao gồm `b`). Chỉ số bắt đầu từ 0.
 3. `"Xin"`, rồi `"chào"`.
-4. `==` so sánh hai biến có trỏ đến cùng vùng nhớ; `equals` so sánh hai chuỗi. Dùng `equals`.
+4. `==` so sánh hai biến có trỏ đến cùng vùng nhớ; `equals` so sánh nội dung hai chuỗi. Dùng `equals`.
 5. `"Nguyễn"`.
 6. Ngoài phạm vi → `java.lang.StringIndexOutOfBoundsException`.
-7. Không. `String` không thể thay đổi (immutable); `substring` trả về chuỗi mới, chuỗi gốc nguyên vân.
+7. Không. `String` không thể thay đổi (immutable); `substring` trả về chuỗi mới, chuỗi gốc giữ nguyên.
 8. `Tên: An, tuổi: 15` (và xuống dòng).
-9. Có, in `true` — Java dùng chung hai literal trong chuỗi pool.
+9. Có, in `true` — Java dùng chung hai literal trong *string pool*.
 10. `false` — `new String` tạo hai đối tượng khác nhau, nên `==` là `false`.
 
 </details>

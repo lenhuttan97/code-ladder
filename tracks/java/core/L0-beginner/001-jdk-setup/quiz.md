@@ -7,7 +7,7 @@
 5. Bạn cài nhầm JRE (không phải JDK) rồi gõ `javac Hello.java`. Điều gì sẽ xảy ra, và bạn phải làm gì để sửa?
 6. Bạn lưu chương trình vào file `hello.java`, nhưng lớp trong file tên `Hello`. Gõ `javac hello.java` sẽ ra thông báo lỗi gì? Sửa như thế nào?
 7. Bạn quên dấu `;` ở cuối lệnh in. Thông báo lỗi của trình biên dịch là gì, và sửa như thế nào?
-8. IntelliJ IDEA Community Edition có miễn phí không? Dùng nó để làm gì trong bài này?
+8. Học Java có cần mua IntelliJ IDEA Ultimate không? Bài này dùng IntelliJ IDEA để làm gì?
 
 <details>
 <summary>Đáp án gợi ý</summary>
@@ -19,6 +19,6 @@
 5. Trình báo `Command 'javac' not found` (JRE không có `javac`). Sửa: cài JDK.
 6. `error: class Hello is public, should be declared in a file named Hello.java`. Sửa: đổi tên file thành `Hello.java`.
 7. `error: ';' expected`. Sửa: thêm `;` vào cuối lệnh.
-8. Có, miễn phí. Dùng để tạo project Java, viết code và bấm nút chạy (IntelliJ tự dịch và chạy).
+8. Không. Từ bản 2025.3 chỉ còn một bộ cài, phần lõi miễn phí là đủ. Dùng để tạo project Java, viết code và bấm nút chạy (IntelliJ tự dịch và chạy).
 
 </details>

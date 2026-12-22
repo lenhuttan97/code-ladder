@@ -3,6 +3,6 @@ public class Remainder {
         int minutes = 125;
         int hours = minutes / 60;
         int leftover = minutes % 60;
-        System.out.println(hours + " gio " + leftover + " phut");
+        System.out.println(hours + " giờ " + leftover + " phút");
     }
 }

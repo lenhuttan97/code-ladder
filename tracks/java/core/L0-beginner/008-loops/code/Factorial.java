@@ -5,6 +5,6 @@ public class Factorial {
         for (int i = 2; i <= n; i++) {
             fact = fact * i;
         }
-        System.out.println("Giai thua cua " + n + " la " + fact);
+        System.out.println("Giai thừa của " + n + " là " + fact);
     }
 }

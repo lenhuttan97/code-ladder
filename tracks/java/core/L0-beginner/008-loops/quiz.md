@@ -27,7 +27,7 @@
 
 1. Khi biết trước số lần lặp.
 2. `1`, `2`, `3`, `4`, `5` (mỗi số một dòng).
-3. Duyệt từng phần tử của mảng hoặc chuỗi, không cần biến chỉ số.
+3. Duyệt từng phần tử của mảng, không cần biến chỉ số.
 4. `while` kiểm tra điều kiện ở đầu (có thể không chạy lần nào); `do-while` chạy ít nhất một lần, kiểm tra điều kiện ở cuối.
 5. `break` thoát khỏi vòng lặp; `continue` bỏ qua phần còn lại của lần lặp hiện tại, sang lần tiếp theo.
 6. `1`, `3` (lúc `i = 2` bị `continue` bỏ qua).
