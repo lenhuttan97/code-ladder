@@ -1,0 +1,13 @@
+# minh
+# lan
+$ git fetch -q
+$ git log '--format=%an: %s' main..origin/main
+minh: Lower price
+$ git diff main origin/main -- menu.txt
+diff --git a/menu.txt b/menu.txt
+index 7567558..12404f0 100644
+--- a/menu.txt
++++ b/menu.txt
+@@ -1 +1 @@
+-trà 35000
++trà 25000

@@ -1,0 +1,11 @@
+$ git merge -q theirs-wins
+Auto-merging notes.txt
+CONFLICT (content): Merge conflict in notes.txt
+Automatic merge failed; fix conflicts and then commit the result.
+$ git checkout --theirs notes.txt
+Updated 1 path from the index
+$ cat notes.txt
+bản mới của nhánh
+$ git add notes.txt
+$ git commit -q --no-edit
+$ git status --short

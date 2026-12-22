@@ -1,0 +1,16 @@
+# minh
+$ git push -q
+# lan
+$ git status -sb
+## main...origin/main
+$ git fetch -q
+$ git status -sb
+## main...origin/main [behind 1]
+$ ls
+menu.txt
+$ git log --format=%s main..origin/main
+Add hours
+$ git pull -q
+$ ls
+hours.txt
+menu.txt

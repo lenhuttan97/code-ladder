@@ -1,0 +1,16 @@
+# minh
+$ git push -q -u origin add-milk
+# lan
+$ git branch -r
+  origin/main
+$ git fetch -q
+$ git branch -r
+  origin/HEAD -> origin/main
+  origin/add-milk
+  origin/main
+$ git switch add-milk
+Switched to a new branch 'add-milk'
+branch 'add-milk' set up to track 'origin/add-milk'.
+$ ls
+menu.txt
+milk.txt

@@ -1,0 +1,15 @@
+$ git add -p menu.txt
+$ git diff --staged -U0 --no-prefix
+diff --git menu.txt menu.txt
+index 11a3544..292e3cd 100644
+--- menu.txt
++++ menu.txt
+@@ -1 +1 @@
+-trà 30000
++trà 35000
+$ git commit -q -m 'fix: correct tea price'
+$ git commit -q -am 'docs: rename cake item'
+$ git log --format=%s
+docs: rename cake item
+fix: correct tea price
+chore: add menu

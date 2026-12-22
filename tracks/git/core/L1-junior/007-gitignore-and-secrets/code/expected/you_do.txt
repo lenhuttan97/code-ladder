@@ -1,0 +1,4 @@
+$ git status --short -uall
+?? .gitignore
+?? drafts/keep.md
+?? photos/logo.png

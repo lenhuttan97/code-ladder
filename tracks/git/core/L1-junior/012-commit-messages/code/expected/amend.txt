@@ -1,0 +1,4 @@
+$ git commit -q --amend -m 'fix: correct tea price'
+$ git log --format=%s
+fix: correct tea price
+chore: add menu

@@ -1,0 +1,17 @@
+$ git merge add-hours --no-edit
+Merge made by the 'ort' strategy.
+ hours.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 hours.txt
+$ git log --graph '--format=%s (%D)'
+*   Merge branch 'add-hours' (HEAD -> main)
+|\  
+| * Add hours (add-hours)
+* | Add address ()
+|/  
+* Add menu ()
+$ ls
+address.txt
+hours.txt
+menu.txt
+Số commit cha: 2

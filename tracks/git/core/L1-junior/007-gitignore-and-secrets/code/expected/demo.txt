@@ -1,0 +1,12 @@
+$ git status --short
+?? .env
+?? app.py
+?? build/
+$ git status --short
+?? .gitignore
+?? app.py
+$ git check-ignore -v debug.log
+.gitignore:3:*.log	debug.log
+$ git ls-files
+.gitignore
+app.py

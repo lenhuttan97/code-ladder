@@ -1,0 +1,15 @@
+$ git status --short
+ M .env
+?? .gitignore
+$ git rm --cached .env
+rm '.env'
+$ git status --short
+$ ls -A
+.env
+.git
+.gitignore
+$ git log --oneline --format=%s -- .env
+Stop tracking .env
+Add settings
+$ git show HEAD~1:.env
+API_KEY=abc123

@@ -1,0 +1,13 @@
+# minh
+# lan
+$ git push
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs
+$ git pull -q
+fatal: Need to specify how to reconcile divergent branches.
+$ git pull -q --rebase
+$ git push -q
+$ git log '--format=%an: %s'
+lan: Add address
+minh: Add hours
+Lan: Add menu

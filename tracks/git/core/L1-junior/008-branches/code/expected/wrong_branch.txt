@@ -1,0 +1,7 @@
+$ git status --short
+ M menu.txt
+$ git switch -c add-milk
+Switched to a new branch 'add-milk'
+$ git log --all '--format=%s (%D)'
+Add milk (HEAD -> add-milk)
+Add menu (main)

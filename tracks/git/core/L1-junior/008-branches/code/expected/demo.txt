@@ -1,0 +1,15 @@
+$ git switch -c add-cake
+Switched to a new branch 'add-cake'
+$ git branch
+* add-cake
+  main
+$ cat menu.txt
+trà 30000
+bánh 45000
+$ git switch main
+Switched to branch 'main'
+$ cat menu.txt
+trà 30000
+$ git log --all '--format=%s (%D)'
+Add cake (add-cake)
+Add menu (HEAD -> main)

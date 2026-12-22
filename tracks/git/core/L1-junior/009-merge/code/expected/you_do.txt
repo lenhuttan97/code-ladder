@@ -1,0 +1,13 @@
+$ git merge -q second
+$ git merge -q --no-edit third
+$ git log --graph --format=%s
+*   Merge branch 'third'
+|\  
+| * Third post
+* | Second post
+|/  
+* First post
+$ ls
+one.txt
+three.txt
+two.txt

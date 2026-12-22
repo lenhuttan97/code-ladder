@@ -1,0 +1,9 @@
+$ git log --format=%s main..fix-typo
+Fix greeting
+$ git diff --stat main fix-typo
+ post.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git branch -m fix-typo fix-greeting
+$ git branch
+  fix-greeting
+* main

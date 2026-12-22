@@ -1,0 +1,8 @@
+$ git merge -q raise-price
+Auto-merging menu.txt
+CONFLICT (content): Merge conflict in menu.txt
+Automatic merge failed; fix conflicts and then commit the result.
+$ git merge --abort
+$ git status --short
+$ cat menu.txt
+trà 25000

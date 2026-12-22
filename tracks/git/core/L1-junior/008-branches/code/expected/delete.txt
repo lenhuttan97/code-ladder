@@ -1,0 +1,7 @@
+$ git branch -d done-work
+Deleted branch done-work (was 1bc3ecb).
+$ git branch -d experiment
+error: the branch 'experiment' is not fully merged
+$ git branch
+  experiment
+* main

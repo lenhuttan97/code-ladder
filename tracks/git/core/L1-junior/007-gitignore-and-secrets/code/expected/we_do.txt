@@ -1,0 +1,4 @@
+$ git status --short
+?? .env.example
+?? .gitignore
+?? index.html

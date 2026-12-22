@@ -1,0 +1,11 @@
+$ git merge -q weekend
+Auto-merging hours.txt
+CONFLICT (content): Merge conflict in hours.txt
+Automatic merge failed; fix conflicts and then commit the result.
+$ git add hours.txt
+$ git commit -q --no-edit
+$ git log --format=%s -1
+Merge branch 'weekend'
+$ cat hours.txt
+Mở cửa 7h
+Đóng cửa 21h

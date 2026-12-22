@@ -1,0 +1,7 @@
+$ git diff --stat main add-milk
+ address.txt | 1 -
+ milk.txt    | 1 +
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+$ git diff --stat main...add-milk
+ milk.txt | 1 +
+ 1 file changed, 1 insertion(+)
