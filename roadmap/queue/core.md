@@ -66,7 +66,7 @@ Mục tiêu bậc: giải thích được trade-off, internals và dạy lại �
 
 | # | Bài | Mục tiêu | Học trước | Nguồn |
 |---|---|---|---|---|
-| 025 | `choosing-a-queue` — Chọn hàng đợi | Chọn RabbitMQ, Kafka hay Redis theo yêu cầu thật | 024, queue/rabbitmq#017, queue/kafka#019 | https://www.rabbitmq.com/docs/streams |
+| 025 | `choosing-a-queue` — Chọn hàng đợi | Chọn RabbitMQ, Kafka hay Redis theo yêu cầu thật; tính cả share group của Kafka (`queue/kafka#012`) | 024, queue/rabbitmq#016, queue/kafka#019 | https://www.rabbitmq.com/docs/streams; https://kafka.apache.org/blog/2026/02/17/apache-kafka-4.2.0-release-announcement/ |
 | 026 | `queue-internals` — Bên trong hàng đợi | Lưu trữ, sao chép, phân vùng: điểm chung của các broker | 025 | https://kafka.apache.org/documentation/#design |
 | 027 | `capstone-teaching` — Dạy lại | Giải thích một cơ chế (ack, outbox) cho người mới bằng demo | 025, 026 | — |
 
@@ -75,15 +75,15 @@ Mục tiêu bậc: giải thích được trade-off, internals và dạy lại �
 | Cũ | Mới |
 |---|---|
 | 001–005 | `queue/core#001–005` |
-| 006 rabbitmq-exchange, 007 rabbitmq-routing, 008 rabbitmq-ack | `queue/rabbitmq#003`, `#004`, `#005` |
-| 009 kafka-topic, 010 kafka-partition, 011 kafka-consumer-group, 012 kafka-offset | `queue/kafka#002`, `#003`, `#004`, `#005` |
+| 006 rabbitmq-exchange, 007 rabbitmq-routing, 008 rabbitmq-ack | `queue/rabbitmq#002`, `#003`, `#004` |
+| 009 kafka-topic, 010 kafka-partition, 011 kafka-consumer-group, 012 kafka-offset | `queue/kafka#001`, `#002`, `#003`, `#004` |
 | 013 redis-streams | `#019` |
 | 014 bullmq | `#018` |
 | 015 delivery-guarantees, 016 idempotency, 017 dead-letter | `#007`, `#009`, `#011` |
 | 018 ordering, 019 back-pressure, 020 retry-policy | `#013`, `#014`, `#010` |
 | 021 message-ordering-guarantee | `queue/kafka#016` |
 | 022 queue-monitoring, 023 consumer-scaling | `#016`, `#017` |
-| 024 rabbitmq-vs-kafka | `queue/rabbitmq#017` |
+| 024 rabbitmq-vs-kafka | `queue/rabbitmq#016` |
 | 025 kafka-vs-redis | `queue/kafka#019` |
 | 026 outbox-pattern | `#015` |
 | 027 choosing-a-queue, 028 queue-internals | `#025`, `#026` |

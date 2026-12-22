@@ -18,6 +18,8 @@
 
 Track `database` và `queue` là track chung; bài Spring Boot dùng lại kiến thức ở đó (transaction, queue). Track spring-boot **không dạy lại** nội dung `java/core` và `java/spring`: nó trỏ sang bài lõi trong cột "Học trước" (ví dụ `java/spring#001` spring-context, `database/core#024` SQL từ code). Các bài framework-level (IoC/DI, bean lifecycle, AOP, Spring MVC cơ bản, transaction, security nền) nằm ở track `java/spring`, không nằm ở đây.
 
+Phiên bản: dạy theo Spring Boot 4 (https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Release-Notes). Khác Boot 3: mặc định dùng Jackson 3 (package `tools.jackson`), autoconfigure tách thành nhiều module.
+
 Mỗi khối 3–6 bài kết thúc bằng một mini-project nhỏ chạy được (theo spec §4.3).
 
 ## L1 — Junior
@@ -28,7 +30,7 @@ Mục tiêu bậc: xây được tính năng nhỏ với hướng dẫn.
 | 001 | `spring-boot-starters` — Starters và auto-configuration | `@SpringBootApplication`, starter dependency, cơ chế tự cấu hình | java/spring#001 | https://docs.spring.io/spring-boot/ |
 | 002 | `spring-boot-autoconfig-conditions` — Đọc báo cáo điều kiện | Cơ chế `@ConditionalOnClass`, đọc báo cáo điều kiện (conditions report) | 001 | https://docs.spring.io/spring-boot/ |
 | 003 | `spring-boot-config` — Cấu hình | `application.yml`, `@ConfigurationProperties`, profiles | 002 | https://docs.spring.io/spring-boot/ |
-| 004 | `spring-boot-rest` — REST API đầu đến cuối | `@RestController`, `@RequestMapping`, `ResponseEntity`, trả JSON | 003 | https://spring.io/guides/gs/rest-service/ (UNVERIFIED) |
+| 004 | `spring-boot-rest` — REST API đầu đến cuối | `@RestController`, `@RequestMapping`, `ResponseEntity`, trả JSON bằng Jackson 3 | 003 | https://spring.io/guides/gs/rest-service/ (UNVERIFIED); https://docs.spring.io/spring-boot/reference/features/json.html |
 | 005 | `mini-project-starter-api` — Mini-project: REST API cơ bản | Dùng starters, auto-configuration, cấu hình để xây REST API | 001, 002, 003, 004 | https://docs.spring.io/spring-boot/ |
 
 ## L2 — Mid
@@ -49,11 +51,11 @@ Mục tiêu bậc: thiết kế được một hệ thống và review người 
 
 | # | Bài | Mục tiêu | Học trước | Nguồn |
 |---|---|---|---|---|
-| 013 | `spring-boot-locking` — Khóa lạc quan/bai khóa | Khóa lạc quan (`@Version`), khóa bi quan | 009, database/core#027, database/core#028 | https://docs.spring.io/spring-boot/reference/data.html (UNVERIFIED) |
+| 013 | `spring-boot-locking` — Khóa lạc quan và khóa bi quan | Khóa lạc quan (`@Version`), khóa bi quan | 009, database/core#027, database/core#028 | https://docs.spring.io/spring-data/jpa/reference/jpa/locking.html |
 | 014 | `spring-boot-transactions-practice` — Giao dịch thực tế | `@Transactional` trong Spring Boot, kiểm tra rollback | 013, database/core#019 | https://docs.spring.io/spring-framework/reference/data-access/transaction.html |
 | 015 | `spring-boot-security-jwt` — Bảo mật với JWT / OAuth2 resource server | Xác thực JWT, phân quyền resource server | 014 | https://spring.io/projects/spring-security (UNVERIFIED) |
 | 016 | `spring-boot-testing` — Kiểm thử lát cắt | `@WebMvcTest`, `@DataJpaTest`, Testcontainers | 015 | https://docs.spring.io/spring-boot/reference/testing/ |
-| 017 | `spring-boot-caching-redis` — Cache với Redis | `@Cacheable`, kết nối Redis | 015, database/core#024 | https://spring.io/projects/spring-data-redis (UNVERIFIED) |
+| 017 | `spring-boot-caching-redis` — Cache với Redis | `@Cacheable`, kết nối Redis | 015, database/redis#009 | https://spring.io/projects/spring-data-redis (UNVERIFIED) |
 | 018 | `mini-project-secured-shop-api` — Mini-project: shop API bảo mật | Dùng security JWT, kiểm thử, cache, giao dịch để xây shop API bảo mật | 013, 014, 015, 016, 017 | https://spring.io/projects/spring-security (UNVERIFIED) |
 
 ## L4 — Master

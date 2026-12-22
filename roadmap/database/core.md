@@ -15,6 +15,8 @@
 Track này dạy phần chung của mọi cơ sở dữ liệu quan hệ. Track sản phẩm
 (`database/postgresql`, `database/mysql`) không dạy lại các bài ở đây.
 
+Cài đặt: phần cài Docker ngắn nên gộp trong bài `#015`, kèm một video ngắn riêng.
+
 ## L0 — Beginner
 Mục tiêu bậc: đọc và chạy được truy vấn đơn giản.
 
@@ -40,7 +42,7 @@ Mục tiêu bậc: xây được tính năng nhỏ với hướng dẫn.
 | 012 | `constraints` — Ràng buộc | `PRIMARY KEY`, `FOREIGN KEY`, `UNIQUE`, `NOT NULL`, `CHECK` | 011 | https://sqlite.org/lang_createtable.html |
 | 013 | `subqueries` — Truy vấn con | Dùng truy vấn con trong `WHERE`, `FROM`, `EXISTS` | 011 | https://sqlite.org/lang_expr.html |
 | 014 | `project-todo-schema` — Mini-project: app việc cần làm | Thiết kế 3 bảng có khóa ngoại và viết truy vấn cho màn hình chính | 012, 013 | https://sqlite.org/foreignkeys.html |
-| 015 | `compare-engines` — SQLite, PostgreSQL, MySQL | Biết điểm chung, khác biệt chính và khi nào dùng loại nào | 014 | https://sqlite.org/whentouse.html |
+| 015 | `compare-engines` — SQLite, PostgreSQL, MySQL | Cài Docker một lần, chạy PostgreSQL và MySQL trong container; biết điểm chung, khác biệt chính và khi nào dùng loại nào | 014 | https://sqlite.org/whentouse.html; https://docs.docker.com/get-started/ |
 
 ## L2 — Mid
 Mục tiêu bậc: tự xây và test được một tính năng.
@@ -93,18 +95,20 @@ Mục tiêu bậc: giải thích được trade-off, internals và dạy lại �
 | 010 group-by-aggregate, 011 constraints | `#011`, `#012` |
 | 012 compare-three | `#015` |
 | 013 schema-design, 014 normalization | `#016`, `#017` |
-| 015 indexes | `#018` (khái niệm); loại index riêng ở `database/postgresql#008`, `database/mysql#007–008` |
+| 015 indexes | `#018` (khái niệm); loại index riêng ở `database/postgresql#007`, `database/mysql#006–007` |
 | 016 transactions, 017 migrations, 018 views | `#019`, `#020`, `#021` |
-| 019 backup-restore, 024 backup-strategy | `#030` (khái niệm); công cụ ở `database/postgresql#014`, `database/mysql#012` |
-| 020 explain-query-plan | `#026`; đi sâu ở `database/postgresql#010`, `database/mysql#009` |
+| 019 backup-restore, 024 backup-strategy | `#030` (khái niệm); công cụ ở `database/postgresql#013`, `database/mysql#011` |
+| 020 explain-query-plan | `#026`; đi sâu ở `database/postgresql#009`, `database/mysql#008` |
 | 021 isolation-levels, 022 locking | `#027`, `#028` |
-| 023 replication | `#031`; thực hành ở `database/postgresql#022`, `database/mysql#018` |
-| 025 performance-tuning | `database/postgresql#023`, `database/mysql#021` |
-| 026 mvcc-wal | `#034` (khái niệm); đi sâu ở `database/postgresql#016`, `#025`, `database/mysql#014` |
+| 023 replication | `#031`; thực hành ở `database/postgresql#021`, `database/mysql#017` |
+| 025 performance-tuning | `database/postgresql#022`, `database/mysql#020` |
+| 026 mvcc-wal | `#034` (khái niệm); đi sâu ở `database/postgresql#015`, `#024`, `database/mysql#013` |
 | 027 b-tree-index | `#033` |
 | 028 choosing-a-db | `#036` |
-| 029 query-optimization | `database/postgresql#026`, `database/mysql#020` |
+| 029 query-optimization | `database/postgresql#025`, `database/mysql#019` |
 | 030 capacity-planning | `#037` |
 
 Bài mới: `#006`, `#013`, `#014`, `#022`, `#023`, `#024`, `#025`, `#029`,
 `#032`, `#035`, `#038`.
+
+Cập nhật 2026-12-22 (rà cho người mới): Docker cài một lần ở `#015`, các track sản phẩm và hàng đợi dùng lại.

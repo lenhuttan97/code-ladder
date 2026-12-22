@@ -3,8 +3,6 @@
 - Track: `dsa/core`
 - Học trước: biết viết vòng lặp, list, hàm trong Python (`python/core#009`, `#010`, `#012`)
 - Nguồn chính:
-  - Aditya Bhargava, *Grokking Algorithms*, 1st ed., Manning, 2016 — sách nhập môn cho L0: https://www.manning.com/books/grokking-algorithms
-    (code mẫu chính thức của tác giả: https://github.com/egonSchiele/grokking_algorithms)
   - https://neetcode.io/roadmap (thứ tự dạng bài NeetCode 150)
   - https://github.com/dipjul/NeetCode-150 (bản sao danh sách NeetCode 150; dùng vì neetcode.io không đọc được khi không có JavaScript)
   - https://leetcode.com/problemset/
@@ -26,7 +24,7 @@ chỉ đặt link và tóm tắt bằng tiếng Việt.
 Ghi chú:
 - Cột "Nguồn" là số bài LeetCode, link tới đề.
 - "(Premium)" là bài cần LeetCode Premium; NeetCode có bản miễn phí cùng nội dung.
-- Số chương Grokking Algorithms theo bản 1st edition (2016), số chương/mục CLRS theo bản 3rd edition; cả hai đã đối chiếu với mục lục của sách. Ghi chú đọc sách: `docs/specs/2026-12-14-dsa-book-notes.md`.
+- Sách tham khảo có bản quyền không nêu tên ở đây. Chương sách ứng với từng bài: `docs/specs/2026-12-14-dsa-book-notes.md`.
 - Slug LeetCode được viết tay theo danh sách trên, chưa đối chiếu từng link với leetcode.com (trang trả về 403 cho công cụ tự động). Kiểm tra lại link khi viết từng bài.
 
 ## L0 — Beginner (Phần A: lý thuyết, không code)
@@ -34,14 +32,14 @@ Mục tiêu bậc: hiểu cấu trúc dữ liệu và thuật toán cơ bản. K
 
 | # | Bài | Mục tiêu | Học trước | Nguồn |
 |---|---|---|---|---|
-| 000 | `what-is-dsa-and-big-o` — DSA là gì, Big-O | Biết vì sao cần cấu trúc dữ liệu và thuật toán; ước lượng tốc độ bằng Big-O | — | Grokking Algorithms 1st ed. ch. 1; https://www.manning.com/books/grokking-algorithms |
-| 001 | `array-vs-linked-list` — Mảng và danh sách liên kết | Hiểu bộ nhớ liền kề và bộ nhớ nối bằng con trỏ; đọc nhanh vs chèn nhanh | 000 | Grokking Algorithms 1st ed. ch. 2; CLRS 3rd ed. §10.2; https://www.manning.com/books/grokking-algorithms |
-| 002 | `stack-and-queue` — Stack và queue | Phân biệt vào sau ra trước (LIFO) và vào trước ra trước (FIFO); call stack | 001 | Grokking Algorithms 1st ed. ch. 3 (The stack), ch. 6 (Queues); CLRS 3rd ed. §10.1 |
-| 003 | `hash-table` — Bảng băm | Hiểu hàm băm, va chạm, load factor, vì sao tra cứu trung bình O(1) | 001 | Grokking Algorithms 1st ed. ch. 5; CLRS 3rd ed. ch. 11; https://www.manning.com/books/grokking-algorithms |
-| 004 | `recursion` — Đệ quy | Hiểu trường hợp cơ sở, trường hợp đệ quy và call stack | 002 | Grokking Algorithms 1st ed. ch. 3 |
-| 005 | `trees` — Cây | Hiểu cây, cây nhị phân, cây nhị phân tìm kiếm (BST) | 004 | CLRS 3rd ed. §10.4, ch. 12 |
-| 006 | `graphs` — Đồ thị | Hiểu đỉnh, cạnh, đồ thị có hướng; BFS tìm đường ngắn nhất | 002, 005 | Grokking Algorithms 1st ed. ch. 6; CLRS 3rd ed. ch. 22 |
-| 007 | `searching-and-sorting-ideas` — Ý tưởng tìm kiếm và sắp xếp | Hiểu binary search, selection sort, quicksort và vì sao chúng nhanh/chậm | 000, 004 | Grokking Algorithms 1st ed. ch. 1, 2, 4; CLRS 3rd ed. ch. 2, 7 |
+| 000 | `what-is-dsa-and-big-o` — DSA là gì, Big-O | Biết vì sao cần cấu trúc dữ liệu và thuật toán; ước lượng tốc độ bằng Big-O | — | https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ |
+| 001 | `array-vs-linked-list` — Mảng và danh sách liên kết | Hiểu bộ nhớ liền kề và bộ nhớ nối bằng con trỏ; đọc nhanh vs chèn nhanh | 000 | https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ |
+| 002 | `stack-and-queue` — Stack và queue | Phân biệt vào sau ra trước (LIFO) và vào trước ra trước (FIFO); call stack | 001 | https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ |
+| 003 | `hash-table` — Bảng băm | Hiểu hàm băm, va chạm, load factor, vì sao tra cứu trung bình O(1) | 001 | https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ |
+| 004 | `recursion` — Đệ quy | Hiểu trường hợp cơ sở, trường hợp đệ quy và call stack | 002 | https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ |
+| 005 | `trees` — Cây | Hiểu cây, cây nhị phân, cây nhị phân tìm kiếm (BST) | 004 | https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ |
+| 006 | `graphs` — Đồ thị | Hiểu đỉnh, cạnh, đồ thị có hướng; BFS tìm đường ngắn nhất | 002, 005 | https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ |
+| 007 | `searching-and-sorting-ideas` — Ý tưởng tìm kiếm và sắp xếp | Hiểu binary search, selection sort, quicksort và vì sao chúng nhanh/chậm | 000, 004 | https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ |
 
 ## L1 — Junior
 Mục tiêu bậc: tự cài các cấu trúc cơ bản, rồi giải được bài Easy theo từng dạng bài, có hướng dẫn.
@@ -50,16 +48,16 @@ Mục tiêu bậc: tự cài các cấu trúc cơ bản, rồi giải được b
 
 | # | Bài | Mục tiêu | Học trước | Nguồn |
 |---|---|---|---|---|
-| 008 | `dynamic-array` — Mảng động | Tự cài mảng động; phân tích khấu hao khi tăng gấp đôi; so với ArrayList/list | 001 | CLRS 3rd ed. §17.4 |
-| 009 | `linked-list-impl` — Cài danh sách liên kết | Tự cài list đơn và list đôi: thêm, xóa, duyệt | 001 | CLRS 3rd ed. §10.2; Grokking Algorithms 1st ed. ch. 2 |
-| 010 | `stack-queue-deque-impl` — Cài stack, queue, deque | Cài bằng mảng và bằng list; so với ArrayDeque/collections.deque | 002, 009 | CLRS 3rd ed. §10.1 |
-| 011 | `hash-map-impl` — Cài bảng băm | Tự cài hash map dùng chaining, load factor, resize; so với HashMap/dict | 003, 009 | CLRS 3rd ed. §11.2–11.4; Grokking Algorithms 1st ed. ch. 5 |
-| 012 | `binary-search-impl` — Cài binary search | Viết binary search đúng biên, bản lặp và bản đệ quy | 007 | Grokking Algorithms 1st ed. ch. 1 |
-| 013 | `basic-sorts` — Các thuật toán sắp xếp cơ bản | Cài selection, insertion, merge, quick sort; so sánh độ phức tạp và tính ổn định | 007, 008 | CLRS 3rd ed. ch. 2, 7; Grokking Algorithms 1st ed. ch. 2, 4 |
-| 014 | `recursion-and-divide-conquer` — Đệ quy và chia để trị | Viết đệ quy, nhận ra chia để trị, đọc cây đệ quy | 004, 013 | Grokking Algorithms 1st ed. ch. 3, 4; CLRS 3rd ed. ch. 4 |
-| 015 | `binary-tree-and-bst-impl` — Cài cây nhị phân và BST | Duyệt preorder/inorder/postorder; tìm, thêm, xóa trong BST | 005, 014 | CLRS 3rd ed. ch. 12 |
-| 016 | `heap-impl` — Cài heap | Cài binary heap, heapify, priority queue; so với PriorityQueue/heapq | 015 | CLRS 3rd ed. ch. 6 |
-| 017 | `graph-representation-bfs-dfs` — Biểu diễn đồ thị, BFS và DFS | Danh sách kề vs ma trận kề; cài BFS và DFS | 006, 010 | CLRS 3rd ed. ch. 22; Grokking Algorithms 1st ed. ch. 6 |
+| 008 | `dynamic-array` — Mảng động | Tự cài mảng động; phân tích khấu hao khi tăng gấp đôi; so với ArrayList/list | 001 | https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ |
+| 009 | `linked-list-impl` — Cài danh sách liên kết | Tự cài list đơn và list đôi: thêm, xóa, duyệt | 001 | https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ |
+| 010 | `stack-queue-deque-impl` — Cài stack, queue, deque | Cài bằng mảng và bằng list; so với ArrayDeque/collections.deque | 002, 009 | https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ |
+| 011 | `hash-map-impl` — Cài bảng băm | Tự cài hash map dùng chaining, load factor, resize; so với HashMap/dict | 003, 009 | https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ |
+| 012 | `binary-search-impl` — Cài binary search | Viết binary search đúng biên, bản lặp và bản đệ quy | 007 | https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ |
+| 013 | `basic-sorts` — Các thuật toán sắp xếp cơ bản | Cài selection, insertion, merge, quick sort; so sánh độ phức tạp và tính ổn định | 007, 008 | https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ |
+| 014 | `recursion-and-divide-conquer` — Đệ quy và chia để trị | Viết đệ quy, nhận ra chia để trị, đọc cây đệ quy | 004, 013 | https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ |
+| 015 | `binary-tree-and-bst-impl` — Cài cây nhị phân và BST | Duyệt preorder/inorder/postorder; tìm, thêm, xóa trong BST | 005, 014 | https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ |
+| 016 | `heap-impl` — Cài heap | Cài binary heap, heapify, priority queue; so với PriorityQueue/heapq | 015 | https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ |
+| 017 | `graph-representation-bfs-dfs` — Biểu diễn đồ thị, BFS và DFS | Danh sách kề vs ma trận kề; cài BFS và DFS | 006, 010 | https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ |
 
 ### Phần C: LeetCode Easy
 

@@ -15,6 +15,8 @@ runtime. Phần runtime (npm, `fs`, stream, HTTP...) nằm ở `nodejs/core`;
 framework ở `nodejs/express` và `nodejs/nestjs`. Mini-project ghi rõ bằng
 chữ "Mini-project".
 
+Giấy phép nguồn: *You Don't Know JS Yet* (CC BY-NC-ND 4.0) cấm dùng thương mại. Kênh sẽ bật kiếm tiền, nên chỉ đọc để kiểm chứng; giải thích, ví dụ và hình phải tự làm, không diễn giải theo sách.
+
 ## L0 — Beginner
 Mục tiêu bậc: đọc và chạy được chương trình JavaScript đơn giản.
 
@@ -64,35 +66,36 @@ Mục tiêu bậc: tự xây và test được một tính năng.
 | 030 | `async-await` — `async/await` | Viết lại chuỗi Promise bằng `async/await` và `try/catch` | 029 | Eloquent JavaScript 3rd ed. ch. 11; https://javascript.info/async-await |
 | 031 | `event-loop-basics` — Vòng lặp sự kiện (mức ngôn ngữ) | Dự đoán thứ tự `setTimeout`, microtask, macrotask | 030 | Eloquent JavaScript 3rd ed. ch. 11; https://javascript.info/event-loop |
 | 032 | `project-async-fetcher` — Mini-project: tải nhiều nguồn | Gọi nhiều tác vụ giả lập, xử lý lỗi và hiển thị kết quả theo thứ tự | 028–031 | https://javascript.info/async |
-| 033 | `map-set` — `Map`, `Set` và `WeakMap` | Chọn `Map`/`Set` thay object/mảng khi cần khóa bất kỳ hoặc giá trị duy nhất | 026 | https://javascript.info/map-set |
-| 034 | `iterators-generators` — Iterator và generator | Viết đối tượng duyệt được và generator `function*` | 033 | https://javascript.info/generators |
-| 035 | `regex` — Biểu thức chính quy | Viết regex để kiểm tra và trích chuỗi, dùng `match`, `replace` | 017 | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions |
-| 036 | `date-intl` — `Date` và `Intl` | Làm việc với ngày giờ, múi giờ và định dạng theo locale | 017 | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl |
-| 037 | `project-log-parser` — Mini-project: phân tích log | Đọc log mẫu, dùng regex, `Map`, `Date` để đếm lỗi theo giờ | 033–036 | https://javascript.info/regexp-introduction |
+| 033 | `debugging-and-testing` — Gỡ lỗi và test đầu tiên | Đặt breakpoint, đọc stack trace; viết vài test nhỏ bằng `node:test` (đi sâu ở `nodejs/core#013` và `nodejs/core#015`) | 026, 027 | https://nodejs.org/learn/getting-started/debugging; https://nodejs.org/learn/test-runner/using-test-runner |
+| 034 | `map-set` — `Map`, `Set` và `WeakMap` | Chọn `Map`/`Set` thay object/mảng khi cần khóa bất kỳ hoặc giá trị duy nhất | 026 | https://javascript.info/map-set |
+| 035 | `iterators-generators` — Iterator và generator | Viết đối tượng duyệt được và generator `function*` | 034 | https://javascript.info/generators |
+| 036 | `regex` — Biểu thức chính quy | Viết regex để kiểm tra và trích chuỗi, dùng `match`, `replace` | 017 | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions |
+| 037 | `date-intl` — `Date`, `Temporal` và `Intl` | Làm việc với ngày giờ, múi giờ và định dạng theo locale; dùng `Temporal` (bật sẵn từ Node.js 26) và đọc được code `Date` cũ | 017 | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl; https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal; https://nodejs.org/en/blog/release/v26.0.0 |
+| 038 | `project-log-parser` — Mini-project: phân tích log | Đọc log mẫu, dùng regex, `Map`, `Date` để đếm lỗi theo giờ; có test | 033–037 | https://javascript.info/regexp-introduction |
 
 ## L3 — Senior
 Mục tiêu bậc: thiết kế được hệ thống và review người khác.
 
 | # | Bài | Mục tiêu | Học trước | Nguồn |
 |---|---|---|---|---|
-| 038 | `typescript-basics` — TypeScript căn bản | Thêm kiểu cho biến, hàm, object; biên dịch bằng `tsc` | 037 | https://www.typescriptlang.org/docs/handbook/2/basic-types.html |
-| 039 | `typescript-everyday-types` — Kiểu thường dùng | Dùng union, interface, type alias, narrowing | 038 | https://www.typescriptlang.org/docs/handbook/2/everyday-types.html |
-| 040 | `typescript-generics` — Generic | Viết hàm và kiểu generic có ràng buộc | 039 | https://www.typescriptlang.org/docs/handbook/2/generics.html |
-| 041 | `project-typed-utils` — Mini-project: thư viện tiện ích có kiểu | Chuyển bộ hàm tiện ích sang TypeScript, bật `strict` | 038–040 | https://www.typescriptlang.org/tsconfig/#strict |
-| 042 | `promise-combinators` — Promise.all, allSettled, race | Chạy song song, đặt timeout và hủy bằng `AbortController` | 031 | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled |
-| 043 | `functional-patterns` — Mẫu hàm | Dùng hàm thuần, bất biến, composition, currying | 021, 013 | https://javascript.info/currying-partials |
-| 044 | `memory-references` — Tham chiếu và bộ nhớ | Phân biệt truyền giá trị/tham chiếu, sao chép sâu, hiểu garbage collection | 033 | https://javascript.info/garbage-collection |
-| 045 | `proxy-symbols` — Proxy, Symbol, Reflect | Chặn thao tác trên object bằng `Proxy`, dùng `Symbol` làm khóa | 023 | https://javascript.info/proxy |
-| 046 | `project-mini-event-lib` — Mini-project: thư viện sự kiện nhỏ | Viết `on/off/emit` có kiểu, test bằng vài ca | 042–045 | https://javascript.info/proxy |
+| 039 | `typescript-basics` — TypeScript căn bản | Thêm kiểu cho biến, hàm, object; chạy thẳng file `.ts` bằng Node.js, kiểm tra kiểu bằng `tsc --noEmit`; biết Node.js chỉ xóa kiểu, không kiểm tra kiểu | 038 | https://www.typescriptlang.org/docs/handbook/2/basic-types.html; https://nodejs.org/api/typescript.html |
+| 040 | `typescript-everyday-types` — Kiểu thường dùng | Dùng union, interface, type alias, narrowing | 039 | https://www.typescriptlang.org/docs/handbook/2/everyday-types.html |
+| 041 | `typescript-generics` — Generic | Viết hàm và kiểu generic có ràng buộc | 040 | https://www.typescriptlang.org/docs/handbook/2/generics.html |
+| 042 | `project-typed-utils` — Mini-project: thư viện tiện ích có kiểu | Chuyển bộ hàm tiện ích sang TypeScript, bật `strict` | 039–041 | https://www.typescriptlang.org/tsconfig/#strict |
+| 043 | `promise-combinators` — Promise.all, allSettled, race | Chạy song song, đặt timeout và hủy bằng `AbortController` | 031 | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled |
+| 044 | `functional-patterns` — Mẫu hàm | Dùng hàm thuần, bất biến, composition, currying | 021, 013 | https://javascript.info/currying-partials |
+| 045 | `memory-references` — Tham chiếu và bộ nhớ | Phân biệt truyền giá trị/tham chiếu, sao chép sâu, hiểu garbage collection | 034 | https://javascript.info/garbage-collection |
+| 046 | `proxy-symbols` — Proxy, Symbol, Reflect | Chặn thao tác trên object bằng `Proxy`, dùng `Symbol` làm khóa | 023 | https://javascript.info/proxy |
+| 047 | `project-mini-event-lib` — Mini-project: thư viện sự kiện nhỏ | Viết `on/off/emit` có kiểu, test bằng vài ca | 043–046 | https://javascript.info/proxy |
 
 ## L4 — Master (tùy chọn)
 Mục tiêu bậc: giải thích được trade-off, internals và dạy lại được.
 
 | # | Bài | Mục tiêu | Học trước | Nguồn |
 |---|---|---|---|---|
-| 047 | `engine-internals` — Bên trong engine | Giải thích JIT, hidden class và vì sao thứ tự thuộc tính ảnh hưởng tốc độ | 044 | https://v8.dev/blog/fast-properties |
-| 048 | `language-evolution` — Chuẩn ECMAScript | Theo dõi đề xuất TC39 và dùng tính năng mới có kiểm soát | 047 | https://github.com/tc39/proposals |
-| 049 | `capstone-teaching` — Dạy lại | Dựng ví dụ nhỏ và giải thích closure hoặc event loop cho người mới | 047–048 | — |
+| 048 | `engine-internals` — Bên trong engine | Giải thích JIT, hidden class và vì sao thứ tự thuộc tính ảnh hưởng tốc độ | 045 | https://v8.dev/blog/fast-properties |
+| 049 | `language-evolution` — Chuẩn ECMAScript | Theo dõi đề xuất TC39 và dùng tính năng mới có kiểm soát | 048 | https://github.com/tc39/proposals |
+| 050 | `capstone-teaching` — Dạy lại | Dựng ví dụ nhỏ và giải thích closure hoặc event loop cho người mới | 048–049 | — |
 
 ## Đối chiếu từ `roadmap/nodejs.md`
 
@@ -108,7 +111,9 @@ Mục tiêu bậc: giải thích được trade-off, internals và dạy lại �
 | 008 objects | `#015`, `#022` (`this`) |
 | 009 higher-order-functions | `#013` |
 | 010 asynchronous-js | `#028`, `#029`, `#030`, `#031` |
-| 013 modules | `#026` (ESM); CommonJS ở `nodejs/core#004` |
-| 022 validation (Zod/Joi) | `nodejs/express#008` |
+| 013 modules | `#026` (ESM); CommonJS ở `nodejs/core#003` |
+| 022 validation (Zod/Joi) | `nodejs/express#007` |
 
-Bài mới: `#010`, `#014`, `#016`–`#021`, `#023`–`#025`, `#027`, `#032`–`#049`.
+Bài mới: `#010`, `#014`, `#016`–`#021`, `#023`–`#025`, `#027`, `#032`–`#050`.
+
+Cập nhật 2026-12-22 (rà cho người mới): thêm `debugging-and-testing` (`#033`).
