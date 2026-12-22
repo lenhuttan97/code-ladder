@@ -1,0 +1,4 @@
+still used, collected: false
+b still leads to a, collected: false
+a cycle nobody reaches, collected: true
+null

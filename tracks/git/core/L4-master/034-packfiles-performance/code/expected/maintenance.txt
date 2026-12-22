@@ -1,0 +1,6 @@
+$ git commit-graph write --reachable
+$ ls .git/objects/info
+commit-graph
+$ git config set maintenance.auto false
+$ git maintenance run --task=gc --quiet
+loose left: 0

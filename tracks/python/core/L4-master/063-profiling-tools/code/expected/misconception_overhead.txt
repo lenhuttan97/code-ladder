@@ -1,0 +1,2 @@
+many_calls: much slower under cProfile
+one_loop: about the same under cProfile

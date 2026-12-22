@@ -1,0 +1,4 @@
+unsafe, Lan opens /orders/2: Optional[Order[id=2, owner=Minh, address=5 Le Loi, Hue]]
+safe, Lan opens /orders/2:   Optional.empty
+safe, Lan opens /orders/99:  Optional.empty
+safe, Lan opens /orders/1:   true

@@ -1,0 +1,2 @@
+switch interval: 0.005 s
+the waiting thread still ran 20 times

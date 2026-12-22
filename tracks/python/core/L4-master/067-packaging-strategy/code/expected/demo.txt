@@ -1,0 +1,3 @@
+monday:    http 1.5, report 1.0, web 1.0
+tuesday:   http 1.6, report 1.0, web 1.0
+with lock: http 1.5, report 1.0, web 1.0

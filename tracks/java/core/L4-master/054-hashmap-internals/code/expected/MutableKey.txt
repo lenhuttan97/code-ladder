@@ -1,0 +1,4 @@
+get:         null
+containsKey: false
+size:        1
+printed:     {[tea, milk]=10}

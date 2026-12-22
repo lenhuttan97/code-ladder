@@ -1,0 +1,4 @@
+size of the file and what the pack stores for it:
+HEAD     113606 bytes, stored whole
+HEAD~1   113601 bytes, stored as a small delta
+HEAD~50  113356 bytes, stored as a small delta

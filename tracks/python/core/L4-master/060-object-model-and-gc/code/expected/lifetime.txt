@@ -1,0 +1,8 @@
+del one name
+  still open: A
+  closed A
+a cycle
+  names are gone, nothing closed yet
+  closed B
+  closed C
+  collected: True

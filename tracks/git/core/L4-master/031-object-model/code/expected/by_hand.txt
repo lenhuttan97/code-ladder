@@ -1,0 +1,12 @@
+tree   1ccbbdef05fa58a12519912ebe39307d989eafae
+100644 blob a01ebc374d00a6e64f55100ae31cf6aef8858f10	menu.txt
+commit ac28e95f3246ee547b32b7c66da01fc414a9a953
+tree 1ccbbdef05fa58a12519912ebe39307d989eafae
+author Lan <lan@example.com> 1772350060 +0700
+committer Lan <lan@example.com> 1772350060 +0700
+
+add menu
+$ git log --oneline --stat
+ac28e95 add menu
+ menu.txt | 1 +
+ 1 file changed, 1 insertion(+)

@@ -1,0 +1,10 @@
+== HEAD~1
+040000 tree fd6f57396782453e6a1898946e5d09cb3c2512ec	docs
+100644 blob a01ebc374d00a6e64f55100ae31cf6aef8858f10	menu.txt
+== HEAD
+040000 tree fd6f57396782453e6a1898946e5d09cb3c2512ec	docs
+100644 blob 4ce641169867e78270c67991d5463b760c3dfe8d	menu.txt
+objects: 8
+      3 blob
+      2 commit
+      3 tree

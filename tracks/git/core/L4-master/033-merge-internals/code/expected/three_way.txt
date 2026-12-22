@@ -1,0 +1,24 @@
+base: base
+tea 10	tea 10	tea 12
+milk 15	milk 15	milk 15
+coffee 20	coffee 20	coffee 20
+cake 30	cake 30	cake 30
+juice 25	juice 28	juice 25
+$ git merge feature -m 'merge feature'
+Auto-merging menu.txt
+Merge made by the 'ort' strategy.
+ menu.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ cat menu.txt
+tea 12
+milk 15
+coffee 20
+cake 30
+juice 28
+$ git log --oneline --graph
+*   8674779 merge feature
+|\  
+| * 8ba33a5 raise tea
+* | d113de1 raise juice
+|/  
+* 2612a0a base

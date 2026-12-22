@@ -1,0 +1,6 @@
+journal mode: wal
+reader: 10
+writer committed 9
+reader, same transaction: 10
+reader, new transaction: 9
+files: ['shop.db', 'shop.db-shm', 'shop.db-wal']

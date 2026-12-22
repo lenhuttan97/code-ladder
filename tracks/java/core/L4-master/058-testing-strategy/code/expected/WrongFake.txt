@@ -1,0 +1,2 @@
+fake:     NullPointerException
+contract: NOT_ENOUGH

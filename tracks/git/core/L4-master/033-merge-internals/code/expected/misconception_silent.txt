@@ -1,0 +1,2 @@
+$ git merge -q feature -m 'merge feature'
+ImportError: cannot import name 'price' from 'price'

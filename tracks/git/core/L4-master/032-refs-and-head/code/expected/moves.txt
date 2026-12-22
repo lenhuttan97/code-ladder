@@ -1,0 +1,4 @@
+switch: HEAD=ref: refs/heads/feature main=18b30f1 feature=18b30f1
+commit: HEAD=ref: refs/heads/feature main=18b30f1 feature=039bc12
+reset : HEAD=ref: refs/heads/feature main=18b30f1 feature=18b30f1
+detach: HEAD=18b30f1d0240cebc1cc4edb696875666b9c60196 main=18b30f1 feature=18b30f1

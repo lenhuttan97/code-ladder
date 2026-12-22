@@ -1,0 +1,3 @@
+first time:  java.lang.NumberFormatException: For input string: "eighty"
+Exception in thread "main" java.lang.NoClassDefFoundError: Could not initialize class BrokenInitializer$Config
+Caused by: java.lang.ExceptionInInitializerError: Exception java.lang.NumberFormatException: For input string: "eighty" [in thread "main"]

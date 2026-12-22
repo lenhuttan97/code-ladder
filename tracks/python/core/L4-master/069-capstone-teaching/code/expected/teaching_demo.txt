@@ -1,0 +1,4 @@
+Lan:  ['tea', 'milk']
+Minh: ['tea', 'milk']
+same list: True
+stored in the function: (['tea', 'milk'],)

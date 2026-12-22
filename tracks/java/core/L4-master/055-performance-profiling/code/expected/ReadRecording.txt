@@ -1,0 +1,3 @@
+2000 customers, customer 7 paid 430
+enough samples: true
+hottest method: totalFor

@@ -1,0 +1,13 @@
+mini git:
+add hours
+add menu
+real git:
+add hours
+
+ docs/hours.txt | 1 +
+ 1 file changed, 1 insertion(+)
+add menu
+
+ menu.txt | 1 +
+ 1 file changed, 1 insertion(+)
+fsck finds no problem

@@ -1,0 +1,7 @@
+report reads 10
+sale reads   9
+report reads 10
+report reads 10 (sale has committed)
+new transaction reads 9
+Version(value=10, created_by=1, deleted_by=3)
+Version(value=9, created_by=3, deleted_by=None)

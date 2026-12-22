@@ -1,0 +1,5 @@
+Result(message='Where is my parcel?', label='delivery', problem=None)
+Result(message='I want a refund', label='refund', problem=None)
+accuracy 70%
+recall   {'refund': '67%', 'delivery': '67%', 'other': '75%'}
+mistakes {'refund -> other': 1, 'delivery -> other': 1, 'other -> delivery': 1}

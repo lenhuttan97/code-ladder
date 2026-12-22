@@ -1,0 +1,3 @@
+paid, not shipped: [ 'Lan', 'Hoa' ]
+both: [ 'Minh' ]
+everyone: 4

@@ -1,0 +1,21 @@
+[project]
+name = "shop"
+version = "0.1.0"
+requires-python = ">=3.12"
+
+[tool.mypy]
+python_version = "3.12"
+files = ["shop"]
+warn_unused_ignores = true
+warn_redundant_casts = true
+
+# Finished modules: every rule is on. Only ever add names here.
+[[tool.mypy.overrides]]
+module = ["shop.money"]
+disallow_untyped_defs = true
+disallow_any_generics = true
+
+# Old modules with known errors. Only ever remove names here.
+[[tool.mypy.overrides]]
+module = ["shop.legacy_report"]
+ignore_errors = true

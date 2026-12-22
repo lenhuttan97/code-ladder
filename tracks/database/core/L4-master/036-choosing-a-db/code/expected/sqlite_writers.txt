@@ -1,0 +1,3 @@
+second reads: 0
+second writes: database is locked
+after the first commits: 2

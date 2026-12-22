@@ -1,0 +1,4 @@
+first 17 costs: [1, 2, 3, 1, 5, 1, 1, 1, 9, 1, 1, 1, 1, 1, 1, 1, 17]
+   1000 appends: doubling 2.02 each, +10 slots 50.60 each
+  10000 appends: doubling 2.64 each, +10 slots 500.60 each
+ 100000 appends: doubling 2.31 each, +10 slots 5000.60 each

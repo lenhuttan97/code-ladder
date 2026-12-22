@@ -1,0 +1,3 @@
+soft: HEAD=tea index=coffee file=coffee
+mixed: HEAD=tea index=tea file=coffee
+hard: HEAD=tea index=tea file=tea

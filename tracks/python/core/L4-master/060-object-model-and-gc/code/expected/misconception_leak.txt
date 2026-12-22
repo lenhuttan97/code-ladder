@@ -1,0 +1,3 @@
+kept after the loop: 10 MB or more
+entries: 1000
+after cache_clear: 0 MB

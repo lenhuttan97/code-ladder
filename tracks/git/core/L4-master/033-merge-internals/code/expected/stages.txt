@@ -1,0 +1,19 @@
+$ git merge feature
+Auto-merging menu.txt
+CONFLICT (content): Merge conflict in menu.txt
+Automatic merge failed; fix conflicts and then commit the result.
+$ git ls-files --stage
+100644 fef0cfbdb84b9a75ab5954984012f560e64007ed 1	menu.txt
+100644 6cf3b2b054f7977065a4d5cd038c525d3d047be5 2	menu.txt
+100644 da60df10422463866ce65ff5cebfb01964051f3f 3	menu.txt
+1 base:   tea 10
+2 ours:   tea 15
+3 theirs: tea 12
+$ cat menu.txt
+<<<<<<< HEAD
+tea 15
+||||||| 9645cb9
+tea 10
+=======
+tea 12
+>>>>>>> feature

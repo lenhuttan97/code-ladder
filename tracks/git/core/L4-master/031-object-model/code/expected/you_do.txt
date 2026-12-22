@@ -1,0 +1,5 @@
+1. two files, same content:
+a01ebc374d00a6e64f55100ae31cf6aef8858f10 blob 4
+2. a commit with a parent, made by hand:
+9d12dba second
+cb83f3c first

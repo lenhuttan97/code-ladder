@@ -1,0 +1,2 @@
+copies per operation when shrinking at 1/2: 1024.0
+slowest of 1,000,000 appends: 524289

@@ -1,0 +1,4 @@
+short: (4, 36) 4 tabe
+random text: 65,717 of 90,601 states visited, one row keeps 301 numbers
+equal texts: 301 of 90,601 states visited
+same answers: True

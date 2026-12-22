@@ -1,0 +1,4 @@
+chain n=1024: plain 507.66, by size 1.00, compress 1.20, both 1.00
+chain n=4096: plain 2047.55, by size 1.00, compress 1.20, both 1.00
+tournament n=1024: plain 5.03, by size 5.03, compress 1.19, both 1.19
+tournament n=4096: plain 6.01, by size 6.01, compress 1.20, both 1.20

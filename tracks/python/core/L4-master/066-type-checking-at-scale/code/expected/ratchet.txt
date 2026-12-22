@@ -1,0 +1,2 @@
+worse:  ['shop/c.py: 0 -> 1']
+better: ['shop/a.py: 2 -> 1', 'shop/b.py: 1 -> 0']

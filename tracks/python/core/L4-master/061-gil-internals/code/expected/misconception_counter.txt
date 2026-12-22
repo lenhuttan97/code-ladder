@@ -1,0 +1,2 @@
+without a lock: sold 2 of 1, left -1
+with a lock:    sold 1 of 1, left 0

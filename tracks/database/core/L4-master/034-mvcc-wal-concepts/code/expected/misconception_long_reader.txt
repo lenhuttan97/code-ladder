@@ -1,0 +1,4 @@
+versions: 1001
+vacuum removes: 0
+vacuum after the old reader ends: 1000
+versions: 1

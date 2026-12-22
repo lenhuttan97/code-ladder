@@ -1,0 +1,5 @@
+examples/untyped_function.py:5: error: Unsupported operand types for - ("int" and "None")  [operator]
+examples/untyped_function.py:5: note: Right operand is of type "int | None"
+examples/untyped_function.py:9: error: Unsupported operand types for - ("int" and "None")  [operator]
+examples/untyped_function.py:9: note: Right operand is of type "int | None"
+Found 2 errors in 1 file (checked 1 source file)

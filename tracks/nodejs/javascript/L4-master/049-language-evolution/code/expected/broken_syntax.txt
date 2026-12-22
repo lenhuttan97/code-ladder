@@ -1,0 +1,6 @@
+broken_syntax.mjs:4
+  @log
+  ^
+
+SyntaxError: Invalid or unexpected token
+

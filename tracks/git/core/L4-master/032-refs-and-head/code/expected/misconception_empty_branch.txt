@@ -1,0 +1,5 @@
+$ cat .git/HEAD
+ref: refs/heads/main
+$ ls .git/refs/heads
+$ git branch feature
+fatal: not a valid object name: 'main'

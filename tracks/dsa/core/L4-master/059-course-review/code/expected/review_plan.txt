@@ -1,0 +1,4 @@
+week 1: dynamic programming (041), sliding window (022), binary search (021), greedy (042)
+week 2: topological sort (040), intervals (043), linked list (023), graph (039)
+week 3: hash map (018), heap (025), tree DFS (024), backtracking (038)
+week 4: stack (020), two pointers (019), heap (025), tree DFS (024)

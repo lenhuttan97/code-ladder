@@ -1,0 +1,5 @@
+working files: 12 bytes
+history over 2 MB: 1
+biggest objects:
+3000000 blob video.bin
+203 commit 

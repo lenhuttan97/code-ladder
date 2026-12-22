@@ -1,0 +1,4 @@
+counter.cjs runs
+same object: true 1 2
+b saw a ready: false
+real require agrees: false

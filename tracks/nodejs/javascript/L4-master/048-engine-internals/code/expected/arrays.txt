@@ -1,0 +1,5 @@
+[1, 2, 3]      small integers
+push 4.5       doubles
+push 'five'    anything
+back to 3 ints anything
+new Array(3)   small integers, with holes

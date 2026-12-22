@@ -1,0 +1,3 @@
+point of sale in one shop, no network -> ['SQLite']
+booking site, five web servers -> ['PostgreSQL', 'MySQL']
+login sessions, users may log in again -> ['PostgreSQL', 'MySQL', 'document store', 'Redis']

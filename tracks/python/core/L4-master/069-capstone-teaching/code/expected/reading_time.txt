@@ -1,0 +1,2 @@
+4.0 minutes
+['frame', 'bytecode', 'closure', 'object']

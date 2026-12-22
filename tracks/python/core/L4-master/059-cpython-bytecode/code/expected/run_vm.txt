@@ -1,0 +1,6 @@
+LOAD_FAST_BORROW_LOAD_FAST_BORROW  stack=[10, 3]
+BINARY_OP                          stack=[30]
+LOAD_SMALL_INT                     stack=[30, 5]
+BINARY_OP                          stack=[35]
+result: 35
+sum_to(100): 5050 real: 5050

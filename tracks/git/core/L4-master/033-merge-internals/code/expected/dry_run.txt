@@ -1,0 +1,3 @@
+clean: merges cleanly
+clash: conflict in menu.txt
+$ git status --short
