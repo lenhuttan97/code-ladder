@@ -1,0 +1,23 @@
+$ git log --oneline main..feature
+e03089d fix typo in cart
+2423ab0 Add coupon
+eb4531b wip
+ee7e6a2 Add cart
+$ git rebase -q -i main
+--- the list Git opens (oldest first):
+pick ee7e6a2 # Add cart
+pick eb4531b # wip
+pick 2423ab0 # Add coupon
+pick e03089d # fix typo in cart
+--- after editing:
+pick ee7e6a2 # Add cart
+fixup eb4531b # wip
+fixup e03089d # fix typo in cart
+pick 2423ab0 # Add coupon
+---
+$ git log --oneline main..feature
+b1781a4 Add coupon
+eed1541 Add cart
+$ cat cart.txt
+giỏ hàng
+xóa món

@@ -1,0 +1,9 @@
+$ git branch feature
+$ git reset -q --hard HEAD~1
+$ git log --oneline --all --graph
+* ee7e6a2 Add cart
+* 33e8eb6 Add menu
+$ git switch -q feature
+$ ls
+cart.txt
+menu.txt

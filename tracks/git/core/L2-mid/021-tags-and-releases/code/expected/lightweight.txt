@@ -1,0 +1,10 @@
+$ git tag nhap
+$ git tag -a v1.0.0 -m 'Bản đầu tiên'
+$ git cat-file -t nhap
+commit
+$ git cat-file -t v1.0.0
+tag
+$ git tag v1.0.0
+fatal: tag 'v1.0.0' already exists
+$ git switch v1.0.0
+fatal: a branch is expected, got tag 'v1.0.0'

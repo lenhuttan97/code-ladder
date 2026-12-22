@@ -1,0 +1,10 @@
+$ git reset -q --soft HEAD~1
+$ git status --short
+A  cart.txt
+$ git reset -q --mixed HEAD~1
+$ git status --short
+?? cart.txt
+$ git reset -q --hard HEAD~1
+$ git status --short
+$ ls
+menu.txt

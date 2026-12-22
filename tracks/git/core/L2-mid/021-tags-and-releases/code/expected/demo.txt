@@ -1,0 +1,11 @@
+$ git tag -a v1.0.0 -m 'Bản đầu tiên'
+$ git tag -a v1.0.1 -m 'Sửa giá'
+$ git tag --list 'v1.*' -n1
+v1.0.0          Bản đầu tiên
+v1.0.1          Sửa giá
+$ git push -q origin main
+$ git ls-remote --tags origin
+$ git push -q origin v1.0.0 v1.0.1
+$ git ls-remote --tags origin | grep -v "\^{}"
+refs/tags/v1.0.0
+refs/tags/v1.0.1

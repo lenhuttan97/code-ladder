@@ -1,0 +1,23 @@
+$ git log --oneline --graph --all
+* e0b2263 Fix typo
+| * 8f7dc18 Add checkout
+| * ee7e6a2 Add cart
+|/  
+* 33e8eb6 Add menu
+$ git rebase -q main
+$ git log --oneline --graph --all
+* c65dcae Add checkout
+* 472549c Add cart
+* e0b2263 Fix typo
+* 33e8eb6 Add menu
+$ git switch -q main
+$ git merge --ff-only feature
+Updating e0b2263..c65dcae
+Fast-forward
+ cart.txt     | 1 +
+ checkout.txt | 1 +
+ 2 files changed, 2 insertions(+)
+ create mode 100644 cart.txt
+ create mode 100644 checkout.txt
+$ git log --oneline -1
+c65dcae Add checkout

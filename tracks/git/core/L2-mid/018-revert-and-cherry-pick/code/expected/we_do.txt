@@ -1,0 +1,17 @@
+$ git revert --no-edit HEAD
+[main 6ca9f55] Revert "Raise price"
+ Date: Sun Mar 1 14:29:40 2026 +0700
+ 1 file changed, 1 deletion(-)
+ delete mode 100644 price.txt
+$ git revert --no-edit HEAD
+[main 76c499c] Reapply "Raise price"
+ Date: Sun Mar 1 14:30:40 2026 +0700
+ 1 file changed, 1 insertion(+)
+ create mode 100644 price.txt
+$ cat price.txt
+35000
+$ git log --format=%s
+Reapply "Raise price"
+Revert "Raise price"
+Raise price
+Add menu

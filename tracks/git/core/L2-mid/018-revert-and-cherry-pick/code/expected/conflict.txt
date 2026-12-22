@@ -1,0 +1,14 @@
+$ git revert --no-edit HEAD~1
+Auto-merging menu.txt
+CONFLICT (content): Merge conflict in menu.txt
+error: could not revert 7b37a0f... Raise price
+$ git status --short
+UU menu.txt
+$ cat menu.txt
+<<<<<<< HEAD
+trà sen 35000
+=======
+trà 30000
+>>>>>>> parent of 7b37a0f (Raise price)
+$ git revert --abort
+$ git status --short

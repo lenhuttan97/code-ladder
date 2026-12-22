@@ -1,0 +1,8 @@
+$ git stash push -q -m 'quan trọng'
+$ git stash drop
+Dropped refs/stash@{0} (249f2b15d1b7f89eab3036b81bc2e45cfd6a0a51)
+id found by fsck: 249f2b1
+$ git stash apply -q 249f2b15d1b7f89eab3036b81bc2e45cfd6a0a51
+$ git diff --stat
+ a.txt | 1 +
+ 1 file changed, 1 insertion(+)

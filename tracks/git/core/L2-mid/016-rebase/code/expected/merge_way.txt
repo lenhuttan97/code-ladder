@@ -1,0 +1,9 @@
+$ git merge -q -m 'Merge main into feature' main
+$ git log --oneline --graph
+*   a995aaa Merge main into feature
+|\  
+| * e0b2263 Fix typo
+* | 8f7dc18 Add checkout
+* | ee7e6a2 Add cart
+|/  
+* 33e8eb6 Add menu

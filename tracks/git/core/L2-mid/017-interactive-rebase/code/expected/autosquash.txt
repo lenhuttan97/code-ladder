@@ -1,0 +1,10 @@
+$ git add cart.txt
+$ git commit -q --fixup ee7e6a2
+$ git log --oneline main..feature
+374bc22 fixup! Add cart
+05f1ae0 Add coupon
+ee7e6a2 Add cart
+$ git rebase -q --autosquash main
+$ git log --oneline main..feature
+e7017a9 Add coupon
+dd9d561 Add cart

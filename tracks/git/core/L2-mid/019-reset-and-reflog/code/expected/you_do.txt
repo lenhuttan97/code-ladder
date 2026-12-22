@@ -1,0 +1,8 @@
+$ git rebase -q main
+$ git reset -q --hard ORIG_HEAD
+$ git log --oneline --graph --all
+* 8b7170b Add hours
+| * 7900d0f Add coupon
+| * ee7e6a2 Add cart
+|/  
+* 33e8eb6 Add menu

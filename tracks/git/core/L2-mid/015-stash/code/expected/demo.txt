@@ -1,0 +1,15 @@
+$ git status --short
+ M menu.txt
+$ git stash push -m 'thêm sữa'
+Saved working directory and index state On main: thêm sữa
+$ git status --short
+$ cat menu.txt
+trà 30000
+bánh 45000
+$ git stash list
+stash@{0}: On main: thêm sữa
+$ git stash pop -q
+$ git status --short
+ M menu.txt
+$ tail -1 menu.txt
+sữa 25000

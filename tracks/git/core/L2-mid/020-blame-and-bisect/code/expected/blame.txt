@@ -1,0 +1,14 @@
+$ git blame -s total.sh
+ebd1819d 1)   price=$(($1 / 7 * 7))
+ebd1819d 2)   quantity=$2
+ebd1819d 3)   echo $((price * quantity))
+$ git blame -s -w total.sh
+253aa09a 1)   price=$(($1 / 7 * 7))
+^858ed53 2)   quantity=$2
+^858ed53 3)   echo $((price * quantity))
+$ git log --oneline '-S/ 7' -- total.sh
+253aa09 Round prices
+$ git log --oneline -L1,1:total.sh -s
+ebd1819 Indent file
+253aa09 Round prices
+858ed53 Add total

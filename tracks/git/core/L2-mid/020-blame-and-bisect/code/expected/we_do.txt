@@ -1,0 +1,13 @@
+$ git log --oneline -Sretries -- config.txt
+508319d Drop retries
+2406ee7 Add config
+$ git show --format=%s HEAD
+Drop retries
+
+diff --git a/config.txt b/config.txt
+index 4a75f92..89cedfc 100644
+--- a/config.txt
++++ b/config.txt
+@@ -1,2 +1 @@
+ timeout=5
+-retries=3

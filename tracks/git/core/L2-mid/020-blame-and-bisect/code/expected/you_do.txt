@@ -1,0 +1,8 @@
+$ git bisect start HEAD HEAD~4
+Bisecting: 1 revision left to test after this (roughly 1 step)
+[8b8ed5944d55865d766552ee07b2f8d08220d40d] Style
+There are only 'skip'ped commits left to test.
+The first bad commit could be any of:
+8b8ed5944d55865d766552ee07b2f8d08220d40d
+b4484896f6d5a7203aae9f1974aeff946465a555
+34e732a57304fbca79499ecfd47f6fc6dbd56d12
