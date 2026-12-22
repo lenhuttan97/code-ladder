@@ -1,0 +1,13 @@
+.btn {
+  font: inherit;
+  padding: 8px 16px;
+  border: 1px solid #8a4312;
+  border-radius: 4px;
+  color: #8a4312;
+  background: #ffffff;
+}
+
+.btn-primary {
+  color: #ffffff;
+  background: #8a4312;
+}

@@ -1,0 +1,28 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #2b2b2b;
+  background: #fdf8f3;
+}
+
+h1 {
+  color: #8a4312;
+}
+
+.card {
+  width: 240px;
+  padding: 16px;
+  border: 1px solid #d9c3b0;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  background: #ffffff;
+}
+
+.price {
+  color: #8a4312;
+  font-weight: bold;
+}
