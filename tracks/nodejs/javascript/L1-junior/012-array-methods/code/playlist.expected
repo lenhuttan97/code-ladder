@@ -1,0 +1,7 @@
+Hai bài đầu: Mưa - Đêm
+Bỏ: [ 'Đêm', 'Suối' ]
+Còn: [ 'Mưa', 'Gió', 'Biển', 'Ánh trăng' ]
+Có Biển? true
+Bài dài: Ánh trăng
+Ánh trăng, Biển, Gió, Mưa
+Thứ tự gốc: Mưa, Gió, Biển, Ánh trăng

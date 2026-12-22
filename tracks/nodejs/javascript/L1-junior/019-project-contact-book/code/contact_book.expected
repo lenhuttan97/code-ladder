@@ -1,0 +1,9 @@
+Từ chối: Số 0901234567 đã có
+Từ chối: Tên không được trống
+Từ chối: Số điện thoại không hợp lệ: 12ab
+[
+  { id: 1, name: 'Lan', phone: '0901234567' },
+  { id: 2, name: 'Minh', phone: '0912345678' }
+]
+Tìm 'lan': [ 'Lan' ]
+Tìm '0912': [ 'Minh' ]

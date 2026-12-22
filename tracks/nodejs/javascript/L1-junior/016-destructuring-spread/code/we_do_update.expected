@@ -1,0 +1,5 @@
+[
+  { id: 1, title: 'Học', done: true },
+  { id: 2, title: 'Chơi', done: false }
+]
+Gốc: 1 false
