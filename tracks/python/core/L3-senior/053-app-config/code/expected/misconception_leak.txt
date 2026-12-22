@@ -1,0 +1,1 @@
+starting with Settings(environment='prod', database_url='postgresql://app:s3cret@db/shop')

@@ -1,0 +1,2 @@
+gave up waiting; cancelled: False
+the pool still waited: True ['work']

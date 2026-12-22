@@ -1,0 +1,1 @@
+sold: 3 refused: 2 left: 1

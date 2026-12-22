@@ -1,0 +1,7 @@
+samples/wrong_notifier.py:9: error: Argument 2 to "confirm_order" has incompatible type "SmsNotifier"; expected "Notifier"  [arg-type]
+samples/wrong_notifier.py:9: note: Following member(s) of "SmsNotifier" have conflicts:
+samples/wrong_notifier.py:9: note:     Expected:
+samples/wrong_notifier.py:9: note:         def send(self, message: str) -> None
+samples/wrong_notifier.py:9: note:     Got:
+samples/wrong_notifier.py:9: note:         def send(self, message: str, phone: str) -> None
+Found 1 error in 1 file (checked 1 source file)

@@ -1,0 +1,4 @@
+samples/prices.py:4: error: Function is missing a type annotation  [no-untyped-def]
+samples/prices.py:9: error: Returning Any from function declared to return "int"  [no-any-return]
+samples/prices.py:9: error: Call to untyped function "find_price" in typed context  [no-untyped-call]
+Found 3 errors in 1 file (checked 1 source file)

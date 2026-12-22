@@ -1,0 +1,2 @@
+ThreadPoolExecutor [(2, 0.5), (4, 0.25)] {0: ZeroDivisionError('division by zero')}
+ProcessPoolExecutor [(2, 0.5), (4, 0.25)] {0: ZeroDivisionError('division by zero')}

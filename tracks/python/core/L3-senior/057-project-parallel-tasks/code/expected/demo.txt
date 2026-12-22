@@ -1,0 +1,4 @@
+resized 6 files
+skipped broken.ppm: broken.ppm is not a supported PPM file
+exit code 1
+6

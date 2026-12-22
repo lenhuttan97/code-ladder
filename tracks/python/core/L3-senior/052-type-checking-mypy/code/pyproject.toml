@@ -1,0 +1,10 @@
+[tool.mypy]
+python_version = "3.12"
+warn_unused_ignores = true
+
+# New code is checked strictly.
+[[tool.mypy.overrides]]
+module = "finished.*"
+disallow_untyped_defs = true
+disallow_any_generics = true
+no_implicit_reexport = true

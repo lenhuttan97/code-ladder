@@ -1,0 +1,1 @@
+PicklingError: Can't pickle <function <lambda>
