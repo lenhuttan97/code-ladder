@@ -11,8 +11,6 @@ sources:
   - https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex
   - https://docs.python.org/3/library/stdtypes.html#boolean-operations-and-or-not
   - https://docs.python.org/3/library/stdtypes.html#comparisons
-  - https://www.manning.com/books/the-quick-python-book-second-edition  # The Quick Python Book 2nd ed., ch. 4 The absolute basics, expressions, / vs //, precedence (pp. 39–41); ch. 8 Control flow, Boolean operators and chained comparisons (pp. 99–101)
-  - https://nostarch.com/automatestuff  # Automate the Boring Stuff with Python, ch. 1 math operators (pp. 14–15); ch. 2 comparison and Boolean operators (pp. 33–37)
 video:
   youtube: null
   tiktok: null
@@ -126,21 +124,22 @@ Vì sao viết thế này?
 
 ## Cùng làm (We Do): `we_do_total.py`
 
-Yêu cầu: một món hàng giá `price = 120`, mua `quantity = 3`. Hãy tính
-`total = price * quantity`, rồi in tổng tiền; chia đều 5 người (in cả kết quả
-chia thực và phần nguyên); in số tiền còn dư khi chia cho 5. Kết quả mong
-muốn:
+Yêu cầu: một món hàng giá 120, mua 3 cái. Tính tổng tiền, chia đều cho 5 người
+rồi tính số dư. Bốn dòng cần in: `Tổng tiền: 360`, `Chia đều 5 người: 72.0`,
+`Chia đều 5 người, phần nguyên: 72`, `Còn dư: 0`.
 
-```text
-Tổng tiền: 360
-Chia đều 5 người: 72.0
-Chia đều 5 người, phần nguyên: 72
-Còn dư: 0
+Chép khung dưới đây vào một file mới và điền các chỗ trống. Gợi ý: nhìn kết
+quả `72.0` và `72` để chọn đúng phép chia cho từng dòng.
+
+```python
+price = 120
+quantity = 3
+total = ____
+print("Tổng tiền:", total)
+print("Chia đều 5 người:", total ____ 5)
+print("Chia đều 5 người, phần nguyên:", total ____ 5)
+print("Còn dư:", ____)
 ```
-
-Gợi ý: dùng `*` cho tổng, `/` cho chia thực, `//` cho phần nguyên, `%` cho
-phần dư. Chú ý `360 / 5` hiện `.0` vì `/` luôn trả `float`. Tự viết trước khi
-so đáp án.
 
 Đáp án (`we_do_total.py`):
 

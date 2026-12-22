@@ -11,8 +11,6 @@ sources:
   - https://docs.python.org/3/tutorial/controlflow.html#the-range-function  # range(start, stop, step), stop không được tính
   - https://docs.python.org/3/reference/compound_stmts.html#while  # câu lệnh while
   - https://docs.python.org/3/library/stdtypes.html#range  # range, step bằng 0 báo ValueError
-  - https://www.manning.com/books/the-quick-python-book-second-edition  # The Quick Python Book 2nd ed., ch. 8 Control flow, while/for/range/break/continue (pp. 90–94)
-  - https://nostarch.com/automatestuff  # Automate the Boring Stuff with Python, ch. 2 Flow Control, while/break/continue/for/range (pp. 41–55)
 video:
   youtube: null
   tiktok: null
@@ -128,12 +126,25 @@ Vì sao viết thế này?
 
 ## Cùng làm (We Do): `we_do_skip_break.py`
 
-Yêu cầu: lặp `number` trong `range(1, 11)`. Nếu `number == 4` thì bỏ qua bằng
-`continue`. Nếu `number > 7` thì dừng bằng `break`. Với các số còn lại, in
-`Cộng: <số>` rồi cộng vào `total`. Cuối cùng in `Tổng: <total>`. Kết quả cần
-đạt: `Cộng: 1`, `Cộng: 2`, `Cộng: 3`, `Cộng: 5`, `Cộng: 6`, `Cộng: 7`, rồi
-`Tổng: 24`. Gợi ý: đặt `total = 0` trước vòng lặp; đọc kỹ `continue` bỏ 4 còn
-`break` chặn từ 8 trở đi. Tự viết trước khi xem đáp án.
+Yêu cầu: xét các số từ 1 đến 10, bỏ qua số 4, dừng hẳn khi gặp số lớn hơn 7.
+Các số còn lại thì in ra và cộng dồn. Kết quả cần đạt: `Cộng: 1`, `Cộng: 2`,
+`Cộng: 3`, `Cộng: 5`, `Cộng: 6`, `Cộng: 7`, rồi `Tổng: 24`.
+
+Chép khung dưới đây vào một file mới và điền các chỗ trống. Gợi ý: một chỗ cần
+lệnh bỏ qua lần lặp, một chỗ cần lệnh thoát vòng lặp; nhớ rằng `range` không
+lấy điểm dừng.
+
+```python
+total = 0
+for number in range(____):
+    if number == 4:
+        ____
+    if ____:
+        ____
+    print("Cộng:", number)
+    total = ____
+print("Tổng:", total)
+```
 
 Đáp án (`we_do_skip_break.py`):
 

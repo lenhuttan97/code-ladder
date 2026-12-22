@@ -1,9 +1,10 @@
-# Quiz: Cài Python và chạy chương trình đầu tiên
+# Quiz: Python là gì? Cài Python và chạy chương trình đầu tiên
 
 1. Kể hai cách chạy code Python. Cách nào dùng để viết chương trình dài và
    cách nào để thử nhanh một phép tính?
 2. Trong file `.py`, vì sao không được viết dấu `>>>` trước lệnh `print()`?
-3. Lệnh nào kiểm tra phiên bản Python đã cài? Lệnh nào chạy file `hello.py`?
+3. Lệnh nào kiểm tra phiên bản Python đã cài? Lệnh nào chạy file
+   `hello.py`? Bản ổn định lúc viết bài là bản nào?
 4. Trên Windows, tài liệu python.org hiện khuyên cài Python bằng công cụ nào?
    Trên Linux thì nên dùng cách nào?
 5. Dấu nhắc `>>>` xuất hiện khi nào? Làm sao thoát khỏi nó?
@@ -25,6 +26,11 @@
     >>> print("Hi")
     ```
     Rồi chạy `python3 bai.py`. Chuyện gì xảy ra? Sửa file thế nào?
+11. **Giải thích cơ chế.** Vì sao nói CPython vừa biên dịch vừa thông dịch?
+    File `.pyc` được tạo khi nào và nằm ở đâu? Nó làm chương trình chạy nhanh
+    hơn hay chỉ giúp nạp nhanh hơn?
+12. **Ưu và nhược điểm.** Nêu một ưu điểm và một nhược điểm của Python. Vì sao
+    lỗi kiểu trong Python thường lộ lúc chạy thay vì bị bắt trước khi chạy?
 
 <details>
 <summary>Đáp án gợi ý</summary>
@@ -35,7 +41,7 @@
 2. `>>>` chỉ là dấu nhắc của REPL, không phải cú pháp Python. Chép vào file
    sẽ bị `SyntaxError: invalid syntax`.
 3. Kiểm tra: `python3 --version` (Windows có thể là `py --version`). Chạy file:
-   `python3 hello.py`.
+   `python3 hello.py`. Bản ổn định lúc viết bài: Python 3.15.3 (8/12/2026).
 4. Windows: Python install manager (tải từ python.org/downloads; full installer
    cũ đã deprecated theo docs.python.org/3/using/windows.html). Linux: trình
    quản lý gói của hệ điều hành như `sudo apt install python3`.
@@ -61,5 +67,19 @@
    chạy.
 10. Python báo `SyntaxError: invalid syntax` vì dòng bắt đầu bằng `>>>`. Sửa:
     xóa `>>>`, chỉ giữ `print("Hi")`.
+11. CPython dịch mã nguồn thành bytecode (bước biên dịch) rồi trình thông dịch
+    chạy từng lệnh bytecode (bước thông dịch). File `.pyc` được tạo khi một
+    module được import, lưu trong `__pycache__/ten_module.cpython-314.pyc`.
+    File chạy trực tiếp bằng `python3 hello.py` được dịch lại mỗi lần và không
+    lưu cache. `.pyc` chỉ giúp nạp nhanh hơn, không làm chương trình chạy
+    nhanh hơn. Đáp án sai thường gặp: nói Python không biên dịch gì, hoặc nói
+    `.pyc` là mã máy.
+12. Ví dụ ưu điểm: cú pháp dễ đọc, viết nhanh, thư viện chuẩn lớn. Ví dụ nhược
+    điểm: vòng lặp tính toán thuần thường chậm hơn C/Java; bản mặc định có GIL
+    nên đa luồng CPU-bound kém hiệu quả. Lỗi kiểu lộ lúc chạy vì Python kiểm
+    tra kiểu động: biến không khai báo kiểu, giá trị mang kiểu và chỉ được
+    kiểm tra khi lệnh thực sự chạy. Đáp án sai thường gặp: nói Python bắt mọi
+    lỗi kiểu trước khi chạy như Java, hoặc nói dynamic typing làm Python luôn
+    nhanh hơn ngôn ngữ biên dịch.
 
 </details>

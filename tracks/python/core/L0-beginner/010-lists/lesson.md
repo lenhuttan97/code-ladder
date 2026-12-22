@@ -10,8 +10,6 @@ sources:
   - https://docs.python.org/3/tutorial/introduction.html#lists  # tạo list, cắt, nối, sửa, append
   - https://docs.python.org/3/tutorial/datastructures.html#more-on-lists  # phương thức list: append, remove, sort, copy
   - https://docs.python.org/3/library/stdtypes.html#mutable-sequence-types  # list, sửa theo chỉ số, del
-  - https://www.manning.com/books/the-quick-python-book-second-edition  # The Quick Python Book 2nd ed., ch. 5 Lists (sections 5.1–5.6, pp. 45–57)
-  - https://nostarch.com/automatestuff  # Automate the Boring Stuff with Python, ch. 4 Lists, indexes, slices, methods, references (pp. 79–93)
 video:
   youtube: null
   tiktok: null
@@ -54,8 +52,9 @@ tử.
 - `scores.remove(7)` xóa phần tử **đầu tiên** bằng 7; nếu không có 7 thì báo
   `ValueError`.
 - `del scores[1]` xóa phần tử ở vị trí 1.
-- `scores.sort()` sắp xếp list **tại chỗ** (từ nhỏ đến lớn với số, theo thứ
-  tự chữ cái với chuỗi), làm thay đổi chính list đó.
+- `scores.sort()` sắp xếp list **tại chỗ** (từ nhỏ đến lớn với số; với
+  chuỗi thì theo mã ký tự, nên chữ hoa đứng trước chữ thường), làm thay đổi
+  chính list đó. Sắp xếp theo tiêu chí riêng học ở bài 015.
 
 Các lệnh trên thay đổi chính list đang có; không cần gán lại `scores = ...`.
 List chứa được nhiều kiểu, nhưng khi `sort()` nên dùng các phần tử so sánh
@@ -84,7 +83,7 @@ Các file nằm trong `code/`; `bash code/run.sh` chạy và kiểm tra tất c�
 ## Ví dụ mẫu (I Do): `lists_demo.py`
 
 ```python
-scores = [8, 7, 9]
+scores = [9, 7, 8]
 scores.append(10)
 scores.remove(7)
 scores.sort()
@@ -110,20 +109,30 @@ Sau khi sửa: [6, 9, 10]
 
 Vì sao viết thế này?
 
-- `scores` bắt đầu có ba phần tử; `append(10)` thêm 10, `remove(7)` xóa 7,
-  còn `[8, 9, 10]`; `sort()` xếp lại thành `[8, 9, 10]`.
+- `scores` bắt đầu có ba phần tử; `append(10)` thêm 10 vào cuối,
+  `remove(7)` xóa 7, còn `[9, 8, 10]`; `sort()` xếp lại thành `[8, 9, 10]`.
 - `scores[-2:]` lấy từ phần tử áp cuối đến hết, trả về một list mới.
 - `9 in scores` trả về `True`, vì 9 có trong list.
 - `scores[0] = 6` sửa trực tiếp phần tử đầu; không cần gán lại cả list.
 
 ## Cùng làm (We Do): `we_do_todo.py`
 
-Yêu cầu: bắt đầu với `todo = ["học Python", "làm bài tập", "đi bộ"]`. Thêm
-`"uống nước"` vào cuối, xóa `"đi bộ"`, rồi in danh sách, số việc và kiểm tra
-có `"học Python"` không. Kết quả cần đạt:
-`Việc cần làm: ['học Python', 'làm bài tập', 'uống nước']`,
-`Số việc: 3`, `Có học Python không? True`. Gợi ý: dùng `append()`, `remove()`,
-`len()`, `in`. Tự viết trước khi xem đáp án.
+Yêu cầu: thêm việc `"uống nước"` vào cuối danh sách, xóa việc `"đi bộ"`, rồi
+in danh sách, số việc và kiểm tra có `"học Python"` không. Kết quả cần đạt:
+`Việc cần làm: ['học Python', 'làm bài tập', 'uống nước']`, `Số việc: 3`,
+`Có học Python không? True`.
+
+Chép khung dưới đây vào một file mới và điền các chỗ trống. Hai chỗ trống đầu
+là cả dòng lệnh. Gợi ý: xem lại mục 2 nếu quên tên phương thức.
+
+```python
+todo = ["học Python", "làm bài tập", "đi bộ"]
+____
+____
+print("Việc cần làm:", todo)
+print("Số việc:", ____)
+print("Có học Python không?", ____)
+```
 
 Đáp án (`we_do_todo.py`):
 

@@ -1,4 +1,4 @@
-scores = [8, 7, 9]
+scores = [9, 7, 8]
 scores.append(10)
 scores.remove(7)
 scores.sort()

@@ -1,7 +1,7 @@
 left = "trái"
 right = "phải"
 print("Trước:", left, right)
-tam = left
+temp = left
 left = right
-right = tam
+right = temp
 print("Sau:", left, right)

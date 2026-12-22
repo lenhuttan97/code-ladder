@@ -48,7 +48,7 @@ Mục tiêu bậc: xây được tính năng nhỏ với hướng dẫn.
 | 017 | `modules-and-stdlib` — Module và thư viện chuẩn | Tách code thành module và dùng vài module chuẩn | 012 | https://docs.python.org/3/tutorial/modules.html |
 | 018 | `project-contact-book` — Mini-project: sổ liên lạc | Quản lý danh bạ trong dict, tách thành module, xử lý nhập sai | 012–017 | https://docs.python.org/3/tutorial/modules.html |
 | 019 | `file-io` — Đọc và ghi file | Dùng `open`, chế độ đọc/ghi và `pathlib` để thao tác đường dẫn | 016 | https://docs.python.org/3/tutorial/inputoutput.html |
-| 020 | `csv-and-json` — CSV và JSON | Đọc/ghi CSV bằng `csv`, đọc/ghi JSON bằng `json` | 019 | Automate the Boring Stuff 1st ed. ch. 14; https://docs.python.org/3/library/csv.html |
+| 020 | `csv-and-json` — CSV và JSON | Đọc/ghi CSV bằng `csv`, đọc/ghi JSON bằng `json` | 019 | https://docs.python.org/3/library/csv.html; https://docs.python.org/3/library/json.html |
 | 021 | `datetime-zoneinfo` — Ngày giờ và múi giờ | Dùng `datetime`, `timedelta`, `zoneinfo`; tránh lỗi naive/aware | 017 | https://docs.python.org/3/library/datetime.html |
 | 022 | `virtualenv-and-pip` — venv và pip | Tạo môi trường ảo và cài package bằng pip | 017 | https://www.freecodecamp.org/news/how-to-setup-virtual-environments-in-python |
 | 023 | `uv-basics` — Làm quen uv | Tạo project, thêm dependency và chạy lệnh bằng `uv` thay venv + pip | 022 | https://docs.astral.sh/uv/getting-started/ |

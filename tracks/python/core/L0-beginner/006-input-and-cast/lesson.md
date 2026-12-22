@@ -12,8 +12,6 @@ sources:
   - https://docs.python.org/3/library/functions.html#int  # int() và ValueError
   - https://docs.python.org/3/library/functions.html#float  # float() và ValueError
   - https://docs.python.org/3/tutorial/inputoutput.html  # in biểu thức, f-string
-  - https://www.manning.com/books/the-quick-python-book-second-edition  # The Quick Python Book 2nd ed., ch. 6 Strings, int/float parsing (pp. 68–69); ch. 4 type conversions (pp. 43–44)
-  - https://nostarch.com/automatestuff  # Automate the Boring Stuff with Python, ch. 1 Python Basics, str/int/float conversion (pp. 16–17, 25–27)
 video:
   youtube: null
   tiktok: null
@@ -60,8 +58,8 @@ trước khi chờ, ví dụ `input("Tên bạn: ")`.
 
 Nếu người dùng gõ chữ như `hai mươi` khi chương trình gọi `int()`, Python
 báo `ValueError`. Lỗi này xảy ra lúc chạy vì chỉ khi đó mới biết nội dung
-người dùng nhập. Với dữ liệu thật, chương trình cần kiểm tra dữ liệu nhập;
-bài sau (`if`) dạy cách ra quyết định khi dữ liệu đúng hay sai.
+người dùng nhập. Ở L0, ta giả định người dùng gõ đúng dạng số;
+bài 016 (`exceptions`) dạy cách bắt lỗi này và hỏi lại.
 
 ## 3. Dùng số sau khi ép kiểu
 
@@ -106,18 +104,18 @@ Vì sao viết thế này?
 
 ## Cùng làm (We Do): `we_do_bill.py`
 
-Yêu cầu: hỏi số lượng và đơn giá, rồi in `Tổng: <số tiền>`. Với số lượng 3
-và đơn giá 12.5, kết quả cần đạt:
+Yêu cầu: hỏi số lượng và đơn giá, rồi in tổng tiền. Gõ `3` và `12.5` thì dòng
+cuối phải là `Tổng: 37.5`.
 
-```text
-Số lượng: 3
-Đơn giá: 12.5
-Tổng: 37.5
+Chép khung dưới đây vào một file mới và điền các chỗ trống. Gợi ý: số lượng
+luôn là số nguyên, còn đơn giá có thể có phần lẻ. Chỗ trống thứ hai là cả vế
+phải, gồm lời nhắc `Đơn giá: `.
+
+```python
+quantity = ____(input("Số lượng: "))
+price = ____
+print(f"Tổng: {____}")
 ```
-
-Gợi ý: số lượng là số nguyên nên dùng `int(input(...))`; đơn giá có số lẻ nên
-dùng `float(input(...))`; in tổng bằng f-string `{quantity * price}`. Hãy tự
-viết vào file trước khi xem đáp án.
 
 Đáp án (`we_do_bill.py`):
 
@@ -210,8 +208,8 @@ ValueError: invalid literal for int() with base 10: 'hai mươi'
 ```
 
 Vì sao: `int()` không hiểu chữ tiếng Việt là số. Cách sửa: nhập chữ số (ví
-dụ `20`), và trong chương trình thật nên kiểm tra dữ liệu trước khi ép kiểu;
-bài `if` sẽ dạy cách kiểm tra.
+dụ `20`). Muốn chương trình không dừng khi người dùng gõ sai, cần bắt ngoại
+lệ; bài 016 dạy việc này.
 
 # Tóm tắt
 
@@ -220,7 +218,7 @@ bài `if` sẽ dạy cách kiểm tra.
 - `int()` đổi chuỗi số nguyên sang `int`; `float()` đổi chuỗi số thập phân
   sang `float`. Quên ép kiểu thường gây `TypeError` khi tính toán.
 - Dữ liệu không đúng dạng số (chữ, hoặc `int("12.5")`) gây `ValueError` lúc
-  chạy; cần kiểm tra dữ liệu nhập.
+  chạy.
 - Ép kiểu một lần lúc nhập rồi dùng số trực tiếp với toán tử và f-string.
 
 Bài tiếp theo: `007-conditionals` — dùng `if`, `elif`, `else` để chương trình

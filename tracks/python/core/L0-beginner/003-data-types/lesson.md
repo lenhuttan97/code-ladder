@@ -9,8 +9,6 @@ scene3d: null
 sources:
   - https://docs.python.org/3/library/stdtypes.html
   - https://docs.python.org/3/library/functions.html  # type, int, float, str
-  - https://www.manning.com/books/the-quick-python-book-second-edition  # The Quick Python Book 2nd ed., ch. 4 The absolute basics, numbers, type conversions, None (pp. 43–44); ch. 6 Strings, int/float parsing (pp. 68–69)
-  - https://nostarch.com/automatestuff  # Automate the Boring Stuff with Python, ch. 1 Python Basics, data types and str/int/float (pp. 16–17, 25–27)
 video:
   youtube: null
   tiktok: null
@@ -131,12 +129,24 @@ Vì sao viết thế này?
 
 ## Cùng làm (We Do): `we_do_conversions.py`
 
-Yêu cầu: bắt đầu với chuỗi `age_text = "12"` và `score_text = "9.5"`. Hãy
-đổi `age_text` thành số nguyên để in tuổi và tuổi sang năm; đổi `score_text`
-thành số thực rồi cộng thêm `0.5`; cuối cùng đổi `age` thành chuỗi và nối
-thêm dấu `!`. Gợi ý: dùng `int()`, `float()`, `str()` đúng chỗ. Đáp án in ra
-bốn dòng bắt đầu bằng `Năm tuổi:`, `Sang năm:`, `Điểm:`, `Thành chuỗi:`; tự
-viết trước khi xem đáp án.
+Yêu cầu: đổi kiểu để tính được với hai chuỗi `"12"` và `"9.5"`, rồi nối tuổi
+với dấu `!`. Bốn dòng cần in: `Năm tuổi: 12`, `Sang năm: 13`, `Điểm: 10.0`,
+`Thành chuỗi: 12!`.
+
+Chép khung dưới đây vào một file mới và điền các chỗ trống. Gợi ý: trước mỗi
+chỗ trống, tự hỏi giá trị đang là kiểu gì và phép toán cần kiểu gì.
+
+```python
+age_text = "12"
+age = ____(age_text)
+print("Năm tuổi:", age)
+print("Sang năm:", ____)
+score_text = "9.5"
+score = ____(score_text)
+print("Điểm:", score + 0.5)
+number_text = ____(age)
+print("Thành chuỗi:", ____)
+```
 
 Đáp án (`we_do_conversions.py`):
 

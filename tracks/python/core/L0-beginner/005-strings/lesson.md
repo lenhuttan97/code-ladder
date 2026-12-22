@@ -10,8 +10,6 @@ sources:
   - https://docs.python.org/3/tutorial/introduction.html#strings  # chuỗi, chỉ số, cắt chuỗi, nối, bất biến
   - https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str  # phương thức str: lower, in
   - https://docs.python.org/3/reference/lexical_analysis.html#f-strings  # f-string, dấu ngoặc nhọn
-  - https://www.manning.com/books/the-quick-python-book-second-edition  # The Quick Python Book 2nd ed., ch. 6 Strings, basic string operations, indexing/slicing, formatting (pp. 63–80)
-  - https://nostarch.com/automatestuff  # Automate the Boring Stuff with Python, ch. 6 Manipulating Strings, indexing/slicing, in, lower/upper (pp. 123–131)
 video:
   youtube: null
   tiktok: null
@@ -94,7 +92,7 @@ print(message)
 print("Tên dài", len(name), "ký tự")
 print("Chữ đầu:", name[0])
 print("Chữ cuối:", name[-1])
-print("Ba chữ đầu:", name[:3])
+print("Hai chữ đầu:", name[:2])
 print("Lặp:", "ha" * 3)
 print(f"{name} có {len(name)} ký tự.")
 ```
@@ -106,7 +104,7 @@ Xin chào, Lan!
 Tên dài 3 ký tự
 Chữ đầu: L
 Chữ cuối: n
-Ba chữ đầu: Lan
+Hai chữ đầu: La
 Lặp: hahaha
 Lan có 3 ký tự.
 ```
@@ -116,27 +114,30 @@ Vì sao viết thế này?
 - `greeting + ", " + name + "!"` nối bốn chuỗi; dấu phẩy và dấu chấm than là
   chuỗi riêng nên phải đặt trong nháy.
 - `len(name)` trả số 3; `print()` tự chèn dấu cách nhờ các dấu phẩy.
-- `name[0]` lấy ký tự đầu, `name[-1]` lấy ký tự cuối, `name[:3]` lấy ba ký
-  tự đầu vì chỉ số kết thúc `3` không được tính.
+- `name[0]` lấy ký tự đầu, `name[-1]` lấy ký tự cuối, `name[:2]` lấy hai ký
+  tự đầu (vị trí 0 và 1) vì điểm dừng `2` không được tính.
 - Dòng cuối dùng f-string để chèn cả biến `name` và kết quả `len(name)` mà
   không cần nối bằng `+`.
 
 ## Cùng làm (We Do): `we_do_id_card.py`
 
-Yêu cầu: cho mã thẻ `code = "AB-2026-07"`, tên `name = "Minh"`, năm sinh
-`birth_year = 2006`. Hãy in mã thẻ, hai ký tự cuối của mã, bốn chữ số năm
-trong mã, rồi câu chào kèm tuổi năm 2026. Kết quả cần đạt:
+Yêu cầu: từ mã thẻ `"AB-2026-07"`, lấy ra số thứ tự (hai ký tự cuối) và năm,
+rồi in câu chào kèm tuổi. Bốn dòng cần in: `Mã thẻ: AB-2026-07`,
+`Số thứ tự: 07`, `Năm: 2026`, `Chào Minh, năm 2026 bạn 20 tuổi.`.
 
-```text
-Mã thẻ: AB-2026-07
-Nhà: 07
-Năm: 2026
-Chào Minh, năm 2026 bạn 20 tuổi.
+Chép khung dưới đây vào một file mới và điền các chỗ trống. Gợi ý: viết chỉ
+số dưới từng ký tự của mã thẻ, bắt đầu từ 0 và đếm cả dấu `-`; hai ký tự cuối
+thì đếm từ cuối cho nhanh.
+
+```python
+code = "AB-2026-07"
+name = "Minh"
+birth_year = 2006
+print("Mã thẻ:", code)
+print("Số thứ tự:", code[____])
+print("Năm:", code[____])
+print(f"Chào {____}, năm 2026 bạn {____} tuổi.")
 ```
-
-Gợi ý: hai ký tự cuối dùng chỉ số âm `code[-2:]`; bốn chữ số năm dùng
-`code[3:7]`; câu chào dùng f-string với `{2026 - birth_year}`. Hãy tự viết
-vào file trước khi xem đáp án.
 
 Đáp án (`we_do_id_card.py`):
 
@@ -145,7 +146,7 @@ code = "AB-2026-07"
 name = "Minh"
 birth_year = 2006
 print("Mã thẻ:", code)
-print("Nhà:", code[-2:])
+print("Số thứ tự:", code[-2:])
 print("Năm:", code[3:7])
 print(f"Chào {name}, năm 2026 bạn {2026 - birth_year} tuổi.")
 ```
@@ -154,7 +155,7 @@ Kết quả:
 
 ```text
 Mã thẻ: AB-2026-07
-Nhà: 07
+Số thứ tự: 07
 Năm: 2026
 Chào Minh, năm 2026 bạn 20 tuổi.
 ```

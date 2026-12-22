@@ -10,8 +10,6 @@ sources:
   - https://docs.python.org/3/tutorial/introduction.html
   - https://docs.python.org/3/library/functions.html#print
   - https://peps.python.org/pep-0008/#naming-conventions
-  - https://www.manning.com/books/the-quick-python-book-second-edition  # The Quick Python Book 2nd ed., ch. 4 The absolute basics, indentation, comments, assignment, names (pp. 35–39); ch. 6 Strings, print options (p. 79)
-  - https://nostarch.com/automatestuff  # Automate the Boring Stuff with Python, ch. 1 Python Basics, variables, variable names, print (pp. 18–25)
 video:
   youtube: null
   tiktok: null
@@ -143,11 +141,22 @@ Vì sao viết thế này?
 
 ## Cùng làm (We Do): `we_do_swap.py`
 
-Yêu cầu: viết chương trình có hai biến `left = "trái"`, `right = "phải"`,
-in ra trước khi đổi chỗ, đổi giá trị hai biến cho nhau, rồi in ra sau khi đổi
-chỗ. Kết quả cần đạt: `Trước: trái phải` rồi `Sau: phải trái`. Gợi ý: nếu gán thẳng `left = right` thì giá trị cũ của `left` mất trước khi
-kịp chép sang `right`. Hãy dùng một biến tạm để giữ `left` lại. Tự viết phần
-đổi chỗ vào file trước rồi so với đáp án.
+Yêu cầu: đổi giá trị của hai biến `left` và `right` cho nhau. Kết quả cần đạt:
+`Trước: trái phải` rồi `Sau: phải trái`.
+
+Chép khung dưới đây vào một file mới và điền ba chỗ trống. Gợi ý: nếu gán
+thẳng `left = right` thì giá trị cũ của `left` mất trước khi kịp chép sang
+`right`, nên cần biến tạm `temp` giữ nó lại.
+
+```python
+left = "trái"
+right = "phải"
+print("Trước:", left, right)
+temp = ____
+left = ____
+right = ____
+print("Sau:", left, right)
+```
 
 Đáp án (`we_do_swap.py`):
 
@@ -155,9 +164,9 @@ kịp chép sang `right`. Hãy dùng một biến tạm để giữ `left` lại
 left = "trái"
 right = "phải"
 print("Trước:", left, right)
-tam = left
+temp = left
 left = right
-right = tam
+right = temp
 print("Sau:", left, right)
 ```
 
@@ -168,9 +177,9 @@ Trước: trái phải
 Sau: phải trái
 ```
 
-Thứ tự ba dòng rất quan trọng: `tam = left` giữ giá trị cũ, `left = right` gán
-giá trị bên phải, rồi `right = tam` trả giá trị cũ về bên phải. Thử bỏ dòng
-`tam = left` để thấy kết quả sai.
+Thứ tự ba dòng rất quan trọng: `temp = left` giữ giá trị cũ, `left = right` gán
+giá trị bên phải, rồi `right = temp` trả giá trị cũ về bên phải. Thử bỏ dòng
+`temp = left` để thấy kết quả sai.
 
 ## Tự làm (You Do)
 

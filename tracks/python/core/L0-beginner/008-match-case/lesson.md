@@ -11,8 +11,6 @@ sources:
   - https://docs.python.org/3/reference/compound_stmts.html#the-match-statement  # ngữ pháp match-case
   - https://peps.python.org/pep-0634/  # PEP 634 Structural Pattern Matching
   - https://docs.python.org/3/whatsnew/3.10.html  # tính năng mới từ Python 3.10
-  - https://www.manning.com/books/the-quick-python-book-second-edition  # The Quick Python Book 2nd ed., ch. 8 Control flow (pp. 90–102); bản 2010 có if/elif, chưa có match
-  - https://nostarch.com/automatestuff  # Automate the Boring Stuff with Python, ch. 2 Flow Control (pp. 31–58); bản 2015 có if/elif, chưa có match
 video:
   youtube: null
   tiktok: null
@@ -81,7 +79,8 @@ mẫu khớp **và** điều kiện đúng; ví dụ `case s if s >= 6:` với `
 
 **Tuple** là nhóm giá trị có thứ tự trong ngoặc đơn, ví dụ `(0, 0)` hay
 `(x, y)`. Với `point = (5, 0)`, mẫu `case (0, 0):` khớp khi cả hai vị trí bằng
-0; `case (x, 0):` khớp vì vị trí hai bằng 0 và gán `x = 5`. Tên biến trong
+0; `case (x, 0):` khớp vì vị trí hai bằng 0 và gán `x = 5`. Ở đây chỉ cần
+đọc được tuple trong mẫu; bài 013 dạy tuple đầy đủ. Tên biến trong
 mẫu **nhận** giá trị tương ứng. Tên đứng một mình như `case other:` cũng
 luôn khớp và chặn mọi `case` đặt sau.
 
@@ -122,10 +121,24 @@ Vì sao viết thế này?
 
 ## Cùng làm (We Do): `we_do_traffic.py`
 
-Yêu cầu: hỏi màu đèn: `đỏ` → `Dừng lại`, `vàng` → `Đi chậm`, `xanh` → `Đi
-tiếp`, màu khác → `Màu không hợp lệ`. Với `đỏ`, kết quả cần đạt: `Dừng lại`.
-Gợi ý: `match color:`, mỗi màu một `case` chuỗi, cuối cùng `case _:`. Tự
-viết trước khi xem đáp án.
+Yêu cầu: hỏi màu đèn rồi in việc cần làm. `đỏ` → `Dừng lại`, `vàng` →
+`Đi chậm`, `xanh` → `Đi tiếp`, màu khác → `Màu không hợp lệ`.
+
+Chép khung dưới đây vào một file mới và điền các chỗ trống. Nhánh `đỏ` đã viết
+sẵn để bạn làm theo. Gợi ý: chỗ trống cuối là nhánh mặc định, cần cả dấu `:`.
+
+```python
+color = input("Màu đèn: ")
+match ____:
+    case "đỏ":
+        print("Dừng lại")
+    case ____:
+        print("Đi chậm")
+    case "xanh":
+        ____
+    ____
+        print("Màu không hợp lệ")
+```
 
 Đáp án (`we_do_traffic.py`):
 

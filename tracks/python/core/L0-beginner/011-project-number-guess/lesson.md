@@ -15,8 +15,6 @@ sources:
   - https://docs.python.org/3/library/random.html#random.randint  # randint(a, b) trả số nguyên trong [a, b]
   - https://docs.python.org/3/library/functions.html#input  # input trả về str
   - https://docs.python.org/3/tutorial/controlflow.html#break-and-continue-statements  # while True và break
-  - https://www.manning.com/books/the-quick-python-book-second-edition  # The Quick Python Book 2nd ed., ch. 8 Control flow, while/break/if (pp. 90–94)
-  - https://nostarch.com/automatestuff  # Automate the Boring Stuff with Python, ch. 2 Flow Control (pp. 41–55); ch. 4 Lists (pp. 79–93)
 video:
   youtube: null
   tiktok: null
@@ -43,7 +41,7 @@ thành trò chơi đoán số: chương trình chọn số bí mật, người c
 ## 1. Tạo số bí mật bằng `random`
 
 **Module** là một file code có sẵn của Python; `import random` nạp module
-chuẩn tạo số ngẫu nhiên. `random.seed(a)` khởi tạo bộ sinh số với **seed**
+chuẩn tạo số ngẫu nhiên (bài 017 học kỹ về module). `random.seed(a)` khởi tạo bộ sinh số với **seed**
 (hạt giống) `a`: cùng seed thì dãy số sinh ra giống nhau. `random.randint(1,
 100)` trả về số nguyên ngẫu nhiên từ 1 đến 100, **tính cả hai đầu** `1` và `100`.
 
@@ -121,13 +119,31 @@ Vì sao viết thế này?
 
 ## Cùng làm (We Do): `number_guess.py`
 
-Yêu cầu: dựa trên `guess_demo.py`, thêm `guesses = []` lưu mọi lần đoán:
-`append(guess)` ngay sau khi đọc, khi đúng in
-`Đúng rồi! Bạn đoán đúng sau <số lần> lần.` (dùng `len(guesses)`), sau vòng
-lặp in `Các lần đã đoán: <list>`. Với `50`, `10`, `16`, cần đạt
+Yêu cầu: thêm lịch sử đoán vào `guess_demo.py`. Khi đúng, in kèm số lần đoán;
+sau vòng lặp, in các số đã đoán. Gõ `50`, `10`, `16` phải ra
 `Đúng rồi! Bạn đoán đúng sau 3 lần.` và `Các lần đã đoán: [50, 10, 16]`.
-Tạo list trước `while True:`, in lịch sử sau khi thoát vòng lặp; tự viết
-trước khi xem đáp án.
+
+Chép khung dưới đây vào một file mới và điền các chỗ trống. Gợi ý: list phải
+có trước vòng lặp, và mỗi lần đoán (kể cả lần đúng) đều được thêm vào list.
+
+```python
+import random
+
+random.seed(2026)
+secret = random.randint(1, 100)
+guesses = ____
+while True:
+    guess = int(input("Bạn đoán (1-100): "))
+    ____
+    if guess < secret:
+        print("Số bí mật lớn hơn")
+    elif guess > secret:
+        print("Số bí mật nhỏ hơn")
+    else:
+        print(f"Đúng rồi! Bạn đoán đúng sau {____} lần.")
+        ____
+print("Các lần đã đoán:", ____)
+```
 
 Đáp án (`number_guess.py`):
 

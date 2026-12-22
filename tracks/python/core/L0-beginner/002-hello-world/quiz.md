@@ -65,6 +65,6 @@
    `class_name = "6A"` (hoặc `grade = "6A"`).
 10. Cả hai biến đều thành `"phải"`. Dòng `left = right` chép `"phải"` sang
     `left`; dòng `right = left` lấy chính giá trị vừa chép đó nên `"trái"` bị
-    mất. Cần biến tạm: `tam = left; left = right; right = tam`.
+    mất. Cần biến tạm: `temp = left; left = right; right = temp`.
 
 </details>

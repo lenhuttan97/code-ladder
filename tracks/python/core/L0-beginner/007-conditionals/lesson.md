@@ -10,8 +10,6 @@ sources:
   - https://docs.python.org/3/tutorial/controlflow.html#if-statements  # if, elif, else, thụt lề
   - https://docs.python.org/3/reference/compound_stmts.html#if  # ngữ pháp câu lệnh if
   - https://peps.python.org/pep-0008/#indentation  # quy ước thụt lề 4 dấu cách
-  - https://www.manning.com/books/the-quick-python-book-second-edition  # The Quick Python Book 2nd ed., ch. 8 Control flow, if/elif/else, block structure (pp. 90–95)
-  - https://nostarch.com/automatestuff  # Automate the Boring Stuff with Python, ch. 2 Flow Control, if/else/elif, truth tables (pp. 31–48)
 video:
   youtube: null
   tiktok: null
@@ -132,11 +130,21 @@ Vì sao viết thế này?
 
 ## Cùng làm (We Do): `we_do_ticket.py`
 
-Yêu cầu: hỏi tuổi và tính loại vé: dưới 5 tuổi `Vào cửa miễn phí`, dưới 18
-tuổi `Vé thiếu nhi`, còn lại `Vé người lớn`. Với tuổi `12`, kết quả cần đạt:
-`Vé thiếu nhi`. Gợi ý: ép kiểu `int(input(...))`; dùng `if age < 5` trước,
-rồi `elif age < 18`, cuối cùng `else`. Tự viết vào file trước khi xem đáp
-án.
+Yêu cầu: hỏi tuổi rồi in loại vé. Dưới 5 tuổi: `Vào cửa miễn phí`; dưới 18
+tuổi: `Vé thiếu nhi`; còn lại: `Vé người lớn`. Gõ `12` phải ra `Vé thiếu nhi`.
+
+Chép khung dưới đây vào một file mới và điền ba chỗ trống. Gợi ý: khi Python
+xét tới `elif`, trường hợp dưới 5 tuổi đã bị loại; dòng cuối cần cả dấu `:`.
+
+```python
+age = int(input("Tuổi: "))
+if ____:
+    print("Vào cửa miễn phí")
+elif ____:
+    print("Vé thiếu nhi")
+____
+    print("Vé người lớn")
+```
 
 Đáp án (`we_do_ticket.py`):
 

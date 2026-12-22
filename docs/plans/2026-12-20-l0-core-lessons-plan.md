@@ -185,3 +185,16 @@ examples.
   `lesson.md` (5 places). The YouTube and TikTok scripts under
   `video-engine/productions/java/core/000-what-is-java/` already avoided the
   phrase and every fact is unchanged, so they were checked, not rewritten.
+
+## Update 2026-12-22: python/core L0 follows the new roadmap
+
+- The L0 list (001–011) did not change. References to later lessons now use the
+  new numbers (`virtualenv-and-pip` 022, `uv-basics` 023, `type-hints` 038), and
+  lessons 006, 008, 010 and 011 point to `exceptions` 016,
+  `tuples-dicts-sets` 013, `sorting-with-key` 015 and `modules-and-stdlib` 017.
+- The We Do part of all 11 lessons is now a faded skeleton with `____` blanks.
+  This closes the python half of the retrofit follow-up above; the java half is
+  still open.
+- Content fixes: the `sort()` example in 010 starts from an unsorted list, the
+  slice example in 005 returns part of the string, and 006 no longer says that
+  `if` teaches how to validate numeric input.

@@ -20,8 +20,8 @@ check_fail() {
   grep -qF "$pattern" <<<"$out" || { echo "FAIL: $file missing '$pattern': $out" >&2; exit 1; }
 }
 
-check strings_demo.py $'Xin chào, Lan!\nTên dài 3 ký tự\nChữ đầu: L\nChữ cuối: n\nBa chữ đầu: Lan\nLặp: hahaha\nLan có 3 ký tự.'
-check we_do_id_card.py $'Mã thẻ: AB-2026-07\nNhà: 07\nNăm: 2026\nChào Minh, năm 2026 bạn 20 tuổi.'
+check strings_demo.py $'Xin chào, Lan!\nTên dài 3 ký tự\nChữ đầu: L\nChữ cuối: n\nHai chữ đầu: La\nLặp: hahaha\nLan có 3 ký tự.'
+check we_do_id_card.py $'Mã thẻ: AB-2026-07\nSố thứ tự: 07\nNăm: 2026\nChào Minh, năm 2026 bạn 20 tuổi.'
 check you_do_1_slice.py $'P\nn\nPyt\n6'
 check you_do_2_concat.py $'Hà Nội\nAbAbAb'
 check you_do_3_fstring.py 'An mua 2 món hết 100000 đồng.'
