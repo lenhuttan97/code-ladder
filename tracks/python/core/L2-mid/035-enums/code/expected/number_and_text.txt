@@ -1,0 +1,4 @@
+sorts: [<Priority.LOW: 1>, <Priority.HIGH: 3>]
+is an int: True | is a str: True
+json: {"role": "admin", "priority": 3}
+TypeError: Object of type Color is not JSON serializable

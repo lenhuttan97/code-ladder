@@ -1,0 +1,4 @@
+without await: coroutine
+time.sleep blocks everyone: about 0.3s
+await in a loop is still one by one: about 0.3s
+RuntimeError: asyncio.run() cannot be called from a running event loop

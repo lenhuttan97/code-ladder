@@ -1,0 +1,4 @@
+newest: Version(major=1, minor=10)
+in a set: 1 | stable: True
+FrozenInstanceError: cannot assign to field 'minor'
+ValueError: version numbers cannot be negative

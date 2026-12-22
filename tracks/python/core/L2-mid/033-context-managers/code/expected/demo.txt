@@ -1,0 +1,6 @@
+open kitchen
+inside kitchen
+close kitchen, error: None
+open garage
+close garage, error: ValueError
+still raised: lights are off

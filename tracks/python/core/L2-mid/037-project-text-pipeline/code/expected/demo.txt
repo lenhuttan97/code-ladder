@@ -1,0 +1,4 @@
+lines: 49950 | skipped: 50
+errors by hour: [('20', 881), ('14', 406), ('09', 173)]
+slowest: (900, '/cart')
+file over 2 MB: True | peak memory under 0.5 MB: True

@@ -1,0 +1,4 @@
+loop:          [120, 45, 200]
+comprehension: [120, 45, 200]
+set:           ['Hoa', 'Lan', 'Minh']
+dict:          {'tea': 60, 'coffee': 90}

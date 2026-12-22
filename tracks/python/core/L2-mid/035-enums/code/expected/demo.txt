@@ -1,0 +1,6 @@
+OrderStatus.PAID | <OrderStatus.PAID: 'paid'>
+PAID | paid
+compare: True False
+from data: OrderStatus.CANCELLED
+all: ['pending', 'paid', 'cancelled']
+ValueError: 'shipped' is not a valid OrderStatus

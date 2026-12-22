@@ -1,0 +1,2 @@
+inside: {'debug': True, 'level': 3}
+after:  {'debug': False}

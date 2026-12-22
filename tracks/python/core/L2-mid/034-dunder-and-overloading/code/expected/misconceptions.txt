@@ -1,0 +1,3 @@
+no __hash__: cannot use 'Point' as a set element (unhashable type: 'Point')
+no isinstance check: 'NoneType' object has no attribute 'x'
+a was changed: [1, 2]

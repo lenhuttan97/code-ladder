@@ -1,0 +1,7 @@
+75,000 VND
+60,000 VND | 60,000 VND
+[Money(30000, 'VND'), Money(45000, 'VND')]
+equal: True | cheaper: True | max: 45,000 VND
+in a set: 2
+TypeError: unsupported operand type(s) for +: 'Money' and 'int'
+ValueError: cannot mix VND and USD

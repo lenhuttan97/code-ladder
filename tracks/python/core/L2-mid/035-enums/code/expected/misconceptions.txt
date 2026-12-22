@@ -1,0 +1,4 @@
+typo in a string: waiting
+same value makes an alias: [<Status.PAID: 'paid'>] True
+enum == raw value: False
+typo in an enum: type object 'Status' has no attribute 'PIAD'

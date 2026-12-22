@@ -1,0 +1,3 @@
+rolled back: CHECK constraint failed: quantity >= 0
+[('tea', 5), ('cake', 1)]
+connection still open: (1,)

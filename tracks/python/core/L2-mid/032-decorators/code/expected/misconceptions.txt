@@ -1,0 +1,4 @@
+missing return: None
+missing wraps: wrapper
+decorating never_called
+missing parentheses: function

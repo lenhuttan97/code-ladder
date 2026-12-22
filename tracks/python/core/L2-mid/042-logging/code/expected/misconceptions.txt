@@ -1,0 +1,5 @@
+level before configuration: WARNING
+INFO visible
+printed twice
+INFO printed twice
+  (building text)

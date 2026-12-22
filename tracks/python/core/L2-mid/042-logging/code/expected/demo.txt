@@ -1,0 +1,3 @@
+INFO shop.orders: order placed id=A1
+WARNING shop.orders: large order id=A2 quantity=500
+INFO shop.orders: order placed id=A2

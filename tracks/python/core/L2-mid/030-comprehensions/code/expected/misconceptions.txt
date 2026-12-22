@@ -1,0 +1,8 @@
+else without position:
+  SyntaxError: invalid syntax
+wrong order of for:
+  NameError: name 'row' is not defined
+duplicate keys: {'Lan': 'Đà Nẵng'}
+  Lan
+  Minh
+side effect: [None, None]
