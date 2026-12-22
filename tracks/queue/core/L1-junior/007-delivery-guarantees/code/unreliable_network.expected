@@ -1,0 +1,2 @@
+send_at_most_once: ['A', 'C', 'D', 'E', 'F']
+send_at_least_once: ['A', 'B', 'C', 'D', 'D', 'E', 'F']
