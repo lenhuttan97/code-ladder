@@ -1,0 +1,8 @@
+$ git hash-object -w menu.txt
+a01ebc374d00a6e64f55100ae31cf6aef8858f10
+$ find .git/objects -type f
+.git/objects/a0/1ebc374d00a6e64f55100ae31cf6aef8858f10
+$ git cat-file -t a01ebc3
+blob
+$ git cat-file -p a01ebc3
+tea

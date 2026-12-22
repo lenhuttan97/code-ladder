@@ -1,0 +1,3 @@
+one version: 110 KB, 51 versions: 5658 KB
+loose objects: 153, blobs compressed one by one: more than 1800 KB
+after gc: loose 0, in pack 153, all blobs smaller than one plain version: yes

@@ -1,0 +1,8 @@
+$ cat .git/HEAD
+ref: refs/heads/main
+$ cat .git/refs/heads/main
+ac28e95f3246ee547b32b7c66da01fc414a9a953
+$ cat .git/refs/heads/feature
+ac28e95f3246ee547b32b7c66da01fc414a9a953
+tag v1 -> commit
+tag v2 -> tag

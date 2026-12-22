@@ -1,0 +1,10 @@
+$ git merge feature
+Already up to date.
+$ ls
+hours.txt
+menu.txt
+after reverting the revert:
+$ ls
+coffee.txt
+hours.txt
+menu.txt

@@ -1,0 +1,3 @@
+full: 51 commits, 51 file versions stored
+shallow: 1 commits, 1 file versions stored
+partial: 51 commits, 1 file versions stored

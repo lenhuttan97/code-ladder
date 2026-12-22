@@ -1,0 +1,9 @@
+$ git ls-tree HEAD~1
+100644 blob 6b9ac1dcb5696d3603b2c312ef6ab830ef9aa47c	menu.txt
+$ git ls-tree HEAD
+100644 blob 6b9ac1dcb5696d3603b2c312ef6ab830ef9aa47c	drinks.txt
+$ git show --stat --format=%s HEAD
+rename menu
+
+ menu.txt => drinks.txt | 0
+ 1 file changed, 0 insertions(+), 0 deletions(-)

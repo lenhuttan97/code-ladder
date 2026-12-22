@@ -1,0 +1,2 @@
+merged:    {'hours': '8-18', 'map': 'new', 'menu': 'tea, milk'}
+conflicts: ['phone']
