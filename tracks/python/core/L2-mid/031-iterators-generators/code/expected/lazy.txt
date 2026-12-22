@@ -1,0 +1,9 @@
+call the function
+ask for one line
+  reading line 1
+got line 1
+ask for the rest
+  reading line 2
+got line 2
+  reading line 3
+got line 3

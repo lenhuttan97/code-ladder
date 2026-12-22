@@ -1,0 +1,18 @@
+$ poetry new shop && cd shop
+README.md
+pyproject.toml
+src
+tests
+$ poetry add "httpx>=0.28,<1"
+$ poetry add --group dev pytest
+dependencies = [
+    "httpx (>=0.28,<1)"
+]
+[dependency-groups]
+dev = [
+    "pytest (...)"
+]
+$ poetry run python -c "import httpx; print(httpx.__name__)"
+httpx
+$ poetry check --lock
+All set!

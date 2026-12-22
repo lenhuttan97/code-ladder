@@ -1,0 +1,4 @@
+true
+Order[customer=Lan, items=[trà]] -> [trà, bánh]
+3.14
+4.00

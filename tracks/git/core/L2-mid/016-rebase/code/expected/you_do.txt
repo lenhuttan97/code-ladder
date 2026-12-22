@@ -1,0 +1,5 @@
+$ git status --short --branch
+## HEAD (no branch)
+UU menu.txt
+$ git rebase --abort
+back to the same commit: yes

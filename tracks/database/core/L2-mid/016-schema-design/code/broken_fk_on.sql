@@ -1,0 +1,1 @@
+INSERT INTO courses VALUES (10, 'SQL', 99);

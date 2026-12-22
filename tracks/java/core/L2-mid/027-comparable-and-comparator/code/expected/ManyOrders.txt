@@ -1,0 +1,2 @@
+điểm giảm, rồi tên: [An(9), Lan(8), Minh(8)]
+thành phố, thiếu thì cuối: [Minh(8), Lan(8), An(9)]

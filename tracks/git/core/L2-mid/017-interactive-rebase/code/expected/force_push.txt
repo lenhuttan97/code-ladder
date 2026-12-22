@@ -1,0 +1,12 @@
+$ git reset -q --soft HEAD~2
+$ git commit -q -m 'Add cart'
+$ git push -q origin feature
+To ../server.git
+ ! [rejected]        feature -> feature (non-fast-forward)
+error: failed to push some refs to '../server.git'
+$ git push -q --force-with-lease origin feature
+--- Minh pushes to the same branch
+$ git push -q --force-with-lease origin feature
+To ../server.git
+ ! [rejected]        feature -> feature (stale info)
+error: failed to push some refs to '../server.git'

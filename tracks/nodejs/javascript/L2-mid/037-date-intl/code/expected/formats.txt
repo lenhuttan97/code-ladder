@@ -1,0 +1,4 @@
+1.250.000 ₫ | $1,250.50
+Hôm qua | sau 3 giờ nữa
+sort():           [ 'An', 'Bình', 'Dung', 'Ánh', 'Đức' ]
+Intl.Collator vi: [ 'An', 'Ánh', 'Bình', 'Dung', 'Đức' ]

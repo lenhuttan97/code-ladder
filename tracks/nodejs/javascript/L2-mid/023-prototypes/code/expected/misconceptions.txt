@@ -1,0 +1,4 @@
+shared array: [ 'sale' ]
+for...in: [ 'own', 'inherited' ] | Object.keys: [ 'own' ]
+arrow on a prototype: undefined
+in finds inherited names: true false

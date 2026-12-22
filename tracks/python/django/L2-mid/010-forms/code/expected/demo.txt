@@ -1,0 +1,7 @@
+True lan@example.com
+False
+  email: Nhập địa chỉ email.
+  message: Giá trị này phải có ít nhất 10 kí tự (hiện có 2)
+False {'seats': ['Đảm bảo giá trị này lớn hơn hoặc bằng với 0 .'], 'ends_on': ['Ngày kết thúc phải sau ngày bắt đầu.']}
+saved: 1 50 featured: False
+50 False

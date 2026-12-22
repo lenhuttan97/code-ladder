@@ -1,0 +1,3 @@
+collected: ['a', ConnectionError('b')]
+group failed: (ConnectionError('bad'),)
+timed out

@@ -1,0 +1,16 @@
+$ python -m build
+Successfully built wordcount_demo-0.1.0.tar.gz and wordcount_demo-0.1.0-py3-none-any.whl
+$ python -m zipfile -l dist/*.whl
+wordcount/__init__.py
+wordcount/cli.py
+wordcount/stopwords.txt
+wordcount_demo-0.1.0.dist-info/METADATA
+wordcount_demo-0.1.0.dist-info/WHEEL
+wordcount_demo-0.1.0.dist-info/entry_points.txt
+wordcount_demo-0.1.0.dist-info/licenses/LICENSE
+wordcount_demo-0.1.0.dist-info/RECORD
+$ twine check dist/*
+Checking dist/wordcount_demo-0.1.0-py3-none-any.whl: PASSED
+Checking dist/wordcount_demo-0.1.0.tar.gz: PASSED
+$ (new environment) pip install dist/*.whl && wordcount poem.txt -n 1
+2 mưa

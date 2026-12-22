@@ -1,0 +1,3 @@
+$ ruff check clean.py && ruff format --check clean.py
+All checks passed!
+1 file already formatted

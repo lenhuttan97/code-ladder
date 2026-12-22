@@ -1,0 +1,2 @@
+đọc từng dòng: 100
+dùng stream:   100

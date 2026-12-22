@@ -1,0 +1,12 @@
+# mutable-parameter-default (B006)
+
+Derived from the **flake8-bugbear** linter.
+
+Fix is sometimes available.
+
+## What it does
+Checks for uses of mutable objects as function parameter defaults.
+
+## Why is this bad?
+Function defaults are evaluated once, when the function is defined.
+

@@ -1,0 +1,2 @@
+bất biến nửa vời: Cart[items=[trà, bánh, sữa]]
+mảng so theo địa chỉ: false

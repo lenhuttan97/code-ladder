@@ -1,0 +1,4 @@
+a - b bị tràn: [2000000000, -2000000000, 1]
+Integer.compare: [-2000000000, 1, 2000000000]
+TreeSet coi bằng nhau là trùng: 1
+không biết so sánh: ClassCastException

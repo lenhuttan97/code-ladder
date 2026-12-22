@@ -1,0 +1,3 @@
+[trà, bánh]
+[Product[name=cam], Product[name=ổi]]
+[Món: cam, Món: ổi]

@@ -1,0 +1,5 @@
+-> add_tax (100,) {}
+<- 110.0
+-> add_tax (100,) {'rate': 0.08}
+<- 108.0
+add_tax | Return price including tax.

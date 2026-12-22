@@ -1,0 +1,1 @@
+RecipeUpdate -> OwnRecipesMixin -> LoginRequiredMixin -> AccessMixin -> UpdateView -> SingleObjectTemplateResponseMixin -> TemplateResponseMixin -> BaseUpdateView

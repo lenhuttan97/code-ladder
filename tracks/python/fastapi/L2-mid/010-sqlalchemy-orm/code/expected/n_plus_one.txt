@@ -1,0 +1,2 @@
+lazy: 21 queries for 20 authors
+selectinload: 2 queries for 20 authors

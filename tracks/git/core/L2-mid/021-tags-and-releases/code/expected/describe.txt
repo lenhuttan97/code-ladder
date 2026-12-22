@@ -1,0 +1,11 @@
+$ git describe
+v1.0.0-2-g117555c
+$ git log --oneline v1.0.0..HEAD
+117555c fix: wrong price
+d18b963 feat: add cart
+$ git show --no-patch --format=%s v1.0.0
+tag v1.0.0
+Tagger: Lan <lan@example.com>
+
+Bản đầu tiên
+Add menu

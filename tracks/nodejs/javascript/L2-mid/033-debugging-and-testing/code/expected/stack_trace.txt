@@ -1,0 +1,4 @@
+TypeError: Cannot read properties of undefined (reading 'toFixed')
+    at formatPrice (stack_trace.mjs:2:24)
+    at buildLabel (stack_trace.mjs:6:30)
+    at main (stack_trace.mjs:10:10)

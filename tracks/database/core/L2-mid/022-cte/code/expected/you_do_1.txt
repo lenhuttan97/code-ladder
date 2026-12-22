@@ -1,0 +1,3 @@
+-- seller | big_sale_count
+An | 2
+Chi | 1

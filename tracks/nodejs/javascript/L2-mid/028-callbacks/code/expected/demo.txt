@@ -1,0 +1,4 @@
+1. ask
+2. keep working
+3. answer: Lan
+4. failed: no user -1

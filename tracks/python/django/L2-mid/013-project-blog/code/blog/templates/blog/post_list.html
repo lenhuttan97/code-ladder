@@ -1,0 +1,18 @@
+{% extends "blog/base.html" %}
+{% block content %}
+  {% for post in post_list %}
+    <article>
+      <h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+      <p>{{ post.author.username }}, {{ post.published_at|date:"d/m/Y" }}, {{ post.comment_count }} bình luận</p>
+    </article>
+  {% empty %}
+    <p>Chưa có bài viết.</p>
+  {% endfor %}
+  {% if page_obj.has_other_pages %}
+    <nav aria-label="Phân trang">
+      {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Trang trước</a>{% endif %}
+      Trang {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+      {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Trang sau</a>{% endif %}
+    </nav>
+  {% endif %}
+{% endblock %}

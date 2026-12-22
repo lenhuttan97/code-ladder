@@ -1,0 +1,3 @@
+-- product | sold
+Vở | 6
+Bút bi | 2

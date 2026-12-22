@@ -1,0 +1,4 @@
+hour cut from the text: 17 | hour in Vietnam: 00
+kinds without a pattern: 2
+kinds with a pattern:    1
+sort() without a function: [ 10, 9 ]

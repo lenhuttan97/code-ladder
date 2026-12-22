@@ -1,0 +1,9 @@
+6 dòng hợp lệ, bỏ qua 2
+Lỗi theo giờ (Việt Nam):
+  00       # 1
+  08       ## 2
+  09       # 1
+Lỗi theo dịch vụ:
+  payment  ### 3
+  mail-out # 1
+Loại lỗi: order # timed out; cannot reach #.#.#.#; card rejected

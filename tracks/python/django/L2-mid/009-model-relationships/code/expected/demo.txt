@@ -1,0 +1,7 @@
+books of Lan: ['Học SQL', 'Học Git']
+books tagged beginner: 2 | tags of SQL: 2
+one to one: 0901 | through: Học SQL 2026-03-01
+IntegrityError: UNIQUE constraint failed: library_loan.book_id
+PROTECT: 2 books keep the author
+SET_NULL: None
+CASCADE: (4, {'library.Book_tags': 2, 'library.Loan': 1, 'library.Book': 1})

@@ -1,0 +1,6 @@
+at 'Round prices' total is 294: git bisect bad
+  Bisecting: 1 revision left to test after this (roughly 1 step)
+at 'Update notes 2' total is 300: git bisect good
+  Bisecting: 0 revisions left to test after this (roughly 0 steps)
+at 'Update notes 3' total is 300: git bisect good
+  253aa09adc3d2e748d80fde9382121bebeef2172 is the first bad commit

@@ -1,0 +1,4 @@
+/async-good          5 requests, 0.2s each: about 0.2s
+/async-bad           5 requests, 0.2s each: about 1.0s
+/plain-def           5 requests, 0.2s each: about 0.2s
+/async-with-thread   5 requests, 0.2s each: about 0.2s

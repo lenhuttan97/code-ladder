@@ -1,0 +1,4 @@
+[open database]
+[begin] first .[rollback]
+[begin] second .[rollback]
+[close database]  2 passed 

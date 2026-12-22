@@ -1,0 +1,2 @@
+ERROR: Cannot add a NOT NULL column with default value NULL
+[('Lan', 'unknown')]

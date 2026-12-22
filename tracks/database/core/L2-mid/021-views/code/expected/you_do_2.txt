@@ -1,0 +1,4 @@
+-- name | order_count
+Lan | 2
+Minh | 1
+Hoa | 0

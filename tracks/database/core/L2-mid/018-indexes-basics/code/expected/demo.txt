@@ -1,0 +1,6 @@
+-- id | parent | notused | detail
+2 | 0 | 0 | SCAN orders
+-- id | parent | notused | detail
+3 | 0 | 0 | SEARCH orders USING INDEX idx_orders_customer (customer_id=?)
+-- order_count
+20

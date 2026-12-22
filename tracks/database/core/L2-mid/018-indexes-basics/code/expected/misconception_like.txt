@@ -1,0 +1,4 @@
+-- id | parent | notused | detail
+2 | 0 | 0 | SEARCH products USING COVERING INDEX idx_products_name (name>? AND name<?)
+-- id | parent | notused | detail
+2 | 0 | 0 | SCAN products

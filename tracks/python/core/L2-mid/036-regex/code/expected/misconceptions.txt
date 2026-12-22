@@ -1,0 +1,5 @@
+match only checks the start: True False
+unescaped dot: True False
+findall with a group: ['ab'] ['ababab']
+AttributeError: 'NoneType' object has no attribute 'group'
+user text as a pattern: ['11'] ['1+1']

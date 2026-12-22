@@ -1,0 +1,4 @@
+{'id': 1, 'name': 'Trà', 'stock': 2}
+409 404
+{'id': 1, 'name': 'Trà', 'stock': 0} {'detail': 'không đủ hàng'}
+after a restart: [{'id': 1, 'name': 'Trà', 'stock': 0}]

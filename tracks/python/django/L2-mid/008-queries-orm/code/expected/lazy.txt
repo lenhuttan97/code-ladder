@@ -1,0 +1,5 @@
+building a query: 0 queries
+looping twice over one queryset: 1 queries
+category of each product: 6 queries
+with select_related: 1 queries
+SELECT "shop_product"."name" AS "name" FROM "shop_product" WHERE "shop_product"."price" < 100

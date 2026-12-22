@@ -1,0 +1,3 @@
+3 Mưa Gió ['Mưa', 'Nắng']
+True ['Mưa', 'Nắng', 'Gió']
+empty is falsy: False

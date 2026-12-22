@@ -1,0 +1,13 @@
+$ git reset -q --hard HEAD~2
+$ git log --oneline
+33e8eb6 Add menu
+$ git reflog
+33e8eb6 HEAD@{0}: reset: moving to HEAD~2
+05f1ae0 HEAD@{1}: commit: Add coupon
+ee7e6a2 HEAD@{2}: commit: Add cart
+33e8eb6 HEAD@{3}: commit (initial): Add menu
+$ git reset -q --hard HEAD@{1}
+$ git log --oneline
+05f1ae0 Add coupon
+ee7e6a2 Add cart
+33e8eb6 Add menu

@@ -1,0 +1,3 @@
+2 Học Git 60000
+1 Học SQL 90000
+missing row: None

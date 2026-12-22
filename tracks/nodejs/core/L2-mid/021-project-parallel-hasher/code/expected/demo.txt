@@ -1,0 +1,2 @@
+files: 12 | same digests: true
+duplicates: [ [ 'file-00.bin', 'file-11.bin' ] ]

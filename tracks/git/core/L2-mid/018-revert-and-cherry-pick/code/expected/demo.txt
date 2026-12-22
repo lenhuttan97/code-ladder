@@ -1,0 +1,18 @@
+$ git log --oneline
+12cf0d2 Add opening hours
+05359ab Free drinks for everyone
+bcb9da3 Add menu
+$ git revert --no-edit HEAD~1
+[main eb8d3cb] Revert "Free drinks for everyone"
+ Date: Sun Mar 1 14:31:40 2026 +0700
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git log --oneline
+eb8d3cb Revert "Free drinks for everyone"
+12cf0d2 Add opening hours
+05359ab Free drinks for everyone
+bcb9da3 Add menu
+$ cat menu.txt
+trà 30000
+$ ls
+hours.txt
+menu.txt

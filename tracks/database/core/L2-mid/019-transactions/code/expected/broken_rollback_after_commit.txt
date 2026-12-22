@@ -1,0 +1,3 @@
+ERROR: cannot rollback - no transaction is active
+-- owner | balance
+Lan | 500

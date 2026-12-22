@@ -1,0 +1,4 @@
+test
+exit code 0: green
+test
+exit code 1: red

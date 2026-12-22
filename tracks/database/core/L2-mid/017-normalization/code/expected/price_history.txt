@@ -1,0 +1,2 @@
+-- total_from_products | total_from_order
+60000 | 50000

@@ -1,0 +1,21 @@
+$ git stash push -q -m 'tăng giá'
+$ git stash pop
+Auto-merging menu.txt
+CONFLICT (content): Merge conflict in menu.txt
+On branch main
+Unmerged paths:
+	both modified:   menu.txt
+
+no changes added to commit
+The stash entry is kept in case you need it again.
+$ cat menu.txt
+<<<<<<< Updated upstream
+trà 28000
+=======
+trà 35000
+>>>>>>> Stashed changes
+$ git stash list
+stash@{0}: On main: tăng giá
+$ git add menu.txt
+$ git stash drop -q
+$ git stash list

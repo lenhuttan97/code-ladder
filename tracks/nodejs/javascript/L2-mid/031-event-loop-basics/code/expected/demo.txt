@@ -1,0 +1,5 @@
+1. sync
+2. sync
+3. first then (microtask)
+4. second then (microtask)
+5. timeout (macrotask)

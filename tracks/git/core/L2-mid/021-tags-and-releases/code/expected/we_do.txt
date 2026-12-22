@@ -1,0 +1,6 @@
+$ git log --format=%s v1.4.2..HEAD
+fix: typo
+feat: add coupon
+$ git tag -a v1.5.0 -m 'Thêm mã giảm giá'
+$ git describe
+v1.5.0

@@ -1,0 +1,2 @@
+loop finished
+asked for 10 ms, waited at least 100 ms: true

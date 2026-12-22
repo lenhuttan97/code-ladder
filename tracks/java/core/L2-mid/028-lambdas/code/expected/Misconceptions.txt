@@ -1,0 +1,4 @@
+đã tạo, chưa chạy
+  (đang chạy)
+chào
+andThen 9, compose 7

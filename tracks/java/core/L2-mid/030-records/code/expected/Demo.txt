@@ -1,0 +1,4 @@
+ProductClass[name=trà, price=30]
+Product[name=trà, price=30] trà 30
+bằng nhau: true
+tìm được trong Set: true

@@ -1,0 +1,2 @@
+ERROR: payment failed
+in file: ['DEBUG shop cart loaded', 'ERROR shop payment failed']

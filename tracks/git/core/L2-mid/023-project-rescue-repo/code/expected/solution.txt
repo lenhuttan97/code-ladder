@@ -1,0 +1,47 @@
+== 0. keep a way back
+$ git branch backup
+== 1. two commits belong on their own branch
+$ git branch loyalty
+$ git reset -q --hard HEAD~2
+$ git log --oneline -1
+433d139 Add address
+== 2. find the deleted branch
+$ git reflog --format="%h %gs" | grep coupon
+dcf1a7f checkout: moving from coupon to main
+ad9da48 commit: Add coupon
+433d139 checkout: moving from main to coupon
+$ git branch coupon ad9da48
+== 3. which commit broke the total?
+c60482a93f0a207b45623e7b424f7120539f3c35 is the first bad commit
+bisect found first bad commit
+$ git revert --no-edit c60482a
+[main 4324dc5] Revert "Clean up total"
+ Date: Sun Mar 1 14:41:40 2026 +0700
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ bash total.sh 100 3
+300
+== 4. the forgotten stash
+$ git stash pop -q
+$ git commit -q -m 'Add contact'
+== done
+$ git log --oneline --graph --all --decorate --exclude=refs/heads/backup
+* f420373 (HEAD -> main) Add contact
+* 4324dc5 Revert "Clean up total"
+| * ad9da48 (coupon) Add coupon
+|/  
+| * dcf1a7f (loyalty, backup) Finish loyalty points
+| * b7a53ef Start loyalty points
+|/  
+* 433d139 Add address
+* 9e99228 Update menu
+* c60482a Clean up total
+* f3452f2 Add opening hours
+* 62eb462 (tag: v1.0.0) Add menu
+* a6e6a64 Add total
+== check
+ok   main has no loyalty points
+ok   branch loyalty has both commits
+ok   branch coupon is back
+ok   total works on main
+ok   history was not rewritten
+ok   contact is committed

@@ -1,0 +1,6 @@
+== missing quote
+TOML parse error at line 2, column 8
+== requires a newer Python
+No interpreter found for Python >=4.0
+== dependency that does not exist
+no version of idna==0.0.99

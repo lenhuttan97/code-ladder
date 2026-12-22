@@ -1,0 +1,5 @@
+-- depth | path
+0 | Điện tử
+1 | Điện tử > Máy tính
+2 | Điện tử > Máy tính > Laptop
+1 | Điện tử > Điện thoại

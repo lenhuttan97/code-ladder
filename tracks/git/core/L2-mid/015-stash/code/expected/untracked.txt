@@ -1,0 +1,8 @@
+$ git stash push
+No local changes to save
+$ git stash push -u -q -m 'file nháp'
+$ ls
+menu.txt
+$ git stash show --include-untracked --stat
+ draft.txt | 1 +
+ 1 file changed, 1 insertion(+)

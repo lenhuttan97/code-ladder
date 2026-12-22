@@ -1,0 +1,2 @@
+Atomics.add is exact: true
+plain += can never exceed it: true

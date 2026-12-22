@@ -1,0 +1,18 @@
+$ git stash push -q -m 'chỉ file a' -- a.txt
+$ git status --short
+ M b.txt
+$ git stash branch try-a
+Switched to a new branch 'try-a'
+M	b.txt
+On branch try-a
+Changes not staged for commit:
+	modified:   a.txt
+	modified:   b.txt
+
+no changes added to commit
+Dropped refs/stash@{0} (7cdfce71fc2c27dc6c81bbd5e51b53957977a917)
+$ git branch --show-current
+try-a
+$ git status --short
+ M a.txt
+ M b.txt

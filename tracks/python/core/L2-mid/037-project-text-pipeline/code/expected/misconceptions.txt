@@ -1,0 +1,2 @@
+readlines uses more than the file size: True
+ValueError: I/O operation on closed file.

@@ -1,0 +1,5 @@
+one by one      : about 2.0s
+limit 20        : about 0.1s
+busiest moment: 5 calls at once
+failed: [Result(name='page-3', value=None, error='ConnectionError', attempts=3)]
+needed a retry: ['page-7']

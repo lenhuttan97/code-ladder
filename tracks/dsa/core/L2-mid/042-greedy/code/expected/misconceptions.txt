@@ -1,0 +1,2 @@
+start at 0: 0 | correct: -1
+longest jump first: 4 | correct: 2

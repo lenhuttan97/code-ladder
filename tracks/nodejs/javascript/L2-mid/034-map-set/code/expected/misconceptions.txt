@@ -1,0 +1,5 @@
+property is not an entry: 0 undefined
+equal-looking object key: undefined
+JSON of a map: {}
+via an object:  {"a":1}
+two equal arrays in a set: 2 | as text: 1

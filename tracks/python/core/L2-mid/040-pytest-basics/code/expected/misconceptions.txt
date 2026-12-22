@@ -1,0 +1,2 @@
+  /usr/local/lib/python3.14/site-packages/_pytest/python.py:191: PytestReturnNotNoneWarning: Test functions should return None, but misconceptions/test_wrong.py::test_returns_instead_of_asserting returned <class 'bool'>.
+2 passed, 1 warning

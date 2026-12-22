@@ -1,0 +1,9 @@
+$ git add notes.txt
+$ git reset -q --hard
+$ cat menu.txt
+trà
+$ ls
+menu.txt
+blob found: c77b180
+$ git show c77b1800d8eaf09eb2348632e53076344debea5c
+đã add nhưng chưa commit

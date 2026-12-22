@@ -1,0 +1,12 @@
+A: start
+A: done
+B: start
+B: done
+one_by_one: ['A ready', 'B ready'] in about 0.2s
+
+A: start
+B: start
+A: done
+B: done
+together: ['A ready', 'B ready'] in about 0.1s
+

@@ -1,0 +1,2 @@
+one seen set says cycle: True | can finish: True
+union without find: False expected True

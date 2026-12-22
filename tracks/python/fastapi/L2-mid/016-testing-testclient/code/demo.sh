@@ -1,0 +1,1 @@
+python3 -m pytest -v -p no:cacheprovider test_app.py | grep '::' | sed -E 's/ +\[ *[0-9]+%\]//'

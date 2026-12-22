@@ -1,0 +1,4 @@
+returned too early: undefined
+called: too young undefined
+called: undefined welcome
+TypeError: The "callback" argument must be of type function. Received type string ('hi')

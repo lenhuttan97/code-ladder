@@ -1,0 +1,4 @@
+first sum: 14 | second sum: 0
+TypeError: 'generator' object is not subscriptable
+no error yet
+ValueError: path is empty

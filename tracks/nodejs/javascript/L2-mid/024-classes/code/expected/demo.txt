@@ -1,0 +1,4 @@
+Trà: 30000
+[ 'Bánh', 'Trà' ]
+RangeError: price must be positive, got -1
+still 30000 | visible keys: [ 'name' ]

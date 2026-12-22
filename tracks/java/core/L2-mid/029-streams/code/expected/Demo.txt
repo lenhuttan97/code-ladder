@@ -1,0 +1,3 @@
+vòng lặp: [Hoa, Lan, Lan]
+stream:   [Hoa, Lan, Lan]
+tổng đã trả: 365

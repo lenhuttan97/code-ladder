@@ -1,0 +1,6 @@
+loose equal('8', 8): passes
+strict equal('8', 8): AssertionError
+equal on two arrays: AssertionError
+deepEqual on two arrays: passes
+equal(0.1 + 0.2, 0.3): AssertionError
+within a tolerance: passes

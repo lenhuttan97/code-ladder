@@ -1,0 +1,5 @@
+all:        [ 'slow', 'fast' ]
+all fails:  b is down
+allSettled: [ 'a', 'b is down' ]
+any:        mirror 2
+race:       fast

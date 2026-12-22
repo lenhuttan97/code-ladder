@@ -1,0 +1,5 @@
+$ uv sync --locked
+  cause: Requirements for `shop==0.1.0` changed from `idna<3.10` to `idna<3.9`
+hint: To update the lockfile, run `uv lock`.
+$ uv lock && uv sync --locked
+ok

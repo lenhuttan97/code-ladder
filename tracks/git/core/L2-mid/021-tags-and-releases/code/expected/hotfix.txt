@@ -1,0 +1,9 @@
+$ git switch -q -c hotfix-1.0 v1.0.0
+$ git tag -a v1.0.1 -m 'Sửa giá'
+$ git log --oneline --graph --all
+* 9dfe7c8 Fix price
+| * bfbdc3c Start version 2
+|/  
+* 020d47e Add menu
+$ git show v1.0.1:menu.txt
+trà 30000

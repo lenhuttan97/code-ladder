@@ -1,0 +1,5 @@
+ProductByHand(name='Vở', price=10000, tags=[])
+Product(name='Vở', price=10000, tags=[])
+equal: True
+copy with a change: Product(name='Vở', price=12000, tags=[])
+as dict: {'name': 'Vở', 'price': 10000, 'tags': []}

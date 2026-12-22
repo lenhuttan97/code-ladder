@@ -1,0 +1,4 @@
+-- name | title | score
+Lan | SQL | 9.0
+Lan | Git | 8.0
+Minh | SQL | 7.5

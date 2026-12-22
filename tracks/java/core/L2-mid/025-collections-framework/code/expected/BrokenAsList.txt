@@ -1,0 +1,7 @@
+BrokenAsList.java:5: error: unexpected type
+        List<int> numbers = List.of(1, 2);
+             ^
+  required: reference
+  found:    int
+1 error
+error: compilation failed

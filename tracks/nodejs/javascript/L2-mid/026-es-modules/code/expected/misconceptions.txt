@@ -1,0 +1,10 @@
+braces around a default export
+  SyntaxError: The requested module './cart.mjs' does not provide an export named 'Cart'
+no extension
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/cart' imported from /main.mjs
+no ./
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'cart.mjs' imported from /main.mjs
+require in a module
+  ReferenceError: require is not defined in ES module scope, you can use import instead
+import inside if
+  SyntaxError: Unexpected string

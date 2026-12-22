@@ -1,0 +1,3 @@
+timeout 1
+  microtask from timeout 1
+timeout 2

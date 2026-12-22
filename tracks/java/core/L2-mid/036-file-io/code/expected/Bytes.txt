@@ -1,0 +1,3 @@
+đã chép 20000 byte
+giống nhau: true
+3 chữ, 4 byte; đọc sai bảng mã: 4 ký tự

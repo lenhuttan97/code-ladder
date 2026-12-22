@@ -1,0 +1,5 @@
+-- owner | balance
+Lan | 400
+Minh | 200
+-- from_id | to_id | amount
+1 | 2 | 100

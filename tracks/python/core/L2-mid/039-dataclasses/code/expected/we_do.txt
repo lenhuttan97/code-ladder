@@ -1,0 +1,3 @@
+equal while empty: True
+Order(customer='Lan', quantities={'tea': 2}, note='')
+Order(customer='Lan', quantities={}, note='giao buổi sáng')

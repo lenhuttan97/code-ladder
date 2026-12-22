@@ -1,0 +1,3 @@
+-- id | name | masked_phone
+1 | Lan | *******567
+2 | Minh | *******321

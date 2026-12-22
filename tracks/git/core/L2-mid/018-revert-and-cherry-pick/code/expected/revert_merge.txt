@@ -1,0 +1,17 @@
+$ git revert --no-edit HEAD
+error: commit ab1aad6f790e418d44ba9a098ecca12da8e61119 is a merge but no -m option was given.
+fatal: revert failed
+$ git revert --no-edit -m 1 HEAD
+[main 907958d] Revert "Merge feature"
+ Date: Sun Mar 1 14:32:40 2026 +0700
+ 1 file changed, 1 deletion(-)
+ delete mode 100644 cart.txt
+$ ls
+hours.txt
+menu.txt
+--- fix on the branch, then merge again
+$ git merge -q -m 'Merge feature again' feature
+$ ls
+hours.txt
+menu.txt
+repair.txt

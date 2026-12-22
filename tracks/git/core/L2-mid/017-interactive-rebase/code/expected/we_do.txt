@@ -1,0 +1,7 @@
+$ git reset -q --soft HEAD~3
+$ git status --short
+A  cart.txt
+$ git commit -q -m 'Add cart'
+$ git log --oneline
+9af52a8 Add cart
+33e8eb6 Add menu

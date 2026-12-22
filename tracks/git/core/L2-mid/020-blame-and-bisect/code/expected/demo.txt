@@ -1,0 +1,37 @@
+$ bash total.sh 100 3
+294
+$ git log --oneline
+bdd0485 Update notes 7
+4f4d09e Update notes 6
+7f1d569 Update notes 5
+28570c9 Update notes 4
+253aa09 Round prices
+4ca8a17 Update notes 3
+4873173 Update notes 2
+dabd2cf Update notes 1
+0f084e3 Add test
+858ed53 Add total
+$ git bisect start HEAD HEAD~8
+Bisecting: 3 revisions left to test after this (roughly 2 steps)
+[253aa09adc3d2e748d80fde9382121bebeef2172] Round prices
+$ git bisect run bash test.sh
+running 'bash' 'test.sh'
+Bisecting: 1 revision left to test after this (roughly 1 step)
+[4873173613b6a5ec993985751d27acda165efe62] Update notes 2
+running 'bash' 'test.sh'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[4ca8a1771e80087e27331dbfcaa3b9c4e59fdbf1] Update notes 3
+running 'bash' 'test.sh'
+253aa09adc3d2e748d80fde9382121bebeef2172 is the first bad commit
+commit 253aa09adc3d2e748d80fde9382121bebeef2172
+Author: Lan <lan@example.com>
+Date:   Sun Mar 1 14:32:40 2026 +0700
+
+    Round prices
+
+ total.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+bisect found first bad commit
+$ git bisect reset
+Previous HEAD position was 4ca8a17 Update notes 3
+Switched to branch 'main'

@@ -1,0 +1,14 @@
+$ git switch -q main
+$ git cherry-pick wrong-branch~2..wrong-branch
+[main b0bc573] Add cart
+ Date: Sun Mar 1 14:28:40 2026 +0700
+ 1 file changed, 1 insertion(+)
+ create mode 100644 cart.txt
+[main 1d41497] Add coupon
+ Date: Sun Mar 1 14:29:40 2026 +0700
+ 1 file changed, 1 insertion(+)
+ create mode 100644 coupon.txt
+$ git log --format=%s
+Add coupon
+Add cart
+Add menu

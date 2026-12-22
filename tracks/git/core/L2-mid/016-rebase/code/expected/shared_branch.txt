@@ -1,0 +1,8 @@
+Minh pulls after Lan rewrote the branch:
+$ git log --format=%s
+Merge branch 'feature' into feature
+Add cart
+Fix typo
+Minh adds coupon
+Add cart
+Add menu

@@ -1,0 +1,8 @@
+E       AssertionError: assert ['trà'] == []
+E         
+E         Left contains one more item: 'trà'
+E         Use -v to get more diff
+E       TypeError: 'FixtureFunctionDefinition' object is not subscriptable
+FAILED misconceptions/test_shared.py::test_starts_empty - AssertionError: assert ['trà'] == []
+FAILED misconceptions/test_shared.py::test_forgot_parameter - TypeError: 'FixtureFunctionDefiniti...
+2 failed, 1 passed

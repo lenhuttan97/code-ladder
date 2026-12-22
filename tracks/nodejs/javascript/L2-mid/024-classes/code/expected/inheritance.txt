@@ -1,0 +1,3 @@
+Chữ nhật: 6
+Vuông: 16 (cạnh 4)
+function true

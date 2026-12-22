@@ -1,0 +1,5 @@
+setup
+cleanup was skipped
+the error disappeared
+connected
+connection is None

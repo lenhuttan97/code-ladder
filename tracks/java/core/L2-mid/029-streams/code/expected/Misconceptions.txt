@@ -1,0 +1,5 @@
+dùng lại stream: IllegalStateException: stream has already been operated upon or closed
+toMap trùng khóa: IllegalStateException: Duplicate key 2 (attempted merging values an and bo)
+Optional.get khi rỗng: NoSuchElementException: No value present
+sửa kết quả của toList(): UnsupportedOperationException: null
+không có bước cuối thì không chạy: []

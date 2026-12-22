@@ -1,0 +1,14 @@
+$ git log --oneline --stat -1
+406c57b Add cart and coupon
+ cart.txt   | 1 +
+ coupon.txt | 1 +
+ 2 files changed, 2 insertions(+)
+$ git reset -q HEAD~1
+$ git add cart.txt
+$ git commit -q -m 'Add cart'
+$ git add coupon.txt
+$ git commit -q -m 'Add coupon'
+$ git log --oneline
+999477f Add coupon
+9659349 Add cart
+33e8eb6 Add menu

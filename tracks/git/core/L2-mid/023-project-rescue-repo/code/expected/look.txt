@@ -1,0 +1,16 @@
+$ git log --oneline --decorate
+dcf1a7f (HEAD -> main) Finish loyalty points
+b7a53ef Start loyalty points
+433d139 Add address
+9e99228 Update menu
+c60482a Clean up total
+f3452f2 Add opening hours
+62eb462 (tag: v1.0.0) Add menu
+a6e6a64 Add total
+$ git branch
+* main
+$ git status --short
+$ git stash list
+stash@{0}: On main: liên hệ
+$ bash total.sh 100 3
+103

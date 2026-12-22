@@ -1,0 +1,5 @@
+first pass: [ 1, 2 ] | second pass: []
+TypeError: settings is not iterable
+entries work: [ [ 'theme', 'dark' ] ]
+return value is not listed: [ 1 ]
+an array has map and length, a generator has length: undefined

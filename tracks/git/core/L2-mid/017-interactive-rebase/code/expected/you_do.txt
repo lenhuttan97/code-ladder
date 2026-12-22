@@ -1,0 +1,7 @@
+$ git rebase -q -i HEAD~2
+$ git log --oneline
+b1fd9e1 Add cart
+33e8eb6 Add menu
+$ ls
+cart.txt
+menu.txt

@@ -1,0 +1,5 @@
+after 200: [300, 300]
+rejected: CHECK constraint failed: balance >= 0
+balances: [300, 300]
+rejected: account 99 not found
+balances: [300, 300]

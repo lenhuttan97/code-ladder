@@ -1,0 +1,2 @@
+WARNING skipped row=2 value='x'
+INFO import finished imported=2 skipped=1

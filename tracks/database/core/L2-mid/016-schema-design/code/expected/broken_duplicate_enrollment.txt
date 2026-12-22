@@ -1,0 +1,1 @@
+ERROR: UNIQUE constraint failed: enrollments.student_id, enrollments.course_id

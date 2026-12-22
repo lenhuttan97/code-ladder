@@ -1,0 +1,12 @@
+▶ place order
+  ✔ saves the order with its time
+  ✔ confirms by email once
+  ✔ refuses when stock is too low, and saves nothing
+  ✔ keeps the order when the email fails
+  ✔ refuses quantity 0
+  ✔ refuses quantity -1
+  ✔ refuses quantity 1.5
+  ✔ refuses quantity "2"
+  ✔ refuses quantity undefined
+✔ place order
+ℹ orders.mjs | 100.00 |   100.00 |   80.00 |

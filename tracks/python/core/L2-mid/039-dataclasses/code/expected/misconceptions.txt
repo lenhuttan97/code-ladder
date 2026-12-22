@@ -1,0 +1,4 @@
+ValueError: mutable default <class 'list'> for field items is not allowed: use default_factory
+TypeError: non-default argument 'email' follows default argument 'name'
+types are not checked: Price(amount='ten')
+no annotation, no field: True Forgot()

@@ -1,0 +1,11 @@
+300 -250
+Error: Lan: not enough money for 301
+Error: Minh: not enough money for 51
+Error: Hoa: not enough money for 1
+RangeError: amount must be a positive whole number, got 0.1
+Error: cannot transfer to the same account
+interest: 6000 balance: 1206000
+[
+  { type: 'deposit', change: 500, balance: 500 },
+  { type: 'withdraw', change: -200, balance: 300 }
+]

@@ -1,0 +1,6 @@
+ERROR bad price text='12k', using 0
+Traceback (most recent call last):
+  File "exception_log.py", line 10, in parse_price
+    return int(text)
+ValueError: invalid literal for int() with base 10: '12k'
+result: 0

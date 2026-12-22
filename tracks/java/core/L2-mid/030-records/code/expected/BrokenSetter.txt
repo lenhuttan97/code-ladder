@@ -1,0 +1,5 @@
+BrokenSetter.java:4: error: cannot assign a value to final variable price
+            price = price - 1;
+            ^
+1 error
+error: compilation failed

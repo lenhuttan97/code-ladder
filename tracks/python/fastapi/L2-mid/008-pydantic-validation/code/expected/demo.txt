@@ -1,0 +1,6 @@
+'Lê Lan' 2 2026
+customer | value_error | Value error, tên không được chứa chữ số
+items.0.sku | string_pattern_mismatch | String should match pattern '^[A-Z]{3}-\d{3}$'
+items.0.quantity | greater_than_equal | Input should be greater than or equal to 1
+vip | extra_forbidden | Extra inputs are not permitted
+() Value error, ngày kết thúc phải sau ngày bắt đầu

@@ -1,0 +1,4 @@
+{% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+<ul>
+  {% for event in events %}<li>{{ event.name }} ({{ event.starts_on|date:"d/m/Y" }})</li>{% empty %}<li>Chưa có sự kiện.</li>{% endfor %}
+</ul>

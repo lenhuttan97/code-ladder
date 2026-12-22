@@ -1,0 +1,3 @@
+[một=3, hai=2]
+[bánh, sữa, trà]
+Optional[xoài] Optional.empty

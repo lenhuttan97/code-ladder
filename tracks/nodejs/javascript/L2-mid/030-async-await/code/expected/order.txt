@@ -1,0 +1,5 @@
+1. before
+2. inside, before await
+3. after the call
+4. inside, after await
+5. finished

@@ -1,0 +1,3 @@
+-- email | bio
+lan@example.com | Thích đọc sách
+minh@example.com | NULL

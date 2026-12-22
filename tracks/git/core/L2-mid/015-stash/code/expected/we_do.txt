@@ -1,0 +1,7 @@
+$ git stash push -q -m 'trang mới'
+$ git switch -q -c fix-title
+$ git switch -q main
+$ git stash pop -q
+$ git status --short --branch
+## main
+ M page.txt

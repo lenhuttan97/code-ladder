@@ -1,0 +1,5 @@
+-- seller | amount | row_num | rank_num | dense_num
+Bình | 500 | 1 | 1 | 1
+Chi | 500 | 2 | 1 | 1
+An | 300 | 3 | 3 | 2
+An | 200 | 4 | 4 | 3

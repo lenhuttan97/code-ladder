@@ -1,0 +1,3 @@
+both:   [ 'Minh' ]
+any:    [ 'Lan', 'Minh', 'Hoa' ]
+only 1: [ 'Lan' ]

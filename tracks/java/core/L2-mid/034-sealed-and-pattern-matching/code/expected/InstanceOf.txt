@@ -1,0 +1,2 @@
+chuỗi dài 3 | chuỗi dài 3 | khác
+số âm | số 7 | chữ trà | danh sách 2 phần tử | không có gì | Double

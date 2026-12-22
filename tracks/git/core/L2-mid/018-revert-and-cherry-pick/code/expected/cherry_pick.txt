@@ -1,0 +1,15 @@
+$ git log --oneline
+fd09337 Fix wrong price
+379ee2f Start new design
+bcb9da3 Add menu
+$ git switch -q release
+$ git cherry-pick -x fd09337
+[release 1066091] Fix wrong price
+ Date: Sun Mar 1 14:29:40 2026 +0700
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git log --format=%s%n%b -1
+Fix wrong price
+(cherry picked from commit fd0933719620f306cfc08ea8201eed3dab4351b1)
+
+$ ls
+menu.txt

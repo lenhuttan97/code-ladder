@@ -1,0 +1,5 @@
+BrokenInvariance.java:7: error: incompatible types: List<Integer> cannot be converted to List<Number>
+        List<Number> numbers = integers;
+                               ^
+1 error
+error: compilation failed

@@ -1,0 +1,5 @@
+method taken out: TypeError: Cannot read properties of undefined (reading 'name')
+function inside map: TypeError: Cannot read properties of undefined (reading 'name')
+arrow as a method: Tôi là undefined
+arrow with call: Tôi là undefined
+bind called immediately: function

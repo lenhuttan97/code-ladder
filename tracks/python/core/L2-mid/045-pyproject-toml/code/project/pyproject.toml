@@ -1,0 +1,24 @@
+[project]
+name = "wordcount-demo"
+version = "0.1.0"
+description = "Count the most common words in a text file"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+wordcount = "wordcount.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=9,<10"]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wordcount"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

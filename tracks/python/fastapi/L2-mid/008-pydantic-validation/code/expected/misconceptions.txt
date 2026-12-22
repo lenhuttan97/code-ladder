@@ -1,0 +1,5 @@
+text becomes a number: 3
+extra fields are dropped: quantity=1 note=None
+| None is still required: missing
+strict refuses text: int_type
+assignment is not checked: abc

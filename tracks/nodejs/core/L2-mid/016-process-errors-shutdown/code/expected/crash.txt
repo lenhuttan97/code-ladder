@@ -1,0 +1,5 @@
+normal end: exit code 0 done
+uncaught exception: exit code 1  Error: boom
+unhandled rejection: exit code 1  Error: lost
+process.exitCode: exit code 3 still finishes
+process.exit: exit code 3

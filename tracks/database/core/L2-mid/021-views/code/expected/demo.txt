@@ -1,0 +1,6 @@
+-- order_id | total
+1 | 60000
+2 | 10000
+-- name | spent
+Lan | 60000
+Minh | 10000

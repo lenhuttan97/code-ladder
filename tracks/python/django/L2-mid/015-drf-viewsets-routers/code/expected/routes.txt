@@ -1,0 +1,6 @@
+GET/POST               ^products/$
+GET                    ^products/cheapest/$
+GET/PUT/PATCH/DELETE   ^products/(?P<pk>[^/.]+)/$
+POST                   ^products/(?P<pk>[^/.]+)/review/$
+GET                    ^categories/$
+DELETE                 ^categories/(?P<pk>[^/.]+)/$

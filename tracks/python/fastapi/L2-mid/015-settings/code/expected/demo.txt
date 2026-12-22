@@ -1,0 +1,6 @@
+environment beats .env: 10 | list: ['https://shop.example.com']
+printed: ********** | used: True
+environment | Input should be 'development' or 'production'
+payment_url | Field required
+payment_key | Field required
+page_size | Input should be a valid integer, unable to parse string as an integer

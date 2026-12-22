@@ -1,0 +1,7 @@
+INFO receive sku=TEA change=+10 quantity=10
+INFO ship sku=TEA change=-6 quantity=4
+WARNING low stock sku=TEA quantity=4
+NotEnoughStock: TEA: cần 9, còn 4
+UnknownProduct: CAKE
+sắp hết: ['Trà']
+lịch sử: [(10, 'receive'), (-6, 'ship')]

@@ -1,0 +1,3 @@
+WITH a AS (SELECT 1 AS n)
+WITH b AS (SELECT 2 AS n)
+SELECT a.n, b.n FROM a CROSS JOIN b;

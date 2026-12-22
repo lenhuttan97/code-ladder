@@ -1,0 +1,8 @@
+id before commit: None
+id after commit: 1
+cheap: ['Học Git', 'Học SQL']
+author: Lan | missing: None
+totals: [('Lan', 2, 150), ('Minh', 1, 120)]
+changed: True
+saved: 95
+books left: ['Học Python']

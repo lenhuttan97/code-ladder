@@ -1,0 +1,4 @@
+-- inside
+0
+-- after_rollback
+2
