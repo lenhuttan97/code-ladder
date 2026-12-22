@@ -16,7 +16,7 @@ for expected in expected/*.txt; do
     echo "ok $file"
 done
 
-tests=(test_*.py tests)
+tests=(test_*.py tests/test_*.py)
 if (( ${#tests[@]} )); then
     python3 -m pytest -q -p no:cacheprovider "${tests[@]}" || fail "pytest"
 fi
