@@ -1,0 +1,10 @@
+each server keeps its own carts
+  add tea  { servedBy: 'shop-1', cart: [ 'tea' ] }
+  add milk { servedBy: 'shop-2', cart: [ 'milk' ] }
+  look     { servedBy: 'shop-1', cart: [ 'tea' ] }
+  shop-1 is down: { servedBy: 'shop-2', cart: [ 'milk' ] }
+carts live in one shared store
+  add tea  { servedBy: 'shop-1', cart: [ 'tea' ] }
+  add milk { servedBy: 'shop-2', cart: [ 'tea', 'milk' ] }
+  look     { servedBy: 'shop-1', cart: [ 'tea', 'milk' ] }
+  shop-1 is down: { servedBy: 'shop-2', cart: [ 'tea', 'milk' ] }

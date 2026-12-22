@@ -1,0 +1,6 @@
+[
+  'daily report from shop-1',
+  'daily report from shop-2',
+  'daily report from shop-3'
+]
+[ 'shop-1' ]

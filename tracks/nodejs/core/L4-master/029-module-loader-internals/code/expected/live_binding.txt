@@ -1,0 +1,2 @@
+ESM sees the change: 1
+destructured CJS value: 0

@@ -15,8 +15,8 @@ Track chạy được bằng công cụ có sẵn thì làm trước.
 | dsa/core | 055–059 | 5/5 |
 | git/core | 031–035 | 5/5 |
 | python/core | 059–069 | 11/11 |
-| nodejs/javascript | 048–050 | 0/3 |
-| nodejs/core | 029–032 | 0/4 |
+| nodejs/javascript | 048–050 | 3/3 |
+| nodejs/core | 029–032 | 4/4 |
 | java/core | 052–061 | 0/10 |
 | database/postgresql | 024–029 | 0/6 |
 | database/mysql | 021–025 | 0/5 |

@@ -1,0 +1,5 @@
+same properties, same order:  true
+same properties, other order: false
+after adding city to one:     false
+after adding city to both:    true
+fast properties after delete: false

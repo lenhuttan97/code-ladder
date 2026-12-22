@@ -1,0 +1,5 @@
+import:  tea/index.mjs
+require: tea/index.cjs
+subpath: tea/menu.mjs
+tea/secret.mjs -> ERR_PACKAGE_PATH_NOT_EXPORTED
+./lib/counter -> ERR_MODULE_NOT_FOUND

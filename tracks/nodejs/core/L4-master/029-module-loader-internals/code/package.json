@@ -1,0 +1,9 @@
+{
+  "name": "tea",
+  "version": "1.0.0",
+  "private": true,
+  "exports": {
+    ".": { "import": "./tea/index.mjs", "require": "./tea/index.cjs" },
+    "./menu": "./tea/menu.mjs"
+  }
+}

@@ -1,0 +1,1 @@
+pay starts -> next customer -> pay ends

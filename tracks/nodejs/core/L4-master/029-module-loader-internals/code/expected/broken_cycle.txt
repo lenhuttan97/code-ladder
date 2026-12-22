@@ -1,0 +1,6 @@
+lib/cycle_b.mjs:3
+console.log(greeting);
+            ^
+
+ReferenceError: Cannot access 'greeting' before initialization
+
