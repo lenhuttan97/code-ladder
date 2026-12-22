@@ -1,0 +1,5 @@
+no commit: []
+outside the session: DetachedInstanceError
+IntegrityError: UNIQUE constraint failed: authors.name
+still broken: PendingRollbackError
+after rollback: 1

@@ -27,7 +27,7 @@ Làm theo thứ tự trong bảng: track khác cần tới, hoặc chạy đư�
 | queue/kafka | 006–013 | 0/8 |
 | java/spring | 007–012 | 0/6 |
 | java/spring-boot | 006–012 | 0/7 |
-| python/fastapi | 008–017 | 0/10 |
+| python/fastapi | 008–017 | 10/10 |
 | python/django | 008–018 | 0/11 |
 | nodejs/express | 006–018 | 0/13 |
 | nodejs/nestjs | 001–011 | 0/11 |

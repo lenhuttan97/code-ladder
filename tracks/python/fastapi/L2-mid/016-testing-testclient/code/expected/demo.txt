@@ -1,0 +1,11 @@
+test_app.py::test_needs_login PASSED
+test_app.py::test_cookie_is_kept_between_requests PASSED
+test_app.py::test_login_cookie_is_safe PASSED
+test_app.py::test_upload_limit[0-200] PASSED
+test_app.py::test_upload_limit[1000-200] PASSED
+test_app.py::test_upload_limit[1001-413] PASSED
+test_app.py::test_invite_sends_one_mail PASSED
+test_app.py::test_bugs_do_not_leak_details PASSED
+test_app.py::test_bugs_are_loud_in_tests PASSED
+test_app.py::test_every_private_route_refuses_strangers PASSED
+test_app.py::test_public_routes_are_known PASSED
