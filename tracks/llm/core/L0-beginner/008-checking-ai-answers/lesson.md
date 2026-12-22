@@ -4,7 +4,7 @@ track: llm/core
 level: L0
 prereqs:
   - tracks/llm/core/L0-beginner/007-writing-prompts
-status: draft
+status: verified
 scene3d: null
 sources:
   - https://arxiv.org/abs/2311.05232  # khảo sát về hallucination: sai so với thực tế, sai so với thứ được đưa vào
