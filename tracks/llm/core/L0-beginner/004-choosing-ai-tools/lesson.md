@@ -4,7 +4,7 @@ track: llm/core
 level: L0
 prereqs:
   - tracks/llm/core/L0-beginner/003-llm-limits
-status: draft
+status: verified
 scene3d: null
 sources:
   - https://developers.openai.com/api/docs/guides/reasoning  # mô hình suy luận tạo token suy luận trước khi trả lời; hợp việc nhiều bước

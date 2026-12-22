@@ -4,7 +4,7 @@ track: llm/core
 level: L0
 prereqs:
   - tracks/llm/core/L0-beginner/010-what-is-ai-agent
-status: draft
+status: verified
 scene3d: null
 sources:
   - https://modelcontextprotocol.io/docs/getting-started/intro  # MCP là chuẩn mở nối ứng dụng AI với hệ thống bên ngoài

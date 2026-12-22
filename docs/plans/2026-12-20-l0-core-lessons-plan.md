@@ -271,3 +271,15 @@ examples.
 - 001–003, 005–009 and 012 were reviewed and their main claims checked against
   the cited pages, so they are `verified`.
 - Lesson 005 keeps its CC BY-NC-SA 4.0 notice and must not be monetized.
+
+## Update 2026-12-22: remaining L0 lessons completed
+
+- Written and `verified`: `git/core` 001–006, `queue/core` 001–006,
+  `react/core` 001–007. Every track that has an L0 level is now complete.
+- `git/core#001` and `queue/core#005` are theory lessons without `code/`.
+- React L0 pages are checked in a headless Chromium or Chrome by `check.py`
+  (Python standard library); set `BROWSER_BIN` when the browser is not on PATH.
+- `llm/core` 004, 010, 011 were reviewed by a second agent and are `verified`.
+  The OWASP page cited in 010 refused the automated check (HTTP 403).
+- The new lessons were written and checked by one agent; GitHub steps that need
+  an account (`git/core#005`) follow the official docs and were not run.

@@ -28,7 +28,7 @@ Mục tiêu bậc: hiểu AI tạo sinh làm được gì, không làm được 
 
 Giấy phép: kênh sẽ bật kiếm tiền, trừ bài `#005` (Q chốt 2026-12-22). Bài đó diễn giải tài liệu AI Fluency nên giữ giấy phép CC BY-NC-SA 4.0, ghi tên tác giả, mở miễn phí; video dài và video ngắn của nó không bật kiếm tiền, không nhận tài trợ. Không dùng file `Framework_for_AI_Fluency_V_1.5.pdf` (CC BY-NC-ND 4.0, không cho diễn giải lại). Các bài L0 khác có thể nhắc tên 4D và trỏ về bài này, nhưng không diễn giải từ AI Fluency; chỉ dùng nguồn ở bảng dưới.
 
-Trạng thái (2026-12-22): `#001–003`, `#005–009` và `#012` đã viết lại theo bảng dưới, còn `draft`, chờ duyệt. Chỉ `#005` diễn giải AI Fluency. Chưa viết: `#004`, `#010`, `#011`.
+Trạng thái (2026-12-22): đủ 12 bài, đều `verified`. Chỉ `#005` diễn giải AI Fluency.
 
 Thứ tự làm video: `#002`, `#003`, `#005`, `#007`, `#010`, `#011`, rồi các bài còn lại. Thứ tự trong playlist vẫn theo số bài.
 

@@ -5,7 +5,7 @@ level: L0
 prereqs:
   - tracks/llm/core/L0-beginner/006-dividing-work-with-ai
   - tracks/llm/core/L0-beginner/008-checking-ai-answers
-status: draft
+status: verified
 scene3d: null
 sources:
   - https://www.anthropic.com/engineering/building-effective-agents  # agent tự chọn bước và công cụ, xem kết quả thật sau mỗi bước, dừng hỏi người, lỗi có thể dồn lại; khác với quy trình cố định
