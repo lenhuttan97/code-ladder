@@ -1,0 +1,3 @@
+Trà: 30000 | Bánh: 45000
+one shared function: true
+prototype: true true

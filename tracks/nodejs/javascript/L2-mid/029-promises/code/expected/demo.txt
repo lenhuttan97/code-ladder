@@ -1,0 +1,4 @@
+right now: Promise { <pending> }
+then: LAN
+catch: no user -1
+finally

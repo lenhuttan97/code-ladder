@@ -1,0 +1,2 @@
+null 5
+cannot divide by zero undefined

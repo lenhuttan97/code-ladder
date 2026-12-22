@@ -1,0 +1,3 @@
+one by one: [ 'a', 'b', 'c' ] about 0.3s
+together:   [ 'a', 'b', 'c' ] about 0.1s
+from a list: [ 'a', 'b', 'c' ] about 0.1s

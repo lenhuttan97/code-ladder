@@ -1,0 +1,6 @@
+parsed
+finished reading
+{ theme: 'dark' }
+SyntaxError caught, using defaults
+finished reading
+{ theme: 'light' }

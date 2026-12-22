@@ -1,0 +1,4 @@
+Chào, tôi là Lan!
+Chào, tôi là Lan?
+Xin chào, tôi là Lan.
+bind cannot be undone: Xin chào, tôi là Lan.

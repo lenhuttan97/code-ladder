@@ -1,0 +1,3 @@
+decimals: 0.30000000000000004
+anyone can write: 1000000 history: []
+not enough money 10 50

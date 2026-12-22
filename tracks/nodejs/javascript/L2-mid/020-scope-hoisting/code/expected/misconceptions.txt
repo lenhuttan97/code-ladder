@@ -1,0 +1,4 @@
+var leaks out of the block: 2 step 1
+Lan
+ReferenceError: Cannot access 'name' before initialization
+became global: 1

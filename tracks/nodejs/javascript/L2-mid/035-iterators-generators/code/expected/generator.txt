@@ -1,0 +1,8 @@
+[ 1, 2, 3, 4 ]
+created
+  start
+{ value: 'one', done: false }
+  between
+{ value: 'two', done: false }
+  end
+{ value: undefined, done: true }

@@ -12,9 +12,9 @@ Làm theo thứ tự trong bảng: track khác cần tới, hoặc chạy đư�
 | Track | Bài | Đã xong |
 |---|---|---|
 | database/core | 016–025 | 10/10 |
-| dsa/core | 029–045 | 0/17 |
-| python/core | 030–050 | 0/21 |
-| nodejs/javascript | 020–038 | 0/19 |
+| dsa/core | 029–045 | 17/17 |
+| python/core | 030–050 | 13/21 (còn 038, 040, 041, 044–048: cần cài công cụ) |
+| nodejs/javascript | 020–038 | 19/19 |
 | java/core | 025–037 | 0/13 |
 | git/core | 015–023 | 0/9 |
 | llm/core | 022–033 | 0/12 |

@@ -1,0 +1,9 @@
+Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
+    name: 'Lan',
++   score: 5
+-   score: 8
+  }
+

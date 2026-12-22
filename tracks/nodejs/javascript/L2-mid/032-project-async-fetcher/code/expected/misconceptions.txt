@@ -1,0 +1,3 @@
+push in finishing order: [ 'news', 'weather' ]
+race returned, slow finished: false
+but it was still running: true

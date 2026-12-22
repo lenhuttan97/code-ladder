@@ -1,0 +1,6 @@
+no anchors: true false
+test with g remembers: true false
+greedy: <b>một</b><b>hai</b> | lazy: <b>một</b>
+\w and Vietnamese: ti | \p{L}: tiếng
+replace without g: a+b-c | with g: a+b+c
+TypeError: Cannot read properties of null (reading '0')

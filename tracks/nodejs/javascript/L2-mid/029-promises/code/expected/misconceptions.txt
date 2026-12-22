@@ -1,0 +1,6 @@
+forgot return: undefined
+logged: down
+the chain continues as if nothing failed
+executor runs: 1
+settles once: first
+nobody caught: lost

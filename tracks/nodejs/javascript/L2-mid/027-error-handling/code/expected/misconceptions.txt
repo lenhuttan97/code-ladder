@@ -1,0 +1,4 @@
+empty catch says: saved
+thrown string has no message or stack: undefined undefined
+from finally
+the callback runs later, outside try

@@ -1,0 +1,5 @@
+4 undefined false 3
+trà: 4
+bánh: 2
+sữa: 8
+3 true [ 'Lan', 'Minh', 'Hoa' ]

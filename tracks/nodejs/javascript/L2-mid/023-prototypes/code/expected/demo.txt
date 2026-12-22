@@ -1,0 +1,5 @@
+Mèo có 4 chân
+Chim có 2 chân
+own keys of cat: [ 'name' ]
+legs is inherited: true false
+animal unchanged: 4

@@ -1,0 +1,4 @@
+sync
+micro 1
+micro 2
+timeout

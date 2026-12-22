@@ -1,0 +1,4 @@
+{ time: '08:15:02', level: 'ERROR', message: 'cannot connect' }
+skip: not a log line
+trà 60000
+bánh 90000

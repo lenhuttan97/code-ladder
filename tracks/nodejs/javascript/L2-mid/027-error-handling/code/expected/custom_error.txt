@@ -1,0 +1,3 @@
+welcome lan@example.com
+show next to "email": email is not valid
+a bug, not a form error: TypeError

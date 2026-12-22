@@ -1,0 +1,5 @@
+Chào Lan
+var before its line: undefined
+ReferenceError: Cannot access 'age' before initialization
+ReferenceError: Cannot access 'add' before initialization
+3

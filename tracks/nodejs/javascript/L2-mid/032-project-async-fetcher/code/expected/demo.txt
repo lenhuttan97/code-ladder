@@ -1,0 +1,9 @@
+done: news
+done: quote
+done: weather
+done: stocks
+---
+weather: 28°C, 1 lần gọi
+news: 3 tin mới, 2 lần gọi
+stocks: lỗi (TimeoutError), 2 lần gọi
+quote: Học mỗi ngày, 1 lần gọi

@@ -1,0 +1,4 @@
+var: [ 3, 3, 3 ]
+let: [ 0, 1, 2 ]
+shared state: 3
+leaked array: [ 'trà', 'added from outside' ]

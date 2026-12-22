@@ -1,0 +1,6 @@
+month 1 is February: Sun Feb 01 2026
+date only means UTC: Sat Feb 28 2026
+with a time means local: Sun Mar 01 2026
+no error on bad input: Invalid Date true
+January 31 plus a month: 2026-03-03
+same moment: false true

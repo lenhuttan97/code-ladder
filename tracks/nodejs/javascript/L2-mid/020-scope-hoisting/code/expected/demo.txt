@@ -1,0 +1,3 @@
+Tiệm trà 75000
+discount outside the block: undefined
+price outside the function: undefined

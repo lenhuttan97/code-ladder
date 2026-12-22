@@ -1,0 +1,2 @@
+object keys: [ '1' ] | 'constructor' in {}: true
+map size: 3 | number key | object key

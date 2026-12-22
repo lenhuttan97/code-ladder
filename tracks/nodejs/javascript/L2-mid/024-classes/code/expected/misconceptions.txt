@@ -1,0 +1,4 @@
+no super(): ReferenceError: Must call super constructor in derived class before accessing 'this' or returning from derived constructor
+no new: TypeError: Class constructor Animal cannot be invoked without 'new'
+method taken out: TypeError: Cannot read properties of undefined (reading 'name')
+static on an instance: TypeError: (intermediate value).build is not a function

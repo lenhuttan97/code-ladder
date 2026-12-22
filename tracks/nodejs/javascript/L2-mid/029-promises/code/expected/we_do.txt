@@ -1,0 +1,2 @@
+cannot divide by zero
+10
