@@ -44,3 +44,11 @@ Track chạy được bằng công cụ có sẵn thì làm trước.
 ## Việc cần làm khi gộp nhánh
 
 - `prereqs` của L4 trỏ tới bài L1–L3 trên nhánh khác: gộp theo thứ tự L1, L2, L3, L4.
+
+## Điểm dừng (2026-12-22)
+
+- Xong 49/121 bài, 8 track, đã commit trên nhánh này. Mọi `run.sh` in `PASS`.
+- Làm tiếp: `llm/core` 044–051 trước (Q yêu cầu), rồi tới các track còn lại.
+- `llm/core`: chưa viết bài nào. Image Docker `ladder-llm:cpu` (Python 3.14, PyTorch 2.16.0 CPU) đã build xong và import được.
+- Ví dụ cần PostgreSQL, MySQL, Redis, RabbitMQ, Kafka hoặc framework: chạy trong container Docker (Q đã đồng ý), không cài lên máy.
+- Khi đủ 121 bài: merge vào `master`, rồi xóa worktree và nhánh `feat/l4-core-lessons` (Q yêu cầu). Chưa có yêu cầu push.
