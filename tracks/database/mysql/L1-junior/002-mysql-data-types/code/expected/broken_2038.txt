@@ -1,0 +1,1 @@
+ERROR 1292 (22007) at line 2: Incorrect datetime value: '2040-01-01 00:00:00' for column 'ends_at' at row 1

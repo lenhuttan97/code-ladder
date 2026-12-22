@@ -1,0 +1,26 @@
+ as_json | as_text
+---------+---------
+ "đỏ"    | đỏ
+(1 row)
+
+ name
+-------
+ Kệ gỗ
+(1 row)
+
+   name
+----------
+ Sách SQL
+(1 row)
+
+   name   | width
+----------+-------
+ Áo thun  |  NULL
+ Sách SQL |  NULL
+ Kệ gỗ    |    80
+(3 rows)
+
+   name
+----------
+ Sách SQL
+(1 row)

@@ -1,0 +1,17 @@
+      title      | version |             display
+-----------------+---------+---------------------------------
+ Mua sữa và bánh |       2 | {"color": "đỏ", "pinned": true}
+(1 row)
+
+ title | version | display
+-------+---------+---------
+(0 rows)
+
+ title | version | display
+-------+---------+---------
+(0 rows)
+
+ notes |      title
+-------+-----------------
+     3 | Mua sữa và bánh
+(1 row)

@@ -1,0 +1,6 @@
+ id |  status  |       tags
+----+----------+-------------------
+  1 | archived | {sql}
+  2 | review   | {sql,performance}
+  3 | draft    | {web}
+(3 rows)

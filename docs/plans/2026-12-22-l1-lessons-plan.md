@@ -27,10 +27,18 @@ fall into four waves.
 |---|---|---|
 | python/core | 18/18 | 18/18 |
 | java/core | 14/14 | 14/14 |
-| database/core | 9/9 | 8/9 (015 is `draft`: its MySQL part was not run) |
+| database/core | 9/9 | 9/9 |
 | dsa/core | 21/21 | 21/21 |
 | nodejs/javascript | 9/9 | 9/9 |
-| rest of waves 2–4 | 0/107 | 0/107 |
+| git/core | 8/8 | 8/8 |
+| queue/core | 6/6 | 6/6 |
+| nodejs/core | 12/12 | 12/12 |
+| database/postgresql | 5/5 | 5/5 |
+| database/mysql | 5/5 | 5/5 |
+| rest of waves 2–4 | 0/71 | 0/71 |
+
+Next: `database/redis` 001–005 (image `redis:8`, 8.12.2; `redis-py` is not in the
+local `ladder-*` images, so 004 and 005 need it installed).
 
 ### python/core batches
 
@@ -70,7 +78,7 @@ fall into four waves.
 | `java/spring`, `java/spring-boot` | Maven or Gradle dependencies |
 | `python/fastapi`, `python/django`, `nodejs/express` | PyPI and npm packages |
 | `react/core`, `react-native/core`, `react-native/expo` | npm packages; an emulator or a phone for React Native |
-| `database/mysql`, `database/redis`, `queue/rabbitmq`, `queue/kafka`, and the MySQL part of `database/core#015` | Docker images |
+| `database/mysql`, `database/redis`, `queue/rabbitmq`, `queue/kafka` | Docker images (all pulled on 2026-12-22) |
 | `llm/core` | an API key and paid calls, or recorded responses; a model download for `ollama-local` |
 
 ## Notes

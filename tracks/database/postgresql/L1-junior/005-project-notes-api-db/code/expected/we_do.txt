@@ -1,0 +1,9 @@
+   title
+-----------
+ Học index
+(1 row)
+
+  title  |     tags
+---------+--------------
+ Mua sữa | {"gia đình"}
+(1 row)

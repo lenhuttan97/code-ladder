@@ -1,0 +1,3 @@
+CREATE TABLE likes (user_id int, post_id int, PRIMARY KEY (user_id, post_id));
+INSERT INTO likes VALUES (1, 7) ON CONFLICT DO NOTHING RETURNING *;
+INSERT INTO likes VALUES (1, 7) ON CONFLICT DO NOTHING RETURNING *;

@@ -1,0 +1,1 @@
+ERROR 1452 (23000) at line 1: Cannot add or update a child row: a foreign key constraint fails (`broken_you_do_3`.`comments`, CONSTRAINT `comments_ibfk_1` FOREIGN KEY (`post_id`) REFERENCES `posts` (`id`) ON DELETE CASCADE)

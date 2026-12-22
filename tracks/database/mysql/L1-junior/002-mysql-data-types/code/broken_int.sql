@@ -1,0 +1,2 @@
+CREATE TABLE wallets (balance INT NOT NULL);
+INSERT INTO wallets VALUES (3000000000);

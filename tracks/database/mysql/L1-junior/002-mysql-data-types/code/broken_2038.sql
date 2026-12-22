@@ -1,0 +1,2 @@
+CREATE TABLE contracts (ends_at TIMESTAMP);
+INSERT INTO contracts VALUES ('2040-01-01 00:00:00');

@@ -1,0 +1,3 @@
+ERROR:  relation "products" does not exist
+LINE 1: SELECT * FROM Products;
+                      ^

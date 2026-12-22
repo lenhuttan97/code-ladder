@@ -1,0 +1,1 @@
+ERROR 1062 (23000) at line 1: Duplicate entry 'BUT' for key 'stock.sku'
