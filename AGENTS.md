@@ -67,11 +67,12 @@ own `nnn` numbering and levels.
 | `react-native` | `core`, `expo` |
 | `llm` | `core` |
 | `dsa` | `core` |
+| `git` | `core` |
 
 A framework track never re-teaches its core track: it links to core lessons as
 prerequisites (`java/core#017`). Shared content of PostgreSQL and MySQL lives in
 `database/core`; the product tracks teach only what differs. `nodejs/javascript`
-comes before `react/core`; `database` and `queue` are language-independent.
+comes before `react/core`; `database`, `queue` and `git` are language-independent.
 `dsa/core` (data structures and algorithms) teaches one pattern per lesson
 through LeetCode problems. Python is the main language; where Java or Node.js
 differs, the lesson adds a "Khác ở Java và Node.js" section with short
@@ -184,3 +185,8 @@ Claude Code is the lead; OpenCode is the current worker.
 
 Cite the source URL for every news item, version number and benchmark.
 Mark claims you could not verify.
+
+Name a document (book, course, article, video) only when its copy or license
+permits naming. For a copyrighted document, do not name it: restate the idea
+in your own words. Docs and videos are public, so avoid anything that could be
+a copyright claim.

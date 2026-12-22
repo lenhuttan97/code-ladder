@@ -41,13 +41,15 @@ tiếng Anh.
 
 ## Các track
 
-`java`, `python`, `llm`, `nodejs`, `react`, `react-native`, `database`, `queue`.
+`java`, `python`, `llm`, `nodejs`, `react`, `react-native`, `database`, `queue`, `dsa`, `git`.
 
 Track `nodejs` gồm cả JavaScript và runtime Node.js. Nên học nó trước `react`.
 
 Track `database` (PostgreSQL, MySQL, SQLite) và `queue` không gắn với ngôn ngữ
 nào. Các track ngôn ngữ chỉ có bài kết nối tới database và queue, và ghi bài
 của hai track này là bài học trước.
+
+Track `git` (Git và GitHub) cũng độc lập với ngôn ngữ, nên học sớm.
 
 Mỗi nhóm có một track lõi và các track framework riêng (ví dụ `java/core`,
 `java/spring`, `java/spring-boot`). Lộ trình chi tiết của từng track nằm trong

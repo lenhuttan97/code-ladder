@@ -54,6 +54,7 @@ video-engine/productions/<group>/<track>/<nnn>-<slug>/
 | `react-native` | `core` | component native, navigation, state, API thiết bị | `react/core` L2 |
 | `react-native` | `expo` | Expo, EAS build, OTA update | `react-native/core` L1 |
 | `llm` | `core` | giữ như hiện tại, tách sau khi có roadmap | none |
+| `git` | `core` | Git dòng lệnh, GitHub, làm việc nhóm, internals (thêm 2026-12-22) | none |
 
 `redis`, `nextjs`, `react-native/*`, `llm/*` chỉ là khung (tên + mục tiêu), viết
 chi tiết ở đợt sau. Đợt này viết đủ: `java/*`, `python/*`, `nodejs/*`,
