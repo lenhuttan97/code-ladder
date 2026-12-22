@@ -1,0 +1,5 @@
+Trả bằng ví điện tử: Ví thiếu 30000
+Trạng thái: FAILED
+Thu 50000 tiền mặt
+Trả bằng tiền mặt: thành công
+Trạng thái: PAID

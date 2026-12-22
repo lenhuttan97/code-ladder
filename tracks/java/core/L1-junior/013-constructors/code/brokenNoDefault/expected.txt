@@ -1,0 +1,1 @@
+error: constructor Pet in class Pet cannot be applied to given types;

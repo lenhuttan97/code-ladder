@@ -1,0 +1,4 @@
+Người 1: vào lớp
+Người 2: vào lớp
+Người 3: hết chỗ
+Git có 2 người

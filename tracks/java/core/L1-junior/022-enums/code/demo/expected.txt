@@ -1,0 +1,5 @@
+Trà nhỏ: 20000
+Trà vừa: 25000
+Trà lớn: 30000
+PAID hủy được: true
+SHIPPED hủy được: false

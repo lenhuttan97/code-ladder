@@ -1,0 +1,1 @@
+error: non-static variable count cannot be referenced from a static context

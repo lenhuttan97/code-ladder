@@ -1,0 +1,4 @@
+Giao tới Huế: 20000
+Giao tới Vinh (nhanh): 40000
+Giao tới quầy: 0
+Tổng: 60000

@@ -1,0 +1,1 @@
+error: charge(long) in OnlinePayment cannot implement charge(long) in Payment

@@ -31,4 +31,11 @@ fixed="$(java -cp "$out" FixedKey)"
 echo "$fixed"
 check "fixed key" "$fixed" "get(new Point(1, 2)) = A"
 
+echo "== 4. Bai We Do va You Do =="
+javac -d "$out" StockReport.java YouDoCapitals.java YouDoGroup.java YouDoMostCommon.java
+check "stock report" "$(java -cp "$out" StockReport)" $'Thiếu thước\nThiếu vở\n{bút=6, vở=2}'
+check "capitals" "$(java -cp "$out" YouDoCapitals)" $'Hà Nội\nkhông rõ'
+check "group" "$(java -cp "$out" YouDoGroup)" "{L=[Lan, Linh], M=[Minh]}"
+check "most common" "$(java -cp "$out" YouDoMostCommon)" "a=3"
+
 echo "PASS"

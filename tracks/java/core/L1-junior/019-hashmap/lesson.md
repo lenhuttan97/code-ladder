@@ -18,16 +18,17 @@ video:
 
 # Mục tiêu
 
-Sau bài này, người học:
+Sau bài này, người học làm được:
 
 - Lưu, đọc, xoá, duyệt các cặp key-value bằng `HashMap`.
-- Nói được key là duy nhất, và `put` với key đã có thì ghi đè.
-- Biết vì sao key tự định nghĩa phải có `equals` và `hashCode` (hoặc dùng `record`).
-- So sánh được `HashMap` với `dict` của Python và `Map` của JavaScript.
+- Giải thích vì sao key là duy nhất, và `put` với key đã có thì ghi đè.
+- Sửa lỗi key tự định nghĩa thiếu `equals` và `hashCode` (hoặc dùng `record`).
+- So sánh `HashMap` với `dict` của Python và `Map` của JavaScript.
 
 # Giải thích
 
-`HashMap<K, V>` lưu các cặp **key → value**. Cho key, lấy value ra ngay, không
+`ArrayList` ở bài 018 tìm phần tử theo vị trí. Muốn tìm tuổi của "An" thì phải
+duyệt từ đầu. `HashMap<K, V>` lưu các cặp **key → value**. Cho key, lấy value ra ngay, không
 cần duyệt từ đầu như `ArrayList`. Giống như là danh bạ điện thoại: tìm theo
 tên, không tìm theo số thứ tự.
 
@@ -63,6 +64,8 @@ O(1), tức là không chậm đi khi map lớn. Hợp đồng của Java: **hai
 
 # Ví dụ
 
+## Ví dụ mẫu (I Do): `WordCount.java`
+
 Đếm số lần mỗi từ xuất hiện trong một câu, bằng `merge`:
 
 ```java
@@ -85,6 +88,64 @@ the=3
 ```
 
 Chạy cả ví dụ: `bash code/run.sh`.
+
+Vì sao viết thế này?
+
+- Key là từ, value là số lần gặp: ta hỏi "từ này mấy lần?", nên từ phải là key.
+- `merge` gộp hai trường hợp "chưa có" và "đã có" vào một dòng.
+- `TreeMap` chỉ để kết quả in ra lần nào cũng giống nhau.
+
+## Cùng làm (We Do): `StockReport.java`
+
+Yêu cầu: có kho hàng và một đơn đặt. Trừ kho theo đơn; món không có trong kho
+hoặc không đủ thì in cảnh báo và giữ nguyên kho.
+
+Điền các chỗ trống. Gợi ý: món chưa có trong kho thì coi như còn mấy cái?
+
+```java
+for (Map.Entry<String, Integer> item : order.entrySet()) {
+    int available = stock.____(item.getKey(), ____);
+    if (available < item.getValue()) {
+        System.out.println("Thiếu " + ____);
+    } else {
+        stock.____(item.getKey(), available - item.getValue());
+    }
+}
+```
+
+Đáp án:
+
+```java
+for (Map.Entry<String, Integer> item : order.entrySet()) {
+    int available = stock.getOrDefault(item.getKey(), 0);
+    if (available < item.getValue()) {
+        System.out.println("Thiếu " + item.getKey());
+    } else {
+        stock.put(item.getKey(), available - item.getValue());
+    }
+}
+```
+
+Với kho `{bút=10, vở=2}` và đơn `{bút=4, thước=1, vở=5}`:
+
+```
+Thiếu thước
+Thiếu vở
+{bút=6, vở=2}
+```
+
+`getOrDefault` gộp "không có trong kho" và "có nhưng thiếu" thành một phép so.
+
+## Tự làm (You Do)
+
+1. **`YouDoCapitals.java`** — tạo map nước → thủ đô với 3 nước, in thủ đô của
+   `Việt Nam` và `không rõ` cho một nước chưa có. Kết quả: `Hà Nội`, `không rõ`.
+2. **`YouDoGroup.java`** — gom tên theo chữ cái đầu vào
+   `Map<Character, List<String>>`, với `Lan, Minh, Linh`. Gợi ý:
+   `computeIfAbsent(key, k -> new ArrayList<>())` trả về danh sách có sẵn hoặc
+   tạo mới. Dùng `TreeMap`. Kết quả: `{L=[Lan, Linh], M=[Minh]}`.
+3. **`YouDoMostCommon.java`** — tìm ký tự xuất hiện nhiều nhất trong
+   `"banana"` bằng cách duyệt `entrySet()`. Kết quả: `a=3`.
 
 # Lỗi hay gặp
 
@@ -166,3 +227,6 @@ for (const word of sentence.split(" ")) {
 - Key tự định nghĩa phải có `equals` + `hashCode` (dễ nhất: `record`), và không
   được sửa sau khi `put`.
 - Python `dict` và JavaScript `Map` giữ thứ tự thêm vào; `HashMap` thì không.
+
+Bài tiếp theo: `020-mini-project-library-catalog` — ghép lớp, kế thừa, `ArrayList`
+và `HashMap` thành catalog sách.

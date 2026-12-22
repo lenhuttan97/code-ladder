@@ -1,0 +1,4 @@
+Tên bạn: Lệnh (gửi/rút/xem/thoát): Số tiền: Xong
+Lệnh (gửi/rút/xem/thoát): Số tiền: Không thực hiện được
+Lệnh (gửi/rút/xem/thoát): Số dư: 200000
+Lệnh (gửi/rút/xem/thoát): Tạm biệt!

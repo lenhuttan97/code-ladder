@@ -1,0 +1,3 @@
+Mun, 3 tuổi, 6.5 kg
+Vàng, 4 tuổi, 12.0 kg
+Mun cần ăn kiêng: true

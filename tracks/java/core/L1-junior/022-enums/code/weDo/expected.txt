@@ -1,0 +1,4 @@
+GREEN 30 giây
+YELLOW 3 giây
+RED 25 giây
+Một vòng: 58 giây, quay về GREEN

@@ -1,0 +1,4 @@
+[email lan@example.com] Đã đặt sách Java
+[email lan@example.com] Đang đóng gói
+[email lan@example.com] Đang giao
+Ghi lại: [Đã đặt bút]

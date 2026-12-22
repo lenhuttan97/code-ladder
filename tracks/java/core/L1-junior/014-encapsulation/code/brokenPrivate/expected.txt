@@ -1,0 +1,1 @@
+error: enrolled has private access in Course

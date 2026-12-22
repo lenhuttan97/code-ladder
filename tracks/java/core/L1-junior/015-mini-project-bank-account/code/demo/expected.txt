@@ -1,0 +1,7 @@
+Gửi: true
+Rút quá: false
+Gửi số âm: false
+Chuyển: true
+Chuyển quá: false
+Lan: 200000
+Minh: 100000

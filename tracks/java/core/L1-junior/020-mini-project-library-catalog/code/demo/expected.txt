@@ -1,0 +1,7 @@
+Trùng mã: false
+Mượn B1: true
+Mượn B1 lần nữa: false
+Mượn X9: false
+[B1 Java cơ bản (đang mượn), M1 Tạp chí Java]
+Phí sách giữ 16 ngày: 4000
+Phí tạp chí giữ 16 ngày: 13000

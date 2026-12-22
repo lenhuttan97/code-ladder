@@ -1,0 +1,5 @@
+Rút 30 xong
+'abc' không phải số
+Từ chối: Số tiền phải lớn hơn 0: -5
+Cần nạp thêm 430
+Số dư: 70
