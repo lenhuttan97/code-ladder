@@ -1,0 +1,6 @@
+all: [ 'users', 'orders', 'prices' ]
+took about as long as the slowest: true
+allSettled: fulfilled users
+allSettled: rejected ads failed
+race: fast
+any: mirror 2

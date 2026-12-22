@@ -1,0 +1,4 @@
+-- id | parent | notused | detail
+2 | 0 | 0 | SEARCH users USING COVERING INDEX sqlite_autoindex_users_1 (phone=?)
+-- id | parent | notused | detail
+2 | 0 | 0 | SCAN users

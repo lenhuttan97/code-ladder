@@ -1,0 +1,4 @@
+samples/wrong_list.py:6: error: Argument 1 to "add_all" has incompatible type "list[int]"; expected "list[float]"  [arg-type]
+samples/wrong_list.py:6: note: "list" is invariant -- see https://mypy.readthedocs.io/en/stable/common_issues.html#variance
+samples/wrong_list.py:6: note: Consider using "Sequence" instead, which is covariant
+Found 1 error in 1 file (checked 1 source file)

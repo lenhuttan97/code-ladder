@@ -1,0 +1,6 @@
+one snapshot per statement
+  first read : (10, 2)
+  second read: (7, 3)
+one snapshot per transaction
+  first read : (10, 2)
+  second read: (10, 2)

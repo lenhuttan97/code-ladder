@@ -1,0 +1,2 @@
+1200000 4 versions apps/web/assets.bin
+300000 1 versions apps/mobile/assets.bin

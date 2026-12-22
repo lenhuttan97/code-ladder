@@ -1,0 +1,3 @@
+no final bar: 0 expected 4
+width from popped bar: 2 expected 3
+median of medians: 6.0 expected 2.5

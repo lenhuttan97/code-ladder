@@ -1,0 +1,4 @@
+-- id | parent | notused | detail
+4 | 0 | 0 | SCAN o
+6 | 0 | 0 | SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+17 | 0 | 0 | USE TEMP B-TREE FOR ORDER BY

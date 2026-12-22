@@ -1,0 +1,6 @@
+reviews needed: 1
+checks needed: test
+--- after a careless edit
+WARNING: not active, nothing is enforced
+reviews needed: 1
+WARNING: no check is required

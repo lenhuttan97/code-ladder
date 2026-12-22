@@ -1,0 +1,5 @@
+mail for order 1
+listener failed: statistics are down
+points: 20
+listener failed: statistics are down
+points: 5

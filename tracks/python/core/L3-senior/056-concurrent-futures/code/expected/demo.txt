@@ -1,0 +1,3 @@
+fast: ok
+bad: failed, server refused
+slow: ok

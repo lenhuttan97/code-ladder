@@ -1,0 +1,9 @@
+built although DEBUG is off: 2 times
+with a supplier, still: 2 times
+ERROR Misconceptions [] save failed: disk full
+ERROR Misconceptions [] save failed
+java.lang.IllegalStateException: disk full
+	at shop.Misconceptions.main(Misconceptions.java:22)
+INFO  Misconceptions [] login by lan
+ERROR Payment [r-1] fake line
+INFO  Misconceptions [] login by lan_ERROR Payment [r-1] fake line

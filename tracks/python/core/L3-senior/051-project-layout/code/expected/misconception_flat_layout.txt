@@ -1,0 +1,4 @@
+inside the project folder:
+5 VND
+on a customer machine:
+ModuleNotFoundError: No module named 'money'

@@ -1,0 +1,2 @@
+entity: {"id": 1, "email": "lan@example.com", "passwordHash": "$2a$10$abc"}
+DTO   : {"id": 1, "email": "lan@example.com"}

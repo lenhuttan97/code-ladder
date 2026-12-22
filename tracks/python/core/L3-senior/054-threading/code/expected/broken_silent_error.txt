@@ -1,0 +1,2 @@
+in the thread: ValueError bad file
+main program continues, exit code will be 0

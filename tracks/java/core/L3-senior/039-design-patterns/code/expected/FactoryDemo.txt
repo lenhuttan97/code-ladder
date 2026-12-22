@@ -1,0 +1,3 @@
+mailto:lan@example.com
+tel:0901234567
+not a contact: hello

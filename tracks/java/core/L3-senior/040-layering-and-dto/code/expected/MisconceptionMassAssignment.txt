@@ -1,0 +1,2 @@
+copy everything: isAdmin = true
+copy known fields: isAdmin = false, name = Lan Anh

@@ -1,0 +1,3 @@
+samples/wrong_calls.ts(4,13): error TS2322: Type '"naem"' is not assignable to type '"id" | "name"'.
+samples/wrong_calls.ts(5,16): error TS2345: Argument of type 'string' is not assignable to parameter of type '(item: { id: number; name: string; }) => string | number'.
+samples/wrong_calls.ts(6,7): error TS2345: Argument of type 'string' is not assignable to parameter of type 'readonly unknown[]'.

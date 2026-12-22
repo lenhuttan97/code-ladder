@@ -1,0 +1,3 @@
+primary: ['Lan', 'Minh']
+replica: [] | lag: 2
+replica: ['Lan', 'Minh'] | lag: 0

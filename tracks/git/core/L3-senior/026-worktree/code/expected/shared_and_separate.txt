@@ -1,0 +1,2 @@
+ignored files are not copied: 0
+stash is shared: stash@{0}: On main: from the main folder

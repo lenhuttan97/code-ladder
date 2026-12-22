@@ -1,0 +1,5 @@
+before/utils.js(1,23): error TS7006: Parameter 'items' implicitly has an 'any' type.
+before/utils.js(1,30): error TS7006: Parameter 'size' implicitly has an 'any' type.
+before/utils.js(7,24): error TS7006: Parameter 'items' implicitly has an 'any' type.
+before/utils.js(7,31): error TS7006: Parameter 'key' implicitly has an 'any' type.
+before/utils.js(8,22): error TS7006: Parameter 'a' implicitly has an 'any' type.

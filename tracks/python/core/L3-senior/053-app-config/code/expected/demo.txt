@@ -1,0 +1,2 @@
+Settings(environment='dev', port=8000, debug=True)
+ConfigError: DATABASE_URL is missing; PORT must be 1-65535, got '80a'; DEBUG must be off in prod

@@ -1,0 +1,4 @@
+Map that never forgets grows: true
+Map with a limit grows      : false
+WeakMap grows               : false
+200000 100

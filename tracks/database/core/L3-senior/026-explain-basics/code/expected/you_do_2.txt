@@ -1,0 +1,8 @@
+-- id | parent | notused | detail
+2 | 0 | 0 | SCAN orders
+-- id | parent | notused | detail
+4 | 0 | 0 | MULTI-INDEX OR
+5 | 4 | 0 | INDEX 1
+11 | 5 | 0 | SEARCH orders USING INDEX idx_orders_customer (customer_id=?)
+16 | 4 | 0 | INDEX 2
+22 | 16 | 0 | SEARCH orders USING INDEX idx_orders_status (status=?)

@@ -1,0 +1,1 @@
+samples/optional_bag.ts(10,36): error TS18048: 'payment.last4' is possibly 'undefined'.

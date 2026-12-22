@@ -1,0 +1,3 @@
+samples/prices_typed.py:9: error: Unsupported operand types for * ("None" and "int")  [operator]
+samples/prices_typed.py:9: note: Left operand is of type "int | None"
+Found 1 error in 1 file (checked 1 source file)

@@ -1,0 +1,10 @@
+-- id | parent | notused | detail
+1 | 0 | 0 | COMPOUND QUERY
+2 | 1 | 0 | LEFT-MOST SUBQUERY
+4 | 2 | 0 | SEARCH customers USING INTEGER PRIMARY KEY (rowid=?)
+9 | 1 | 0 | UNION ALL
+11 | 9 | 0 | SCAN orders
+-- id | parent | notused | detail
+2 | 0 | 0 | SCAN c
+6 | 0 | 0 | CORRELATED SCALAR SUBQUERY 1
+11 | 6 | 0 | SCAN o

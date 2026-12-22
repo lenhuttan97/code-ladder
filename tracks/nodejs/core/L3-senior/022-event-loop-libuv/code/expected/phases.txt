@@ -1,0 +1,5 @@
+1. poll phase: file is ready
+2. nextTick
+3. promise
+4. check phase
+5. timers phase

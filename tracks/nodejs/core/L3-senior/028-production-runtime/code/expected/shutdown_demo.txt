@@ -1,0 +1,5 @@
+server: not ready any more
+readyz during shutdown: 503
+slow request still answered: 200
+server: all requests finished
+exit code: 0

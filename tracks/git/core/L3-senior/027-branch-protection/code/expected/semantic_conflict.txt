@@ -1,0 +1,3 @@
+rename-function alone: green
+add-total alone: green
+both on main, no text conflict: red

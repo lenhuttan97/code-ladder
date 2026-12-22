@@ -1,0 +1,2 @@
+heap by end: [6] expected [3]
+sorted answers: [6, 3] expected [3, 6]

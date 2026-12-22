@@ -1,0 +1,3 @@
+replicas behind: read from primary: ['Lan']
+replica 1 caught up: read from replica 1: ['Lan']
+another user, no write: replica 0

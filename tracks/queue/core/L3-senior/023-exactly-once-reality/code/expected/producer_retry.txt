@@ -1,0 +1,2 @@
+request lost: 2 attempts, 1 copies in the queue
+answer lost: 2 attempts, 2 copies in the queue

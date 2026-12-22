@@ -1,0 +1,4 @@
+buffers: 100 MB
+heapUsed grew by about -0 MB
+arrayBuffers grew by about 100 MB
+rss grew by more than 90 MB: true

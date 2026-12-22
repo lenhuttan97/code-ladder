@@ -1,0 +1,2 @@
+Success: no issues found in 1 source file
+TypeError: can only concatenate str (not "int") to str

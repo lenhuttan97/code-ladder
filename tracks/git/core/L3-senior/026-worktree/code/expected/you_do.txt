@@ -1,0 +1,4 @@
+1a2
+> price=12
+fatal: '../shop-v1' contains modified or untracked files
+1

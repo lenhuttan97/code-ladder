@@ -1,0 +1,4 @@
+clean
+deploy.sh: AWS access key
+db.py: password in URL
+exit code 1

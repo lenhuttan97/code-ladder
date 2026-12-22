@@ -1,0 +1,13 @@
+[project]
+name = "shop-report"
+version = "0.1.0"
+description = "Print the total of a sales file"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+shop-report = "shop_report.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"

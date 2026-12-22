@@ -1,0 +1,2 @@
+modulo : 80% of customers move
+buckets: 20% of customers move

@@ -1,0 +1,3 @@
+pipe: target closed after the error? false
+pipeline: disk error
+pipeline: target closed after the error? true

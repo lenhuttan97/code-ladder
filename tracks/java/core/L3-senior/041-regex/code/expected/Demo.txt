@@ -1,0 +1,5 @@
+ERROR | payment failed for order 42
+42 at 6
+3 at 10
+0901234567
+01/12/2026

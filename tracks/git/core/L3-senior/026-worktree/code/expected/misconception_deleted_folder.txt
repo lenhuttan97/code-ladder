@@ -1,0 +1,4 @@
+shop        dc9531e [main]
+shop-hotfix dc9531e [hotfix] prunable
+error: cannot delete branch 'hotfix' used by worktree at 'shop-hotfix'
+Deleted branch hotfix

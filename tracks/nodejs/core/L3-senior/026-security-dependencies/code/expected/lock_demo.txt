@@ -1,0 +1,5 @@
+[
+  'native: runs a script on install',
+  'odd: comes from files.example.com',
+  'odd: no integrity hash'
+]

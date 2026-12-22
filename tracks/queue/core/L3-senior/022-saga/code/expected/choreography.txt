@@ -1,0 +1,3 @@
+['OrderPlaced', 'StockReserved', 'PaymentTaken', 'OrderConfirmed']
+['OrderPlaced', 'StockReserved', 'PaymentRefused', 'StockReleased', 'OrderCancelled']
+stock: 7

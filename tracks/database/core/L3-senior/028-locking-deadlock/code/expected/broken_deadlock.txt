@@ -1,0 +1,3 @@
+lan -> minh: database is locked, rolled back
+minh -> lan: committed
+{'lan': 550, 'minh': 450}

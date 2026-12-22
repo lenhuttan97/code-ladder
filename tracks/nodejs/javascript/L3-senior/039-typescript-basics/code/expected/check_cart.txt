@@ -1,0 +1,3 @@
+samples/cart.ts(5,33): error TS2345: Argument of type 'string' is not assignable to parameter of type 'number'.
+samples/cart.ts(6,13): error TS2554: Expected 2 arguments, but got 1.
+samples/cart.ts(7,38): error TS2339: Property 'toUppercase' does not exist on type 'number'.

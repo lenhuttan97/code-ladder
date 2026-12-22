@@ -1,0 +1,3 @@
+npm error `npm ci` can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync. Please update your lock file with `npm install` before continuing.
+npm error Missing: a@1.0.0 from lock file
+npm error Missing: a@1.0.0 from lock file

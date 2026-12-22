@@ -1,0 +1,2 @@
+notification: ['cancelled', 'cancelled']
+with state  : ['paid', 'cancelled']

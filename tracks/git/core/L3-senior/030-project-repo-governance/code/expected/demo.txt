@@ -1,0 +1,10 @@
+empty repository:
+missing CONTRIBUTING.md
+missing .gitignore
+.gitignore does not list .env
+missing .github/CODEOWNERS
+nobody owns .github
+missing .github/workflows/ci.yml
+missing .github/ruleset.json
+after copying the template:
+ok

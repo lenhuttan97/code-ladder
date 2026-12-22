@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Exercise 2: refuse a direct push to main. Git sends one line per ref on stdin.
+while read -r _ _ remote_ref _; do
+    if [[ "$remote_ref" == refs/heads/main ]]; then
+        echo "pre-push: open a pull request instead of pushing to main"
+        exit 1
+    fi
+done

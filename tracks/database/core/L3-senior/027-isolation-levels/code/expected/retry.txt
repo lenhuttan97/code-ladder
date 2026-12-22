@@ -1,0 +1,2 @@
+attempt 1: stale snapshot, read again
+sold: True | stock left: 3

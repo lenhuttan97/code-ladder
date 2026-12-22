@@ -1,0 +1,9 @@
+run 1
+WARNING line 4 rejected: bad quantity or price: -4, 5
+WARNING line 5 rejected: Invalid isoformat string: '12/02/2026'
+INFO read 6, rejected 2, rows in table 3
+run 2
+WARNING line 4 rejected: bad quantity or price: -4, 5
+WARNING line 5 rejected: Invalid isoformat string: '12/02/2026'
+INFO read 6, rejected 2, rows in table 3
+[('book', 30), ('pen', 10), ('ruler', 24)]

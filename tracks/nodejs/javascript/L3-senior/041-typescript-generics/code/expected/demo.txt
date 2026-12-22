@@ -1,0 +1,2 @@
+string BOOK
+3.0 undefined

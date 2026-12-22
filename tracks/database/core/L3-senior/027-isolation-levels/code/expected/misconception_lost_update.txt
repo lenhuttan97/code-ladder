@@ -1,0 +1,1 @@
+sold 3 + 4, stock left: 6

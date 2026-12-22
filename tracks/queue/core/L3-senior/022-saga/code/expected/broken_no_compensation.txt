@@ -1,0 +1,2 @@
+order failed: no truck on sun
+stock: 7 | balance: 60 | deliveries: 0

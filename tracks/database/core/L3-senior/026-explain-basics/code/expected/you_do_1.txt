@@ -1,0 +1,5 @@
+-- id | parent | notused | detail
+6 | 0 | 0 | SCAN customers
+8 | 0 | 0 | USE TEMP B-TREE FOR GROUP BY
+-- id | parent | notused | detail
+6 | 0 | 0 | SCAN customers USING COVERING INDEX idx_customers_city

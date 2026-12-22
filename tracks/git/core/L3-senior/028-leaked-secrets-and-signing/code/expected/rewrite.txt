@@ -1,0 +1,6 @@
+commits with the secret, before: 1
+after, in this clone:            0
+Second version
+Start
+on the server:                   0
+in a colleague's clone:          1

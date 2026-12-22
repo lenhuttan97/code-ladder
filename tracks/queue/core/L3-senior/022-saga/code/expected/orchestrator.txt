@@ -1,0 +1,3 @@
+order 1 confirmed ['stock ok', 'payment ok', 'delivery ok']
+order 2 cancelled ['stock ok', 'payment ok', 'delivery refused: no truck on sun', 'undo payment', 'undo stock']
+stock: 7 | balance: 60

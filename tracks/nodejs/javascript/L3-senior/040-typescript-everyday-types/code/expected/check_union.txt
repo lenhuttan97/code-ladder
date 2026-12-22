@@ -1,0 +1,3 @@
+samples/union.ts(2,16): error TS2339: Property 'toUpperCase' does not exist on type 'string | number'.
+  Property 'toUpperCase' does not exist on type 'number'.
+samples/union.ts(7,7): error TS2322: Type 'string' is not assignable to type 'Size'.

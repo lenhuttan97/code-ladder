@@ -1,0 +1,2 @@
+[ { name: 'Array', grew: 1003 }, { name: 'Session', grew: 1000 } ]
+after clear: 0

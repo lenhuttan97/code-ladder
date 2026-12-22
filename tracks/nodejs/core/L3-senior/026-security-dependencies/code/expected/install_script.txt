@@ -1,0 +1,2 @@
+normal install, script read: API_TOKEN
+--ignore-scripts, stolen.txt exists: no
