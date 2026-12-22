@@ -1,0 +1,6 @@
+A nhận anh-1.jpg
+B nhận anh-2.jpg
+A nhận anh-3.jpg
+B nhận anh-4.jpg
+A nhận anh-5.jpg
+B nhận None

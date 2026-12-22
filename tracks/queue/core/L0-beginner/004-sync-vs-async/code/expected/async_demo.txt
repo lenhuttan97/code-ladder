@@ -1,0 +1,5 @@
+đăng ký xong
+An chờ 0.0 giây
+  worker xong send_email
+  worker xong make_avatar
+mọi việc xong sau 0.6 giây

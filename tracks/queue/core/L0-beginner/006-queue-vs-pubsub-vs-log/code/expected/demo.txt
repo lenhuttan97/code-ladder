@@ -1,0 +1,13 @@
+# queue: ba đơn, hai người pha
+An nhận đơn 1
+Bình nhận đơn 2
+An nhận đơn 3
+Bình nhận None
+# pub/sub: một tin, ai đăng ký cũng có bản riêng
+kho ['đơn 1 đã trả tiền', 'đơn 2 đã trả tiền']
+kế toán ['đơn 1 đã trả tiền', 'đơn 2 đã trả tiền']
+báo cáo ['đơn 2 đã trả tiền']
+# log: tin ở lại, mỗi người đọc giữ vị trí của mình
+kho đọc ['đơn 1 đã trả tiền']
+kho đọc ['đơn 2 đã trả tiền']
+báo cáo đọc ['đơn 1 đã trả tiền', 'đơn 2 đã trả tiền']

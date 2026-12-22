@@ -1,0 +1,4 @@
+phút 1: thêm 50, làm 40, còn chờ 10
+phút 2: thêm 50, làm 40, còn chờ 20
+phút 3: thêm 50, làm 40, còn chờ 30
+phút 4: thêm 50, làm 40, còn chờ 40

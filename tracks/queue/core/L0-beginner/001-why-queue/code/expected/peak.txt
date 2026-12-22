@@ -1,0 +1,7 @@
+phút 1: thêm 20, làm 20, còn chờ 0
+phút 2: thêm 20, làm 20, còn chờ 0
+phút 3: thêm 80, làm 40, còn chờ 40
+phút 4: thêm 60, làm 40, còn chờ 60
+phút 5: thêm 20, làm 40, còn chờ 40
+phút 6: thêm 10, làm 40, còn chờ 10
+phút 7: thêm 10, làm 20, còn chờ 0

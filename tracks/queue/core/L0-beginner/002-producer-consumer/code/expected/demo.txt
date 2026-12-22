@@ -1,0 +1,11 @@
+$ python3 producer.py
+đã gửi vào hàng đợi: an@example.com
+đã gửi vào hàng đợi: binh@example.com
+đã gửi vào hàng đợi: chi@example.com
+$ python3 consumer.py
+gửi thư chào tới an@example.com
+gửi thư chào tới binh@example.com
+gửi thư chào tới chi@example.com
+hàng đợi trống, dừng
+$ python3 consumer.py
+hàng đợi trống, dừng

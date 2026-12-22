@@ -1,0 +1,2 @@
+worker 1 làm: gửi thư cho An
+worker 2 làm: gửi thư cho An
