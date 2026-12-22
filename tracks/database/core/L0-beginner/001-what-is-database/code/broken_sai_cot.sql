@@ -3,4 +3,4 @@ CREATE TABLE sach (
     tieu_de TEXT,
     gia INTEGER
 );
-INSERT INTO sach VALUES (1, 'X');
+INSERT INTO sach VALUES (1, 'Lập trình Python');

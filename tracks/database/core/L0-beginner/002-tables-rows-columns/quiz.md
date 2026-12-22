@@ -1,55 +1,48 @@
 # Quiz: Bảng, hàng, cột
 
-1. Mỗi cột trong bảng có gì? Viết một ví dụ cột tên và kiểu.
-2. Kiểu dữ liệu dùng cho số nguyên? Cho chuỗi? Cho số thập phân? `NULL` là kiểu
-   dữ liệu hay là giá trị thiếu?
-3. `CREATE TABLE` dùng làm gì?
-4. `PRIMARY KEY` có nghĩa gì? Với `INTEGER PRIMARY KEY`, chèn `NULL` thì ra gì?
-5. `NOT NULL` có nghĩa gì?
-6. Đoán output: chạy `demo.sql` (tạo bảng `sinh_vien`, chèn 2 học sinh,
-   `SELECT * FROM sinh_vien`). Màn hình in ra gì?
-7. Tìm lỗi:
+1. Chọn kiểu cho các cột sau và nêu lý do: `ho_ten`, `nam_sinh`, `chieu_cao_m`,
+   `so_dien_thoai`.
+2. Vì sao giá tiền tính bằng đồng nên dùng `INTEGER` thay vì `REAL`?
+3. Cột `diem` của hai sinh viên là `0` và `NULL`. Hai giá trị này nói lên điều gì?
+4. Khóa chính dùng để làm gì? Vì sao không nên chọn `ten` làm khóa chính?
+5. Bảng `ghi_chu` có `ma INTEGER PRIMARY KEY` và đang có hàng với `ma` 1, 2. Thêm
+   một hàng với `ma` là `NULL` thì `ma` thành bao nhiêu?
+6. **Đoán output.**
    ```sql
-   CREATE TABLE sinh_vien (
-       ma INTEGER,
-       ten TEXT,
-       ma INTEGER
-   );
+   CREATE TABLE cay (ma INTEGER PRIMARY KEY, ten TEXT NOT NULL, cao_m REAL);
+   INSERT INTO cay VALUES (1, 'Bàng', 6.5);
+   INSERT INTO cay VALUES (2, 'Phượng', NULL);
+   SELECT * FROM cay;
    ```
-   SQLite báo gì? Vì sao? Sửa thế nào?
-8. Tìm lỗi: chèn `NULL` vào cột `ten TEXT NOT NULL`. SQLite báo gì? Sửa thế nào?
-9. **Trắc nghiệm.** Chuỗi `'abc'` chèn vào cột `ma INTEGER` trong SQLite. Kết quả là?
-   A. Báo lỗi kiểu dữ liệu.
-   B. Không báo lỗi; SQLite lưu `'abc'` với kiểu `text`.
-   C. Tự chuyển `'abc'` thành `0`.
-10. **Trắc nghiệm.** Chèn cùng giá trị `ma = 1` hai lần vào cột `ma INTEGER PRIMARY KEY`.
-    SQLite làm gì?
-    A. Chèn thành công hai hàng cùng `ma`.
-    B. Báo lỗi `UNIQUE constraint failed`.
-    C. Tự đổi `ma` của hàng thứ hai thành `2`.
+7. **Tìm lỗi.** SQLite báo `NOT NULL constraint failed: khach.email`. Lỗi ở bảng
+   nào, cột nào, và bạn sửa thế nào?
+8. **Tìm lỗi.**
+   ```sql
+   CREATE TABLE xe (bien_so TEXT PRIMARY KEY, mau TEXT);
+   INSERT INTO xe VALUES ('59A-123', 'đỏ');
+   INSERT INTO xe VALUES ('59A-123', 'xanh');
+   ```
+   SQLite báo gì? Vì sao?
+9. **Trắc nghiệm.** Thêm `'abc'` vào cột `tuoi INTEGER` của một bảng SQLite thường:
+   A. Báo lỗi sai kiểu.
+   B. Không báo lỗi, lưu chữ `abc`.
+   C. Tự đổi thành `0`.
+10. Viết lệnh tạo bảng `phim` có mã, tên bắt buộc và thời lượng tính bằng phút.
 
 <details>
 <summary>Đáp án gợi ý</summary>
 
-1. Mỗi cột có tên và kiểu dữ liệu. Ví dụ cột `ten` kiểu `TEXT`, cột `diem` kiểu `REAL`.
-2. Số nguyên: `INTEGER`; chuỗi: `TEXT`; số thập phân: `REAL`. `NULL` là giá trị thiếu
-   / chưa có, không phải kiểu dữ liệu của cột.
-3. Tạo một bảng mới trong CSDL, khai báo tên bảng và danh sách cột.
-4. Cột là khóa chính: giá trị cột dùng để nhận ra một hàng, phải duy nhất, không trùng.
-   Với `INTEGER PRIMARY KEY`, chèn `NULL` thì SQLite tự đánh số (ví dụ thành `1`).
-5. Bắt buộc cột phải có giá trị, không được bỏ trống (NULL) khi chèn dữ liệu.
-6.
-   ```
-   1 | Nguyễn Văn A | 8.5
-   2 | Trần Thị B | 9.0
-   ```
-7. `sqlite3.OperationalError: duplicate column name: ma`, vì cột `ma` xuất hai lần.
-   Sửa: đổi tên cột lần thứ hai hoặc xóa cột bị trùng.
-8. `sqlite3.IntegrityError: NOT NULL constraint failed: sinh_vien.ten`, vì `ten` có
-   `NOT NULL`. Sửa: cung cấp giá trị chuỗi, ví dụ `'Nguyễn Văn A'`.
-9. B. SQLite kiểu gõ động, cho lưu chuỗi vào cột `INTEGER` không lỗi, lưu kiểu `text`.
-   Sai lầm thông quen: nghĩ báo lỗi kiểu dữ liệu (A).
-10. B. `ma` là khóa chính phải duy nhất, chèn trùng `1` báo lỗi
-    `UNIQUE constraint failed: sinh_vien.ma`.
+1. `ho_ten` `TEXT`; `nam_sinh` `INTEGER`; `chieu_cao_m` `REAL` (có phần lẻ như 1.65);
+   `so_dien_thoai` `TEXT` (giữ số 0 đầu).
+2. Tiền đồng không có phần lẻ, và `REAL` chỉ lưu gần đúng nên cộng nhiều có thể lệch.
+3. `0` là đã có điểm và điểm bằng 0; `NULL` là chưa có điểm.
+4. Để chỉ đúng một hàng. Tên có thể trùng nhau.
+5. `3`. Đáp án sai thường gặp: vẫn là `NULL`, hoặc báo lỗi.
+6. `1 | Bàng | 6.5` rồi `2 | Phượng | NULL`.
+7. Bảng `khach`, cột `email`. Đưa giá trị cho `email`; nếu email thật sự không bắt
+   buộc thì bỏ `NOT NULL` khi thiết kế bảng.
+8. `UNIQUE constraint failed: xe.bien_so`, vì biển số là khóa chính và đã có.
+9. B. Đáp án sai thường gặp: A. Muốn bị chặn thì tạo bảng với `STRICT`.
+10. `CREATE TABLE phim (ma INTEGER PRIMARY KEY, ten TEXT NOT NULL, phut INTEGER);`
 
 </details>

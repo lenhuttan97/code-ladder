@@ -1,51 +1,50 @@
 # Quiz: Lọc với WHERE
 
-1. `WHERE` đặt ở đâu trong một lệnh `SELECT` và nó làm gì?
-2. `AND` và `OR` khác nhau thế nào? Viết ví dụ ngắn.
-3. `LIKE '%python%'` khớp với tiêu đề nào trong bảng `sach` trên?
-4. `IN ('Tin học', 'Khoa học')` chọn những hàng nào?
-5. `WHERE nam_xuat_ban = NULL` và `WHERE nam_xuat_ban IS NULL` khác nhau thế nào?
-6. Đoán output: chạy `demo.sql`. Màn hình in ra gì cho lệnh
-   `SELECT ma, tieu_de FROM sach WHERE loai IN ('Tin học', 'Khoa học');`?
-7. Tìm lỗi:
+Các câu dùng bảng `sach` (`ma`, `tieu_de`, `tac_gia`, `gia`, `loai`,
+`nam_xuat_ban`) của bài.
+
+1. Viết truy vấn lấy tên các cuốn sách giá đúng 85000.
+2. Khách hỏi: "Có sách Tin học và sách Văn học nào không?". Điều kiện dùng `AND` hay
+   `OR`? Vì sao?
+3. Viết lại bằng `IN`: `loai = 'Tin học' OR loai = 'Văn học' OR loai = 'Khoa học'`.
+4. Viết mẫu `LIKE` cho: tên bắt đầu bằng "Cơ"; tên kết thúc bằng "bản"; tên có chữ
+   "dữ" ở bất kỳ đâu.
+5. Vì sao `WHERE nam_xuat_ban = NULL` không trả về hàng nào dù có sách thiếu năm?
+6. **Đoán output.** Với dữ liệu trong bài, truy vấn này trả về mã nào?
    ```sql
-   SELECT * FROM sach WHERE nam_xuat_ban = NULL;
+   SELECT ma FROM sach WHERE loai = 'Khoa học' AND gia > 100000;
    ```
-   (bảng `sach` có 1 hàng với `nam_xuat_ban` là `NULL`). SQLite in ra gì? Sửa thế nào?
-8. **Trắc nghiệm.** `WHERE gia = 100000` chọn sách có giá đúng 100000. Nếu không có
-   sách nào giá 100000 thì in ra gì?
+7. **Tìm lỗi.** Bạn muốn tìm sách của Lê Văn C hoặc Tô Hoài, giá dưới 100 nghìn,
+   nhưng kết quả có cuốn 110 nghìn. Sửa thế nào?
+   ```sql
+   SELECT * FROM sach WHERE tac_gia = 'Lê Văn C' OR tac_gia = 'Tô Hoài' AND gia < 100000;
+   ```
+8. **Tìm lỗi.** `SELECT * FROM sach WHERE tieu_de LIKE 'Python';` không ra cuốn nào.
+   Vì sao?
+9. **Trắc nghiệm.** Không có cuốn nào giá 1. `SELECT * FROM sach WHERE gia = 1;` cho:
    A. Báo lỗi.
-   B. In kết quả rỗng (không hàng).
-   C. In toàn bộ bảng.
-9. **Trắc nghiệm.** `LIKE` trong SQLite với chữ cái ASCII:
-   A. Phân biệt hoa thường (`'Python'` khác `'python'`).
-   B. Không phân biệt hoa thường (`'Python'` khớp `'python'`).
-   C. Chỉ khớp chữ hoa.
+   B. Kết quả rỗng.
+   C. Toàn bộ bảng.
+10. Cuốn số 4 có `nam_xuat_ban` là `NULL`. Truy vấn `WHERE nam_xuat_ban <> 2021` có
+    trả về cuốn này không? Vì sao?
 
 <details>
 <summary>Đáp án gợi ý</summary>
 
-1. `WHERE` đặt sau `FROM bảng`; nó chỉ giữ những hàng làm đúng điều kiện.
-2. `AND` yêu cầu tất cả điều kiện đúng; `OR` yêu cầu ít nhất một điều kiện đúng.
-   Ví dụ: `WHERE loai = 'Văn học' AND gia < 80000`.
-3. `'Lập trình Python'` và `'Python nâng cao'` (chứa "python", không phân biệt
-   hoa thường với ASCII).
-4. Những hàng có `loai` là `'Tin học'` hoặc `'Khoa học'`.
-5. `= NULL` không trả hàng nào (NULL không bằng bất kỳ giá trị nào); `IS NULL`
-   trả những hàng có giá trị thiếu.
-6.
-   ```
-   -- SELECT ma, tieu_de FROM sach WHERE loai IN ('Tin học', 'Khoa học')
-   1 | Lập trình Python
-   2 | Cơ sở dữ liệu
-   5 | Hóa học cơ bản
-   7 | Python nâng cao
-   8 | NULL
-   ```
-7. In kết quả rỗng (không hàng). `NULL` không bằng chính nó. Sửa:
-   `WHERE nam_xuat_ban IS NULL`.
-8. B. In kết quả rỗng (không hàng).
-   Sai lầm thường gặp: nghĩ báo lỗi (A).
-9. B. Không phân biệt hoa thường với chữ cái ASCII (`'Python'` khớp `'python'`).
+1. `SELECT tieu_de FROM sach WHERE gia = 85000;`.
+2. `OR` (hoặc `IN`). Một cuốn chỉ có một loại nên `loai = 'Tin học' AND loai =
+   'Văn học'` không bao giờ đúng. Đáp án sai thường gặp: `AND`, vì câu hỏi có chữ
+   "và".
+3. `loai IN ('Tin học', 'Văn học', 'Khoa học')`.
+4. `'Cơ%'`; `'%bản'`; `'%dữ%'`.
+5. So với `NULL` cho kết quả "chưa biết", và `WHERE` chỉ giữ hàng chắc chắn đúng.
+   Dùng `IS NULL`.
+6. Mã 5.
+7. `AND` xét trước `OR` nên điều kiện giá chỉ áp cho Tô Hoài. Sửa:
+   `(tac_gia = 'Lê Văn C' OR tac_gia = 'Tô Hoài') AND gia < 100000`.
+8. Không có `%` nên cả tên sách phải đúng bằng "Python". Dùng `'%Python%'`.
+9. B. Không tìm thấy không phải là lỗi.
+10. Không. `NULL <> 2021` cũng là "chưa biết". Muốn lấy cả nó thì thêm
+    `OR nam_xuat_ban IS NULL`. Đáp án sai thường gặp: có.
 
 </details>

@@ -1,24 +1,24 @@
--- SELECT * FROM sach WHERE gia > 100000
-1 | Lập trình Python | Nguyễn Văn A | 120000.0 | Tin học | 2021
-5 | Hóa học cơ bản | Lê Văn C | 110000.0 | Khoa học | 2019
-7 | Python nâng cao | Nguyễn Văn A | 150000.0 | Tin học | 2022
--- SELECT ma, tieu_de FROM sach WHERE loai = 'Văn học' AND gia < 80000
-4 | Dế Mười Phiêu Ký
-6 | Văn học thế giới
--- SELECT ma, tieu_de FROM sach WHERE tac_gia = 'Nguyễn Văn A' OR loai = 'Khoa học'
-1 | Lập trình Python
-5 | Hóa học cơ bản
-6 | Văn học thế giới
-7 | Python nâng cao
-8 | NULL
+-- SELECT ma, tieu_de, gia FROM sach WHERE gia > 100000
+1 | Lập trình Python | 120000
+5 | Hóa học cơ bản | 110000
+7 | Python nâng cao | 150000
+-- SELECT ma, tieu_de, gia FROM sach WHERE loai = 'Văn học' AND gia < 80000
+4 | Dế Mèn phiêu lưu ký | 60000
+6 | Văn học thế giới | 70000
+-- SELECT ma, tieu_de, tac_gia, loai FROM sach WHERE tac_gia = 'Nguyễn Văn A' OR loai = 'Khoa học'
+1 | Lập trình Python | Nguyễn Văn A | Tin học
+5 | Hóa học cơ bản | Lê Văn C | Khoa học
+6 | Văn học thế giới | Nguyễn Văn A | Văn học
+7 | Python nâng cao | Nguyễn Văn A | Tin học
+8 | NULL | Lê Văn C | Khoa học
+-- SELECT ma, tieu_de, loai FROM sach WHERE loai IN ('Tin học', 'Khoa học')
+1 | Lập trình Python | Tin học
+2 | Cơ sở dữ liệu | Tin học
+5 | Hóa học cơ bản | Khoa học
+7 | Python nâng cao | Tin học
+8 | NULL | Khoa học
 -- SELECT ma, tieu_de FROM sach WHERE tieu_de LIKE '%python%'
 1 | Lập trình Python
 7 | Python nâng cao
--- SELECT ma, tieu_de FROM sach WHERE loai IN ('Tin học', 'Khoa học')
-1 | Lập trình Python
-2 | Cơ sở dữ liệu
-5 | Hóa học cơ bản
-7 | Python nâng cao
-8 | NULL
 -- SELECT ma, tieu_de FROM sach WHERE nam_xuat_ban IS NULL
-4 | Dế Mười Phiêu Ký
+4 | Dế Mèn phiêu lưu ký

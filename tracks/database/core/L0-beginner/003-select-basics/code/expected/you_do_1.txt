@@ -1,0 +1,4 @@
+-- SELECT ma, ten FROM san_pham
+1 | Máy tính
+2 | Chuột
+3 | Ghế

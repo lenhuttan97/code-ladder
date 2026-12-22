@@ -7,7 +7,9 @@ prereqs:
 status: verified
 scene3d: null
 sources:
-  - https://sqlite.org/lang_expr.html  # SQLite expressions: WHERE, comparison, LIKE, IN, NULL
+  - https://sqlite.org/lang_expr.html  # so sánh, AND/OR, LIKE, IN, IS NULL
+  - https://www.postgresql.org/docs/current/functions-matching.html  # LIKE phân biệt hoa thường, ILIKE thì không
+  - https://dev.mysql.com/doc/refman/8.4/en/case-sensitivity.html  # MySQL mặc định so chuỗi không phân biệt hoa thường
 video:
   youtube: null
   tiktok: null
@@ -17,201 +19,283 @@ video:
 
 Sau bài này, người học làm được:
 
-1. Viết `WHERE` với các phép so sánh (`=`, `<`, `>`, `<=`, `>=`, `<>`) để lọc hàng.
-2. Kết hợp nhiều điều kiện bằng `AND` và `OR`.
-3. Dùng `LIKE` tìm chuỗi và `IN` chọn nhiều giá trị.
-4. Phân biệt `IS NULL` (tìm hàng thiếu giá trị) và `= NULL` (không trả hàng nào).
+1. Lọc hàng bằng `WHERE` với `=`, `<>`, `<`, `>`, `<=`, `>=`.
+2. Ghép điều kiện bằng `AND`, `OR` và đặt ngoặc đúng chỗ.
+3. Tìm theo danh sách bằng `IN`, tìm theo một phần chữ bằng `LIKE`.
+4. Tìm hàng thiếu giá trị bằng `IS NULL` và giải thích vì sao `= NULL` không ra gì.
 
 # Giải thích
 
-Bài 003 đã học lấy toàn bộ dữ liệu từ một bảng bằng `SELECT`. Bài này phát triển thêm:
-lọc chỉ lấy những hàng thỏa mãn điều kiện bằng mệnh đề `WHERE`.
+Bài 003 chọn **cột**. Bài này chọn **hàng**. Một cửa hàng có mười nghìn cuốn sách;
+khách chỉ hỏi "sách tin học dưới 100 nghìn". `WHERE` trả lời loại câu hỏi đó.
 
-## 1. Lọc theo điều kiện (`WHERE`)
+## 1. `WHERE` và so sánh
 
-`WHERE` đặt sau `FROM bảng` và chỉ giữ những hàng làm đúng điều kiện.
+`WHERE` đứng sau `FROM`. SQLite xét điều kiện cho từng hàng và chỉ giữ hàng nào đúng.
 
-## 2. Kết hợp nhiều điều kiện (`AND`, `OR`)
+- Bằng là `=` (một dấu), khác là `<>`.
+- Chữ nằm trong nháy đơn: `loai = 'Tin học'`. Số thì không: `gia > 100000`.
 
-`AND` yêu cầu tất cả điều kiện đúng; `OR` yêu cầu ít nhất một điều kiện đúng.
+## 2. `AND`, `OR`
 
-## 3. Tìm chuỗi (`LIKE`) và chọn nhiều giá trị (`IN`)
+- `AND`: mọi điều kiện đều phải đúng, nên kết quả thường ít đi.
+- `OR`: chỉ cần một điều kiện đúng, nên kết quả thường nhiều lên.
 
-`LIKE` tìm chuỗi khớp mẫu (`%` đại diện cho chuỗi nào đó). `IN` chọn những hàng có
-giá trị cột nằm trong một danh sách.
+Khi trộn cả hai, `AND` được xét trước `OR`, giống nhân trước cộng. Hãy đặt ngoặc để
+nói rõ ý mình.
 
-## 4. Xử lý giá trị thiếu (`IS NULL` vs `= NULL`)
+## 3. `IN` và `LIKE`
 
-`NULL` là giá trị chưa có. `WHERE cột IS NULL` tìm hàng có giá trị thiếu. Còn
-`WHERE cột = NULL` **không trả hàng nào**, vì `NULL` không bằng bất cứ giá trị
-nào, kể cả chính nó.
+- `loai IN ('Tin học', 'Khoa học')` là cách viết gọn của hai phép `=` nối bằng `OR`.
+- `tieu_de LIKE '%python%'` tìm theo mẫu. Dấu `%` thay cho đoạn chữ bất kỳ, kể cả
+  không có chữ nào. `'Python%'` là bắt đầu bằng Python, `'%Python'` là kết thúc bằng
+  Python.
+
+## 4. `IS NULL`
+
+`NULL` là "chưa biết" (bài 002). So một thứ chưa biết với bất cứ gì, kể cả với một
+thứ chưa biết khác, thì câu trả lời cũng là chưa biết. `WHERE` chỉ giữ hàng chắc
+chắn đúng, nên `= NULL` không bao giờ giữ hàng nào. Muốn tìm hàng thiếu giá trị, dùng
+`IS NULL`; ngược lại là `IS NOT NULL`.
 
 # Ví dụ
 
 ## Ví dụ mẫu (I Do): `demo.sql`
+
+Dữ liệu của một hiệu sách, dùng cho cả bài này và hai bài sau:
 
 ```sql
 CREATE TABLE sach (
     ma INTEGER PRIMARY KEY,
     tieu_de TEXT,
     tac_gia TEXT,
-    gia REAL,
+    gia INTEGER,
     loai TEXT,
     nam_xuat_ban INTEGER
 );
 INSERT INTO sach VALUES (1, 'Lập trình Python', 'Nguyễn Văn A', 120000, 'Tin học', 2021);
 INSERT INTO sach VALUES (2, 'Cơ sở dữ liệu', 'Trần Thị B', 95000, 'Tin học', 2020);
 INSERT INTO sach VALUES (3, 'Tôi thấy hoa vàng trên cỏ xanh', 'Nguyễn Nhật Ánh', 85000, 'Văn học', 2010);
-INSERT INTO sach VALUES (4, 'Dế Mười Phiêu Ký', 'Tô Hoài', 60000, 'Văn học', NULL);
+INSERT INTO sach VALUES (4, 'Dế Mèn phiêu lưu ký', 'Tô Hoài', 60000, 'Văn học', NULL);
 INSERT INTO sach VALUES (5, 'Hóa học cơ bản', 'Lê Văn C', 110000, 'Khoa học', 2019);
 INSERT INTO sach VALUES (6, 'Văn học thế giới', 'Nguyễn Văn A', 70000, 'Văn học', 2015);
 INSERT INTO sach VALUES (7, 'Python nâng cao', 'Nguyễn Văn A', 150000, 'Tin học', 2022);
 INSERT INTO sach VALUES (8, NULL, 'Lê Văn C', 50000, 'Khoa học', 2018);
-SELECT * FROM sach WHERE gia > 100000;
-SELECT ma, tieu_de FROM sach WHERE loai = 'Văn học' AND gia < 80000;
-SELECT ma, tieu_de FROM sach WHERE tac_gia = 'Nguyễn Văn A' OR loai = 'Khoa học';
+```
+
+Cuốn số 4 chưa rõ năm xuất bản, cuốn số 8 chưa có tên.
+
+Câu hỏi 1: cuốn nào trên 100 nghìn?
+
+```sql
+SELECT ma, tieu_de, gia FROM sach WHERE gia > 100000;
+```
+
+```text
+1 | Lập trình Python | 120000
+5 | Hóa học cơ bản | 110000
+7 | Python nâng cao | 150000
+```
+
+Câu hỏi 2: sách Văn học dưới 80 nghìn? Có hai yêu cầu và phải đủ cả hai, nên dùng
+`AND`.
+
+```sql
+SELECT ma, tieu_de, gia FROM sach WHERE loai = 'Văn học' AND gia < 80000;
+```
+
+```text
+4 | Dế Mèn phiêu lưu ký | 60000
+6 | Văn học thế giới | 70000
+```
+
+Câu hỏi 3: sách của Nguyễn Văn A, và cả sách Khoa học? Câu tiếng Việt có chữ "và",
+nhưng một cuốn chỉ cần thuộc một trong hai nhóm là được lấy, nên phải dùng `OR`.
+
+```sql
+SELECT ma, tieu_de, tac_gia, loai FROM sach WHERE tac_gia = 'Nguyễn Văn A' OR loai = 'Khoa học';
+```
+
+```text
+1 | Lập trình Python | Nguyễn Văn A | Tin học
+5 | Hóa học cơ bản | Lê Văn C | Khoa học
+6 | Văn học thế giới | Nguyễn Văn A | Văn học
+7 | Python nâng cao | Nguyễn Văn A | Tin học
+8 | NULL | Lê Văn C | Khoa học
+```
+
+Câu hỏi 4: sách Tin học hoặc Khoa học? Hai giá trị của cùng một cột, `IN` gọn hơn
+`OR`.
+
+```sql
+SELECT ma, tieu_de, loai FROM sach WHERE loai IN ('Tin học', 'Khoa học');
+```
+
+```text
+1 | Lập trình Python | Tin học
+2 | Cơ sở dữ liệu | Tin học
+5 | Hóa học cơ bản | Khoa học
+7 | Python nâng cao | Tin học
+8 | NULL | Khoa học
+```
+
+Câu hỏi 5: cuốn nào có chữ "python" trong tên?
+
+```sql
 SELECT ma, tieu_de FROM sach WHERE tieu_de LIKE '%python%';
-SELECT ma, tieu_de FROM sach WHERE loai IN ('Tin học', 'Khoa học');
+```
+
+```text
+1 | Lập trình Python
+7 | Python nâng cao
+```
+
+Dữ liệu ghi `Python` viết hoa mà vẫn tìm ra, lý do ở mục "Lỗi hay gặp" số 3.
+
+Câu hỏi 6: cuốn nào chưa có năm xuất bản?
+
+```sql
 SELECT ma, tieu_de FROM sach WHERE nam_xuat_ban IS NULL;
 ```
 
-Chạy:
-
+```text
+4 | Dế Mèn phiêu lưu ký
 ```
-python3 run_sql.py demo.sql
-```
-
-Kết quả:
-
-```
--- SELECT * FROM sach WHERE gia > 100000
-1 | Lập trình Python | Nguyễn Văn A | 120000.0 | Tin học | 2021
-5 | Hóa học cơ bản | Lê Văn C | 110000.0 | Khoa học | 2019
-7 | Python nâng cao | Nguyễn Văn A | 150000.0 | Tin học | 2022
--- SELECT ma, tieu_de FROM sach WHERE loai = 'Văn học' AND gia < 80000
-4 | Dế Mười Phiêu Ký
-6 | Văn học thế giới
--- SELECT ma, tieu_de FROM sach WHERE tac_gia = 'Nguyễn Văn A' OR loai = 'Khoa học'
-1 | Lập trình Python
-5 | Hóa học cơ bản
-6 | Văn học thế giới
-7 | Python nâng cao
-8 | NULL
--- SELECT ma, tieu_de FROM sach WHERE tieu_de LIKE '%python%'
-1 | Lập trình Python
-7 | Python nâng cao
--- SELECT ma, tieu_de FROM sach WHERE loai IN ('Tin học', 'Khoa học')
-1 | Lập trình Python
-2 | Cơ sở dữ liệu
-5 | Hóa học cơ bản
-7 | Python nâng cao
-8 | NULL
--- SELECT ma, tieu_de FROM sach WHERE nam_xuat_ban IS NULL
-4 | Dế Mười Phiêu Ký
-```
-
-Lý do từng bước:
-
-- `WHERE gia > 100000`: giữ hàng có giá lớn hơn 100000 (3 hàng).
-- `WHERE loai = 'Văn học' AND gia < 80000`: sách Văn học rẻ hơn 80000 (2 hàng).
-- `WHERE tac_gia = 'Nguyễn Văn A' OR loai = 'Khoa học'`: sách của tác giả hoặc Khoa học (4 hàng).
-- `WHERE tieu_de LIKE '%python%'`: tiêu đề chứa "python" (không phân biệt hoa thường với chữ cái ASCII), 2 hàng.
-- `WHERE loai IN ('Tin học', 'Khoa học')`: loại là Tin học hoặc Khoa học (5 hàng).
-- `WHERE nam_xuat_ban IS NULL`: sách chưa có năm xuất bản (1 hàng).
 
 ## Cùng làm (We Do): `we_do.sql`
 
-Bạn hoàn thành chương trình dưới đây để lọc sách đắt hơn 100000, sách Văn học
-rẻ hơn 80000, và sách chưa có năm xuất bản. Điền vào chỗ trống, sau chạy
-`python3 run_sql.py we_do.sql`.
+Ba câu hỏi trên cùng dữ liệu: (1) sách Tin học giá không quá 120 nghìn; (2) sách có
+chữ "học" trong tên; (3) cuốn nào chưa có tên, của tác giả nào. Kết quả cần đạt:
 
-Gợi ý: dùng `gia > 100000`, `loai = 'Văn học' AND gia < 80000`, `nam_xuat_ban IS NULL`.
-
-```sql
--- (tạo bảng sách và chèn dữ liệu như ở ví dụ mẫu)
-SELECT * FROM sach WHERE ____ > 100000;
-SELECT ma, tieu_de FROM sach WHERE loai = ____ AND gia < ____;
-SELECT ma, tieu_de FROM sach WHERE nam_xuat_ban ____ NULL;
-```
-
-Đáp án:
-
-```sql
--- (tạo bảng sách và chèn dữ liệu như ở ví dụ mẫu)
-SELECT * FROM sach WHERE gia > 100000;
-SELECT ma, tieu_de FROM sach WHERE loai = 'Văn học' AND gia < 80000;
-SELECT ma, tieu_de FROM sach WHERE nam_xuat_ban IS NULL;
-```
-
-Kết quả:
-
-```
--- SELECT * FROM sach WHERE gia > 100000
-1 | Lập trình Python | Nguyễn Văn A | 120000.0 | Tin học | 2021
-5 | Hóa học cơ bản | Lê Văn C | 110000.0 | Khoa học | 2019
-7 | Python nâng cao | Nguyễn Văn A | 150000.0 | Tin học | 2022
--- SELECT ma, tieu_de FROM sach WHERE loai = 'Văn học' AND gia < 80000
-4 | Dế Mười Phiêu Ký
+```text
+-- SELECT ma, tieu_de, gia FROM sach WHERE loai = 'Tin học' AND gia <= 120000
+1 | Lập trình Python | 120000
+2 | Cơ sở dữ liệu | 95000
+-- SELECT ma, tieu_de FROM sach WHERE tieu_de LIKE '%học%'
+5 | Hóa học cơ bản
 6 | Văn học thế giới
--- SELECT ma, tieu_de FROM sach WHERE nam_xuat_ban IS NULL
-4 | Dế Mười Phiêu Ký
+-- SELECT ma, tac_gia FROM sach WHERE tieu_de IS NULL
+8 | Lê Văn C
 ```
 
-## Tự làm (You Do) (giải pháp trong `code/`, chạy bằng `run.sh`)
+Muốn tự chạy, chép `demo.sql` sang file mới, giữ phần `CREATE TABLE` và `INSERT`, xóa
+các câu `SELECT` rồi viết câu của bạn vào cuối file. Điền các chỗ `____`. Gợi ý: "không quá 120 nghìn" có tính
+cuốn đúng 120 nghìn không?
 
-1. `you_do_1.sql`: liệt kê toàn bộ sách loại `Tin học`.
-2. `you_do_2.sql`: liệt kê `ma`, `tieu_de` của sách của tác giả `Nguyễn Văn A` hoặc
-   có giá lớn hơn 120000.
-3. `you_do_3.sql`: liệt kê `ma`, `tieu_de` của sách chưa có năm xuất bản.
+```sql
+SELECT ma, tieu_de, gia FROM sach WHERE loai = ____ ____ gia ____ 120000;
+SELECT ma, tieu_de FROM sach WHERE tieu_de ____ ____;
+SELECT ma, tac_gia FROM sach WHERE tieu_de ____;
+```
+
+Đáp án (cuối file `we_do.sql`):
+
+```sql
+SELECT ma, tieu_de, gia FROM sach WHERE loai = 'Tin học' AND gia <= 120000;
+SELECT ma, tieu_de FROM sach WHERE tieu_de LIKE '%học%';
+SELECT ma, tac_gia FROM sach WHERE tieu_de IS NULL;
+```
+
+Câu 1 thiếu cuốn "Lập trình Python" nghĩa là bạn dùng `<`.
+
+## Tự làm (You Do)
+
+Đáp án nằm trong `code/` và được `run.sh` kiểm tra.
+
+1. `you_do_1.sql`: mọi cột của sách do Tô Hoài viết.
+2. `you_do_2.sql`: `ma`, `tieu_de`, `nam_xuat_ban` của sách xuất bản từ 2015 đến
+   2020, tính cả hai năm đó. Kết quả: 4 cuốn, mã 2, 5, 6, 8.
+3. `you_do_3.sql`: `ma`, `tieu_de`, `loai` của sách không phải Tin học và đã có tên.
+   Kết quả: 4 cuốn, mã 3, 4, 5, 6.
+4. `you_do_4.sql`: `ma`, `tieu_de` của sách có tên bắt đầu bằng "Python". Kết quả: 1
+   cuốn, mã 7.
 
 # Lỗi hay gặp
 
-## 1. So sánh `= NULL` không trả hàng nào
+Cả ba lỗi dưới đây đều không có thông báo. SQLite chạy bình thường và trả về kết quả
+khác điều bạn cần.
+
+## 1. Dùng `= NULL`
 
 Sai (`broken_equals_null.sql`):
 
 ```sql
--- (tạo bảng sách và chèn dữ liệu như ở ví dụ mẫu)
-SELECT * FROM sach WHERE nam_xuat_ban = NULL;
+SELECT ma, tieu_de FROM sach WHERE nam_xuat_ban = NULL;
 ```
 
-Kết quả thực: không in hàng nào (kết quả rỗng).
+Kết quả thật: chỉ có dòng câu lệnh, không có hàng nào.
 
-Vì sao: `NULL` không bằng bất kỳ giá trị nào, kể cả chính nó. `WHERE cột = NULL`
-luôn sai.
+```text
+-- SELECT ma, tieu_de FROM sach WHERE nam_xuat_ban = NULL
+```
 
-Sửa: dùng `WHERE cột IS NULL`.
+Vì sao: so với `NULL` luôn cho "chưa biết", nên không hàng nào được giữ. Cách sửa:
+`WHERE nam_xuat_ban IS NULL`.
 
-## 2. Đoán sai: `LIKE` phân biệt chữ hoa chữ thường như dấu `=`
+## 2. Trộn `AND` với `OR` mà không có ngoặc
 
-Sai (`misconception_like.sql`):
+Sai (`broken_and_or.sql`), định tìm sách Tin học hoặc Văn học, dưới 80 nghìn:
 
 ```sql
--- (tạo bảng sách và chèn dữ liệu như ở ví dụ mẫu)
+SELECT ma, tieu_de, loai, gia FROM sach WHERE loai = 'Tin học' OR loai = 'Văn học' AND gia < 80000;
+```
+
+Kết quả thật, có cả sách 150 nghìn:
+
+```text
+-- SELECT ma, tieu_de, loai, gia FROM sach WHERE loai = 'Tin học' OR loai = 'Văn học' AND gia < 80000
+1 | Lập trình Python | Tin học | 120000
+2 | Cơ sở dữ liệu | Tin học | 95000
+4 | Dế Mèn phiêu lưu ký | Văn học | 60000
+6 | Văn học thế giới | Văn học | 70000
+7 | Python nâng cao | Tin học | 150000
+```
+
+Vì sao: `AND` xét trước, nên câu trên nghĩa là "mọi sách Tin học, hoặc sách Văn học
+dưới 80 nghìn". Cách sửa (`fixed_and_or.sql`): đặt ngoặc quanh phần `OR`.
+
+```sql
+SELECT ma, tieu_de, loai, gia FROM sach WHERE (loai = 'Tin học' OR loai = 'Văn học') AND gia < 80000;
+```
+
+```text
+-- SELECT ma, tieu_de, loai, gia FROM sach WHERE (loai = 'Tin học' OR loai = 'Văn học') AND gia < 80000
+4 | Dế Mèn phiêu lưu ký | Văn học | 60000
+6 | Văn học thế giới | Văn học | 70000
+```
+
+## 3. Quên dấu `%` trong `LIKE`
+
+Sai (câu thứ nhất và thứ hai trong `misconception_like.sql`):
+
+```sql
 SELECT ma, tieu_de FROM sach WHERE tieu_de = 'python';
+SELECT ma, tieu_de FROM sach WHERE tieu_de LIKE 'python';
 SELECT ma, tieu_de FROM sach WHERE tieu_de LIKE '%python%';
 ```
 
-Kết quả thực:
+Kết quả thật:
 
-```
+```text
 -- SELECT ma, tieu_de FROM sach WHERE tieu_de = 'python'
+-- SELECT ma, tieu_de FROM sach WHERE tieu_de LIKE 'python'
 -- SELECT ma, tieu_de FROM sach WHERE tieu_de LIKE '%python%'
 1 | Lập trình Python
+7 | Python nâng cao
 ```
 
-Vì sao: `LIKE` không phân biệt chữ hoa chữ thường với chữ cái ASCII (chỉ áp
-dụng cho ASCII), nên `'%python%'` khớp cả `'Lập trình Python'` và `'Python nâng
-cao'`; nhưng `=` phân biệt chính xác, nên `tieu_de = 'python'` không khớp hàng
-nào. Đây không phải lỗi, nhưng nên biết để tránh bỏ sót kết quả. (Nguồn:
-https://www.sqlite.org/lang_expr.html)
+Vì sao: không có `%`, `LIKE 'python'` đòi cả tên sách đúng bằng "python". Cách sửa:
+thêm `%` ở hai đầu.
+
+Về chữ hoa và chữ thường: trong SQLite, `LIKE` coi `P` và `p` như nhau nhưng chỉ với
+chữ cái không dấu, nên `LIKE '%HỌC%'` không tìm ra "học". `LIKE` của PostgreSQL phân
+biệt hoa thường, muốn bỏ qua thì dùng `ILIKE`. MySQL mặc định không phân biệt.
 
 # Tóm tắt
 
-- `WHERE` giữ những hàng thỏa mãn điều kiện.
-- `AND` yêu cầu tất cả điều kiện đúng; `OR` yêu cầu ít nhất một điều kiện đúng.
-- `LIKE` tìm chuỗi khớp mẫu (`%` đại diện chuỗi nào đó); `IN` chọn giá trị trong
-  danh sách.
-- `IS NULL` tìm giá trị thiếu; `= NULL` không trả hàng nào.
+- `WHERE` giữ lại những hàng thỏa điều kiện.
+- `AND` cần đủ mọi điều kiện, `OR` cần một; trộn hai thứ thì đặt ngoặc.
+- `IN (...)` so với một danh sách; `LIKE` với `%` tìm một phần chữ.
+- Tìm giá trị thiếu bằng `IS NULL`, không dùng `= NULL`.
 
-Bài tiếp theo: `005-order-by-limit` — sắp xếp và giới hạn số dòng trả về.
+Bài tiếp theo: `005-order-by-limit` — sắp xếp kết quả và chỉ lấy vài hàng đầu.

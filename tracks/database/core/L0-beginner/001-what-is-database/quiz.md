@@ -1,54 +1,47 @@
 # Quiz: Cơ sở dữ liệu là gì
 
-1. Cơ sở dữ liệu là gì? Đưa một ví dụ thực tế.
-2. Trong CSDL quan hệ, dữ liệu được lưu trong gì? Mỗi bảng lưu loại đối tượng gì?
-3. Cột và hàng khác nhau thế nào? Ví dụ trên bảng `sach` có cột `id`, `tieu_de`, `gia`.
-4. SQLite cần cài đặt máy chủ server trước khi dùng không? Giải thích ngắn.
-5. `sqlite3.connect(":memory:")` làm gì?
-6. Đoán output: chạy file `demo.sql` (tạo bảng `sach`, chèn 2 cuốn sách, `SELECT * FROM sach`). Màn hình in ra gì?
-7. Tìm lỗi:
+1. Cơ sở dữ liệu là gì? Nêu một ứng dụng bạn hay dùng và một bảng mà nó có thể có.
+2. Bảng `khach_hang` có các cột `id`, `ten`, `tuoi` và đang lưu 50 người. Bảng có
+   mấy cột, mấy hàng?
+3. Cột và hàng khác nhau thế nào? Muốn lưu thêm một cuốn sách thì thêm cột hay thêm
+   hàng?
+4. Một bạn nói: "Muốn học SQL phải cài server MySQL trước." Đúng hay sai? Vì sao?
+5. Điền vào chỗ trống: lệnh `____` tạo bảng, lệnh `____` thêm hàng, lệnh `____` đọc
+   dữ liệu.
+6. **Đoán output.** Có mấy dòng dữ liệu được in ra?
    ```sql
-   SELECT * FROM khong_ton_tai;
+   CREATE TABLE mau (id INTEGER, ten TEXT);
+   INSERT INTO mau VALUES (1, 'đỏ');
+   INSERT INTO mau VALUES (2, 'xanh');
+   SELECT * FROM mau;
    ```
-   SQLite báo gì? Vì sao? Sửa thế nào?
-8. **Trắc nghiệm.** Chạy `INSERT INTO sach VALUES (1, 'X');` trên bảng `sach` có 3 cột
-   (`id`, `tieu_de`, `gia`). SQLite làm gì?
-   A. Chèn thành công, giá trị còn thiếu là `NULL`.
-   B. Báo lỗi vì số giá trị không khớp số cột.
-   C. Tự tạo thêm cột còn thiếu.
-9. **Trắc nghiệm.** Tên bảng trong một CSDL SQLite:
-   A. Phải duy nhất.
-   B. Có thể trùng nhau.
-   C. Không quan trọng.
-10. Tìm lỗi:
-    ```sql
-    CREATE TABLE sach (...);
-    CREATE TABLE sach (...);
-    ```
-    SQLite báo gì? Sửa thế nào?
+7. **Tìm lỗi.** File chỉ có một dòng `SELECT * FROM khong_ton_tai;`. SQLite báo gì?
+   Vì sao?
+8. **Trắc nghiệm.** Bảng `sach` có 3 cột. Chạy `INSERT INTO sach VALUES (1, 'X');`
+   thì sao?
+   A. Thêm được, cột còn thiếu để trống.
+   B. Báo lỗi.
+   C. SQLite bớt đi một cột.
+9. **Tìm lỗi.** Bảng `sach` có cột `id`, `tieu_de`, `gia`. Lệnh này sai ở đâu?
+   ```sql
+   INSERT INTO sach VALUES (3, Toán cao cấp, 80000);
+   ```
+10. Vì sao nên lưu số điện thoại bằng kiểu `TEXT`?
 
 <details>
 <summary>Đáp án gợi ý</summary>
 
-1. CSDL là nơi lưu toàn bộ dữ liệu của một ứng dụng, được tổ chức theo cấu trúc.
-   Ví dụ: danh bạ điện thoại, đơn hàng cửa hàng, thư viện sách.
-2. Lưu trong bảng. Mỗi bảng lưu một loại đối tượng (ví dụ bảng `sach` lưu cuốn sách).
-3. Cột là tính chất (ví dụ `gia`), hàng là một đối tượng một (ví dụ một cuốn sách).
-4. Không cần. SQLite là thư viện trong Python, không cần server, gọi bằng
-   `sqlite3.connect`. Sai lầm thường gặp: nghĩ phải cài server như MySQL.
-5. Mở một cơ sở dữ liệu SQLite trong bộ nhớ (`:memory:`). Để mở tập tin thực, dùng
-   `sqlite3.connect("thuvien.db")`.
-6.
-   ```
-   1 | Lập trình Python | 120000
-   2 | Cơ sở dữ liệu | 95000
-   ```
-7. `sqlite3.OperationalError: no such table: khong_ton_tai`, vì bảng chưa được tạo.
-   Sửa: tạo bảng trước khi truy vấn, hoặc viết lại tên bảng đúng.
-8. B. SQLite báo lỗi vì số giá trị (2) không khớp số cột (3).
-   Sai lầm thường gặp: nghĩ giá trị còn thiếu là `NULL` (A).
-9. A. Tên bảng phải duy nhất trong một cơ sở dữ liệu.
-10. `sqlite3.OperationalError: table sach already exists`. Sửa: xóa bảng cũ
-    (`DROP TABLE sach`) hoặc đổi tên bảng lần thứ hai.
+1. Là nơi cất dữ liệu của ứng dụng theo cấu trúc để tìm lại được. Ví dụ ứng dụng
+   giao đồ ăn có bảng đơn hàng, mỗi hàng là một đơn.
+2. 3 cột, 50 hàng. Đáp án sai thường gặp: 51 hàng, do tính cả dòng tên cột.
+3. Cột là một tính chất, hàng là một đối tượng. Thêm sách là thêm hàng.
+4. Sai. SQLite đọc ghi thẳng vào một file và có sẵn trong Python, không cần server.
+5. `CREATE TABLE`, `INSERT INTO`, `SELECT`.
+6. 2 dòng: `1 | đỏ` và `2 | xanh`.
+7. `no such table: khong_ton_tai`, vì chưa tạo bảng đó hoặc gõ sai tên.
+8. B. Lỗi `table sach has 3 columns but 2 values were supplied`. Đáp án sai thường
+   gặp: A.
+9. Chữ phải nằm trong nháy đơn: `'Toán cao cấp'`.
+10. Vì số 0 ở đầu sẽ mất nếu cất như số, và không ai tính toán với số điện thoại.
 
 </details>

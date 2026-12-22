@@ -1,8 +1,9 @@
-CREATE TABLE san_pham (
-    ma INTEGER,
-    ten TEXT,
-    gia REAL
+CREATE TABLE don_hang (
+    id INTEGER,
+    khach_hang TEXT,
+    mon TEXT,
+    tong_tien INTEGER
 );
-INSERT INTO san_pham VALUES (1, 'May tinh xach tay', 15000000.50);
-INSERT INTO san_pham VALUES (2, 'Chuot', 250000.00);
-SELECT * FROM san_pham;
+INSERT INTO don_hang VALUES (1, 'Lan', 'Trà sữa', 35000);
+INSERT INTO don_hang VALUES (2, 'Minh', 'Cà phê', 25000);
+SELECT * FROM don_hang;

@@ -1,8 +1,9 @@
-CREATE TABLE sinh_vien (
+CREATE TABLE mon_an (
     ma INTEGER PRIMARY KEY,
-    ten TEXT,
-    diem REAL
+    ten TEXT NOT NULL,
+    gia INTEGER NOT NULL,
+    sao REAL
 );
-INSERT INTO sinh_vien VALUES (1, 'Nguyễn Văn A', 8.5);
-INSERT INTO sinh_vien VALUES (2, 'Trần Thị B', 9.0);
-SELECT * FROM sinh_vien;
+INSERT INTO mon_an VALUES (1, 'Phở bò', 45000, 4.5);
+INSERT INTO mon_an VALUES (2, 'Bún chả', 40000, NULL);
+SELECT * FROM mon_an;

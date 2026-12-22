@@ -1,0 +1,1 @@
+-- SELECT ma, tieu_de FROM sach WHERE loai = 'Tin học' AND loai = 'Khoa học'

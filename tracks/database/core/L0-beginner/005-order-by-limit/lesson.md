@@ -7,7 +7,9 @@ prereqs:
 status: verified
 scene3d: null
 sources:
-  - https://sqlite.org/lang_select.html  # SQLite SELECT: ORDER BY, LIMIT, OFFSET
+  - https://sqlite.org/lang_select.html  # ORDER BY, LIMIT, OFFSET, vị trí của NULL
+  - https://www.postgresql.org/docs/current/queries-order.html  # PostgreSQL xếp NULL cuối khi tăng dần
+  - https://dev.mysql.com/doc/refman/8.4/en/working-with-null.html  # MySQL xếp NULL đầu khi tăng dần
 video:
   youtube: null
   tiktok: null
@@ -17,206 +19,235 @@ video:
 
 Sau bài này, người học làm được:
 
-1. Sắp xếp kết quả bằng `ORDER BY` (tăng dần `ASC`, giảm dần `DESC`).
-2. Giới hạn số dòng trả về bằng `LIMIT`.
-3. Bỏ qua số dòng đầu bằng `OFFSET`.
-4. Kết hợp `ORDER BY` với `LIMIT`/`OFFSET` để lấy Top-N.
+1. Sắp xếp kết quả tăng dần, giảm dần, theo một hoặc hai cột.
+2. Lấy N hàng đứng đầu bằng `ORDER BY` kèm `LIMIT`.
+3. Lấy đúng trang thứ hai, thứ ba bằng `OFFSET`.
+4. Đoán được hàng có `NULL` nằm ở đâu khi sắp xếp và loại nó ra khi cần.
 
 # Giải thích
 
-Bài 004 đã học lọc hàng bằng `WHERE`. Bài này phát triển thêm: sắp xếp thứ tự các
-hàng trong kết quả và giới hạn số dòng xem.
+Bài 004 đã lọc được hàng cần lấy. Nhưng khách hay hỏi "ba cuốn rẻ nhất", và trang
+bán hàng chỉ hiện mười món mỗi trang. Hai việc đó cần sắp xếp và giới hạn.
 
-## 1. Sắp xếp (`ORDER BY`)
+## 1. `ORDER BY`
 
-`ORDER BY cột` sắp xếp kết quả theo cột đó. Mặc định là tăng dần (`ASC`); dùng
-`DESC` để sắp xếp giảm dần.
+`ORDER BY gia` xếp theo giá từ thấp đến cao (tăng dần, `ASC`, là mặc định).
+`ORDER BY gia DESC` xếp từ cao xuống thấp.
 
-## 2. Giới hạn số dòng (`LIMIT`)
+Có thể xếp theo nhiều cột: `ORDER BY loai, gia DESC` xếp theo loại trước; trong cùng
+một loại thì cuốn đắt đứng trên. `DESC` chỉ áp cho cột ngay trước nó.
 
-`LIMIT n` chỉ lấy tối đa `n` dòng đầu tiên của kết quả. Dùng khi chỉ muốn xem một
-số lượng giới hạn, ví dụ Top-N.
+Không có `ORDER BY` thì CSDL được trả hàng theo thứ tự bất kỳ. Hôm nay thấy đúng
+thứ tự thêm vào không có nghĩa là ngày mai vẫn vậy.
 
-## 3. Bỏ qua dòng đầu (`OFFSET`)
+## 2. `LIMIT`
 
-`OFFSET n` bỏ qua `n` dòng đầu trước khi bắt đầu lấy. Thường dùng cùng `LIMIT` để
-phân trang (xem trang tiếp theo).
+`LIMIT 3` lấy nhiều nhất 3 hàng đầu của kết quả. Đi cùng `ORDER BY` thì được "ba
+cuốn đắt nhất". Đứng một mình thì chỉ là ba hàng nào đó.
 
-## 4. Kết hợp `ORDER BY` + `LIMIT`/`OFFSET`
+## 3. `OFFSET`
 
-Luôn dùng `ORDER BY` trước khi `LIMIT`/`OFFSET`, để kết quả được sắp xếp trước khi
-chọn dòng. Ví dụ `ORDER BY gia DESC LIMIT 5` lấy 5 sách đắt nhất.
+`OFFSET 3` bỏ qua 3 hàng đầu rồi mới bắt đầu lấy. Đây là cách chia trang. Với 3
+cuốn mỗi trang:
+
+| Trang | Viết |
+|---|---|
+| 1 | `LIMIT 3 OFFSET 0` |
+| 2 | `LIMIT 3 OFFSET 3` |
+| 3 | `LIMIT 3 OFFSET 6` |
+
+Số bỏ qua bằng (số trang − 1) nhân số hàng mỗi trang.
+
+## 4. Thứ tự viết
+
+Các phần luôn theo thứ tự: `SELECT`, `FROM`, `WHERE`, `ORDER BY`, `LIMIT`, `OFFSET`.
+CSDL cũng lọc trước, sắp xếp sau, rồi mới cắt lấy vài hàng.
 
 # Ví dụ
 
+Dùng lại bảng `sach` 8 cuốn của bài 004.
+
 ## Ví dụ mẫu (I Do): `demo.sql`
 
+Câu hỏi 1: xếp sách từ rẻ đến đắt.
+
 ```sql
-CREATE TABLE sach (
-    ma INTEGER PRIMARY KEY,
-    tieu_de TEXT,
-    tac_gia TEXT,
-    gia REAL,
-    loai TEXT,
-    nam_xuat_ban INTEGER
-);
-INSERT INTO sach VALUES (1, 'Lập trình Python', 'Nguyễn Văn A', 120000, 'Tin học', 2021);
-INSERT INTO sach VALUES (2, 'Cơ sở dữ liệu', 'Trần Thị B', 95000, 'Tin học', 2020);
-INSERT INTO sach VALUES (3, 'Tôi thấy hoa vàng trên cỏ xanh', 'Nguyễn Nhật Ánh', 85000, 'Văn học', 2010);
-INSERT INTO sach VALUES (4, 'Dế Mười Phiêu Ký', 'Tô Hoài', 60000, 'Văn học', NULL);
-INSERT INTO sach VALUES (5, 'Hóa học cơ bản', 'Lê Văn C', 110000, 'Khoa học', 2019);
-INSERT INTO sach VALUES (6, 'Văn học thế giới', 'Nguyễn Văn A', 70000, 'Văn học', 2015);
-INSERT INTO sach VALUES (7, 'Python nâng cao', 'Nguyễn Văn A', 150000, 'Tin học', 2022);
-INSERT INTO sach VALUES (8, NULL, 'Lê Văn C', 50000, 'Khoa học', 2018);
-SELECT ma, tieu_de, gia FROM sach ORDER BY gia ASC;
-SELECT ma, tieu_de, gia FROM sach ORDER BY gia DESC;
-SELECT ma, tieu_de, gia FROM sach ORDER BY gia LIMIT 3;
-SELECT ma, tieu_de, gia FROM sach ORDER BY gia LIMIT 2 OFFSET 2;
+SELECT ma, tieu_de, gia FROM sach ORDER BY gia;
 ```
 
-Chạy:
-
-```
-python3 run_sql.py demo.sql
-```
-
-Kết quả:
-
-```
--- SELECT ma, tieu_de, gia FROM sach ORDER BY gia ASC
-8 | NULL | 50000.0
-4 | Dế Mười Phiêu Ký | 60000.0
-6 | Văn học thế giới | 70000.0
-3 | Tôi thấy hoa vàng trên cỏ xanh | 85000.0
-2 | Cơ sở dữ liệu | 95000.0
-5 | Hóa học cơ bản | 110000.0
-1 | Lập trình Python | 120000.0
-7 | Python nâng cao | 150000.0
--- SELECT ma, tieu_de, gia FROM sach ORDER BY gia DESC
-7 | Python nâng cao | 150000.0
-1 | Lập trình Python | 120000.0
-5 | Hóa học cơ bản | 110000.0
-2 | Cơ sở dữ liệu | 95000.0
-3 | Tôi thấy hoa vàng trên cỏ xanh | 85000.0
-6 | Văn học thế giới | 70000.0
-4 | Dế Mười Phiêu Ký | 60000.0
-8 | NULL | 50000.0
--- SELECT ma, tieu_de, gia FROM sach ORDER BY gia LIMIT 3
-8 | NULL | 50000.0
-4 | Dế Mười Phiêu Ký | 60000.0
-6 | Văn học thế giới | 70000.0
--- SELECT ma, tieu_de, gia FROM sach ORDER BY gia LIMIT 2 OFFSET 2
-6 | Văn học thế giới | 70000.0
-3 | Tôi thấy hoa vàng trên cỏ xanh | 85000.0
+```text
+8 | NULL | 50000
+4 | Dế Mèn phiêu lưu ký | 60000
+6 | Văn học thế giới | 70000
+3 | Tôi thấy hoa vàng trên cỏ xanh | 85000
+2 | Cơ sở dữ liệu | 95000
+5 | Hóa học cơ bản | 110000
+1 | Lập trình Python | 120000
+7 | Python nâng cao | 150000
 ```
 
-Lý do từng bước:
+Câu hỏi 2: ba cuốn đắt nhất? "Đắt nhất" là giảm dần, "ba cuốn" là `LIMIT 3`.
 
-- `ORDER BY gia ASC`: sắp xếp tăng dần theo giá (rẻ nhất trước).
-- `ORDER BY gia DESC`: sắp xếp giảm dần theo giá (đắt nhất trước).
-- `ORDER BY gia LIMIT 3`: lấy 3 sách rẻ nhất.
-- `ORDER BY gia LIMIT 2 OFFSET 2`: bỏ qua 2 sách rẻ nhất, lấy 2 sách tiếp theo.
+```sql
+SELECT ma, tieu_de, gia FROM sach ORDER BY gia DESC LIMIT 3;
+```
+
+```text
+7 | Python nâng cao | 150000
+1 | Lập trình Python | 120000
+5 | Hóa học cơ bản | 110000
+```
+
+Câu hỏi 3: trang tiếp theo của danh sách đó? Giữ nguyên cách sắp xếp, bỏ qua 3 cuốn
+đã xem.
+
+```sql
+SELECT ma, tieu_de, gia FROM sach ORDER BY gia DESC LIMIT 3 OFFSET 3;
+```
+
+```text
+2 | Cơ sở dữ liệu | 95000
+3 | Tôi thấy hoa vàng trên cỏ xanh | 85000
+6 | Văn học thế giới | 70000
+```
+
+Câu hỏi 4: xếp theo loại, trong mỗi loại cuốn đắt đứng trước?
+
+```sql
+SELECT ma, loai, gia FROM sach ORDER BY loai, gia DESC;
+```
+
+```text
+5 | Khoa học | 110000
+8 | Khoa học | 50000
+7 | Tin học | 150000
+1 | Tin học | 120000
+2 | Tin học | 95000
+3 | Văn học | 85000
+6 | Văn học | 70000
+4 | Văn học | 60000
+```
 
 ## Cùng làm (We Do): `we_do.sql`
 
-Bạn hoàn thành chương trình dưới đây để sắp sách tăng dần theo giá và lấy 5 sách
-rẻ nhất. Điền vào chỗ trống, sau chạy `python3 run_sql.py we_do.sql`.
+Hai câu hỏi: (1) cuốn Tin học rẻ nhất; (2) xếp từ rẻ đến đắt, mỗi trang 2 cuốn, cho
+xem trang 2. Kết quả cần đạt:
 
-Gợi ý: dùng `ORDER BY gia` và `LIMIT 5`.
+```text
+-- SELECT ma, tieu_de, gia FROM sach WHERE loai = 'Tin học' ORDER BY gia LIMIT 1
+2 | Cơ sở dữ liệu | 95000
+-- SELECT ma, tieu_de, gia FROM sach ORDER BY gia LIMIT 2 OFFSET 2
+6 | Văn học thế giới | 70000
+3 | Tôi thấy hoa vàng trên cỏ xanh | 85000
+```
+
+Muốn tự chạy, chép `demo.sql` sang file mới, giữ phần `CREATE TABLE` và `INSERT`, xóa
+các câu `SELECT` rồi viết câu của bạn vào cuối file. Điền các chỗ `____`. Gợi ý: ở câu 2, đã có mấy cuốn nằm ở
+trang 1?
 
 ```sql
--- (tạo bảng sách và chèn dữ liệu như ở ví dụ mẫu)
-SELECT ma, tieu_de, gia FROM sach ORDER BY ____;
-SELECT ma, tieu_de, gia FROM sach ORDER BY gia LIMIT ____;
+SELECT ma, tieu_de, gia FROM sach ____ loai = 'Tin học' ORDER BY ____ LIMIT ____;
+SELECT ma, tieu_de, gia FROM sach ORDER BY gia LIMIT ____ OFFSET ____;
 ```
 
-Đáp án:
+Đáp án (cuối file `we_do.sql`):
 
 ```sql
--- (tạo bảng sách và chèn dữ liệu như ở ví dụ mẫu)
-SELECT ma, tieu_de, gia FROM sach ORDER BY gia;
-SELECT ma, tieu_de, gia FROM sach ORDER BY gia LIMIT 5;
-```
-
-Kết quả:
-
-```
--- SELECT ma, tieu_de, gia FROM sach ORDER BY gia
-8 | NULL | 50000.0
-4 | Dế Mười Phiêu Ký | 60000.0
-6 | Văn học thế giới | 70000.0
-3 | Tôi thấy hoa vàng trên cỏ xanh | 85000.0
-2 | Cơ sở dữ liệu | 95000.0
-5 | Hóa học cơ bản | 110000.0
-1 | Lập trình Python | 120000.0
-7 | Python nâng cao | 150000.0
--- SELECT ma, tieu_de, gia FROM sach ORDER BY gia LIMIT 5
-8 | NULL | 50000.0
-4 | Dế Mười Phiêu Ký | 60000.0
-6 | Văn học thế giới | 70000.0
-3 | Tôi thấy hoa vàng trên cỏ xanh | 85000.0
-2 | Cơ sở dữ liệu | 95000.0
-```
-
-## Tự làm (You Do) (giải pháp trong `code/`, chạy bằng `run.sh`)
-
-1. `you_do_1.sql`: liệt kê `ma`, `tieu_de`, `tac_gia` sắp xếp theo tên tác giả
-   (`tac_gia`) tăng dần.
-2. `you_do_2.sql`: liệt kê `ma`, `tieu_de`, `gia` sắp xếp giảm dần theo giá và
-   lấy 5 sách đắt nhất (`ORDER BY gia DESC LIMIT 5`).
-3. `you_do_3.sql`: liệt kê `ma`, `tieu_de`, `nam_xuat_ban` sắp xếp theo năm xuất
-   bản (`nam_xuat_ban`) tăng dần (sách cũ trước).
-
-# Lỗi hay gặp
-
-## 1. `ORDER BY` cột có `NULL`: `NULL` xếp đầu (khi sắp xếp tăng dần)
-
-Sai (`broken_order_null.sql`):
-
-```sql
--- (tạo bảng sách và chèn dữ liệu như ở ví dụ mẫu)
-SELECT ma, tieu_de, nam_xuat_ban FROM sach ORDER BY nam_xuat_ban;
-```
-
-Kết quả thực:
-
-```
--- SELECT ma, tieu_de, nam_xuat_ban FROM sach ORDER BY nam_xuat_ban
-4 | Dế Mười Phiêu Ký | NULL
-1 | Lập trình Python | 2021
-```
-
-Vì sao: trong SQLite, `NULL` được coi là nhỏ nhất khi sắp xếp tăng dần, nên hàng
-có `nam_xuat_ban` là `NULL` xếp trước.
-
-Sửa: nếu muốn `NULL` xếp cuối, dùng `ORDER BY nam_xuat_ban IS NULL, nam_xuat_ban`.
-
-## 2. Đoán sai: `LIMIT 2 OFFSET 2` lấy hàng thứ 2 và 3 (không phải lỗi, là hiểu lầm)
-
-Sai (`misconception_offset.sql`):
-
-```sql
--- (tạo bảng sách và chèn dữ liệu như ở ví dụ mẫu)
+SELECT ma, tieu_de, gia FROM sach WHERE loai = 'Tin học' ORDER BY gia LIMIT 1;
 SELECT ma, tieu_de, gia FROM sach ORDER BY gia LIMIT 2 OFFSET 2;
 ```
 
-Kết quả thực:
+## Tự làm (You Do)
 
-```
--- SELECT ma, tieu_de, gia FROM sach ORDER BY gia LIMIT 2 OFFSET 2
-6 | Văn học thế giới | 70000.0
-3 | Tôi thấy hoa vàng trên cỏ xanh | 85000.0
+Đáp án nằm trong `code/` và được `run.sh` kiểm tra.
+
+1. `you_do_1.sql`: `ma`, `tieu_de`, `gia` của 5 cuốn rẻ nhất.
+2. `you_do_2.sql`: `ma`, `tieu_de`, `gia` của sách Văn học, đắt trước rẻ sau. Kết
+   quả: mã 3, 6, 4.
+3. `you_do_3.sql`: `ma`, `tac_gia`, `gia` xếp theo tên tác giả; cùng tác giả thì cuốn
+   rẻ đứng trước.
+
+Ở bài 3, "Trần Thị B" đứng trước "Tô Hoài", khác từ điển tiếng Việt. SQLite so từng
+ký tự theo mã số của nó, và chữ có dấu có mã lớn hơn mọi chữ không dấu.
+
+# Lỗi hay gặp
+
+## 1. Hàng `NULL` chen lên đầu
+
+Sai (`broken_order_null.sql`), định tìm 3 cuốn cũ nhất:
+
+```sql
+SELECT ma, tieu_de, nam_xuat_ban FROM sach ORDER BY nam_xuat_ban LIMIT 3;
 ```
 
-Vì sao: `OFFSET 2` bỏ qua 2 hàng đầu tiên (mã 8 và mã 4, hai cuốn rẻ nhất), sau đó lấy 2 hàng tiếp theo (mã 6 và mã 3). Người mới hay nghĩ là lấy hàng thứ 2 và thứ 3, nhưng thực tế OFFSET bỏ qua các hàng đầu. Đây không phải lỗi, nhưng cần hiểu rõ để phân trang đúng.
+Kết quả thật:
+
+```text
+-- SELECT ma, tieu_de, nam_xuat_ban FROM sach ORDER BY nam_xuat_ban LIMIT 3
+4 | Dế Mèn phiêu lưu ký | NULL
+3 | Tôi thấy hoa vàng trên cỏ xanh | 2010
+6 | Văn học thế giới | 2015
+```
+
+Vì sao: SQLite coi `NULL` nhỏ hơn mọi giá trị nên xếp đầu khi tăng dần. MySQL cũng
+vậy; PostgreSQL thì ngược lại, xếp cuối. Cách sửa (`fixed_order_null.sql`): loại hàng
+chưa có năm ra.
+
+```sql
+SELECT ma, tieu_de, nam_xuat_ban FROM sach WHERE nam_xuat_ban IS NOT NULL ORDER BY nam_xuat_ban LIMIT 3;
+```
+
+```text
+-- SELECT ma, tieu_de, nam_xuat_ban FROM sach WHERE nam_xuat_ban IS NOT NULL ORDER BY nam_xuat_ban LIMIT 3
+3 | Tôi thấy hoa vàng trên cỏ xanh | 2010
+6 | Văn học thế giới | 2015
+8 | NULL | 2018
+```
+
+Nếu vẫn muốn giữ hàng đó nhưng cho xuống cuối, viết `ORDER BY nam_xuat_ban NULLS LAST`.
+
+## 2. Viết `LIMIT` trước `ORDER BY`
+
+Sai (`broken_clause_order.sql`):
+
+```sql
+SELECT ma, tieu_de, gia FROM sach LIMIT 3 ORDER BY gia;
+```
+
+Lỗi thật:
+
+```text
+-- ERROR: near "ORDER": syntax error
+```
+
+Vì sao: `LIMIT` phải đứng sau `ORDER BY`. Cách sửa: `ORDER BY gia LIMIT 3`.
+
+## 3. Nhầm `OFFSET` là vị trí bắt đầu
+
+Sai (`misconception_offset.sql`), định lấy từ cuốn rẻ thứ 3:
+
+```sql
+SELECT ma, tieu_de, gia FROM sach ORDER BY gia LIMIT 2 OFFSET 3;
+```
+
+Kết quả thật, bắt đầu từ cuốn rẻ thứ 4:
+
+```text
+-- SELECT ma, tieu_de, gia FROM sach ORDER BY gia LIMIT 2 OFFSET 3
+3 | Tôi thấy hoa vàng trên cỏ xanh | 85000
+2 | Cơ sở dữ liệu | 95000
+```
+
+Vì sao: `OFFSET` là số hàng **bỏ qua**. Muốn bắt đầu từ hàng thứ 3 thì bỏ qua 2 hàng.
+Cách sửa: `LIMIT 2 OFFSET 2`.
 
 # Tóm tắt
 
-- `ORDER BY cột`: sắp xếp kết quả (mặc định tăng dần).
-- `ORDER BY cột DESC`: sắp xếp giảm dần.
-- `LIMIT n`: lấy tối đa `n` dòng đầu.
-- `OFFSET n`: bỏ qua `n` dòng đầu.
-- Luôn dùng `ORDER BY` trước `LIMIT`/`OFFSET` để kết quả có thứ tự ổn định.
+- `ORDER BY cot` xếp tăng dần, thêm `DESC` để giảm dần; xếp được theo nhiều cột.
+- `LIMIT n` lấy nhiều nhất n hàng; muốn "top N" phải có `ORDER BY`.
+- `OFFSET n` bỏ qua n hàng đầu, dùng để chia trang.
+- Trong SQLite, `NULL` đứng đầu khi xếp tăng dần.
+- Thứ tự viết: `WHERE`, `ORDER BY`, `LIMIT`, `OFFSET`.
 
-Bài tiếp theo: `006-project-library-queries` — trả lời 5 câu hỏi thật bằng truy vấn
-trên một bảng sách mẫu.
+Bài tiếp theo: `006-project-library-queries` — dùng mọi thứ đã học để trả lời câu
+hỏi của một hiệu sách.

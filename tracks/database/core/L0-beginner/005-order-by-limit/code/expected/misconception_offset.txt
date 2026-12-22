@@ -1,0 +1,3 @@
+-- SELECT ma, tieu_de, gia FROM sach ORDER BY gia LIMIT 2 OFFSET 3
+3 | Tôi thấy hoa vàng trên cỏ xanh | 85000
+2 | Cơ sở dữ liệu | 95000

@@ -1,2 +1,3 @@
--- SELECT n, typeof(n) FROM d
-abc | text
+-- SELECT so, typeof(so) FROM diem_thi
+9 | integer
+chín | text

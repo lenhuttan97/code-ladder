@@ -1,0 +1,4 @@
+-- SELECT ten gia FROM san_pham
+Máy tính
+Chuột
+Ghế

@@ -1,4 +1,4 @@
--- SELECT ten, tuoi FROM khach_hang
-Nguyen Van A | 25
-Tran Thi B | 30
-Le Van C | 22
+-- SELECT * FROM khach_hang
+1 | Nguyễn Văn A | 25
+2 | Trần Thị B | 30
+3 | Lê Văn C | 22

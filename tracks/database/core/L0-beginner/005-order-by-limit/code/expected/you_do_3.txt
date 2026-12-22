@@ -1,9 +1,9 @@
--- SELECT ma, tieu_de, nam_xuat_ban FROM sach ORDER BY nam_xuat_ban
-4 | Dế Mười Phiêu Ký | NULL
-3 | Tôi thấy hoa vàng trên cỏ xanh | 2010
-6 | Văn học thế giới | 2015
-8 | NULL | 2018
-5 | Hóa học cơ bản | 2019
-2 | Cơ sở dữ liệu | 2020
-1 | Lập trình Python | 2021
-7 | Python nâng cao | 2022
+-- SELECT ma, tac_gia, gia FROM sach ORDER BY tac_gia, gia
+8 | Lê Văn C | 50000
+5 | Lê Văn C | 110000
+3 | Nguyễn Nhật Ánh | 85000
+6 | Nguyễn Văn A | 70000
+1 | Nguyễn Văn A | 120000
+7 | Nguyễn Văn A | 150000
+2 | Trần Thị B | 95000
+4 | Tô Hoài | 60000

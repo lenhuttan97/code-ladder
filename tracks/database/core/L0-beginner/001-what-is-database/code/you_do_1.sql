@@ -3,6 +3,6 @@ CREATE TABLE mon_hoc (
     ten TEXT,
     so_tin_chi INTEGER
 );
-INSERT INTO mon_hoc VALUES (101, 'Lap trinh Python', 3);
-INSERT INTO mon_hoc VALUES (102, 'Co so du lieu', 4);
+INSERT INTO mon_hoc VALUES (101, 'Lập trình Python', 3);
+INSERT INTO mon_hoc VALUES (102, 'Cơ sở dữ liệu', 4);
 SELECT * FROM mon_hoc;
