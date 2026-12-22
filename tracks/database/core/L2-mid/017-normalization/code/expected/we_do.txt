@@ -1,0 +1,4 @@
+-- name | department | floor
+An | Kế toán | 2
+Bình | Kỹ thuật | 5
+Chi | Kỹ thuật | 5

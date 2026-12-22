@@ -1,0 +1,4 @@
+-- distance | name
+0 | Laptop
+1 | Máy tính
+2 | Điện tử

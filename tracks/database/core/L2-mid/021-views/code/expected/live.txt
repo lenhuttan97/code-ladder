@@ -1,0 +1,4 @@
+-- before_update
+2
+-- after_update
+3

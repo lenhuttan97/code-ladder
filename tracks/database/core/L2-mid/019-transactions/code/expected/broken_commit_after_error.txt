@@ -1,0 +1,4 @@
+ERROR: CHECK constraint failed: balance >= 0
+-- owner | balance
+Lan | 500
+Minh | 1000

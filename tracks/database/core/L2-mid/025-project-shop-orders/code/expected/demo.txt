@@ -1,0 +1,7 @@
+rejected: product 2: not found or not enough stock
+stock: [('Vở', 12), ('Bút bi', 4)]
+orders: 4
+revenue: ('2026-01', 90000, 90000)
+revenue: ('2026-02', 20000, 110000)
+best: ('2026-01', 'Lan', 60000)
+best: ('2026-02', 'Minh', 20000)

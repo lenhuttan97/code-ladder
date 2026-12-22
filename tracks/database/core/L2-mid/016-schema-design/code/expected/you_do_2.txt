@@ -1,0 +1,5 @@
+-- name | title | role_name
+An | Phim A | người anh
+An | Phim A | người em
+Bình | Phim A | bác sĩ
+Bình | Phim B | giáo viên

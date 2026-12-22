@@ -1,0 +1,3 @@
+old code: [('Lan',)]
+new code: [('Lan',)]
+after contract: [(1, 'Lan')]

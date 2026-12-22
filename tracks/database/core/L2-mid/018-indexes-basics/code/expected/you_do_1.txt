@@ -1,0 +1,4 @@
+-- id | parent | notused | detail
+2 | 0 | 0 | SEARCH users USING COVERING INDEX sqlite_autoindex_users_1 (email=?)
+-- id | parent | notused | detail
+2 | 0 | 0 | SEARCH users USING INTEGER PRIMARY KEY (rowid=?)

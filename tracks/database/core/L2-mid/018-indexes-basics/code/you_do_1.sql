@@ -1,0 +1,6 @@
+CREATE TABLE users (
+    id INTEGER PRIMARY KEY,
+    email TEXT NOT NULL UNIQUE
+);
+EXPLAIN QUERY PLAN SELECT * FROM users WHERE email = 'lan@example.com';
+EXPLAIN QUERY PLAN SELECT * FROM users WHERE id = 7;

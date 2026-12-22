@@ -1,0 +1,4 @@
+-- shop | seller | amount
+Huế | Bình | 500
+Huế | Chi | 500
+Đà Lạt | Dung | 400

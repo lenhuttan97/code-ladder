@@ -1,0 +1,5 @@
+CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT COLLATE NOCASE NOT NULL);
+CREATE INDEX idx_products_name ON products (name);
+
+EXPLAIN QUERY PLAN SELECT * FROM products WHERE name LIKE 'but%';
+EXPLAIN QUERY PLAN SELECT * FROM products WHERE name LIKE '%but%';

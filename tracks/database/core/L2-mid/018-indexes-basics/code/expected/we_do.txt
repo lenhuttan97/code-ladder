@@ -1,0 +1,4 @@
+-- id | parent | notused | detail
+2 | 0 | 0 | SCAN orders
+-- id | parent | notused | detail
+2 | 0 | 0 | SEARCH orders USING COVERING INDEX idx_orders_created_on (created_on=?)

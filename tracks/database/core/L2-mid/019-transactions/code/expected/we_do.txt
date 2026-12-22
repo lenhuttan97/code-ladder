@@ -1,0 +1,2 @@
+-- stock | quantity
+7 | 3

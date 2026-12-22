@@ -1,0 +1,2 @@
+order total: 15000
+joined total: 30000

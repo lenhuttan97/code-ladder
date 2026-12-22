@@ -1,0 +1,10 @@
+001_create_customers.up.sql: now at version 1
+002_add_phone.up.sql: now at version 2
+003_add_email.up.sql: now at version 3
+['id', 'full_name', 'phone', 'email']
+[(1, 'Lan', None, 'unknown-1@example.com'), (2, 'Minh', None, 'unknown-2@example.com')]
+run again: still at version 3
+003_add_email.down.sql: now at version 2
+002_add_phone.down.sql: now at version 1
+['id', 'full_name']
+[(1, 'Lan'), (2, 'Minh')]
