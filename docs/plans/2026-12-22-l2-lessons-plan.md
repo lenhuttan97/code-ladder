@@ -18,7 +18,7 @@ Làm theo thứ tự trong bảng: track khác cần tới, hoặc chạy đư�
 | java/core | 025–037 | 9/13 (còn 032, 033, 035, 037: cần Maven, Gradle, JUnit) |
 | git/core | 015–023 | 9/9 |
 | llm/core | 022–033 | 0/12 |
-| nodejs/core | 013–021 | 0/9 |
+| nodejs/core | 013–021 | 6/9 (còn 014, 017, 020: cần pino, pm2) |
 | database/postgresql | 006–014 | 0/9 |
 | database/mysql | 006–012 | 0/7 |
 | database/redis | 006–013 | 0/8 |

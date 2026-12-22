@@ -1,0 +1,2 @@
+exec:     "reading menu.txt\nHACKED\n"
+execFile: "reading menu.txt; echo HACKED\n"

@@ -1,0 +1,16 @@
+== SIGTERM during a request: exit code 0
+  request in progress: order saved
+  stopping: SIGTERM
+  (new request while stopping: refused)
+  database closed
+  stopped cleanly
+== a request that never ends: exit code 1
+  request in progress: connection lost
+  stopping: SIGTERM
+  (new request while stopping: refused)
+  took too long, forcing exit
+== a bug: exit code 1
+  request in progress: order saved
+  stopping: uncaught bug
+  database closed
+  stopped cleanly

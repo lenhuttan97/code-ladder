@@ -1,0 +1,3 @@
+[ '9', '10', '100' ]
+code 2 | stderr has text: true
+ENOENT lenh-khong-co

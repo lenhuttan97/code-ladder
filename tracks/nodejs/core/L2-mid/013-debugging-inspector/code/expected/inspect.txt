@@ -1,0 +1,6 @@
+paused in total at line 12
+  sum = 15000
+  typeof sum = string
+  typeof shipping = string
+  item.name = trà
+answer: { total: '150006000045000' }

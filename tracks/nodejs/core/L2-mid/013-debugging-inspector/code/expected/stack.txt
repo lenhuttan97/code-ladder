@@ -1,0 +1,4 @@
+TypeError: Cannot read properties of undefined (reading 'amount')
+    at readPrice (stack.mjs:3:24)
+    at async buildInvoice (stack.mjs:9:17)
+    at async stack.mjs:15:3

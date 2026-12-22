@@ -1,0 +1,4 @@
+missing await on rejects: pass 1, fail 0
+with await: pass 0, fail 1
+assertion in a callback nobody waits for: pass 1, fail 0
+shared state, second test depends on the first: pass 1, fail 1
