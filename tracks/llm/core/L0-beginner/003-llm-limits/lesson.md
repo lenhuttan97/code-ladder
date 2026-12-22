@@ -1,5 +1,5 @@
 ---
-title: "Giới hạn của LLM"
+title: "Vì sao AI bịa: giới hạn của LLM"
 track: llm/core
 level: L0
 prereqs:
@@ -7,9 +7,13 @@ prereqs:
 status: draft
 scene3d: null
 sources:
-  - tài liệu AI Fluency "DD1 Handout: Overview of Generative AI" và "AI Fluency Key Terminology Cheat Sheet"  # Rick Dakan, Joseph Feller và Anthropic, 2025, CC BY-NC-SA 4.0, file trong myBooks/llm/anthropic-ai-fluency/
-  - AI Engineering (Chip Huyen), 1st ed., ch. 2  # đọc thêm: các hạn chế của mô hình nền tảng; chưa đối chiếu số trang
-license_note: Bài này diễn giải lại tài liệu CC BY-NC-SA 4.0 của Rick Dakan, Joseph Feller và Anthropic, nên giữ cùng giấy phép CC BY-NC-SA 4.0.
+  - https://arxiv.org/abs/2311.05232  # khảo sát về hallucination: định nghĩa, hai loại, lỗi lan dần như quả cầu tuyết, mô hình có xu hướng chiều ý người hỏi
+  - https://arxiv.org/abs/2307.03172  # 2023: thông tin ở giữa ngữ cảnh dài bị dùng kém hơn đầu và cuối
+  - https://arxiv.org/abs/2201.11903  # 2022: trình bày từng bước cải thiện một số bài toán và suy luận
+  - https://platform.claude.com/docs/en/build-with-claude/context-windows  # context window gồm cả câu trả lời; nhiều hơn không tự động tốt hơn
+  - https://platform.claude.com/docs/en/about-claude/models/overview  # ví dụ nhà cung cấp công bố mốc kiến thức của từng mô hình
+  - https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations  # cho phép AI nói không biết
+  - https://aistudio.google.com/docs/prompting-strategies  # bật tìm web cho tin mới, bật chạy code cho phép tính
 video:
   youtube: null
   tiktok: null
@@ -19,131 +23,122 @@ video:
 
 Sau bài này, người học làm được:
 
-- Kể bốn giới hạn chính của LLM: mốc kiến thức (knowledge cutoff), hallucination, giới hạn cửa sổ ngữ cảnh (context window), yếu ở toán và suy luận phức tạp.
-- Nhận ra giới hạn nào đang xảy ra trong một tình huống cụ thể.
-- Chọn một cách giảm rủi ro phù hợp cho mỗi giới hạn (đưa thông tin vào, kiểm chứng, chia nhỏ việc, dùng công cụ).
-- Giải thích vì sao câu trả lời nghe tự tin không có nghĩa là đúng.
+- Kể bốn giới hạn của LLM: mốc kiến thức, hallucination, cửa sổ ngữ cảnh, toán và suy luận nhiều bước.
+- Giải thích vì sao mô hình bịa mà giọng vẫn chắc chắn, dựa trên vòng lặp đoán token.
+- Nhìn một tình huống và chỉ ra giới hạn nào đang gây lỗi.
+- Chọn một cách giảm rủi ro phù hợp với từng giới hạn.
 
 # Giải thích
 
-Ở bài 002 bạn đã biết LLM học bằng cách đoán chữ kế tiếp từ dữ liệu huấn luyện, và sau huấn luyện nó không tự học thêm. Từ đó suy ra nhiều giới hạn. Biết chúng không phải để nghi ngờ mọi thứ, mà để biết lúc nào cần kiểm tra thêm.
+Bài 002 cho thấy LLM viết bằng cách đoán token kế tiếp, và tham số của nó không đổi khi trò chuyện. Bốn giới hạn dưới đây đều suy ra từ hai điều đó. Biết chúng, bạn sẽ biết lúc nào phải tra lại, thay vì tin hết hoặc bỏ hẳn công cụ.
 
-## 1. Mốc kiến thức (knowledge cutoff)
+## 1. Mốc kiến thức: nó không biết chuyện mới
 
-**Mốc kiến thức** là thời điểm mà sau đó mô hình không còn kiến thức tích hợp sẵn về thế giới, vì dữ liệu huấn luyện dừng ở đó.
+Dữ liệu huấn luyện phải dừng ở một ngày nào đó. Ngày đó gọi là **mốc kiến thức** (knowledge cutoff). Chuyện xảy ra sau mốc không có trong tham số của mô hình.
 
-Hãy tưởng tượng một người đi khảo sát xa trong sáu tháng, không có điện thoại. Về nhà, người đó không biết tin tức của sáu tháng qua, dù rất giỏi chuyện trước đó. Mô hình cũng vậy.
+Giống như một người vừa trở về sau sáu tháng ở trên đảo không có mạng. Họ vẫn giỏi những gì đã biết, nhưng hỏi giá xăng hôm nay thì họ chỉ đoán theo giá cũ.
 
-Cách giảm rủi ro: nếu việc phụ thuộc vào thông tin mới (giá, tin tức, quy định), hãy đưa thông tin mới vào cuộc trò chuyện hoặc dùng công cụ cho phép tra cứu.
+Mỗi mô hình có mốc riêng, và nhà cung cấp thường công bố trong trang giới thiệu mô hình.
 
-## 2. Hallucination: nói sai nhưng nghe rất thuyết phục
+**Cách giảm rủi ro:** với giá cả, tin tức, quy định mới, hãy bật chức năng tìm web, dán thông tin thật vào, hoặc tra thẳng nguồn chính thức.
 
-**Hallucination** là lỗi khi AI nói một điều nghe hợp lý một cách tự tin, nhưng thực ra sai.
+## 2. Hallucination: bịa mà nghe rất thật
 
-Nguyên nhân gốc nằm ở bài 002: mô hình đoán chữ kế tiếp "nghe hợp lý", không có bước tự kiểm tra sự thật. Khi không có đủ thông tin, nó vẫn có thể đoán ra một câu trơn tru. Ví dụ: hỏi về một bài báo khoa học không tồn tại, nó có thể bịa ra tên tác giả và số trang nghe rất thật.
+**Hallucination** là khi mô hình viết ra nội dung nghe hợp lý nhưng sai. Có hai kiểu:
 
-Cách giảm rủi ro: kiểm chứng các chi tiết có thể kiểm tra được (tên, số liệu, đường dẫn, trích dẫn) bằng nguồn đáng tin; đưa tài liệu thật vào và yêu cầu dựa trên tài liệu đó. Kỹ thuật kết nối mô hình với nguồn kiến thức bên ngoài để giảm sai gọi là RAG (retrieval augmented generation).
+- **Sai so với thực tế:** nêu một cuốn sách không tồn tại, gán nhầm năm cho một sự kiện.
+- **Sai so với thứ bạn đưa:** bạn dán một bài báo nhờ tóm tắt, bản tóm tắt lại có chi tiết không nằm trong bài.
 
-## 3. Cửa sổ ngữ cảnh (context window)
+Hãy nhớ lại vòng lặp ở bài 002. Mô hình chọn token *hợp với đoạn đang viết*, và không có bước nào hỏi "điều này có thật không?". Khi thiếu thông tin, nó vẫn có một bảng xác suất và vẫn chọn được một token. Tên tác giả, tên tạp chí, số trang đều có khuôn quen thuộc, nên nó ghép ra một trích dẫn trông y như thật.
 
-**Cửa sổ ngữ cảnh** là lượng thông tin mô hình xem xét cùng một lúc, gồm cả lịch sử trò chuyện và tài liệu bạn đưa. Nó có giới hạn tối đa, khác nhau ở mỗi mô hình.
+Một lỗi nhỏ còn kéo theo lỗi khác. Token sai vừa viết ra trở thành đầu vào cho lần đoán sau, nên các câu tiếp theo được xây trên chỗ sai đó. Các nhà nghiên cứu so sánh hiện tượng này với quả cầu tuyết lăn xuống dốc, càng lăn càng to.
 
-Hãy tưởng tượng một chiếc bàn làm việc có kích thước cố định. Tài liệu càng nhiều thì càng khó đặt hết lên bàn. Khi quá giới hạn, một phần thông tin sẽ không được xét tới.
+**Cách giảm rủi ro:** nói rõ rằng AI được phép trả lời "tôi không đủ thông tin"; đưa tài liệu thật cho nó dựa vào; tự tra lại tên riêng, con số, trích dẫn. Các cách này giảm lỗi chứ không xóa hết. Bài 008 dạy cách kiểm tra từng bước.
 
-Cách giảm rủi ro: chia tài liệu dài thành phần nhỏ, tóm tắt từng phần, và nhắc lại thông tin quan trọng trong yêu cầu hiện tại thay vì mong nó nhớ từ rất lâu trước đó.
+## 3. Cửa sổ ngữ cảnh: bàn làm việc có hạn
 
-## 4. Toán và suy luận phức tạp
+**Cửa sổ ngữ cảnh** (context window) là toàn bộ chữ mô hình xét được trong một lần trả lời: lịch sử trò chuyện, tài liệu bạn dán vào, và cả câu trả lời nó đang viết.
 
-LLM đoán chữ, không tính toán như máy tính. Với phép tính nhiều bước hoặc bài suy luận dài, nó dễ sai ở một bước giữa chừng rồi đi tiếp với giọng chắc chắn.
+Có thể hiểu là một chiếc bàn làm việc. Bàn có kích thước cố định, giấy tờ nhiều quá thì phải bỏ bớt. Và ngay cả khi mọi thứ còn nằm trên bàn, bàn bừa vẫn khó tìm.
 
-Cách giảm rủi ro: yêu cầu nó trình bày từng bước, kiểm tra kết quả bằng máy tính hoặc công cụ, và chia bài toán thành phần nhỏ (bài 005).
+Vì vậy dán nhiều hơn không tự động tốt hơn. Khi ngữ cảnh dài ra, độ chính xác có thể giảm. Một nghiên cứu năm 2023 còn thấy các mô hình được thử dùng thông tin ở đầu và cuối tốt hơn thông tin nằm ở giữa.
 
-## 5. Bảng chọn cách giảm rủi ro
+**Cách giảm rủi ro:** chỉ đưa phần liên quan, hỏi từng phần của tài liệu dài, nhắc lại yêu cầu quan trọng ở cuối, và mở cuộc trò chuyện mới khi đổi chủ đề.
 
-| Giới hạn | Dấu hiệu | Việc nên làm |
+## 4. Toán và suy luận nhiều bước
+
+Khi tính nhẩm bằng chữ, LLM vẫn đang đoán token. Một phép tính dài có nhiều bước, sai một bước là các bước sau sai theo, còn giọng văn thì không đổi.
+
+Yêu cầu trình bày từng bước giúp ích ở một số bài toán, và bạn cũng dễ dò lỗi hơn. Các mô hình mới giỏi hơn trước ở phần này, và nhiều ứng dụng cho AI chạy code để tính. Dù vậy, lời giải trình bày đẹp không phải bằng chứng là đúng.
+
+**Cách giảm rủi ro:** bật chức năng chạy code nếu có, hoặc nhờ AI nêu công thức rồi tự bấm máy tính hay dùng bảng tính.
+
+## 5. Bảng nhận diện nhanh
+
+| Dấu hiệu trong việc của bạn | Giới hạn cần nghĩ tới | Làm gì |
 |---|---|---|
-| Mốc kiến thức | Câu hỏi về "hôm nay", "mới nhất", giá, tin tức, quy định mới | Đưa thông tin mới vào, hoặc tra từ nguồn chính thức |
-| Hallucination | Tên riêng, số liệu, trích dẫn, đường dẫn rất cụ thể | Kiểm chứng từng chi tiết bằng nguồn đáng tin |
-| Cửa sổ ngữ cảnh | Tài liệu dài, cuộc trò chuyện dài, mô hình bỏ sót chi tiết | Chia nhỏ, tóm tắt từng phần, nhắc lại điểm quan trọng |
-| Toán và suy luận | Phép tính nhiều bước, bài logic dài | Yêu cầu trình bày từng bước, kiểm tra bằng công cụ |
-
-Bảng này dùng được như một danh sách kiểm tra: gặp việc quan trọng, hãy hỏi mình xem việc đó rơi vào hàng nào.
-
-## 6. Khi nào ít phải lo?
-
-Các giới hạn không có nghĩa là mọi việc đều nguy hiểm. Rủi ro thấp hơn khi:
-
-- Bạn nhờ viết lại hoặc chỉnh giọng văn cho văn bản bạn đã có: nội dung chính nằm sẵn trong cuộc trò chuyện.
-- Bạn cần gợi ý ý tưởng để tự chọn lọc: bạn là người quyết định.
-- Kết quả dễ kiểm tra ngay: ví dụ bạn chạy thử đoạn mã được viết ra và thấy nó đúng hay sai.
-
-Rủi ro cao hơn khi kết quả khó kiểm tra và hậu quả lớn: số liệu tài chính, thông tin y tế hoặc pháp lý, trích dẫn dùng trong bài nộp. Ở những chỗ đó, bước kiểm chứng của bạn (bài 006) là bắt buộc.
+| "Hôm nay", "mới nhất", giá, luật mới | Mốc kiến thức | Tìm web, dán thông tin thật |
+| Tên riêng, số liệu, trích dẫn, đường dẫn | Hallucination | Tra từng chi tiết ở nguồn ngoài |
+| Tài liệu dài, trò chuyện đã lâu | Cửa sổ ngữ cảnh | Chia nhỏ, nhắc lại yêu cầu |
+| Nhiều phép tính nối nhau | Toán và suy luận | Tính lại bằng công cụ |
 
 # Ví dụ
 
-## Ví dụ mẫu (I Do): nhận ra giới hạn
+Bài này không có mã nguồn. Mỗi ví dụ là một tình huống để phân tích.
 
-Tình huống: bạn hỏi chatbot "Hôm nay giá vàng là bao nhiêu?" và nó trả lời một con số cụ thể.
+## Ví dụ mẫu (I Do): giá vàng hôm nay
 
-Cách nghĩ, từng bước:
+Bạn hỏi "Hôm nay giá vàng bao nhiêu?". Chatbot không tìm web và trả lời một con số cụ thể.
 
-1. Thông tin này thay đổi từng ngày. Mô hình có biết "hôm nay" không? Không: nó chỉ có kiến thức tới mốc huấn luyện.
-2. Vậy con số đó từ đâu? Nó đoán một con số nghe hợp lý, hoặc dùng số cũ.
-3. Giới hạn xảy ra: **mốc kiến thức**, kèm nguy cơ **hallucination**.
-4. Cách giảm rủi ro: tra giá từ nguồn chính thức, hoặc dán số liệu thật vào cuộc trò chuyện.
+1. Tôi tìm dấu hiệu trước. Có chữ "hôm nay", nên nghĩ tới **mốc kiến thức**: con số này không thể có trong dữ liệu huấn luyện.
+2. Vậy con số ở đâu ra? Mô hình vẫn phải chọn một token, nên nó ghép một con số hợp khuôn. Đó là **hallucination**, hệ quả của việc thiếu thông tin.
+3. Tôi có hỏi lại cho chắc không? Không. Hỏi lại chỉ chạy lại vòng lặp đó, vẫn thiếu dữ liệu như cũ.
+4. Tôi mở trang niêm yết giá của nơi bán. Nếu cần AI phân tích, tôi dán bảng giá thật vào.
 
-## Ví dụ mẫu thứ hai (I Do): nhiều giới hạn cùng lúc
+## Ví dụ mẫu thứ hai (I Do): cộng doanh thu 40 dòng
 
-Tình huống: bạn nhờ chatbot "tính tổng doanh thu quý này từ 40 dòng số liệu mình dán" và nó trả về một tổng cụ thể.
+Bạn dán 40 dòng số liệu và nhờ tính tổng.
 
-Cách nghĩ, từng bước:
+1. Dữ liệu do tôi đưa, nên mốc kiến thức không liên quan.
+2. 40 dòng khá ngắn, cửa sổ ngữ cảnh chưa phải vấn đề chính.
+3. Cộng 40 số là nhiều bước nối nhau, nên giới hạn ở đây là **toán**.
+4. Tôi dùng hàm `SUM` trong bảng tính. AI có thể giúp tôi viết công thức, còn con số cuối do bảng tính đưa ra.
 
-1. Có dữ liệu mới không? Có, bạn đã dán vào, nên mốc kiến thức không phải vấn đề.
-2. Việc cộng 40 số có dễ sai không? Có: đây là phép tính nhiều bước, giới hạn **toán**.
-3. Dữ liệu dài có vượt giới hạn không? Với 40 dòng thường không, nhưng nếu là 4.000 dòng thì **cửa sổ ngữ cảnh** có thể là vấn đề.
-4. Cách giảm rủi ro: cộng lại bằng bảng tính, hoặc chia thành các nhóm nhỏ và kiểm tra tổng từng nhóm.
+Cách làm chung: đi qua từng giới hạn, loại cái không liên quan, rồi mới chọn cách xử lý.
 
-Bài học: một tình huống có thể dính nhiều giới hạn. Xét từng giới hạn một thay vì chỉ nghĩ "AI có thể sai".
+## Cùng làm (We Do): hợp đồng 200 trang
 
-## Cùng làm (We Do): điền vào chỗ trống
+Bạn dán hợp đồng 200 trang rồi hỏi về một điều khoản ở giữa. Chatbot trả lời nhầm sang điều khoản khác.
 
-Tình huống: bạn dán một bản hợp đồng dài 200 trang và hỏi về một điều khoản ở trang đầu. Chatbot trả lời nhầm sang điều khoản khác.
+1. Dấu hiệu là tài liệu rất ____, nên giới hạn cần nghĩ tới là ____.
+2. Điều khoản nằm ở ____ tài liệu, đúng chỗ dễ bị dùng kém nhất.
+3. Cách xử lý: ____.
 
-1. Bản hợp đồng dài làm tăng nguy cơ vượt ____.
-2. Một cách giảm rủi ro là ____ hợp đồng thành các phần nhỏ rồi hỏi từng phần.
+Gợi ý: nhớ chiếc bàn làm việc ở mục 3.
 
-Gợi ý: nghĩ tới chiếc bàn làm việc có kích thước cố định ở mục 3.
-
-Đáp án: (1) cửa sổ ngữ cảnh; (2) chia (hoặc tách) hợp đồng thành các phần nhỏ.
+Đáp án: (1) dài; cửa sổ ngữ cảnh. (2) giữa. (3) Chỉ dán chương có điều khoản đó, đặt câu hỏi ở cuối, và yêu cầu trích nguyên văn điều khoản để bạn đối chiếu.
 
 ## Tự làm (You Do)
 
-Với mỗi tình huống, ghi giới hạn nào xảy ra và một cách giảm rủi ro:
+Với mỗi tình huống, ghi giới hạn chính và một cách xử lý. Đáp án ở câu 7 của `quiz.md`.
 
-1. Chatbot đưa ra một đường dẫn tới bài báo, nhưng bấm vào thì trang không tồn tại.
-2. Bạn nhờ tính tiền lãi kép của 5 năm với nhiều lần gửi thêm; kết quả nghe hợp lý nhưng máy tính ra số khác.
-3. Bạn hỏi về quy định mới ban hành tháng trước và chatbot trả lời theo quy định cũ.
-4. Cuộc trò chuyện đã rất dài; bạn hỏi lại một yêu cầu đầu cuộc trò chuyện và chatbot làm sai.
-
-Đáp án có trong `quiz.md`.
+1. Chatbot đưa đường dẫn tới một bài báo, bấm vào thì trang không tồn tại.
+2. Nhờ tính lãi kép 5 năm có gửi thêm hằng tháng, kết quả lệch với máy tính.
+3. Hỏi về quy định ban hành tháng trước, chatbot trả lời theo quy định cũ.
+4. Sau hai tiếng trò chuyện, chatbot quên yêu cầu "viết cho trẻ em" bạn nêu ở đầu.
 
 # Lỗi hay gặp
 
-Mỗi mục là một hiểu lầm có thật, theo thứ tự: nghĩ sai, vì sao sai, cách nghĩ đúng.
-
-1. **"Nó trả lời rất tự tin nên chắc đúng."** Giọng tự tin chỉ là kết quả của việc đoán chữ trơn tru. Mô hình không phát tín hiệu "tôi không chắc" một cách đáng tin. Hãy kiểm chứng những chi tiết quan trọng.
-2. **"Chỉ cần hỏi lại, nó sẽ tự sửa cho đúng."** Hỏi lại có thể ra câu trả lời khác, nhưng không đảm bảo đúng hơn. Cách sửa tốt hơn: đưa thông tin đúng vào, hoặc kiểm chứng bằng nguồn ngoài.
-3. **"Mô hình luôn biết tin mới nhất."** Nó chỉ biết tới mốc kiến thức, trừ khi có công cụ tra cứu hoặc bạn đưa thông tin mới vào.
-4. **"Tính toán cũng như viết văn, AI làm tốt như nhau."** Toán nhiều bước dễ sai giữa chừng. Dùng máy tính hoặc công cụ để kiểm tra con số quan trọng.
-5. **"Nhét hết tài liệu vào một lần là xong."** Quá nhiều thông tin có thể vượt cửa sổ ngữ cảnh hoặc làm mô hình bỏ sót chi tiết. Hãy chia nhỏ và nhắc lại điểm quan trọng.
+1. **"Nó trả lời chắc chắn nên chắc đúng."** Giọng văn trôi chảy là sản phẩm của việc đoán token, dù nội dung đúng hay sai. Nghĩ đúng: xét chi tiết, đừng xét giọng.
+2. **"Hỏi lại lần nữa là nó tự sửa."** Lần hai có thể khác lần đầu, nhưng khác không có nghĩa là đúng hơn. Nếu bạn nói "sai rồi", nó còn có thể đổi cả câu đang đúng. Nghĩ đúng: đưa thêm thông tin thật, hoặc tra nguồn ngoài.
+3. **"AI cố tình nói dối."** Mô hình không biết câu đó sai để mà giấu. Nó chỉ viết tiếp theo khuôn quen thuộc. Nghĩ đúng: chỗ nào thiếu thông tin thì chỗ đó dễ bịa, nên hãy đưa thông tin vào.
+4. **"Dán hết tài liệu vào cho chắc."** Phần thừa làm loãng phần cần. Nghĩ đúng: chọn phần liên quan trước khi dán.
 
 # Tóm tắt
 
-- Mốc kiến thức: mô hình không biết gì mới sau thời điểm huấn luyện; đưa thông tin mới vào hoặc tra từ nguồn ngoài.
-- Hallucination: nói sai mà nghe thuyết phục; kiểm chứng tên, số liệu, trích dẫn.
-- Cửa sổ ngữ cảnh: lượng thông tin xét một lúc có hạn; chia nhỏ và nhắc lại điều quan trọng.
-- Toán và suy luận phức tạp dễ sai giữa chừng; yêu cầu trình bày từng bước và kiểm tra bằng công cụ.
-- Câu trả lời tự tin không có nghĩa là đúng.
-- Rủi ro thấp khi viết lại văn bản có sẵn hoặc lấy ý tưởng để tự chọn; rủi ro cao khi kết quả khó kiểm tra mà hậu quả lớn.
-- Việc quan trọng: tự hỏi nó rơi vào giới hạn nào rồi chọn cách giảm rủi ro tương ứng.
-- Bài tiếp theo: `004-ai-fluency-4d` — khung bốn năng lực để dùng AI hiệu quả và có trách nhiệm.
+- Mốc kiến thức: chuyện sau ngày dừng dữ liệu thì phải tìm web hoặc tự đưa vào.
+- Hallucination: mô hình luôn chọn được một token, kể cả khi thiếu thông tin, nên bịa mà vẫn trôi chảy.
+- Cửa sổ ngữ cảnh có hạn; dán nhiều hơn không tự động tốt hơn.
+- Phép tính nhiều bước thì tính lại bằng công cụ.
+- Giọng tự tin và việc hỏi lại đều không phải bằng chứng.
+- Bài tiếp theo: `004-choosing-ai-tools` — chọn công cụ AI hợp với việc.

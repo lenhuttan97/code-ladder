@@ -186,6 +186,17 @@ examples.
   `video-engine/productions/java/core/000-what-is-java/` already avoided the
   phrase and every fact is unchanged, so they were checked, not rewritten.
 
+## Update 2026-12-22: llm/core L0 follows the new roadmap
+
+- The seven old lessons became nine: 001–003 kept their number, 004 → 005,
+  005 → 007, 006 split into 008 and 009, 007 → 012, and the Delegation part
+  became 006 `dividing-work-with-ai`.
+- Only 005 `ai-fluency-4d` still adapts AI Fluency (CC BY-NC-SA 4.0). The
+  others were rewritten from the sources listed in `roadmap/llm/core.md`.
+- All nine stay `draft` until they are reviewed. Not written yet: 004
+  `choosing-ai-tools`, 010 `what-is-ai-agent`, 011 `what-is-mcp`. Lessons 005
+  and 012 already list 004 in `prereqs`.
+
 ## Update 2026-12-22: python/core L0 follows the new roadmap
 
 - The L0 list (001–011) did not change. References to later lessons now use the

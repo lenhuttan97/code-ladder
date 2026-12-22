@@ -1,28 +1,32 @@
 # Quiz: LLM hoạt động thế nào
 
-1. LLM học bằng cách làm việc gì? Nói bằng lời của bạn.
-2. Kể ba giai đoạn của một LLM và việc chính của mỗi giai đoạn.
-3. Điền vào chỗ trống: Kiến thức của mô hình chủ yếu đến từ giai đoạn ____. Giai đoạn ____ dạy nó làm theo chỉ dẫn và hữu ích hơn.
-4. Temperature thấp và temperature cao khác nhau ở điểm nào? Chọn mức nào khi cần câu trả lời ổn định?
-5. **Đoán output.** Với dữ liệu trong `next_word.py`, `predict("học")` in ra gì? Giải thích bằng số lần đếm.
-6. **Đoán output.** `predict("xin")` in ra gì, và vì sao chương trình không báo lỗi?
-7. **Tìm lỗi.** Đoạn `counts["xin"].most_common(1)` với `counts = {"tôi": Counter({"thích": 3})}` báo lỗi gì? Sửa thế nào?
-8. Vì sao bản đếm trong bài không phải là LLM thật? Nêu hai điểm khác.
-9. Một bạn nói: "Tôi sửa lỗi cho chatbot hôm qua, nên hôm nay nó nhớ và giỏi hơn." Câu này có đúng không? Giải thích.
-10. Một bạn nói: "Chatbot tra câu trả lời trong kho rồi đọc lên." Sửa lại cho đúng.
+Câu 9–11 dựa vào phần Python tùy chọn; bỏ qua được nếu bạn chưa học lập trình.
+
+1. Token là gì? Cho một ví dụ một từ bị cắt thành nhiều token.
+2. Không nhìn lại bài, kể bốn bước của vòng lặp mà LLM dùng để viết một câu.
+3. Đoạn đang có là "Mẹ nấu ___" và mô hình cho: cơm 60%, phở 25%, canh 15%. Nó chọn "phở". Chuyện gì xảy ra ngay sau đó, và bảng xác suất kế tiếp có giống bảng này không?
+4. Bạn hỏi cùng một câu hai lần và nhận hai câu trả lời khác nhau. Có phải ứng dụng bị lỗi không? Giải thích.
+5. Bạn cần mười cái tên khác nhau cho một quán cà phê. Bạn muốn temperature thấp hay cao? Vì sao?
+6. Kể ba giai đoạn của một LLM. Ở giai đoạn nào tham số của mô hình thay đổi, ở giai đoạn nào thì không?
+7. **Tìm lỗi trong cách nghĩ.** "Hôm qua tôi đã chỉ cho chatbot chỗ sai, nên từ nay ai hỏi nó cũng trả lời đúng." Sai ở đâu?
+8. **Tìm lỗi trong cách nghĩ.** "Đặt temperature thật thấp là hết nói sai." Sai ở đâu?
+9. **Đoán output.** Với dữ liệu trong `next_word.py`, `predict("học")` in ra gì? Giải thích bằng số lần đếm.
+10. **Tìm và sửa lỗi.** `counts["xin"].most_common(1)` với `counts = {"tôi": Counter({"thích": 3})}` báo lỗi gì? Sửa thế nào?
+11. Gặp từ chưa từng thấy, `predict` trả về `None`. LLM thật thường làm gì trong tình huống tương tự? Điều đó nguy hiểm ở chỗ nào?
 
 <details>
 <summary>Đáp án gợi ý</summary>
 
-1. Đoán chữ kế tiếp dựa trên các chữ đã có, lặp lại để viết cả đoạn.
-2. Huấn luyện trước: đọc hàng tỷ ví dụ và học đoán chữ kế tiếp. Tinh chỉnh: học làm theo chỉ dẫn, hữu ích, tránh nội dung có hại. Triển khai: nhận prompt của người dùng và sinh câu trả lời.
-3. huấn luyện trước (pretraining); tinh chỉnh (fine-tuning).
-4. Temperature thấp: chọn lựa chọn khả năng cao nhất, ổn định, dễ đoán. Temperature cao: ngẫu nhiên hơn, đa dạng hơn nhưng dễ lạc đề. Cần ổn định thì chọn thấp.
-5. `lập`, vì sau "học" có "lập" hai lần (trong "học lập trình" ở hai câu) và "tiếng" một lần.
-6. `None`: hàm `predict` kiểm tra từ chưa có trong dữ liệu thì trả về `None`, không đoán và không báo lỗi. Đáp án sai thường gặp: nghĩ sẽ báo lỗi hoặc đoán đại một từ.
-7. `KeyError: 'xin'`, vì "xin" chưa có trong dữ liệu. Sửa bằng cách kiểm tra `if word in counts` trước khi dùng.
-8. Hai điểm trong: chỉ nhìn một từ phía trước; chỉ đếm vài câu, không học từ hàng tỷ ví dụ; không có tham số học được; không hiểu ngữ cảnh dài.
-9. Không đúng. Kiến thức đến từ huấn luyện đã xong; trong cuộc trò chuyện nó chỉ dùng những gì bạn đưa vào cuộc trò chuyện đó. Đáp án sai thường gặp: "nó nhớ mãi".
-10. Nó tạo câu mới từng bước bằng cách đoán chữ kế tiếp, không lấy câu có sẵn từ kho, nên cùng câu hỏi có thể ra câu trả lời hơi khác.
+1. Mẩu chữ nhỏ nhất mà mô hình xử lý: cả từ, mảnh từ hoặc ký tự. Ví dụ `unwatched` thành `un`, `watch`, `ed`. Sai thường gặp: "token là từ".
+2. Đọc các token đang có; tính xác suất cho token kế tiếp; chọn một token; gắn vào cuối rồi lặp lại, tới khi gặp token báo hết hoặc chạm giới hạn độ dài.
+3. "phở" được gắn vào, đoạn thành "Mẹ nấu phở", rồi mô hình tính lại từ đầu với đoạn mới. Bảng kế tiếp khác vì ngữ cảnh đã khác. Sai thường gặp: nghĩ mô hình đã soạn sẵn cả câu.
+4. Không. Mô hình thường bốc token theo xác suất, nên mỗi lần có thể đi một hướng khác.
+5. Cao, vì cần đa dạng. Temperature thấp sẽ cho những cái tên giống nhau. Bạn vẫn phải tự chọn lọc.
+6. Pretraining và fine-tuning có chỉnh tham số. Deployment thì không: mô hình chỉ dùng tham số đã có để trả lời.
+7. Tham số không đổi khi trò chuyện. Lời sửa chỉ nằm trong cuộc trò chuyện của bạn, người khác không nhận được.
+8. Temperature thấp chỉ làm câu trả lời ổn định. Nếu lựa chọn có xác suất cao nhất là sai thì nó sẽ sai đều đặn.
+9. `lập`: sau "học" có "lập" hai lần và "tiếng" một lần.
+10. `KeyError: 'xin'` vì khóa "xin" không có trong từ điển. Kiểm tra `if "xin" in counts` trước, hoặc dùng `counts.get("xin")`.
+11. Nó vẫn chọn một token nghe hợp lý và viết tiếp. Nguy hiểm vì người đọc không thấy dấu hiệu nào cho biết mô hình đang thiếu thông tin.
 
 </details>

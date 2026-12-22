@@ -7,10 +7,12 @@ prereqs:
 status: draft
 scene3d: null
 sources:
-  - tài liệu AI Fluency "DD1 Handout: Overview of Generative AI" và "AI Fluency Key Terminology Cheat Sheet"  # Rick Dakan, Joseph Feller và Anthropic, 2025, CC BY-NC-SA 4.0, file trong myBooks/llm/anthropic-ai-fluency/
-  - Build a Large Language Model (From Scratch) (Sebastian Raschka), 2025, ch. 1  # đọc thêm: tổng quan về LLM và pretraining; chưa đối chiếu số trang
-  - Hands-On Large Language Models (Alammar, Grootendorst), 1st ed., ch. 1–2  # đọc thêm: token và cách mô hình đoán chữ kế tiếp; chưa đối chiếu số trang
-license_note: Bài này diễn giải lại tài liệu CC BY-NC-SA 4.0 của Rick Dakan, Joseph Feller và Anthropic, nên giữ cùng giấy phép CC BY-NC-SA 4.0.
+  - https://developers.google.com/machine-learning/crash-course/llm  # token, bảng xác suất, khoảng 4 ký tự tiếng Anh mỗi token, mô hình N-gram
+  - https://developers.google.com/machine-learning/crash-course/llm/tuning  # mô hình nền, fine-tuning; prompt không đổi tham số của mô hình
+  - https://huggingface.co/docs/transformers/tokenizer_summary  # tách từ thành mảnh nhỏ (subword)
+  - https://huggingface.co/docs/transformers/generation_strategies  # greedy search và sampling
+  - https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/content-generation-parameters  # temperature; Gemini 3.6 Flash trở đi bỏ qua giá trị người dùng đặt (xem ngày 2026-12-22)
+  - https://github.com/microsoft/generative-ai-for-beginners  # giấy phép MIT; vòng lặp đoán token, temperature
 video:
   youtube: null
   tiktok: null
@@ -20,54 +22,82 @@ video:
 
 Sau bài này, người học làm được:
 
-- Kể ba giai đoạn của một LLM: huấn luyện trước (pretraining), tinh chỉnh (fine-tuning), triển khai (deployment), mỗi giai đoạn làm gì.
-- Giải thích bằng lời của mình rằng LLM học bằng cách đoán chữ kế tiếp.
-- Chạy một chương trình Python nhỏ đoán từ kế tiếp bằng cách đếm, và đọc kết quả.
-- Nói được tham số "temperature" làm câu trả lời thay đổi thế nào.
+- Giải thích token là gì và vì sao số token khác số từ.
+- Mô tả vòng lặp đoán token kế tiếp bằng lời của mình.
+- Nói temperature thấp và cao làm câu trả lời khác nhau thế nào.
+- Phân biệt ba giai đoạn: huấn luyện trước (pretraining), tinh chỉnh (fine-tuning), triển khai (deployment).
 
 # Giải thích
 
-Ở bài 001 bạn đã biết AI tạo sinh tạo ra nội dung mới, và LLM là loại làm việc với chữ. Bài này mở "cái hộp" ra một chút: LLM học bằng cách nào mà viết được cả một email? Bài không cần toán và không cần biết lập trình sâu. Phần Python chỉ dùng thư viện chuẩn để bạn nhìn thấy ý tưởng.
+Bài 001 đã nói AI tạo sinh tính xác suất rồi chọn, và LLM là loại làm việc với chữ. Bài này mở nắp LLM ra xem: nó đọc chữ thế nào, viết từng chữ ra sao, và học được những thứ đó từ đâu. Hiểu được vòng lặp này thì bài 003 (vì sao AI bịa) sẽ rất dễ.
 
-## 1. Ý tưởng cốt lõi: đoán chữ kế tiếp
+## 1. Token: mẩu chữ mà LLM đọc
 
-Hãy tưởng tượng bạn nhắn "Hôm nay trời rất" rồi dừng lại. Hầu hết người nói tiếng Việt sẽ đoán tiếp "đẹp", "nóng" hoặc "lạnh", chứ không đoán "bàn". Bạn đoán được vì đã đọc rất nhiều câu tương tự.
+LLM không đọc theo từ như người. Trước khi tính toán, **bộ tách token** (tokenizer) cắt văn bản thành các mẩu gọi là **token**. Một token có thể là cả từ, một mảnh của từ, hoặc một ký tự như dấu câu. Từ hay gặp thường được giữ nguyên, từ hiếm bị cắt thành nhiều mảnh.
 
-LLM làm đúng việc đó, ở quy mô khổng lồ: nhìn đoạn chữ đã có, rồi đoán chữ kế tiếp phù hợp nhất. Viết cả đoạn văn chỉ là lặp lại: đoán một chữ, thêm vào, đoán chữ tiếp theo.
+Ví dụ với tiếng Anh, từ `unwatched` có thể thành ba token: `un`, `watch`, `ed`. Nhờ cắt mảnh, mô hình xử lý được cả từ nó chưa từng gặp.
 
-## 2. Ba giai đoạn
+Với tiếng Anh, một token dài khoảng 4 ký tự, và 400 token tương đương khoảng 300 từ. Ngôn ngữ khác thì tỷ lệ khác, nên đừng lấy số từ tiếng Việt làm số token.
 
-| Giai đoạn | Chuyện gì xảy ra | Kết quả |
+## 2. Vòng lặp đoán token kế tiếp
+
+LLM viết câu bằng cách lặp lại một việc nhỏ:
+
+1. Đọc toàn bộ các token đang có.
+2. Tính xác suất cho mọi token có thể đứng tiếp theo.
+3. Chọn một token.
+4. Gắn token đó vào cuối đoạn, rồi quay lại bước 1.
+
+Vòng lặp dừng khi mô hình chọn một token đặc biệt báo "hết", hoặc khi chạm giới hạn độ dài.
+
+Giả sử đoạn đang có là "Hôm nay trời rất ___". Bước 2 cho ra một bảng như sau (số minh họa, và dùng cả từ làm token cho dễ đọc):
+
+| Token tiếp theo | Xác suất |
+|---|---:|
+| đẹp | 45% |
+| nóng | 25% |
+| lạnh | 20% |
+| mưa | 8% |
+| bàn | 2% |
+
+Nếu bước 3 chọn "nóng", đoạn mới là "Hôm nay trời rất nóng" và bảng xác suất cho token sau sẽ khác hẳn. Mỗi token được chọn trở thành đầu vào cho lần đoán sau. Mô hình không soạn sẵn cả câu rồi mới viết ra.
+
+## 3. Temperature: chọn chắc hay chọn thoáng
+
+Ở bước 3, luôn lấy token cao nhất thì câu ổn định, nhưng đoạn dài dễ lặp lại chính nó. Bốc theo xác suất thì câu đa dạng hơn, đổi lại mỗi lần hỏi có thể ra một câu khác.
+
+**Temperature** là nút chỉnh giữa hai kiểu đó:
+
+| Temperature | Token ít khả năng | Câu trả lời |
 |---|---|---|
-| Huấn luyện trước (pretraining) | Mô hình đọc hàng tỷ ví dụ văn bản và học đoán cái gì đứng tiếp theo | Hiểu biết chung về ngôn ngữ và nhiều lĩnh vực |
-| Tinh chỉnh (fine-tuning) | Huấn luyện thêm để làm theo chỉ dẫn, hữu ích hơn và tránh nội dung có hại | Trả lời như một trợ lý |
-| Triển khai (deployment) | Người dùng đưa prompt, mô hình sinh câu trả lời dựa trên mẫu đã học | Chatbot bạn đang dùng |
+| Thấp | Gần như không được chọn | Ổn định, dễ đoán |
+| Cao | Có thêm cơ hội | Đa dạng, dễ bất ngờ, cũng dễ lạc đề |
 
-Ví dụ: giống như một bạn học sinh. Giai đoạn đọc thật nhiều sách là pretraining. Giai đoạn thầy cô dạy cách trả lời lịch sự, đúng yêu cầu đề bài là fine-tuning. Giai đoạn đi thi là deployment.
+Với bảng ở mục 2, temperature thấp gần như luôn ra "đẹp". Temperature cao thì "lạnh" hay "mưa" xuất hiện nhiều hơn.
 
-Hai điều cần nhớ:
+Trong ứng dụng chat, bạn thường không thấy nút này vì nhà cung cấp đã đặt sẵn. Một số mô hình mới còn không cho chỉnh: tài liệu Google Cloud ghi rằng từ Gemini 3.6 Flash trở đi, giá trị temperature người dùng đặt sẽ bị bỏ qua. Ở bậc này bạn chỉ cần nhớ ý tưởng: cùng một câu hỏi ra hai câu trả lời là chuyện bình thường.
 
-- Mọi kiến thức của mô hình đến từ giai đoạn đầu. Sau khi huấn luyện xong, khi trò chuyện với bạn nó không tự đi đọc thêm.
-- Mô hình được tinh chỉnh để *hữu ích*, không phải để *chắc chắn đúng*.
+## 4. Ba giai đoạn: học rộng, học nghề, đi làm
 
-## 3. Tham số và temperature
+**Huấn luyện trước (pretraining).** Mô hình đọc lượng văn bản khổng lồ và tập đoán token kế tiếp. Mỗi lần đoán lệch, các con số bên trong nó (gọi là **tham số**) được chỉnh một chút. Kết quả là một **mô hình nền**: nắm ngữ pháp, từ vựng và nhiều kiến thức chung, nhưng chưa được dạy riêng cho việc nào.
 
-Bên trong, LLM là mạng nơ-ron với hàng tỷ **tham số** (parameter): các giá trị số quyết định cách nó xử lý chữ. Bạn không cần biết chi tiết, chỉ cần biết: tham số sinh ra từ huấn luyện, không phải do ai viết tay.
+**Tinh chỉnh (fine-tuning).** Mô hình nền được huấn luyện thêm trên tập ví dụ nhỏ hơn nhiều, sát với việc cần làm, chẳng hạn các cặp câu hỏi và câu trả lời mẫu. Tham số lại được chỉnh, nên mô hình làm việc đó tốt hơn.
 
-Khi đoán chữ kế tiếp, mô hình thường có nhiều lựa chọn với khả năng khác nhau. Cài đặt **temperature** điều khiển mức ngẫu nhiên:
+**Triển khai (deployment).** Mô hình được đưa cho người dùng. Bạn gửi yêu cầu, nó chạy vòng lặp ở mục 2 để trả lời. Lúc này tham số **không đổi nữa**. Điều bạn gõ vào chỉ nằm trong cuộc trò chuyện để mô hình đọc.
 
-- temperature thấp: chọn lựa chọn khả năng cao nhất, câu trả lời ổn định và dễ đoán;
-- temperature cao: cho phép lựa chọn bất ngờ hơn, câu trả lời đa dạng và "sáng tạo" hơn, nhưng dễ lạc đề hơn.
+Giống như một người học phổ thông, rồi học nghề, rồi đi làm. Chỗ khác: khi "đi làm", LLM không tự giỏi lên nhờ những gì khách nói với nó.
 
-## 4. Bản thu nhỏ: đoán từ kế tiếp bằng cách đếm
+## 5. Bản thu nhỏ: đoán từ kế tiếp bằng cách đếm (tùy chọn)
 
-Một LLM thật rất lớn. Nhưng ý tưởng "đoán từ kế tiếp theo mẫu đã thấy" có thể làm thu nhỏ trong vài dòng Python. Cách làm: cho chương trình đọc vài câu, đếm xem sau mỗi từ hay đứng từ nào, rồi trả lời bằng từ đứng sau nhiều nhất.
+Phần này và các ví dụ Python bên dưới dành cho bạn đã biết chút lập trình. Chưa biết thì đọc kết quả và phần giải thích là đủ, hoặc sang thẳng "Lỗi hay gặp" mục 2.
 
-Đây **không phải** LLM: nó chỉ nhìn một từ phía trước, không có tham số học từ hàng tỷ ví dụ. Nhưng nó cho thấy hai sự thật quan trọng: câu trả lời phản ánh dữ liệu đã thấy, và với từ chưa thấy bao giờ thì nó không biết gì.
+Một LLM thật có hàng tỷ tham số và được huấn luyện trên lượng văn bản khổng lồ. Tuy vậy, ý tưởng "đoán đơn vị kế tiếp theo mẫu đã thấy" có thể làm thu nhỏ bằng vài dòng Python. Chương trình trong `code/` đọc năm câu, đếm xem sau mỗi từ hay xuất hiện từ nào, rồi chọn từ xuất hiện nhiều nhất.
+
+Bản thu nhỏ này **không phải** LLM. Nó chỉ nhìn một từ phía trước, không có tham số học được, không hiểu ngữ cảnh dài, và không có phân bố xác suất cho cả từ vựng. Nhưng nó cho thấy hai điểm đúng với LLM thật: câu trả lời phản ánh dữ liệu đã thấy, và với thứ chưa gặp thì nó không có cơ sở để đoán.
 
 # Ví dụ
 
-Các file dưới đây nằm trong `code/`; chạy `bash code/run.sh` để kiểm tra tất cả. Cần Python 3 (thư viện chuẩn, không cài thêm).
+Các file nằm trong `code/`. Chạy `bash code/run.sh` để kiểm tra tất cả. Cần Python 3, chỉ dùng thư viện chuẩn.
 
 ## Ví dụ mẫu (I Do): `next_word.py`
 
@@ -110,12 +140,14 @@ lập
 None
 ```
 
-Vì sao viết thế này?
+Cách chương trình đi tới kết quả:
 
 - `after["tôi"]` đếm từ đứng sau "tôi" trong năm câu: "thích" ba lần, "muốn" một lần, "học" một lần.
-- `predict("tôi")` trả về "thích" vì đó là từ đứng sau nhiều nhất.
+- `predict("tôi")` chọn "thích" vì đó là từ đứng sau nhiều nhất. Đây là cách chọn giống greedy: lấy lựa chọn có số đếm cao nhất.
 - `predict("học")` trả về "lập": sau "học" có "lập" hai lần và "tiếng" một lần.
-- `predict("xin")` trả về `None` vì "xin" chưa xuất hiện trong dữ liệu: mô hình không biết gì về nó.
+- `predict("xin")` trả về `None` vì "xin" chưa xuất hiện trong dữ liệu.
+
+So với LLM thật: LLM không cần thấy nguyên từ "xin" mới xử lý được. Tokenizer của nó có thể tách "xin" thành mảnh nhỏ hơn và vẫn tính xác suất cho token tiếp theo. Vì lúc nào cũng có lựa chọn, LLM thật hiếm khi trả `None`; nó có thể viết tiếp một câu nghe hợp lý dù chưa có thông tin đúng.
 
 ## Cùng làm (We Do): sinh cả câu
 
@@ -150,7 +182,7 @@ Kết quả:
 tôi thích học lập trình
 ```
 
-Chương trình đã "viết" ra một câu, từng từ một, giống LLM làm ở quy mô lớn hơn nhiều.
+Chương trình đã "viết" ra một câu, từng từ một, giống LLM làm ở quy mô lớn hơn nhiều. Điểm khác: nó chỉ chọn theo số đếm trong năm câu và chỉ nhìn một từ trước đó.
 
 ## Tự làm (You Do)
 
@@ -179,24 +211,36 @@ Lỗi thật:
 KeyError: 'xin'
 ```
 
-Vì sao: từ "xin" không có trong dữ liệu đã đếm. Cách sửa: kiểm tra `if word not in after` trước, như hàm `predict`. Ý rộng hơn: LLM thật không báo lỗi như vậy mà vẫn đoán ra một câu, nên rất dễ đoán sai mà nghe hợp lý (bài 003).
+Vì sao: từ "xin" không có trong dữ liệu đã đếm, nên truy cập khóa này vào từ điển báo lỗi. Cách sửa: kiểm tra `if word not in after` trước, như hàm `predict`. Ý rộng hơn: LLM thật không báo lỗi như vậy. Nó vẫn chọn một token nghe hợp lý, nên rất dễ nói sai mà vẫn trơn tru (bài 003).
 
-## 2. Hiểu lầm: "mô hình tra cứu câu trả lời trong kho"
+## 2. "Mô hình tra câu trả lời trong kho"
 
-Nghĩ sai: LLM giống kho câu trả lời, hỏi gì lấy ra câu đó. Thực tế: nó tạo câu mới từ từng bước đoán chữ kế tiếp, nên cùng một câu hỏi có thể ra câu trả lời hơi khác nhau, nhất là khi temperature cao.
+Vì sao sai: LLM không lấy ra câu có sẵn. Nó viết câu mới, từng token một. Vì vậy cùng một câu hỏi có thể ra hai câu trả lời khác nhau, và cũng vì vậy nó viết được câu chưa ai viết.
 
-## 3. Hiểu lầm: "trò chuyện xong, mô hình tự học thêm"
+Nghĩ đúng: coi câu trả lời là bản vừa được soạn, không phải bản trích từ một nguồn.
 
-Nghĩ sai: mỗi lần bạn sửa lỗi cho chatbot, nó nhớ mãi và giỏi lên. Thực tế: kiến thức đến từ huấn luyện đã xong từ trước. Trong một cuộc trò chuyện, nó chỉ dùng những gì bạn đưa vào cuộc trò chuyện đó.
+## 3. "Tôi sửa lỗi cho nó rồi, mai nó sẽ giỏi hơn"
 
-## 4. Hiểu lầm: "đoán chữ kế tiếp thì chẳng làm được việc gì hay"
+Vì sao sai: tham số không đổi trong lúc trò chuyện. Lời sửa của bạn nằm trong cuộc trò chuyện đó thôi. Một số ứng dụng có chức năng ghi nhớ, nhưng đó là ghi chú được đưa lại vào đầu vào, không phải mô hình học thêm.
 
-Nghĩ sai: đoán chữ chỉ là trò đơn giản. Thực tế: để đoán chữ kế tiếp tốt trên hàng tỷ ví dụ, mô hình phải học cả ngữ pháp, nhiều kiến thức và cách trình bày. Việc đơn giản ở quy mô lớn tạo ra khả năng rất rộng, nhưng không đảm bảo đúng.
+Nghĩ đúng: mở cuộc trò chuyện mới thì cung cấp lại thông tin quan trọng.
+
+## 4. "Một token là một từ"
+
+Vì sao sai: `unwatched` là một từ nhưng có thể thành ba token. Tỷ lệ còn đổi theo ngôn ngữ và theo mô hình.
+
+Nghĩ đúng: số từ chỉ giúp ước lượng. Muốn biết chính xác thì dùng công cụ đếm token của mô hình đó.
+
+## 5. "Temperature thấp thì câu trả lời đúng hơn"
+
+Vì sao sai: temperature thấp làm câu trả lời *ổn định* hơn. Nếu token có xác suất cao nhất là sai, mô hình sẽ sai một cách ổn định.
+
+Nghĩ đúng: temperature chỉnh độ đa dạng. Muốn biết đúng hay sai thì phải kiểm chứng.
 
 # Tóm tắt
 
-- LLM học bằng cách đoán chữ kế tiếp trên hàng tỷ ví dụ; viết cả đoạn là lặp lại việc đó.
-- Ba giai đoạn: huấn luyện trước (học mẫu ngôn ngữ), tinh chỉnh (làm theo chỉ dẫn, hữu ích, tránh hại), triển khai (trả lời prompt).
-- Temperature thấp cho câu trả lời ổn định; cao cho câu trả lời đa dạng nhưng dễ lạc đề.
-- Bản thu nhỏ bằng cách đếm cho thấy: câu trả lời phản ánh dữ liệu đã thấy, và thứ chưa thấy thì không biết.
-- Bài tiếp theo: `003-llm-limits` — vì sao LLM có thể nói sai mà vẫn nghe chắc chắn.
+- LLM cắt văn bản thành token: cả từ, mảnh từ hoặc ký tự.
+- Nó viết bằng vòng lặp: đọc đoạn đang có, tính xác suất, chọn một token, gắn vào cuối, lặp lại.
+- Temperature thấp cho câu ổn định, cao cho câu đa dạng; không mức nào bảo đảm câu đúng.
+- Pretraining học rộng, fine-tuning học theo việc, deployment chỉ trả lời. Trò chuyện không làm tham số thay đổi.
+- Bài tiếp theo: `003-llm-limits` — vì sao LLM nói sai mà vẫn nghe chắc chắn.
