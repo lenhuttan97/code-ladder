@@ -1,0 +1,3 @@
+power cut before COMMIT | balance: 0
+delivered again: True | balance: 40
+and again: False | balance: 40

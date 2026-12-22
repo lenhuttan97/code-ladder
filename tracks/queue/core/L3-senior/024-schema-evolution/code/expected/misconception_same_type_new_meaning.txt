@@ -1,0 +1,2 @@
+registry says: {'backward (new consumer, old messages)': [], 'forward (old consumer, new messages)': []}
+consumer adds up: 5050000 (dong and hundredths of a dong)

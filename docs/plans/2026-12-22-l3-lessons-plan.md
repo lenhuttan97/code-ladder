@@ -22,7 +22,7 @@ Thứ tự giống plan L2, để bài L2 của mỗi track có trước.
 | database/postgresql | 015–023 | 0/9 |
 | database/mysql | 013–020 | 0/8 |
 | database/redis | 014–021 | 0/8 |
-| queue/core | 021–024 | 0/4 |
+| queue/core | 021–024 | 4/4 |
 | queue/rabbitmq | 013–015 | 0/3 |
 | queue/kafka | 014–017 | 0/4 |
 | java/spring | 013–019 | 0/7 |

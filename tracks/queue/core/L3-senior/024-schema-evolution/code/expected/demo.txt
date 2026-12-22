@@ -1,0 +1,4 @@
+read_v1 -> order 1: 50000
+read_v1 -> order 2: 20
+read_v2 -> order 1: 50000 VND
+read_v2 -> order 2: 20 USD

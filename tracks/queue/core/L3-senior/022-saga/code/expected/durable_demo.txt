@@ -1,0 +1,2 @@
+crashed, saved steps: ['stock'] | balance: 60
+after restart: ['stock', 'payment', 'delivery'] | balance: 60

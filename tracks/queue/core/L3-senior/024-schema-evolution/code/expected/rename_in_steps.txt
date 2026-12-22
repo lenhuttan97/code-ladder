@@ -1,0 +1,3 @@
+1. start                 old consumer: True, new consumer: True
+2. expand: send both     old consumer: True, new consumer: True
+3. contract: only new    old consumer: False, new consumer: True

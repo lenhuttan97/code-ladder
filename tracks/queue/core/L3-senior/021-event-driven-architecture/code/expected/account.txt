@@ -1,0 +1,3 @@
+now: 75
+after the second event: 70
+total withdrawn, a question nobody planned for: 30

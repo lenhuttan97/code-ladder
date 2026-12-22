@@ -1,0 +1,12 @@
+add optional field
+   backward (new consumer, old messages): ok
+   forward (old consumer, new messages): ok
+add required field
+   backward (new consumer, old messages): ['currency: missing and has no default']
+   forward (old consumer, new messages): ok
+remove field
+   backward (new consumer, old messages): ok
+   forward (old consumer, new messages): ['total: missing and has no default']
+change type
+   backward (new consumer, old messages): ['total: int instead of string']
+   forward (old consumer, new messages): ['total: string instead of int']
