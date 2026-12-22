@@ -1,0 +1,1 @@
+process pool is slower than a plain loop: True

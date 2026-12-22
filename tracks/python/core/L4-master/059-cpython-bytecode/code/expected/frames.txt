@@ -1,0 +1,3 @@
+inner line 8 locals ['frame']
+outer line 14 locals ['order_id', 'status']
+<module> line 17 locals (module names)

@@ -1,0 +1,2 @@
+blocking: other tasks stopped for a long time
+in_a_thread: other tasks stopped for almost no time

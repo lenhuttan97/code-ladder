@@ -1,0 +1,2 @@
+1. (60, 86400) ['RESUME', 'LOAD_CONST', 'RETURN_VALUE']
+2. False True

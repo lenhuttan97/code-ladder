@@ -1,0 +1,5 @@
+5000 slow web pages:   async
+20 slow web pages:     threads
+parse 40 log files:    processes
+compress 40 files:     threads
+double 5000 numbers:   plain loop

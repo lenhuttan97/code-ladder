@@ -1,0 +1,2 @@
+same result: True
+calls: 5804 before, 3003 after

@@ -1,0 +1,3 @@
+read_all: result 1088890, peak over 1 MB
+read_one_by_one: result 1088890, peak under 10 KB
+biggest line: 20 with 2001 blocks

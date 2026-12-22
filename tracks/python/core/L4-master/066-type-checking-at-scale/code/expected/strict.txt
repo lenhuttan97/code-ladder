@@ -1,0 +1,5 @@
+shop/orders.py:16: error: Function is missing a type annotation  [no-untyped-def]
+shop/legacy_report.py:5: error: Unsupported operand types for + ("str" and "int")  [operator]
+shop/legacy_report.py:5: error: Unsupported operand types for + ("str" and "None")  [operator]
+shop/legacy_report.py:5: note: Right operand is of type "int | None"
+Found 3 errors in 2 files (checked 4 source files)

@@ -1,0 +1,10 @@
+  4           RESUME                   0
+
+  5           LOAD_FAST_BORROW_LOAD_FAST_BORROW 1 (price, count)
+              BINARY_OP                5 (*)
+              LOAD_SMALL_INT           5
+              BINARY_OP                0 (+)
+              RETURN_VALUE
+constants: (5,)
+locals:    ('price', 'count')
+stack size: 2

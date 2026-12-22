@@ -1,0 +1,2 @@
+libraries pin exactly: None
+libraries give ranges: {'a': (1, 0), 'b': (1, 0), 'http': (1, 5)}
