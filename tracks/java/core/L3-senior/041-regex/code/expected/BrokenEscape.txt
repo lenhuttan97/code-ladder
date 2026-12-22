@@ -1,0 +1,5 @@
+BrokenEscape.java:3: error: illegal escape character
+        System.out.println("12".matches("\d+"));
+                                          ^
+1 error
+error: compilation failed

@@ -1,0 +1,3 @@
+standard: 119000
+express: 150000
+pickup: 100000

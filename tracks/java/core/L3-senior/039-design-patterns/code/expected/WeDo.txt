@@ -1,0 +1,2 @@
+[Product[name=book, price=30, stock=4]]
+[Product[name=pen, price=5, stock=0]]

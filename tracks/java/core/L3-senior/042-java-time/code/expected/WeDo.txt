@@ -1,0 +1,3 @@
+0 min: expired false
+29 min: expired false
+30 min: expired true

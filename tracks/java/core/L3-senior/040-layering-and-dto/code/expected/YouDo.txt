@@ -1,0 +1,4 @@
+Profile[name=Lan Anh, bio=Thích đọc sách]
+Profile[name=Lan, bio=]
+{email=required, age=must be a number}
+{}

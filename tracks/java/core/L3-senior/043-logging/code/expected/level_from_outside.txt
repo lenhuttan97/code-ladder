@@ -1,0 +1,4 @@
+DEBUG Payment [r-17] charging order 42 on card ****1234
+ERROR Demo [r-17] order 42 failed
+java.lang.IllegalStateException: limit exceeded
+	at shop.Payment.charge(Payment.java:12)

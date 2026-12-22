@@ -1,0 +1,3 @@
+Optional[1250000]
+Optional[500]
+Optional.empty
