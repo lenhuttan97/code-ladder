@@ -1,0 +1,25 @@
+$ uv init shop && cd shop
+README.md
+pyproject.toml
+src
+$ uv add "httpx>=0.28,<1"
+$ uv add --dev pytest
+dependencies = [
+    "httpx>=0.28,<1",
+]
+
+[project.scripts]
+shop = "shop:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=...",
+]
+$ uv run python -c "import httpx; print(httpx.__name__)"
+httpx
+$ uv sync --locked
+ok

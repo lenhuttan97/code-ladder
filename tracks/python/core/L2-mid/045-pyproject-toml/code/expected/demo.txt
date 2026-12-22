@@ -1,0 +1,11 @@
+$ uv sync
+ + pytest==9.2.0
+ + wordcount-demo==0.1.0
+$ uv run wordcount poem.txt -n 2
+3 mưa
+2 rơi
+$ uv run wordcount missing.txt; echo $?
+wordcount: No such file or directory: missing.txt
+1
+$ uv run pytest
+2 passed

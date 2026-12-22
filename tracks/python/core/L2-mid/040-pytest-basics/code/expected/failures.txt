@@ -1,0 +1,27 @@
+FF                                                                                           [100%]
+============================================= FAILURES =============================================
+_________________________________________ test_ten_percent _________________________________________
+
+    def test_ten_percent():
+>       assert apply_discount(200, 10) == 180
+E       assert 190 == 180
+E        +  where 190 = apply_discount(200, 10)
+
+failing/test_failures.py:6: AssertionError
+____________________________________________ test_order ____________________________________________
+
+    def test_order():
+        order = {"customer": "Lan", "items": ["trà", "bánh"]}
+>       assert order == {"customer": "Lan", "items": ["trà", "sữa"]}
+E       AssertionError: assert {'customer': ...trà', 'bánh']} == {'customer': ...'trà', 'sữa']}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'items': ['trà', 'bánh']} != {'items': ['trà', 'sữa']}
+E         Use -v to get more diff
+
+failing/test_failures.py:11: AssertionError
+===================================== short test summary info ======================================
+FAILED failing/test_failures.py::test_ten_percent - assert 190 == 180
+FAILED failing/test_failures.py::test_order - AssertionError: assert {'customer': ...trà', 'bánh'...
+2 failed

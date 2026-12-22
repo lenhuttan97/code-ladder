@@ -1,0 +1,59 @@
+$ ruff check --output-format=concise
+messy.py:2:1: E401 [*] Multiple imports on one line
+messy.py:2:1: I001 [*] Import block is un-sorted or un-formatted
+messy.py:2:8: F401 [*] `os` imported but unused
+messy.py:2:12: F401 [*] `sys` imported but unused
+messy.py:4:1: UP035 `typing.List` is deprecated, use `list` instead
+messy.py:6:24: B006 Do not use mutable data structures for parameter defaults
+messy.py:9:13: SIM115 Use a context manager for opening files
+messy.py:11:5: E722 Do not use bare `except`
+messy.py:14:16: UP006 [*] Use `list` instead of `List` for type annotation
+messy.py:14:32: UP045 [*] Use `X | None` for type annotations
+messy.py:15:5: SIM110 Use `return any(item == name for item in items)` instead of `for` loop
+messy.py:21:5: F841 Local variable `unused` is assigned to but never used
+messy.py:22:11: F541 [*] f-string without any placeholders
+messy.py:23:17: E711 Comparison to `None` should be `cond is None`
+messy.py:23:21: E701 Multiple statements on one line (colon)
+Found 15 errors.
+[*] 7 fixable with `--fix` (4 unsafe fixes available with `--fix --unsafe-fixes`).
+
+$ ruff check --fix --output-format=concise
+messy.py:5:24: B006 Do not use mutable data structures for parameter defaults
+messy.py:8:13: SIM115 Use a context manager for opening files
+messy.py:10:5: E722 Do not use bare `except`
+messy.py:14:5: SIM110 Use `return any(item == name for item in items)` instead of `for` loop
+messy.py:20:5: F841 Local variable `unused` is assigned to but never used
+messy.py:22:17: E711 Comparison to `None` should be `cond is None`
+messy.py:22:21: E701 Multiple statements on one line (colon)
+Found 16 errors (9 fixed, 7 remaining).
+4 unsafe fixes available with `--fix --unsafe-fixes`.
+
+$ ruff format
+1 file reformatted
+$ cat messy.py
+# module: messy on purpose
+import json
+
+
+def load(path, seen=[]):
+    seen.append(path)
+    try:
+        f = open(path)
+        return json.load(f)
+    except:
+        return None
+
+
+def find(items: list[str], name: str | None = None):
+    for item in items:
+        if item == name:
+            return True
+    return False
+
+
+def report(total):
+    unused = 5
+    print("done")
+    if total == None:
+        return
+    print("total: " + str(total))

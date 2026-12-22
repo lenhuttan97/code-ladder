@@ -13,7 +13,7 @@ Làm theo thứ tự trong bảng: track khác cần tới, hoặc chạy đư�
 |---|---|---|
 | database/core | 016–025 | 10/10 |
 | dsa/core | 029–045 | 17/17 |
-| python/core | 030–050 | 13/21 (còn 038, 040, 041, 044–048: cần cài công cụ) |
+| python/core | 030–050 | 21/21 |
 | nodejs/javascript | 020–038 | 19/19 |
 | java/core | 025–037 | 9/13 (còn 032, 033, 035, 037: cần Maven, Gradle, JUnit) |
 | git/core | 015–023 | 9/9 |

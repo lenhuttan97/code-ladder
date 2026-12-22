@@ -1,0 +1,12 @@
+test_accounts.py::test_starts_empty PASSED
+test_accounts.py::test_deposit_adds_up PASSED
+test_accounts.py::test_rejects_bad_amount[0] PASSED
+test_accounts.py::test_rejects_bad_amount[-1] PASSED
+test_accounts.py::test_grade_boundaries[10-gi\u1ecfi] PASSED
+test_accounts.py::test_grade_boundaries[8-gi\u1ecfi] PASSED
+test_accounts.py::test_grade_boundaries[7.9-\u0111\u1ea1t] PASSED
+test_accounts.py::test_grade_boundaries[5-\u0111\u1ea1t] PASSED
+test_accounts.py::test_grade_boundaries[4.9-ch\u01b0a \u0111\u1ea1t] PASSED
+test_accounts.py::test_grade_boundaries[0-ch\u01b0a \u0111\u1ea1t] PASSED
+test_accounts.py::test_grade_rejects[too low] PASSED
+test_accounts.py::test_grade_rejects[too high] PASSED

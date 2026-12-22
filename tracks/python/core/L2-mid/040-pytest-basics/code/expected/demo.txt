@@ -1,0 +1,11 @@
+$ pytest -v
+test_cart.py::test_new_cart_is_empty PASSED
+test_cart.py::test_total_adds_prices PASSED
+test_cart.py::test_rejects_non_positive_price PASSED
+test_cart.py::test_discount PASSED
+$ pytest -q
+....                                                                                         [100%]
+4 passed
+$ pytest -k discount
+.                                                                                            [100%]
+1 passed, 3 deselected

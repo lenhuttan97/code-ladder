@@ -1,0 +1,3 @@
+wordcount-demo >=3.12
+{'wordcount': 'wordcount.cli:main'}
+tool sections: ['hatch', 'pytest']

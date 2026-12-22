@@ -1,0 +1,16 @@
+$ python3 orders.py
+67500
+Chào Lan | Chào bạn
+$ mypy --strict orders.py
+Success: no issues found in 1 source file
+$ mypy --strict broken_types.py
+broken_types.py:4: error: Argument 1 to "total" has incompatible type "str"; expected "Iterable[int]"  [arg-type]
+broken_types.py:4: note: Following member(s) of "str" have conflicts:
+broken_types.py:4: note:     Expected:
+broken_types.py:4: note:         def __iter__(self) -> Iterator[int]
+broken_types.py:4: note:     Got:
+broken_types.py:4: note:         def __iter__(self) -> Iterator[str]
+broken_types.py:5: error: Argument "discount" to "total" has incompatible type "str"; expected "float"  [arg-type]
+broken_types.py:8: error: Item "None" of "str | None" has no attribute "upper"  [union-attr]
+broken_types.py:11: error: Missing return statement  [return]
+Found 4 errors in 1 file (checked 1 source file)

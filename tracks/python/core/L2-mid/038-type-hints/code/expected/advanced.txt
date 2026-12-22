@@ -1,0 +1,12 @@
+$ python3 shapes.py
+sms: đơn 7
+1
+8
+$ mypy --strict shapes.py misuse.py
+misuse.py:4: error: Argument 2 to "notify" has incompatible type "Literal['fax']"; expected "Literal['email', 'sms']"  [arg-type]
+misuse.py:5: error: Argument 1 to "notify" has incompatible type "str"; expected "Sender"  [arg-type]
+misuse.py:6: error: Missing key "total" for TypedDict "Order"  [typeddict-item]
+misuse.py:7: error: Incompatible types in assignment (expression has type "int | None", variable has type "int")  [assignment]
+misuse.py:7: error: List item 0 has incompatible type "str"; expected "int"  [list-item]
+misuse.py:7: error: Non-overlapping equality check (left operand type: "int", right operand type: "Literal['a']")  [comparison-overlap]
+Found 6 errors in 1 file (checked 2 source files)
