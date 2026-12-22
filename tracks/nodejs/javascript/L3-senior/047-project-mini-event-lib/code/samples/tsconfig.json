@@ -1,0 +1,1 @@
+{ "extends": "../tsconfig.json", "include": ["wrong_use.ts"], "exclude": [] }

@@ -1,0 +1,3 @@
+theme: light -> dark
+dark
+ReferenceError: unknown setting: tehme

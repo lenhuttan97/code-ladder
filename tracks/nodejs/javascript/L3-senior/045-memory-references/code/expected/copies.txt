@@ -1,0 +1,3 @@
+shallow shares items: true
+deep: pen true true true
+JSON: string {} false

@@ -1,0 +1,2 @@
+cash, received 50
+card ending in 4242

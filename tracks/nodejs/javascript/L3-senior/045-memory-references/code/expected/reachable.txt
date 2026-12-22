@@ -1,0 +1,3 @@
+kept by two names : true
+kept by one name  : true
+nobody can reach it: false

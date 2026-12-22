@@ -1,0 +1,1 @@
+samples/new_kind.ts(13,26): error TS2345: Argument of type '{ kind: "voucher"; code: string; }' is not assignable to parameter of type 'never'.

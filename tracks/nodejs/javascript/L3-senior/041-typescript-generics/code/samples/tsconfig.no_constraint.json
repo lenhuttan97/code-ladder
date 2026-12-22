@@ -1,0 +1,1 @@
+{ "extends": "../tsconfig.json", "include": ["no_constraint.ts"], "exclude": [] }
