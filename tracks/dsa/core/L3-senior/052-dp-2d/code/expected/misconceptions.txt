@@ -1,0 +1,4 @@
+shared rows: [[7, 0, 0], [7, 0, 0]]
+amount outside, coins inside: 3 expected 2
+left to right: 1 expected 0
+zero border: 0 expected 2

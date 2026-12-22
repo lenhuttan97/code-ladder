@@ -1,0 +1,2 @@
+n = 4: check at the end (2, 341), check every queen (2, 17)
+n = 6: check at the end (4, 55987), check every queen (4, 153)

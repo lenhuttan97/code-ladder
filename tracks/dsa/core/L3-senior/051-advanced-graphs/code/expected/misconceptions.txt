@@ -1,0 +1,3 @@
+marked on push: 10 expected 2
+updated in place: 2 expected 9
+greedy route: ['JFK', 'AAA'] expected ['JFK', 'BBB', 'JFK', 'AAA']

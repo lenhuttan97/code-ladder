@@ -12,7 +12,7 @@ Thứ tự giống plan L2, để bài L2 của mỗi track có trước.
 | Track | Bài | Đã xong |
 |---|---|---|
 | database/core | 026–032 | 7/7 |
-| dsa/core | 046–054 | 0/9 |
+| dsa/core | 046–054 | 9/9 |
 | python/core | 051–058 | 0/8 |
 | nodejs/javascript | 039–047 | 0/9 |
 | java/core | 038–051 | 0/14 |

@@ -1,0 +1,4 @@
+returns both arms: 15 expected 12
+best starts at 0: 0 expected -3
+left child : [1, 2]
+right child: [1, 2]
