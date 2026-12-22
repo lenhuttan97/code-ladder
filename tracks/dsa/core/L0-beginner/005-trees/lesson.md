@@ -20,11 +20,12 @@ video:
 Sau bài này, người học:
 
 - Gọi đúng tên các phần của một **cây**: nút, gốc, cha, con, lá, cây con, chiều cao.
-- Thấy cây là cấu trúc **đệ quy**: mỗi nút con là gốc của một cây nhỏ hơn.
+- Giải thích được vì sao cây là cấu trúc **đệ quy**: mỗi nút con là gốc của một cây nhỏ hơn.
 - Phân biệt **cây nhị phân** và **cây nhị phân tìm kiếm** (BST).
-- Tìm và thêm được một giá trị vào BST bằng tay, và biết vì sao tốc độ phụ thuộc
-  vào **chiều cao** của cây.
-- Biết ba cách duyệt cây (trước, giữa, sau) và cách nào cho ra dãy đã sắp xếp.
+- Tìm và thêm được một giá trị vào BST bằng tay, và giải thích vì sao tốc độ phụ
+  thuộc vào **chiều cao** của cây.
+- Viết được kết quả của ba cách duyệt cây (trước, giữa, sau) và chỉ ra cách nào cho
+  dãy đã sắp xếp.
 
 # Giải thích
 
@@ -101,7 +102,7 @@ gốc thì cao 0).
 rõ là **con trái** và **con phải**.
 
 Lưu cây nhị phân trong bộ nhớ giống danh sách liên kết ở bài 001, chỉ khác là mỗi
-nút giữ **hai** mảnh giấy chỉ đường thay vì một (CLRS §10.4):
+nút giữ **hai** mảnh giấy chỉ đường thay vì một:
 
 ```
 nút = [ giá trị | địa chỉ con trái | địa chỉ con phải ]
@@ -117,9 +118,9 @@ Cây nhị phân tự nó chưa giúp tìm nhanh. Thêm **một luật** thì c�
 > Với **mọi** nút: mọi giá trị ở cây con **trái** nhỏ hơn nó, mọi giá trị ở cây
 > con **phải** lớn hơn nó.
 
-Cây giữ luật này gọi là **cây nhị phân tìm kiếm** (binary search tree, BST; CLRS
-§12.1). (Bài này giả sử không có giá trị trùng; sách cho phép trùng bằng "nhỏ hơn
-hoặc bằng", ý tưởng không đổi.)
+Cây giữ luật này gọi là **cây nhị phân tìm kiếm** (binary search tree, BST).
+(Bài này giả sử không có giá trị trùng. Có nơi cho phép trùng bằng "nhỏ hơn hoặc
+bằng", ý tưởng không đổi.)
 
 Ví dụ: kho hàng cất hộp theo **mã số**. Thủ kho xếp hộp thành BST:
 
@@ -150,7 +151,7 @@ của 60. Luật BST vẫn giữ nguyên.
 ## 6. Chiều cao quyết định tốc độ
 
 Tìm, thêm (và xóa) trong BST đều đi **một đường từ gốc xuống**, nên tốn số bước
-bằng chiều cao `h` của cây: `O(h)` (CLRS ch. 12).
+bằng chiều cao `h` của cây: `O(h)`.
 
 Chiều cao lại phụ thuộc vào **thứ tự thêm**:
 
@@ -173,7 +174,7 @@ Chiều cao lại phụ thuộc vào **thứ tự thêm**:
 Cây lệch thành một **danh sách liên kết**: cao `n − 1`, tìm tốn `O(n)`. Mất hết lợi
 thế.
 
-Các cây **tự cân bằng** (ví dụ cây đỏ-đen, CLRS ch. 13) tự xoay lại sau mỗi lần
+Các cây **tự cân bằng** (ví dụ cây đỏ-đen) tự xoay lại sau mỗi lần
 thêm, xóa để chiều cao luôn khoảng `log n`. Thư viện chuẩn dùng loại này; bài
 này chỉ cần nhớ: **BST nhanh khi cây cân đối**.
 
@@ -181,7 +182,7 @@ này chỉ cần nhớ: **BST nhanh khi cây cân đối**.
 
 **Duyệt** là ghé thăm mọi nút, mỗi nút một lần. Với cây nhị phân, ở mỗi nút ta
 phải làm ba việc: thăm **nút này**, duyệt cây con **trái**, duyệt cây con
-**phải**. Đổi thứ tự ba việc đó ta được ba cách (CLRS §12.1):
+**phải**. Đổi thứ tự ba việc đó ta được ba cách:
 
 | Cách duyệt | Thứ tự | Với cây ở mục 5 |
 |---|---|---|
@@ -217,7 +218,48 @@ thứ tự (liệt kê theo mã, tìm mã nhỏ nhất, tìm mã gần nhất) t
 
 # Ví dụ
 
-Bài L0 không có code. Làm bằng giấy (đáp án ở `quiz.md`, câu 6, 7, 8):
+Bài L0 không có code; chuẩn bị giấy bút để làm theo.
+
+## Ví dụ mẫu (I Do): dựng BST từ 8, 3, 10, 1, 6
+
+Thêm lần lượt vào cây rỗng. Mỗi số luôn bắt đầu đi từ gốc.
+
+| Thêm | Đường đi | Gắn vào đâu | Vì sao |
+|---|---|---|---|
+| 8 | cây rỗng | làm gốc | Số đầu tiên luôn là gốc |
+| 3 | 3 < 8, rẽ trái | con trái của 8 | Bên trái 8 đang trống |
+| 10 | 10 > 8, rẽ phải | con phải của 8 | Bên phải 8 đang trống |
+| 1 | 1 < 8, trái; 1 < 3, trái | con trái của 3 | Phải so lại ở từng nút trên đường |
+| 6 | 6 < 8, trái; 6 > 3, phải | con phải của 3 | Lớn hơn 3 nhưng vẫn nằm bên trái 8 |
+
+```
+          8
+        /   \
+       3     10
+      / \
+     1   6
+```
+
+Kiểm tra hai việc: chiều cao là 2 (từ 8 xuống 1 hoặc 6 qua 2 cạnh). Duyệt giữa cho
+1, 3, 6, 8, 10: tăng dần, nên cây đúng luật BST.
+
+## Cùng làm (We Do): thêm 7, rồi thêm 9
+
+Làm tiếp trên cây vừa dựng. Điền vào chỗ trống:
+
+1. Thêm 7: 7 < 8, rẽ trái tới 3; 7 > 3, rẽ `____` tới `____`; 7 `____` 6, nên 7 là con
+   `____` của 6.
+2. Thêm 9: 9 > 8, rẽ phải tới `____`; 9 `____` 10, nên 9 là con `____` của 10.
+3. Chiều cao mới của cây: `____`.
+4. Duyệt giữa: `____`.
+
+Đáp án: (1) rẽ **phải** tới **6**; 7 **>** 6, con **phải** của 6. (2) tới **10**; 9
+**<** 10, con **trái** của 10. (3) **3**, theo đường 8 → 3 → 6 → 7. (4) **1, 3, 6, 7, 8,
+9, 10**. Nếu dãy ở câu 4 không tăng dần, có một số đã bị gắn sai chỗ.
+
+## Tự làm (You Do)
+
+Làm bằng giấy (đáp án ở `quiz.md`, câu 6, 7, 8):
 
 1. Thêm lần lượt 40, 20, 60, 10, 30, 50, 70, 35 vào một BST rỗng. Vẽ cây. Chiều
    cao bao nhiêu?

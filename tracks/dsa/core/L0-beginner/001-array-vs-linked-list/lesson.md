@@ -143,7 +143,47 @@ mảnh giấy ở mỗi nút.
 
 # Ví dụ
 
-Bài L0 không có code. Với mỗi tình huống, chọn mảng hay danh sách liên kết, và
+Bài L0 không có code; chuẩn bị giấy bút để làm theo.
+
+## Ví dụ mẫu (I Do): xóa `B` khỏi dãy `A, B, C, D, E`
+
+Cùng một việc, làm trên hai cấu trúc rồi so.
+
+**Trên mảng** (bắt đầu ở tủ 100, mỗi phần tử một tủ: `A` 100, `B` 101, `C` 102, `D`
+103, `E` 104):
+
+| Bước | Làm gì | Vì sao |
+|---|---|---|
+| 1 | Lấy `B` ra khỏi tủ 101 | Để lại một ô trống giữa dãy |
+| 2 | Dời `C` về 101, `D` về 102, `E` về 103 | Mảng phải nằm liền nhau, nếu không phép tính địa chỉ sẽ sai |
+| 3 | Đếm: 3 phần tử phải dời | Dãy càng dài, phần phía sau càng nhiều: `O(n)` |
+
+**Trên danh sách liên kết** (`A` tủ 30, `B` tủ 57, `C` tủ 12, `D` tủ 88, `E` tủ 41),
+đang đứng sẵn ở `A`:
+
+| Bước | Làm gì | Vì sao |
+|---|---|---|
+| 1 | Đọc giấy của `B`: món tiếp theo ở tủ 12 | Cần địa chỉ của `C` trước khi bỏ `B` |
+| 2 | Sửa giấy của `A` từ "tủ 57" thành "tủ 12" | `A` trỏ thẳng tới `C`, `B` không còn trong dãy |
+| 3 | Đếm: sửa 1 mảnh giấy, không dời ai | Dãy dài bao nhiêu cũng chỉ sửa một chỗ: `O(1)` |
+
+Kết luận: danh sách liên kết thắng ở việc này, với điều kiện đã đứng sẵn ở `A`.
+
+## Cùng làm (We Do): chèn `X` vào **đầu** dãy
+
+Dùng lại dãy 5 phần tử ban đầu `A, B, C, D, E` ở trên. Điền vào chỗ trống:
+
+- **Mảng:** phải dời `____` phần tử sang phải một ô, rồi ghi `X` vào tủ `____`.
+  Big-O: `____`.
+- **Danh sách liên kết:** cất `X` vào tủ trống bất kỳ, giấy của `X` ghi tủ `____`
+  (chỗ của `A`), rồi cho `____` trỏ tới `X`. Big-O: `____`.
+
+Đáp án: mảng dời **5** phần tử, ghi vào tủ **100**, **`O(n)`**. Danh sách liên kết:
+giấy của `X` ghi tủ **30**, cho **`head`** trỏ tới `X`, **`O(1)`**.
+
+## Tự làm (You Do)
+
+Với mỗi tình huống, chọn mảng hay danh sách liên kết, và
 giải thích bằng Big-O (đáp án ở `quiz.md`, câu 7):
 
 1. Bảng điểm 40 học sinh, giáo viên hay hỏi "điểm của bạn số 17 là bao nhiêu?".

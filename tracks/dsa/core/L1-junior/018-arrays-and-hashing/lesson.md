@@ -35,8 +35,8 @@ Cách vét cạn của nhiều bài mảng là hai vòng lặp lồng nhau: vớ
 duyệt cả mảng để tìm "bạn" của nó. Mảng `n` phần tử thì tốn khoảng `n²` bước.
 
 Bảng băm (`set`/`dict` trong Python) tra cứu
-trung bình O(1) (xem *Grokking Algorithms*, chương 5, mục dùng hash table để chặn
-phần tử trùng). Ta duyệt mảng **một lần**, vừa đi vừa ghi những gì đã thấy vào
+trung bình O(1).
+Ta duyệt mảng **một lần**, vừa đi vừa ghi những gì đã thấy vào
 bảng. Mỗi phần tử chỉ cần hỏi bảng một câu, thay vì quét lại cả mảng.
 
 Cái giá: tốn thêm O(n) bộ nhớ cho bảng. Đó là đánh đổi **bộ nhớ lấy thời gian**,

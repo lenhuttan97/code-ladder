@@ -198,3 +198,14 @@ examples.
 - Content fixes: the `sort()` example in 010 starts from an unsorted list, the
   slice example in 005 returns part of the string, and 006 no longer says that
   `if` teaches how to validate numeric input.
+
+## Update 2026-12-22: dsa/core L0 examples completed
+
+- The new roadmap keeps every L0 lesson (000–007) and only changes its sources,
+  so no lesson was added or renumbered.
+- All 8 lessons now have the three-part `# Ví dụ`: a worked example (I Do) with
+  a reason for each step, a completion task with `____` blanks (We Do), and the
+  existing paper exercises (You Do). Every number in the new examples was
+  checked with a script.
+- Goals that started with "Hiểu" or "Biết" now use observable verbs.
+- Book names stay in `sources` only; the lesson text does not name a book.

@@ -24,7 +24,7 @@ Sau bài này, người học:
 - Chỉ ra được hai phần bắt buộc của mọi hàm đệ quy: **trường hợp cơ sở** và
   **trường hợp đệ quy**.
 - Lần theo được **call stack** (bài 002) khi một hàm đệ quy chạy.
-- Biết vì sao thiếu điểm dừng gây **stack overflow**.
+- Giải thích được vì sao thiếu điểm dừng gây **stack overflow**.
 - So sánh được đệ quy với vòng lặp, và nhận ra khi nào đệ quy làm lặp lại việc
   đã tính.
 
@@ -61,7 +61,7 @@ viTri(người):
     ngược lại:                 trả về viTri(người phía trước) + 1   ← trường hợp đệ quy
 ```
 
-Mọi hàm đệ quy đều có **hai phần** (Grokking Algorithms, ch. 3):
+Mọi hàm đệ quy đều có **hai phần**:
 
 1. **Trường hợp cơ sở** (base case): bài đủ nhỏ để trả lời ngay, **không gọi
    lại**. Ở đây: người đầu hàng.
@@ -163,7 +163,7 @@ stack riêng), và ngược lại.
 | Bộ nhớ | Thường vài biến | Một hộp trên call stack cho mỗi tầng gọi |
 | Dễ đọc | Tốt cho việc lặp thẳng: cộng dồn, duyệt mảng | Tốt cho cấu trúc **lồng nhau**: cây, thư mục, chia đôi bài toán |
 
-Grokking Algorithms nói rõ: đệ quy **không** làm chương trình nhanh hơn; dùng nó
+Đệ quy **không** làm chương trình nhanh hơn; dùng nó
 khi nó làm lời giải **dễ hiểu hơn**. `tong(n)` viết bằng vòng lặp là đủ. Nhưng
 với bài như "đếm mọi tệp trong một thư mục, mà thư mục chứa thư mục con, thư mục
 con lại chứa thư mục con…", đệ quy gọn hơn hẳn: đếm tệp ở đây, rồi gọi chính
@@ -206,7 +206,65 @@ LeetCode.
 
 # Ví dụ
 
-Bài L0 không có code. Làm bằng giấy (đáp án ở `quiz.md`, câu 6, 7, 8):
+Bài L0 không có code; chuẩn bị giấy bút để làm theo.
+
+## Ví dụ mẫu (I Do): tổng các chữ số
+
+Tính tổng các chữ số của một số: 472 cho 4 + 7 + 2 = 13. Viết bằng đệ quy.
+
+| Bước | Quyết định | Vì sao |
+|---|---|---|
+| 1 | Tìm bài y hệt nhưng nhỏ hơn: bỏ chữ số cuối, 472 còn 47 | 47 vẫn là "tính tổng các chữ số", chỉ ngắn hơn |
+| 2 | Trường hợp cơ sở: số có một chữ số thì trả về chính nó | Bài đủ nhỏ, không cần gọi lại |
+| 3 | Trường hợp đệ quy: chữ số cuối + tổng của phần còn lại | Phần còn lại do lần gọi sau lo |
+| 4 | Kiểm tra điểm dừng: mỗi lần mất một chữ số, chắc chắn còn một chữ số | Thiếu bước này dễ bị stack overflow |
+
+```
+tongChuSo(n):
+    nếu n < 10:   trả về n
+    ngược lại:    trả về (chữ số cuối của n) + tongChuSo(n bỏ chữ số cuối)
+```
+
+Chạy `tongChuSo(472)`:
+
+```
+tongChuSo(472)  chờ tongChuSo(47)
+tongChuSo(47)   chờ tongChuSo(4)
+tongChuSo(4)    trả 4
+tongChuSo(47)   trả 7 + 4 = 11
+tongChuSo(472)  trả 2 + 11 = 13
+```
+
+Stack cao nhất là 3 hộp, bằng số chữ số.
+
+## Cùng làm (We Do): đếm số chữ số
+
+`demChuSo(5083)` phải trả về 4. Điền vào chỗ trống:
+
+```
+demChuSo(n):
+    nếu n < 10:   trả về ____
+    ngược lại:    trả về ____ + demChuSo(____)
+```
+
+Khi chạy `demChuSo(5083)`, stack cao nhất có `____` hộp, và hộp trả kết quả đầu tiên
+là `demChuSo(____)`.
+
+Đáp án:
+
+```
+demChuSo(n):
+    nếu n < 10:   trả về 1
+    ngược lại:    trả về 1 + demChuSo(n bỏ chữ số cuối)
+```
+
+Stack cao nhất **4** hộp: 5083, 508, 50, 5. Hộp trả kết quả đầu tiên là
+`demChuSo(5)`. Nếu bạn điền trường hợp cơ sở là "trả về `n`" thì hàm sẽ ra 5 + 3 = 8:
+đó là khuôn của bài trên, không phải của bài này.
+
+## Tự làm (You Do)
+
+Làm bằng giấy (đáp án ở `quiz.md`, câu 6, 7, 8):
 
 1. Viết hàm đệ quy bằng lời `luyThua(a, n)` tính `a` mũ `n` (`a × a × … × a`,
    `n` lần, với `n ≥ 0`). Đâu là trường hợp cơ sở?

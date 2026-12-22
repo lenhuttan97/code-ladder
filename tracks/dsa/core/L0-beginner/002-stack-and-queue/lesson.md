@@ -27,8 +27,8 @@ Sau bài này, người học:
   FIFO) bằng ví dụ đời thường.
 - Kể được các thao tác chính (`push`/`pop`, `enqueue`/`dequeue`) và biết chúng
   đều tốn `O(1)`.
-- Hiểu **call stack**: máy tính dùng stack để nhớ các hàm đang chạy dở.
-- Biết queue dựng trên mảng cần mẹo "vòng tròn" để không phải dời phần tử.
+- Mô tả được **call stack**: máy tính dùng stack để nhớ các hàm đang chạy dở.
+- Giải thích được vì sao queue dựng trên mảng cần mẹo "vòng tròn" để không phải dời phần tử.
 - Nhận ra bài toán nào hợp với stack, bài nào hợp với queue.
 
 # Giải thích
@@ -142,8 +142,8 @@ Cách đúng: **không dời ai cả**. Giữ hai biến chỉ số:
 Vấn đề còn lại: `tail` chạy tới cuối mảng thì sao, trong khi đầu mảng đã có ô
 trống (do `head` đã đi qua)? Mẹo là coi mảng như một **vòng tròn**: ô sau ô cuối
 cùng chính là ô đầu tiên. `tail` chạy hết mảng thì **quay về ô 0** và dùng tiếp
-chỗ trống ở đó. Cách này gọi là **mảng vòng** (*circular buffer*). CLRS (§10.1)
-dựng queue đúng theo cách này.
+chỗ trống ở đó. Cách này gọi là **mảng vòng** (*circular buffer*). Nhiều
+thư viện dựng queue theo cách này.
 
 ```
 Mảng 6 ô, coi như vòng tròn:   [ . | . | C | D | E | . ]
@@ -176,7 +176,48 @@ Trong Python (sẽ code ở Phần B): dùng `list` làm stack (`append`, `pop`)
 
 # Ví dụ
 
-Bài L0 không có code. Hãy tự làm bằng giấy (đáp án ở `quiz.md`, câu 6 và 7):
+Bài L0 không có code; chuẩn bị giấy bút để làm theo.
+
+## Ví dụ mẫu (I Do): nút Back của trình duyệt
+
+Bạn mở trang chủ, sang trang Tin tức, sang trang Thể thao, bấm Back, rồi mở trang
+Âm nhạc. Trình duyệt nhớ gì?
+
+Chọn cấu trúc trước: Back phải về trang **vừa rời gần nhất**, tức là vào sau ra
+trước, nên dùng **stack** chứa các trang đã rời.
+
+| Việc bạn làm | Thao tác trên stack | Đang xem | Stack (đỉnh ở bên phải) |
+|---|---|---|---|
+| Mở Trang chủ | không có, chưa rời trang nào | Trang chủ | `[]` |
+| Sang Tin tức | `push(Trang chủ)` | Tin tức | `[Trang chủ]` |
+| Sang Thể thao | `push(Tin tức)` | Thể thao | `[Trang chủ, Tin tức]` |
+| Bấm Back | `pop()` ra Tin tức | Tin tức | `[Trang chủ]` |
+| Sang Âm nhạc | `push(Tin tức)` | Âm nhạc | `[Trang chủ, Tin tức]` |
+
+Vì sao `push` trang **đang rời** chứ không phải trang mới? Vì Back cần biết nơi
+quay về; trang mới thì đang nằm trước mắt.
+
+## Cùng làm (We Do): queue trên mảng vòng 4 ô
+
+Mảng 4 ô (số 0 tới 3), ban đầu rỗng, `head = 0`, `tail = 0`. Nhớ: ô sau ô 3 là ô 0.
+Điền vào chỗ trống:
+
+| Thao tác | Ghi vào hoặc lấy ra | `head` | `tail` |
+|---|---|---|---|
+| `enqueue` P, Q, R | ghi ô 0, 1, 2 | 0 | 3 |
+| `dequeue` | ra P | 1 | 3 |
+| `enqueue(S)` | ghi ô 3 | 1 | `____` |
+| `dequeue` | ra `____` | `____` | như trên |
+| `enqueue(T)` | ghi ô `____` | như trên | `____` |
+| `dequeue` | ra `____` | 3 | như trên |
+
+Đáp án, theo thứ tự từ trên xuống: `tail` = **0** (hết mảng thì quay về đầu); ra
+**Q**, `head` = **2**; ghi ô **0**, `tail` = **1**; ra **R**. Các phần tử ra theo
+thứ tự P, Q, R, đúng thứ tự vào, và không ai phải dời chỗ.
+
+## Tự làm (You Do)
+
+Hãy tự làm bằng giấy (đáp án ở `quiz.md`, câu 6 và 7):
 
 1. Stack rỗng. Làm lần lượt: `push(A)`, `push(B)`, `pop()`, `push(C)`, `push(D)`,
    `pop()`, `pop()`. Các phần tử được lấy ra theo thứ tự nào? Stack còn lại gì?

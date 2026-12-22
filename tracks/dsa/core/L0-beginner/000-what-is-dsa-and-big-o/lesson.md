@@ -18,7 +18,7 @@ video:
 Sau bài này, người học:
 
 - Nói được **cấu trúc dữ liệu** và **thuật toán** là gì bằng ví dụ đời thường.
-- Hiểu vì sao cùng một việc, cách làm khác nhau có thể nhanh chậm khác nhau
+- Giải thích được vì sao cùng một việc, cách làm khác nhau có thể nhanh chậm khác nhau
   hàng triệu lần.
 - Đọc được ký hiệu **Big-O** (`O(1)`, `O(log n)`, `O(n)`, `O(n log n)`, `O(n²)`)
   và xếp chúng từ nhanh tới chậm.
@@ -174,7 +174,39 @@ bảng băm (bài `003-hash-table`) và bài LeetCode đầu tiên
 
 # Ví dụ
 
-Bài L0 không có code. Hãy tự ước lượng Big-O của các việc sau (đáp án ở cuối
+Bài L0 không có code; chuẩn bị giấy bút để làm theo.
+
+## Ví dụ mẫu (I Do): tìm bạn cao nhất lớp
+
+Lớp có `n` bạn đứng lộn xộn. Cần tìm bạn cao nhất. Cách làm này có Big-O là gì?
+
+| Bước | Làm gì | Vì sao |
+|---|---|---|
+| 1 | Gọi `n` là số bạn trong lớp | Big-O luôn nói theo kích thước dữ liệu, nên phải chọn `n` trước |
+| 2 | Nhớ bạn đầu tiên, rồi so với từng bạn còn lại; ai cao hơn thì nhớ bạn đó | Các bạn đứng lộn xộn, bỏ qua ai cũng có thể bỏ sót người cao nhất |
+| 3 | Đếm: 40 bạn thì so 39 lần, 80 bạn thì so 79 lần | Thử hai cỡ dữ liệu để thấy số bước tăng kiểu gì |
+| 4 | Số bạn gấp đôi, số lần so gần như gấp đôi: tăng tuyến tính | Đây chính là câu hỏi ở mục 3 |
+| 5 | Công thức `n − 1`, bỏ `− 1`, còn **`O(n)`** | Chỉ giữ phần lớn nhất (mục 6) |
+
+Trước khi đọc tiếp, thử trả lời: nếu lớp đã xếp hàng từ thấp tới cao thì Big-O là
+bao nhiêu? (`O(1)`: nhìn thẳng bạn cuối hàng.)
+
+## Cùng làm (We Do): lịch thi đấu bóng đá
+
+Giải đấu có `n` đội. Mỗi đội đá với **từng** đội khác một trận trên sân nhà. Điền
+vào chỗ trống:
+
+1. 10 đội: mỗi đội có 9 trận sân nhà, cả giải 10 × 9 = 90 trận.
+2. 20 đội: cả giải 20 × `____` = `____` trận.
+3. Số đội gấp 2, số trận gấp khoảng `____` lần.
+4. Công thức `n × (n − 1) = n² − n`. Bỏ phần nhỏ, Big-O là `____`.
+
+Đáp án: (2) 20 × **19** = **380** trận; (3) khoảng **4** lần (380 ÷ 90 ≈ 4,2);
+(4) **`O(n²)`**. Dữ liệu gấp đôi mà số bước gấp bốn là dấu hiệu của bình phương.
+
+## Tự làm (You Do)
+
+Hãy tự ước lượng Big-O của các việc sau (đáp án ở cuối
 `quiz.md`, câu 6):
 
 1. Tìm chiếc áo đỏ trong một đống quần áo không xếp.

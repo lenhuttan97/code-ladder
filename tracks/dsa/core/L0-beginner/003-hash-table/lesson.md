@@ -24,10 +24,10 @@ Sau bài này, người học:
 - Giải thích được bảng băm biến một **khóa** (tên, mã số…) thành **vị trí** trong
   mảng như thế nào.
 - Nói được hàm băm tốt cần ba tính chất gì.
-- Hiểu **va chạm** là gì và hai cách xử lý: **nối chuỗi** và **địa chỉ mở**.
-- Hiểu **hệ số tải** và vì sao bảng băm phải tự nới rộng.
-- Biết bảng băm tra cứu **trung bình** `O(1)` nhưng **xấu nhất** `O(n)`.
-- Nhận ra bài toán nào nên dùng bảng băm.
+- Xử lý được **va chạm** bằng tay theo hai cách: **nối chuỗi** và **địa chỉ mở**.
+- Tính được **hệ số tải** và giải thích vì sao bảng băm phải tự nới rộng.
+- Nhận ra bài toán nên dùng bảng băm, và nói được vì sao tra cứu **trung bình**
+  `O(1)` nhưng **xấu nhất** `O(n)`.
 
 # Giải thích
 
@@ -72,8 +72,8 @@ phép tính, không phụ thuộc bảng có bao nhiêu tên: **`O(1)`**.
 Bảng băm = **hàm băm + mảng**. Mỗi món cất trong bảng là một cặp
 **khóa → giá trị** (`lan → 9 điểm`).
 
-"Lấy số dư khi chia cho số ngăn" là cách băm thật, có tên là **phương pháp chia**
-(CLRS §11.3). Hàm băm thật trong Python phức tạp hơn, nhưng ý tưởng
+"Lấy số dư khi chia cho số ngăn" là cách băm thật, có tên là **phương pháp chia**.
+Hàm băm thật trong Python phức tạp hơn, nhưng ý tưởng
 giống hệt.
 
 ## 3. Hàm băm tốt cần gì?
@@ -93,7 +93,7 @@ Thêm tên `huy`: 8 + 21 + 25 = 54, chia 10 dư **4**. Nhưng ngăn 4 đã có `
 
 Hai khóa khác nhau rơi vào cùng một ngăn gọi là **va chạm** (collision). Va
 chạm **không thể tránh hoàn toàn**: tên thì vô số, còn số ngăn có hạn, nên chắc
-chắn có lúc hai tên chung ngăn (CLRS §11.2). Hàm băm tốt chỉ làm va chạm **hiếm**.
+chắn có lúc hai tên chung ngăn. Hàm băm tốt chỉ làm va chạm **hiếm**.
 
 Nếu cứ cất `huy` đè lên, điểm của `hoa` mất luôn. Có hai cách xử lý phổ biến.
 
@@ -116,7 +116,7 @@ tuyến tính** (linear probing).
 
 Với địa chỉ mở, **xóa** phải cẩn thận: nếu xóa trắng một ngăn, những món đã bị
 đẩy qua ngăn đó sẽ "mất dấu" khi tìm. Vì vậy ngăn bị xóa được đánh dấu "đã
-xóa" thay vì để trống (CLRS §11.4).
+xóa" thay vì để trống.
 
 ## 5. Hệ số tải: bảng đầy quá thì nới rộng
 
@@ -130,7 +130,7 @@ Vì vậy bảng băm thật **tự nới rộng**: khi hệ số tải vượt 
 mới nhiều ngăn hơn (thường gấp đôi), rồi **băm lại** mọi món vào mảng mới (vì
 số ngăn đổi, kết quả chia lấy dư cũng đổi).
 
-- Grokking Algorithms gợi ý nới khi hệ số tải vượt 0,7 (quy tắc ước lượng).
+- Một quy tắc ước lượng: nới khi hệ số tải vượt 0,7.
 - `HashMap` của Java mặc định nới ở 0,75 (theo tài liệu Java). Bài này dùng mốc
   0,75 đó làm ví dụ.
 
@@ -177,7 +177,44 @@ Dấu hiệu chung: bài toán hỏi **"đã thấy chưa?"**, **"bao nhiêu l�
 
 # Ví dụ
 
-Bài L0 không có code. Dùng hàm băm đồ chơi (cộng số thứ tự chữ cái, chia 10 lấy
+Bài L0 không có code; chuẩn bị giấy bút để làm theo.
+
+## Ví dụ mẫu (I Do): thêm `long`, rồi tìm `long` và `minh`
+
+Dùng hàm băm đồ chơi và bảng 6 tên ở mục 2, xử lý va chạm bằng nối chuỗi.
+
+**Thêm `long` (8 điểm):**
+
+| Bước | Làm gì | Vì sao |
+|---|---|---|
+| 1 | 12 + 15 + 14 + 7 = 48, chia 10 dư **8** | Hàm băm cho biết ngăn, không cần dò từ đầu |
+| 2 | Ngăn 8 đã có `nam`: va chạm | Hai khóa khác nhau vẫn có thể chung ngăn |
+| 3 | Nối `long` vào sau `nam`: `nam → long` | Ghi đè thì mất điểm của `nam` |
+| 4 | Hệ số tải: 7 món ÷ 10 ngăn = 0,7 | Chưa vượt 0,75, chưa phải nới rộng |
+
+**Tìm `long`:** tính lại ra ngăn 8, so với `nam` (không phải), so với `long` (đúng).
+Hai lần so khóa. Phải so khóa vì cùng ngăn chưa chắc cùng tên.
+
+**Tìm `minh`:** 13 + 9 + 14 + 8 = 44, ra ngăn 4. Trong ngăn chỉ có `hoa`, không phải
+`minh`, nên kết luận ngay là **không có**. Không cần nhìn 9 ngăn còn lại: nếu có
+`minh` thì nó chỉ có thể nằm ở ngăn 4.
+
+## Cùng làm (We Do): thêm `tam`
+
+Quay lại bảng 6 tên ở mục 2 (chưa có `long`). Điền vào chỗ trống:
+
+1. `tam`: 20 + 1 + 13 = `____`, chia 10 dư `____`.
+2. Ngăn đó đã có tên `____`, nên xảy ra va chạm.
+3. Nếu dùng **nối chuỗi**: ngăn này thành `____ → ____`. Tìm `tam` cần `____` lần so
+   khóa.
+4. Nếu dùng **địa chỉ mở** (thử ngăn kế tiếp): `tam` nằm ở ngăn `____`.
+
+Đáp án: (1) **34**, dư **4**; (2) **`hoa`**; (3) **`hoa → tam`**, **2** lần so; (4)
+ngăn **5**, vì ngăn 5 đang trống.
+
+## Tự làm (You Do)
+
+Dùng hàm băm đồ chơi (cộng số thứ tự chữ cái, chia 10 lấy
 dư) để làm bằng giấy (đáp án ở `quiz.md`, câu 6 và 7):
 
 1. Tính ngăn cho `mai` và `khoa`. Tên nào va chạm với tên đã có trong bảng ở mục 2?

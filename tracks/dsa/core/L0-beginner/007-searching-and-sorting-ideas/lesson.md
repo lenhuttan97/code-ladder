@@ -27,9 +27,9 @@ Sau bài này, người học:
   và **nhảy được tới giữa**.
 - Chạy được bằng tay **selection sort** và **insertion sort**, và giải thích vì
   sao chúng tốn `O(n²)`.
-- Hiểu ý tưởng **chia để trị** và chạy được **quicksort** bằng tay.
+- Nêu được ba bước **chia để trị** và chạy được **quicksort** bằng tay.
 - Giải thích vì sao quicksort thường `O(n log n)` nhưng có lúc rơi xuống `O(n²)`.
-- Biết khi nào nên sắp xếp trước rồi tìm nhị phân, khi nào cứ tìm lần lượt.
+- Chọn được khi nào nên sắp xếp trước rồi tìm nhị phân, khi nào cứ tìm lần lượt.
 
 # Giải thích
 
@@ -37,8 +37,7 @@ Sau bài này, người học:
 
 Bài 000: tìm một cái tên trong danh sách 1.000.000 thí sinh đã xếp theo vần, mỗi
 lần mở giữa và bỏ một nửa, chỉ cần khoảng **20 lần** so. Tìm lần lượt thì xấu nhất
-phải đọc cả 1.000.000 tên. Tìm nhị phân tốn `O(log n)`, tìm lần lượt tốn `O(n)`
-(Grokking Algorithms, ch. 1).
+phải đọc cả 1.000.000 tên. Tìm nhị phân tốn `O(log n)`, tìm lần lượt tốn `O(n)`.
 
 Ví dụ nhỏ: tìm 42 trong dãy đã sắp xếp `[3, 10, 18, 29, 33, 42, 55, 71]`:
 
@@ -77,8 +76,8 @@ Với dãy `[29, 10, 14, 37, 13]`:
 Mỗi lượt chọn xong thì đổi chỗ phần tử nhỏ nhất với phần tử đầu phần chưa xếp.
 
 Tốn bao nhiêu? Lượt 1 xét `n` số, lượt 2 xét `n − 1`, … tổng khoảng
-`n + (n − 1) + … + 1 ≈ n²/2`. Bỏ hằng số `1/2` (bài 000): **`O(n²)`** (Grokking
-Algorithms, ch. 2). Tệ hơn nữa: dãy **đã sắp xếp sẵn** vẫn tốn đúng chừng ấy, vì
+`n + (n − 1) + … + 1 ≈ n²/2`. Bỏ hằng số `1/2` (bài 000): **`O(n²)`**.
+Tệ hơn nữa: dãy **đã sắp xếp sẵn** vẫn tốn đúng chừng ấy, vì
 lượt nào cũng phải xét hết phần còn lại mới chắc ai nhỏ nhất.
 
 ## 3. Insertion sort: chèn từng phần tử vào chỗ đúng
@@ -100,7 +99,7 @@ Với dãy `[29, 10, 14, 37, 13]` (phần đã xếp in đậm):
 - **Xấu nhất**: dãy xếp **ngược** (giảm dần). Mỗi phần tử mới đều phải đi về tận
   đầu: `O(n²)`.
 - **Tốt nhất**: dãy **đã sắp xếp**. Mỗi phần tử chỉ so một lần là thấy đã đúng
-  chỗ: `O(n)` (CLRS §2.1).
+  chỗ: `O(n)`.
 
 Insertion sort vì vậy hợp với dãy **gần như đã sắp xếp** (thêm vài phần tử mới vào
 cuối danh sách đã xếp). Nhưng nói chung nó vẫn là `O(n²)`.
@@ -108,8 +107,7 @@ cuối danh sách đã xếp). Nhưng nói chung nó vẫn là `O(n²)`.
 ## 4. Chia để trị
 
 Bài 004: bài toán chứa một bài y hệt nhỏ hơn thì nghĩ tới đệ quy. **Chia để trị**
-(divide and conquer) là cách dùng đệ quy để giải bài lớn, qua ba bước (CLRS
-§2.3.1):
+(divide and conquer) là cách dùng đệ quy để giải bài lớn, qua ba bước:
 
 1. **Chia**: tách bài thành các bài nhỏ hơn cùng loại.
 2. **Trị**: giải từng bài nhỏ bằng đệ quy; bài đủ nhỏ (trường hợp cơ sở) thì
@@ -117,7 +115,7 @@ Bài 004: bài toán chứa một bài y hệt nhỏ hơn thì nghĩ tới đệ
 3. **Gộp**: ghép lời giải các bài nhỏ thành lời giải bài lớn.
 
 Với sắp xếp, trường hợp cơ sở rất dễ: dãy **rỗng hoặc 1 phần tử** thì đã sắp xếp
-sẵn, không phải làm gì (Grokking Algorithms, ch. 4).
+sẵn, không phải làm gì.
 
 ## 5. Quicksort: chọn một mốc, chia hai phe
 
@@ -163,10 +161,10 @@ Nhìn cây chia ở mục 5 theo **tầng**:
 được đúng một phần tử. Có tới khoảng `n` tầng. Tổng: **`O(n²)`**, chậm như
 selection sort. Chuyện này xảy ra đúng lúc ta không ngờ: dãy **đã sắp xếp sẵn**
 `[1, 2, 3, …, 8]` mà lấy phần tử đầu làm mốc thì mốc nào cũng là số nhỏ nhất,
-cây chia thành một nhánh dài 7 tầng (Grokking Algorithms, ch. 4; CLRS §7.2).
+cây chia thành một nhánh dài 7 tầng.
 
 Cách chữa: chọn mốc **ngẫu nhiên**. Khi đó không có dãy đầu vào nào cố định luôn
-làm quicksort chậm, và thời gian **trung bình** là `O(n log n)` (CLRS §7.3).
+làm quicksort chậm, và thời gian **trung bình** là `O(n log n)`.
 Thêm nữa, quicksort xếp ngay trong mảng, không cần mảng phụ lớn, và hằng số nhỏ,
 nên ngoài đời nó thường rất nhanh.
 
@@ -193,7 +191,48 @@ bảng băm (bài 003) còn nhanh hơn nữa.
 
 # Ví dụ
 
-Bài L0 không có code. Làm bằng giấy (đáp án ở `quiz.md`, câu 6, 7, 8):
+Bài L0 không có code; chuẩn bị giấy bút để làm theo.
+
+## Ví dụ mẫu (I Do): quicksort với `[6, 2, 8, 4, 9]`
+
+Lấy phần tử đầu làm mốc.
+
+| Bước | Dãy đang xét | Mốc | Trái (≤ mốc) | Phải (> mốc) | Vì sao |
+|---|---|---|---|---|---|
+| 1 | `[6, 2, 8, 4, 9]` | 6 | `[2, 4]` | `[8, 9]` | Giữ nguyên thứ tự gặp, chưa cần xếp bên trong |
+| 2 | `[2, 4]` | 2 | `[]` | `[4]` | Hai phe đều đủ nhỏ: trường hợp cơ sở |
+| 3 | `[8, 9]` | 8 | `[]` | `[9]` | Như bước 2 |
+
+Ghép từ dưới lên, luôn theo khuôn trái + mốc + phải:
+
+- `[] + 2 + [4]` = `[2, 4]`
+- `[] + 8 + [9]` = `[8, 9]`
+- `[2, 4] + 6 + [8, 9]` = `[2, 4, 6, 8, 9]`
+
+Vì sao ghép xong là đúng thứ tự mà không phải so lại? Vì mọi số bên trái đã không lớn
+hơn mốc, mọi số bên phải đã lớn hơn mốc ngay từ bước chia.
+
+## Cùng làm (We Do): insertion sort với `[5, 2, 8, 1]`
+
+Phần đã xếp in đậm. Điền vào chỗ trống:
+
+| Lấy ra | Chèn vào phần đã xếp | Dãy sau bước |
+|---|---|---|
+| — | | **5**, 2, 8, 1 |
+| 2 | trước 5 | **2, 5**, 8, 1 |
+| 8 | `____`, chỉ so `____` lần | `____` |
+| 1 | `____`, đẩy `____` số sang phải | `____` |
+
+Bước nào tốn công nhất, và vì sao?
+
+Đáp án: lấy 8, chèn ở **cuối**, so **1** lần, dãy thành **2, 5, 8**, 1. Lấy 1, chèn ở
+**đầu**, đẩy **3** số, dãy thành **1, 2, 5, 8**. Bước cuối tốn công nhất vì 1 nhỏ hơn
+mọi số đã xếp nên phải đi hết phần đã xếp; nếu bước nào cũng như vậy thì ta gặp trường
+hợp xấu nhất `O(n²)`.
+
+## Tự làm (You Do)
+
+Làm bằng giấy (đáp án ở `quiz.md`, câu 6, 7, 8):
 
 1. Chạy selection sort với `[7, 3, 9, 1, 5]`. Ghi dãy sau mỗi lượt.
 2. Chạy quicksort với `[4, 7, 2, 9, 1, 6]`, lấy phần tử đầu làm mốc. Vẽ cây chia

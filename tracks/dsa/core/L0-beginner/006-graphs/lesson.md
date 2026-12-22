@@ -22,10 +22,11 @@ Sau bài này, người học:
 
 - Gọi đúng tên các phần của **đồ thị**: đỉnh, cạnh, hàng xóm, đường đi, chu trình.
 - Phân biệt đồ thị **có hướng** và **vô hướng**.
-- Biết hai cách lưu đồ thị: **danh sách kề** và **ma trận kề**, và khi nào chọn cách nào.
+- Lưu được đồ thị bằng **danh sách kề** và **ma trận kề**, và chọn đúng cách cho từng
+  tình huống.
 - Chạy được **BFS** bằng tay với một queue, và giải thích vì sao BFS tìm ra đường
   **ít chặng nhất**.
-- Biết BFS tốn `O(V + E)`.
+- Giải thích được vì sao BFS tốn `O(V + E)`.
 
 # Giải thích
 
@@ -97,7 +98,7 @@ Vinh       → [Thanh Hóa]
 ```
 
 Đồ thị vô hướng thì mỗi cạnh được ghi **hai lần** (ở cả hai đầu): 8 cạnh thành 16
-mục. Bộ nhớ tỷ lệ với `V + E` (CLRS §22.1).
+mục. Bộ nhớ tỷ lệ với `V + E`.
 
 **Cách 2: ma trận kề** (adjacency matrix). Một bảng `V × V`; ô hàng `u` cột `v`
 ghi 1 nếu có cạnh `u`–`v`, ngược lại ghi 0. 8 tỉnh thì bảng 64 ô, dù chỉ có 8
@@ -162,7 +163,7 @@ lớp 3: Lạng Sơn, Vinh
 
 Queue là **vào trước ra trước**. Mọi đỉnh lớp 1 vào queue trước mọi đỉnh lớp 2,
 nên được xét xong trước; mọi đỉnh lớp 2 lại vào trước mọi đỉnh lớp 3… BFS xét
-xong **toàn bộ** lớp `k` rồi mới chạm lớp `k + 1` (CLRS §22.2). Vậy lần đầu gặp
+xong **toàn bộ** lớp `k` rồi mới chạm lớp `k + 1`. Vậy lần đầu gặp
 đích, ta đang ở lớp nhỏ nhất có thể: không đường nào ngắn hơn.
 
 Thay queue bằng **stack** thì sao? Stack lấy cái **mới nhất** trước, nên ta lao
@@ -186,8 +187,8 @@ chưa?" trong `O(1)` trung bình.
 - Mỗi đỉnh khi lấy ra thì xét hết danh sách hàng xóm của nó. Cộng lại, mỗi cạnh
   được xét một lần (vô hướng thì hai lần, mỗi đầu một lần): tổng `O(E)`.
 
-Vậy BFS tốn **`O(V + E)`**, tức là tỷ lệ với cỡ của đồ thị (Grokking Algorithms
-ch. 6; CLRS §22.2). Đi hết mạng lưới mà không lãng phí.
+Vậy BFS tốn **`O(V + E)`**, tức là tỷ lệ với cỡ của đồ thị.
+Đi hết mạng lưới mà không lãng phí.
 
 BFS đếm **chặng**, không đếm km. Tuyến xe có độ dài khác nhau thì "ít chặng" chưa
 chắc là "ngắn nhất theo km"; bài toán đó cần thuật toán khác (Dijkstra), học ở
@@ -195,7 +196,65 @@ phần LeetCode.
 
 # Ví dụ
 
-Bài L0 không có code. Làm bằng giấy với đồ thị ở mục 2 (đáp án ở `quiz.md`, câu
+Bài L0 không có code; chuẩn bị giấy bút để làm theo.
+
+## Ví dụ mẫu (I Do): An quen Em qua mấy người?
+
+Mỗi cạnh là "quen nhau" (vô hướng):
+
+```
+An    → [Bình, Chi]
+Bình  → [An, Dũng]
+Chi   → [An, Dũng]
+Dũng  → [Bình, Chi, Em]
+Em    → [Dũng]
+```
+
+Câu hỏi "ít chặng nhất" nên dùng BFS với queue. Bắt đầu ở An, đích là Em:
+
+| Lấy ra | Hàng xóm mới (đến từ) | Queue sau bước này | Vì sao |
+|---|---|---|---|
+| — | — | [An] | An được đánh dấu đã thấy ngay |
+| An | Bình, Chi (từ An) | [Bình, Chi] | Cả hai chưa thấy |
+| Bình | Dũng (từ Bình) | [Chi, Dũng] | An đã thấy nên bỏ qua |
+| Chi | không có | [Dũng] | Dũng đã thấy: giữ "đến từ Bình", không ghi đè |
+| Dũng | **Em** (từ Dũng) | | Gặp đích, dừng |
+
+Lần ngược: Em ← Dũng ← Bình ← An. Đường ít chặng nhất: **An → Bình → Dũng → Em, 3
+chặng**. Đường qua Chi cũng 3 chặng; BFS chỉ trả về một trong các đường ngắn nhất.
+
+## Cùng làm (We Do): đồ thị có hướng
+
+Mạng xã hội, mũi tên nghĩa là "theo dõi":
+
+```
+Giang → [Hà, Khoa]
+Hà    → [Linh]
+Khoa  → [Linh, Minh]
+Linh  → [Giang]
+Minh  → []
+```
+
+Chạy BFS từ Giang tới Minh. Điền vào chỗ trống:
+
+| Lấy ra | Hàng xóm mới (đến từ) | Queue sau bước này |
+|---|---|---|
+| — | — | [Giang] |
+| Giang | Hà, Khoa (từ Giang) | [`____`, `____`] |
+| Hà | `____` (từ Hà) | [`____`, `____`] |
+| Khoa | `____` (từ Khoa): gặp đích, dừng | |
+
+Đường ít chặng nhất: `____`, dài `____` chặng. Đi ngược từ Minh tới Giang có được
+không? `____`
+
+Đáp án: queue là [**Hà, Khoa**]; hàng xóm mới của Hà là **Linh**, queue thành
+[**Khoa, Linh**]; hàng xóm mới của Khoa là **Minh** (Linh đã thấy nên bỏ qua). Đường:
+**Giang → Khoa → Minh**, **2** chặng. Đi ngược **không được**: Minh không theo dõi ai,
+nên không có mũi tên nào đi ra.
+
+## Tự làm (You Do)
+
+Làm bằng giấy với đồ thị ở mục 2 (đáp án ở `quiz.md`, câu
 6, 7, 8):
 
 1. Chạy BFS từ **Lạng Sơn** tới **Thanh Hóa**. Ghi bảng như mục 5 và đường ít
