@@ -1,0 +1,10 @@
+append 1: cost 1, balance 2
+append 2: cost 2, balance 3
+append 3: cost 3, balance 3
+append 4: cost 1, balance 5
+append 5: cost 5, balance 3
+append 6: cost 1, balance 5
+append 7: cost 1, balance 7
+append 8: cost 1, balance 9
+append 9: cost 9, balance 3
+lowest balance in 1,000,000 appends: 0

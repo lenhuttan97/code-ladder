@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "broken_recursion.py", line 11, in <module>
+    ways(100_000)
+    ~~~~^^^^^^^^^
+  File "broken_recursion.py", line 8, in ways
+    return ways(steps - 1) + ways(steps - 2)
+           ~~~~^^^^^^^^^^^
+  File "broken_recursion.py", line 8, in ways
+    return ways(steps - 1) + ways(steps - 2)
+           ~~~~^^^^^^^^^^^
+  File "broken_recursion.py", line 8, in ways
+    return ways(steps - 1) + ways(steps - 2)
+           ~~~~^^^^^^^^^^^
+  [Previous line repeated 996 more times]
+RecursionError: maximum recursion depth exceeded

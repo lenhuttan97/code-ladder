@@ -1,0 +1,2 @@
+increasing: small tree 399 leaves, SQLite 447 pages
+random: small tree 285 leaves, SQLite 502 pages

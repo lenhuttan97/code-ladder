@@ -1,0 +1,7 @@
+rows after 3 years: 219,000,000
+average writes: 2.3/s
+peak writes (x10): 23/s
+table: 63 GB, three indexes: 15 GB
+with 2 copies and 7 daily backups: 698 GB
+peak reads (50 per order): 1157/s
+connections busy at 5 ms per query: 6

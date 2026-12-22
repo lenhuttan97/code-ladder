@@ -1,0 +1,3 @@
+average over the day: 21/s
+quiet hour: 14/s
+lunch flash sale: 500/s

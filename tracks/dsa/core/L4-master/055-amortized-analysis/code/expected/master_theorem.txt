@@ -1,0 +1,4 @@
+merge sort: n log n, doubling n multiplies the work by 2.17
+binary search: log n, doubling n multiplies the work by 1.08
+Karatsuba: n^1.58, doubling n multiplies the work by 3.01
+two halves, n^2 merge: n^2, doubling n multiplies the work by 4.00

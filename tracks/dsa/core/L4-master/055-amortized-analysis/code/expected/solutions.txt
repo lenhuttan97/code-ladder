@@ -1,0 +1,3 @@
+flips for 1,000 increments: 1994
+first out: 0 moves: 1000
+([5, 5, -1, 4, -1], 3)

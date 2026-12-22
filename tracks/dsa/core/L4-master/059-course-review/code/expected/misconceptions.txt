@@ -1,0 +1,2 @@
+BFS says C is 1 edge away, but that edge costs 10
+distinct letters: 3

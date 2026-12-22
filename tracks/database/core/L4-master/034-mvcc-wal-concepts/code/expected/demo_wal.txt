@@ -1,0 +1,8 @@
+crash!
+disk   {'lan': 100, 'minh': 50}
+log    ('set', 'lan', 70)
+log    ('set', 'minh', 80)
+log    ('commit',)
+log    ('set', 'lan', 50)
+log    ('set', 'minh', 100)
+after recovery {'lan': 70, 'minh': 80}

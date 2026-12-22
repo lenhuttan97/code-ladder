@@ -1,0 +1,1 @@
+['the learner predicts before running', 'one wrong idea is shown and corrected']

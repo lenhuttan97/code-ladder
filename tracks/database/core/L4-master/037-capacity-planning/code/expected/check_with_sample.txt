@@ -1,0 +1,2 @@
+guess:    286 bytes per row, pages included
+measured: 77 bytes per row, index 11 bytes per row

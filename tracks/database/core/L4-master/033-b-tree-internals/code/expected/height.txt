@@ -1,0 +1,4 @@
+        1,000 rows: 2 levels, binary tree: 10
+    1,000,000 rows: 3 levels, binary tree: 20
+  100,000,000 rows: 4 levels, binary tree: 27
+1,000,000,000 rows: 4 levels, binary tree: 30

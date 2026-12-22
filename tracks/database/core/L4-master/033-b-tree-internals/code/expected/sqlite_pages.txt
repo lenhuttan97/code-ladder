@@ -1,0 +1,6 @@
+page size: 4096
+pages: 2231
+inner table: 7
+leaf table: 2223
+rows per leaf: 44
+leaves per inner page: 318

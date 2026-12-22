@@ -1,0 +1,18 @@
+note app on a phone
+  keep SQLite
+  drop PostgreSQL; needs a server process
+  drop MySQL; needs a server process
+  drop document store; needs a server process; joins and foreign keys move into your code
+  drop Redis; needs a server process; no joins, no foreign keys; default persistence can lose the last writes
+online shop, three web servers
+  drop SQLite; the file lives on one machine
+  keep PostgreSQL
+  keep MySQL
+  drop document store; joins and foreign keys move into your code
+  drop Redis; no joins, no foreign keys; default persistence can lose the last writes
+cache for product pages
+  drop SQLite; the file lives on one machine
+  keep PostgreSQL
+  keep MySQL
+  keep document store
+  keep Redis

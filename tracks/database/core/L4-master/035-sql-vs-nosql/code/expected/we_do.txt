@@ -1,0 +1,2 @@
+[('T-shirt',)]
+SEARCH products USING INDEX idx_products_color (<expr>=?)
