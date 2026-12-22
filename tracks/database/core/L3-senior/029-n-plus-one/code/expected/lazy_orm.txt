@@ -1,0 +1,3 @@
+5 customers: 6 queries
+50 customers: 51 queries
+500 customers: 501 queries

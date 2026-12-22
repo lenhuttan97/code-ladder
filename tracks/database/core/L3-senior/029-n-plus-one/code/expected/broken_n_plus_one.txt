@@ -1,0 +1,8 @@
+{'C1': [10, 5], 'C2': [20, 5], 'C3': [30, 5], 'C4': [40, 5], 'C5': []}
+SELECT id, name FROM customers ORDER BY id
+SELECT total FROM orders WHERE customer_id = 1 ORDER BY id
+SELECT total FROM orders WHERE customer_id = 2 ORDER BY id
+SELECT total FROM orders WHERE customer_id = 3 ORDER BY id
+SELECT total FROM orders WHERE customer_id = 4 ORDER BY id
+SELECT total FROM orders WHERE customer_id = 5 ORDER BY id
+queries: 6

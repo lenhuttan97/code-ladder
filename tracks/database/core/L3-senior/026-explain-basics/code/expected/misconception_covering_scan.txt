@@ -1,0 +1,2 @@
+-- id | parent | notused | detail
+3 | 0 | 0 | SCAN orders USING COVERING INDEX idx_orders_date

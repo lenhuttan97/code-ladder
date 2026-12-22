@@ -1,0 +1,2 @@
+ERROR: database is locked | SQLITE_BUSY_SNAPSHOT
+stock left: 7

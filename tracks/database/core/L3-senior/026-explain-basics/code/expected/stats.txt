@@ -1,0 +1,7 @@
+-- id | parent | notused | detail
+3 | 0 | 0 | SEARCH orders USING INDEX idx_orders_status (status=?)
+-- idx | stat
+idx_orders_date | 20000 67
+idx_orders_status | 20000 10000
+-- id | parent | notused | detail
+3 | 0 | 0 | SEARCH orders USING INDEX idx_orders_date (created_on=?)

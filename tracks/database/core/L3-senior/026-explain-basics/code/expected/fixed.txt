@@ -1,0 +1,4 @@
+-- id | parent | notused | detail
+6 | 0 | 0 | SEARCH c USING INDEX idx_customers_city (city=?)
+11 | 0 | 0 | SEARCH o USING INDEX idx_orders_customer (customer_id=?)
+23 | 0 | 0 | USE TEMP B-TREE FOR ORDER BY

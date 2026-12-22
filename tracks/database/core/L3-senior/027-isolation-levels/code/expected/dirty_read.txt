@@ -1,0 +1,2 @@
+B reads: 0
+B reads: 10

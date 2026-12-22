@@ -1,0 +1,1 @@
+ERROR: no partition for 2026-04-01

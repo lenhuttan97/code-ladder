@@ -1,0 +1,4 @@
+B reads lan: 500
+B writes minh: ok
+B writes lan: database is locked
+after A commits, B writes lan: ok

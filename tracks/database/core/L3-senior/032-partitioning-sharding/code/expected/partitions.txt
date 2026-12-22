@@ -1,0 +1,3 @@
+February: (300, 1)
+quarter : (900, 3)
+January removed with one DROP TABLE

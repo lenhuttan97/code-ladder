@@ -1,0 +1,5 @@
+-- id | parent | notused | detail
+4 | 0 | 0 | SCAN orders
+19 | 0 | 0 | USE TEMP B-TREE FOR ORDER BY
+-- id | parent | notused | detail
+5 | 0 | 0 | SEARCH orders USING INDEX idx_orders_status_date (status=?)
