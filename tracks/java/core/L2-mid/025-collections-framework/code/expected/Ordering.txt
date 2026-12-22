@@ -1,0 +1,4 @@
+HashSet có đủ: true
+LinkedHashSet: [300, 7, 42, 100]
+TreeSet:       [7, 42, 100, 300]
+7 điểm: Trung bình

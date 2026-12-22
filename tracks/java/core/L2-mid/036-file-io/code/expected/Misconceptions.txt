@@ -1,0 +1,4 @@
+writeString ghi đè: mới
+quên close: 0 byte
+sau close:  12 byte
+NoSuchFileException: khong-co.txt

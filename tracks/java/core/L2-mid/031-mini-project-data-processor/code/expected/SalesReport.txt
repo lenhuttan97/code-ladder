@@ -1,0 +1,9 @@
+Đọc được 4 dòng
+  bỏ dòng 4: cần 5 cột, có 1
+  bỏ dòng 5: số lượng và giá phải dương
+  bỏ dòng 8: For input string: "hai"
+Theo tháng:    {2026-01=570000, 2026-02=300000}
+Theo cửa hàng: {Huế=480000, Đà Lạt=390000}
+  Huế bán trà: 300000
+  Huế bán bánh: 180000
+Đơn lớn nhất: trà

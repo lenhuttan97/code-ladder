@@ -1,0 +1,4 @@
+List  [Mưa, Nắng, Mưa] phần tử 1: Nắng
+Set   có 2 tên khác nhau, có Mưa: true
+Queue phục vụ Lan, còn [Minh, Hoa]
+Map   trà còn 4, kẹo: 0

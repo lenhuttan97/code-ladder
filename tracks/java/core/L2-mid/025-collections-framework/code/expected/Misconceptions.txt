@@ -1,0 +1,4 @@
+xóa trong for-each: ConcurrentModificationException
+removeIf: [9, 8]
+remove theo vị trí rồi theo giá trị: [30]
+in thẳng PriorityQueue: [1, 3, 2, 9, 5], lấy ra: 1 2

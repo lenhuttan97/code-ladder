@@ -1,0 +1,5 @@
+BrokenCapture.java:6: error: local variables referenced from a lambda expression must be final or effectively final
+        List.of(1, 2, 3).forEach(n -> total += n);
+                                      ^
+1 error
+error: compilation failed

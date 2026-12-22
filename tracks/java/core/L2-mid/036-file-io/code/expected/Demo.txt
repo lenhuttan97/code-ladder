@@ -1,0 +1,3 @@
+[trà 30000, bánh 45000, sữa 25000]
+menu.txt, 35 byte, tồn tại: true
+tồn tại: false

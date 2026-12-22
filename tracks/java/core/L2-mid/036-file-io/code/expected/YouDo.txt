@@ -1,0 +1,3 @@
+[a/b/big.txt 40, small.txt 1]
+small.txt
+ngoài thư mục cho phép: ../../etc/passwd

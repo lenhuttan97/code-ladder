@@ -1,0 +1,5 @@
+nhân int bị tràn: 1410065408
+ép kiểu quá muộn: 1410065408
+ép kiểu trước:    10000000000
+split bỏ cột trống ở cuối: 2, thêm -1: 4
+tổng im lặng thiếu một dòng: 12

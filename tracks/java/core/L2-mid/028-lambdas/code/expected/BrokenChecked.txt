@@ -1,0 +1,5 @@
+BrokenChecked.java:7: error: unreported exception IOException; must be caught or declared to be thrown
+        Function<Path, String> read = path -> Files.readString(path);
+                                                              ^
+1 error
+error: compilation failed

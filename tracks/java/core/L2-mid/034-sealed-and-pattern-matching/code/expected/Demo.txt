@@ -1,0 +1,4 @@
+tiền mặt, đưa 200000: phí 0
+thẻ *4242: phí 3000
+thẻ *1111: phí 1000
+chuyển khoản VCB: phí 1000

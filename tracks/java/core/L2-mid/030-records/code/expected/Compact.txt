@@ -1,0 +1,4 @@
+Money[amount=35000, currency=VND]
+Money[amount=1, currency=VND] bản gốc Money[amount=30000, currency=VND]
+số tiền âm: -1
+khác loại tiền: VND và USD
