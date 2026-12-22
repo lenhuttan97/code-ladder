@@ -1,0 +1,7 @@
+GET /tasks 200 [{"id":1,"title":"Học http"}]
+POST /tasks 201 {"id":2,"title":"Học stream"}
+POST /tasks 400 {"error":"JSON không hợp lệ"}
+POST /tasks 400 {"error":"Thiếu title"}
+POST /tasks 413 {"error":"Nội dung quá lớn"}
+DELETE /tasks 405 {"error":"Phương thức không hỗ trợ"}
+GET /users 404 {"error":"Không tìm thấy"}

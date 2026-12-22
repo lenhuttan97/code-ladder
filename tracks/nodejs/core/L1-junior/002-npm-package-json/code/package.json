@@ -1,0 +1,10 @@
+{
+  "name": "npm-lesson",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "hello": "node -p \"'xin chào'\"",
+    "bye": "node -p \"'tạm biệt'\"",
+    "check": "npm run --silent hello && npm run --silent bye"
+  }
+}
