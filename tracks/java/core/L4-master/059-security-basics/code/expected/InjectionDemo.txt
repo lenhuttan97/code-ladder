@@ -1,0 +1,3 @@
+SELECT * FROM users WHERE name = 'x' OR '1'='1'
+sh -c "convert photo.png; rm -rf /"
+arguments: [convert, photo.png; rm -rf /]

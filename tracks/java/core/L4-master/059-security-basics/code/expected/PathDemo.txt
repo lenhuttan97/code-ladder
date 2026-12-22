@@ -1,0 +1,9 @@
+logo.png
+  unsafe: /srv/shop/uploads/logo.png
+  safe:   /srv/shop/uploads/logo.png
+../../../etc/passwd
+  unsafe: /etc/passwd
+  safe:   rejected, not inside the upload folder
+/etc/passwd
+  unsafe: /etc/passwd
+  safe:   rejected, not inside the upload folder

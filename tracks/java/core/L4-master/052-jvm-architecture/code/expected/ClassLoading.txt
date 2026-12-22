@@ -1,0 +1,8 @@
+read a compile-time constant: shop
+declare a variable
+read a normal static field:
+  Settings is initialized
+read it again: true
+String is loaded by null
+this class is loaded by app
+its parent is platform

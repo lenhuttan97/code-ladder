@@ -1,0 +1,1 @@
+Summary[users=2, pages={/cart=PageStats[hits=1, slowest=10], /menu=PageStats[hits=2, slowest=90]}]

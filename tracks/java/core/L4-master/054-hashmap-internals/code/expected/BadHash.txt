@@ -1,0 +1,3 @@
+longest chain: good 1, constant 1000
+comparisons, good hash: 1
+comparisons, constant hash: 485

@@ -1,0 +1,3 @@
+ 1 services in a chain: 99.90% up, 43 minutes down a month
+ 5 services in a chain: 99.50% up, 216 minutes down a month
+20 services in a chain: 98.02% up, 856 minutes down a month

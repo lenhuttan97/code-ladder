@@ -17,7 +17,7 @@ Track chạy được bằng công cụ có sẵn thì làm trước.
 | python/core | 059–069 | 11/11 |
 | nodejs/javascript | 048–050 | 3/3 |
 | nodejs/core | 029–032 | 4/4 |
-| java/core | 052–061 | 0/10 |
+| java/core | 052–061 | 10/10 |
 | database/postgresql | 024–029 | 0/6 |
 | database/mysql | 021–025 | 0/5 |
 | database/redis | 022–025 | 0/4 |

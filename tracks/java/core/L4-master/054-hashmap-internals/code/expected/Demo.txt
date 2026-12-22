@@ -1,0 +1,7 @@
+tea  hash   114705 bucket  1 of 16, 17 of 32
+milk hash  3351592 bucket  8 of 16,  8 of 32
+Aa   hash     2112 bucket  0 of 16,  0 of 32
+BB   hash     2112 bucket  0 of 16,  0 of 32
+12 entries, 16 buckets
+13 entries, 32 buckets
+order 7, null

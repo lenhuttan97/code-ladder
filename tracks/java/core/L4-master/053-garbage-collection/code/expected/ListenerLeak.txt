@@ -1,0 +1,2 @@
+screens kept alive: 100
+after closing them: 0

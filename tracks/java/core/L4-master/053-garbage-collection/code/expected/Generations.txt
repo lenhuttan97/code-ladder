@@ -1,0 +1,3 @@
+allocated 2000 MB in a 64 MB heap
+Copy: many times
+MarkSweepCompact: 0 times

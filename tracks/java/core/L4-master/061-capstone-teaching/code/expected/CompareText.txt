@@ -1,0 +1,2 @@
+tea == tea:      false
+tea.equals(tea): true
