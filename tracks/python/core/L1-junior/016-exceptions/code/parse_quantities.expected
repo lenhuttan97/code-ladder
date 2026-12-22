@@ -1,0 +1,3 @@
+Bỏ 'ba': invalid literal for int() with base 10: 'ba'
+Bỏ '-2': số lượng phải lớn hơn 0, nhận được -2
+Tổng: 8

@@ -1,0 +1,4 @@
+Theo năm sinh: ['Hoa', 'Minh', 'Bình', 'An']
+Điểm cao trước: ['An', 'Bình', 'Minh', 'Hoa']
+Điểm cao trước, trùng thì theo tên: ['An', 'Bình', 'Hoa', 'Minh']
+Danh sách gốc: ['Minh', 'An', 'Hoa', 'Bình']

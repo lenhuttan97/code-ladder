@@ -1,0 +1,6 @@
+Lan: 100000
+Minh: 201000
+Từ chối: Lan chỉ rút được 100000
+Từ chối: Minh chỉ rút được 151000
+Từ chối: số tiền phải lớn hơn 0
+Lịch sử của Minh: [('gửi', 200000), ('gửi', 1000)]

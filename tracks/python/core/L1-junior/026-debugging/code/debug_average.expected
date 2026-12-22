@@ -1,0 +1,5 @@
+> debug_average.py(5)average_price()
+-> breakpoint()
+(Pdb) 46000
+(Pdb) 2
+(Pdb) 23000.0
