@@ -1,0 +1,2 @@
+leaky: leaking? true, listeners: 1800
+fixed: leaking? false, listeners: 1

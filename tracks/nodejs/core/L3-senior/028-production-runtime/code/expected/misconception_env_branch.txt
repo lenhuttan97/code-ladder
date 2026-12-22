@@ -1,0 +1,3 @@
+production -> Something went wrong
+Production -> Error: connect failed for postgresql://app:s3cret@db
+undefined -> Error: connect failed for postgresql://app:s3cret@db

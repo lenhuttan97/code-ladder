@@ -1,0 +1,4 @@
+write() said stop from chunk 4
+ignored it, longest queue: 784 KiB
+waited for drain, longest queue: 48 KiB
+same data: true

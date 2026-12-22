@@ -1,0 +1,2 @@
+with --max-old-space-size=512, limit is about 550 MB
+same with NODE_OPTIONS: 550 MB

@@ -1,0 +1,2 @@
+timer keeps them alive: 100
+after 100 clean ones, still: 100

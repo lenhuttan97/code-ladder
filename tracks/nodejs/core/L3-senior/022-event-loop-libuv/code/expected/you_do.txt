@@ -1,0 +1,5 @@
+timeout 1
+timeout 2
+tick from timeout 2
+promise from timeout 2
+timeout 3

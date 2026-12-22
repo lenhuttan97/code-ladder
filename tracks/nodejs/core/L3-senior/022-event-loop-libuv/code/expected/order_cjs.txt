@@ -1,0 +1,6 @@
+CommonJS:
+nextTick
+promise
+ES module:
+promise
+nextTick

@@ -1,0 +1,2 @@
+after 100 ms, rows produced < 500: true
+all rows: 1000 | longest queue under 70 KiB: true
