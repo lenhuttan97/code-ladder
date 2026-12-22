@@ -29,7 +29,8 @@ fall into four waves.
 | java/core | 14/14 | 14/14 |
 | database/core | 9/9 | 8/9 (015 is `draft`: its MySQL part was not run) |
 | dsa/core | 21/21 | 21/21 |
-| waves 2–4 | 0/116 | 0/116 |
+| nodejs/javascript | 9/9 | 9/9 |
+| rest of waves 2–4 | 0/107 | 0/107 |
 
 ### python/core batches
 
@@ -60,6 +61,17 @@ fall into four waves.
 - Expected output is written by hand first, then compared with a real run.
 - A lesson is about 280–340 lines, longer than L0, because the examples are
   longer. It still has at most about four new ideas.
+
+## Needed before the remaining tracks
+
+| Tracks | Needs |
+|---|---|
+| `git/core`, `queue/core`, `nodejs/core` | nothing to install; `git/core` and `queue/core` still have no L0 |
+| `java/spring`, `java/spring-boot` | Maven or Gradle dependencies |
+| `python/fastapi`, `python/django`, `nodejs/express` | PyPI and npm packages |
+| `react/core`, `react-native/core`, `react-native/expo` | npm packages; an emulator or a phone for React Native |
+| `database/mysql`, `database/redis`, `queue/rabbitmq`, `queue/kafka`, and the MySQL part of `database/core#015` | Docker images |
+| `llm/core` | an API key and paid calls, or recorded responses; a model download for `ollama-local` |
 
 ## Notes
 
