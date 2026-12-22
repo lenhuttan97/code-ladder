@@ -12,7 +12,7 @@ prereqs:
   - tracks/llm/core/L0-beginner/007-writing-prompts
   - tracks/llm/core/L0-beginner/008-checking-ai-answers
   - tracks/llm/core/L0-beginner/009-responsible-ai-use
-status: draft
+status: verified
 scene3d: null
 sources:
   - https://aistudio.google.com/docs/prompting-strategies  # chỉ dẫn rõ, ràng buộc, sửa prompt qua nhiều vòng

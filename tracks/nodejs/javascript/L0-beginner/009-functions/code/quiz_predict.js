@@ -3,7 +3,7 @@ function cong(a, b) {
 }
 console.log(cong(2, 3));
 console.log(cong);
-function chaoMacDinh(ten = "ban") {
+function chaoMacDinh(ten = "bạn") {
   console.log("Xin chào, " + ten);
 }
 chaoMacDinh();
@@ -13,13 +13,3 @@ function nhan2(a, b) {
   a * b;
 }
 console.log(nhan2(3, 4));
-console.log(xin(5));
-function xin(ten) {
-  return "chao " + ten;
-}
-try {
-  console.log(tinh(2, 3));
-} catch (e) {
-  console.log(e.name + ": " + e.message);
-}
-const tinh = (a, b) => a + b;

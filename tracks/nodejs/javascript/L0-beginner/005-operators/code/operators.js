@@ -24,5 +24,5 @@ let y = 1;
 console.log(y++);     // 1 (giá trị cũ, rồi mới tăng)
 console.log(y);       // 2
 
-console.log(2 + 3 * 4);     // 14 — nhân trước
-console.log((2 + 3) * 4);   // 20 — ngoặc trước
+console.log(2 + 3 * 4);     // 14 (nhân trước)
+console.log((2 + 3) * 4);   // 20 (ngoặc trước)

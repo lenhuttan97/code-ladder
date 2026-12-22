@@ -1,7 +1,5 @@
 5
 [Function: cong]
-Xin chào, ban
+Xin chào, bạn
 12
 undefined
-chao 5
-ReferenceError: Cannot access 'tinh' before initialization

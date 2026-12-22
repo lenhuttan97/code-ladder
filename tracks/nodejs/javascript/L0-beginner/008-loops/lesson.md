@@ -7,7 +7,8 @@ prereqs:
 status: verified
 scene3d: null
 sources:
-  - https://javascript.info/while-for  # vòng lặp for, while, for...of, break/continue
+  - https://javascript.info/while-for  # vòng lặp for, while, break/continue
+  - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of  # lặp qua mảng và chuỗi
 video:
   youtube: null
   tiktok: null
@@ -19,7 +20,7 @@ Sau bài này, người học làm được:
 
 - Viết vòng lặp `for` để lặp một số lần cố định.
 - Viết vòng lặp `while` để lặp khi điều kiện còn đúng.
-- Dùng `for...of` để lặp qua từng phần tử của mảng hằng hoặc chuỗi.
+- Dùng `for...of` để lặp qua từng phần tử của mảng hoặc từng ký tự của chuỗi.
 - Dùng `break`/`continue` để thoát hoặc bỏ qua một lần lặp.
 
 # Giải thích
@@ -50,18 +51,21 @@ Vậy vòng lặp này in ra 3 lần: `i = 1`, `i = 2`, `i = 3`.
 
 ## 2. Vòng lặp `while`
 
-`while (điều kiện)` lặp khi điều kiện đúng. Bạn tự thay đổi biến điều kiện
-bên trong, nếu không vòng lặp sẽ không bao giờ dừng.
+`while (điều kiện)` lặp khi điều kiện còn đúng. Bạn phải tự thay đổi biến trong
+điều kiện ở bên trong khối lệnh.
 
-- `while (n < 3)` với n tăng từ 0: lặp khi n là 0, 1, 2.
+- `while (n > 0)` với `n` giảm từ 3: lặp khi `n` là 3, 2, 1.
+
+Quên thay đổi `n` thì điều kiện đúng mãi và chương trình không dừng (vòng lặp vô
+hạn). Khi gặp, bấm `Ctrl + C` trong terminal để tắt.
 
 ## 3. Vòng lặp `for...of`
 
-`for (let x of chuỗi)` lặp qua từng phần tử của một mảng hằng hoặc từng ký
-tự của một chuỗi.
+**Mảng** (array) là một danh sách giá trị viết trong `[ ]`, ví dụ
+`["táo", "xoài"]`. Bài 011 học kỹ; ở đây bạn chỉ cần đi qua từng phần tử.
 
-- `for (let qua of ["táo", "xoài"])` lặp qua "táo", rồi "xoài".
-- `for (let chu of "ab")` lặp qua "a", rồi "b".
+- `for (const qua of ["táo", "xoài"])` lặp qua "táo", rồi "xoài".
+- `for (const chu of "ab")` lặp qua "a", rồi "b".
 
 ## 4. `break` và `continue`
 
@@ -75,76 +79,129 @@ cả.
 
 ## Ví dụ mẫu (I Do): `loops.js`
 
+File có bốn phần, mỗi phần kèm kết quả ngay bên dưới.
+
+Phần 1, `for`:
+
 ```js
-for (let i = 1; i <= 3; i++) { console.log("i=", i); }
-
-let n = 0;
-while (n < 3) { console.log("n=", n); n++; }
-
-let fruits = ["táo", "xoài"];
-for (let qua of fruits) { console.log("qua:", qua); }
-
-for (let chu of "ab") { console.log("chu:", chu); }
-
-for (let i = 1; i <= 5; i++) { if (i === 3) { break; } console.log("b:", i); }
-
-for (let i = 1; i <= 3; i++) { if (i === 2) { continue; } console.log("c:", i); }
+for (let i = 1; i <= 3; i++) {
+  console.log("i =", i);
+}
 ```
-
-Kết quả:
 
 ```text
-i= 1
-i= 2
-i= 3
-n= 0
-n= 1
-n= 2
-qua: táo
-qua: xoài
-chu: a
-chu: b
-b: 1
-b: 2
-c: 1
-c: 3
+i = 1
+i = 2
+i = 3
 ```
 
-Vì sao viết thế này?
+Biết trước cần chạy 3 lần nên dùng `for`: biến đếm, điều kiện và bước nằm chung
+một dòng, dễ kiểm tra.
 
-- `for` lặp i từ 1 đến 3, mỗi lần in "i=".
-- `while` lặp khi n < 3, sau mỗi lần n tăng 1, dừng khi n là 3.
-- `for...of` qua mảng `fruits` in từng quả; qua chuỗi `"ab"` in từng ký tự.
-- `break` khi i bằng 3 thoát luôn, nên chỉ in "b: 1", "b: 2".
-- `continue` khi i bằng 2 bỏ qua, nên bỏ qua "c: 2", chỉ in "c: 1", "c: 3".
+Phần 2, `while`:
+
+```js
+let n = 3;
+while (n > 0) {
+  console.log("n =", n);
+  n--;
+}
+```
+
+```text
+n = 3
+n = 2
+n = 1
+```
+
+`n--` làm `n` tiến dần tới lúc `n > 0` sai. Bỏ dòng này thì vòng lặp chạy mãi.
+
+Phần 3, `for...of`:
+
+```js
+const fruits = ["táo", "xoài"];
+for (const qua of fruits) {
+  console.log("quả:", qua);
+}
+
+for (const chu of "ab") {
+  console.log("chữ:", chu);
+}
+```
+
+```text
+quả: táo
+quả: xoài
+chữ: a
+chữ: b
+```
+
+Ta cần từng phần tử, không cần vị trí của nó, nên `for...of` gọn hơn `for`. Mỗi
+lượt có một biến `qua` mới nên dùng `const` được.
+
+Phần 4, `break` và `continue`:
+
+```js
+for (let i = 1; i <= 5; i++) {
+  if (i === 3) {
+    break;
+  }
+  console.log("break:", i);
+}
+
+for (let i = 1; i <= 3; i++) {
+  if (i === 2) {
+    continue;
+  }
+  console.log("continue:", i);
+}
+```
+
+```text
+break: 1
+break: 2
+continue: 1
+continue: 3
+```
+
+`break` ở `i = 3` kết thúc cả vòng lặp nên 4 và 5 không được xét. `continue` ở
+`i = 2` chỉ bỏ lượt đó, vòng lặp vẫn đi tiếp tới 3.
 
 ## Cùng làm (We Do): `we_do_loops.js`
 
-Yêu cầu: với `so = 5`, viết vòng lặp `for` in từ 1 đến `so`. Kết quả cần đạt:
-`1`, `2`, `3`, `4`, `5`. Điền vào hai chỗ trống sau, chạy
-`node we_do_loops.js`. Gợi ý: điều kiện lặp là i <= so, bước là i++.
+Yêu cầu: tính tổng các số từ 1 đến `so` với `so = 5`, rồi in tổng một lần. Kết
+quả cần đạt: `15`. Chép khung dưới đây, điền các chỗ `____`, rồi chạy
+`node we_do_loops.js`. Gợi ý: trước khi cộng số nào, tổng là bao nhiêu? Số 5 có
+được cộng không?
 
 ```js
-let so = 5;
-for (let i = ____; i ____ so; i++) { console.log(i); }
+const so = 5;
+let tong = ____;
+for (let i = 1; i ____ so; i++) {
+  tong ____ i;
+}
+console.log(tong);
 ```
 
 Đáp án (`we_do_loops.js`):
 
 ```js
-let so = 5;
-for (let i = 1; i <= so; i++) { console.log(i); }
+const so = 5;
+let tong = 0;
+for (let i = 1; i <= so; i++) {
+  tong += i;
+}
+console.log(tong);
 ```
 
 Kết quả:
 
 ```text
-1
-2
-3
-4
-5
+15
 ```
+
+Ra `10` nghĩa là bạn dừng ở 4 (dùng `<`). Muốn nhìn từng bước, thêm
+`console.log(i, tong);` vào trong vòng lặp.
 
 ## Tự làm (You Do)
 
@@ -157,15 +214,15 @@ Kết quả:
 3. **`you_do_3.js`** — viết `for` in số chẵn từ 2 đến 6 (2, 4, 6). Kết quả:
    `2`, `4`, `6`.
 
-4. **`you_do_4.js`** — dùng `break` để thoát khi i bằng 3 trong vòng lặp từ 1
-   đến 5, in i trước khi kiểm tra. Kết quả: `1`, `2`.
+4. **`you_do_4.js`** — trong vòng lặp từ 1 đến 5, thoát bằng `break` khi i bằng
+   3; kiểm tra trước, in i sau. Kết quả: `1`, `2`.
 
-Giải pháp các bài này nằm trong `code/` và được `run.sh` kiểm tra.
+Đáp án các bài này nằm trong `code/` và được `run.sh` kiểm tra.
 
 # Lỗi hay gặp
 
 Mỗi lỗi/hiểu lầm dưới đây có file `broken_*.js` trong `code/`; `run.sh` chạy
-thử và xác nhận kết quả thực.
+và kiểm tra kết quả.
 
 ## 1. Lặp thiếu một lần (off-by-one)
 
@@ -175,7 +232,7 @@ Sai (`broken_loop_boundary.js`):
 for (let i = 1; i < 5; i++) { console.log("bo:", i); }
 ```
 
-Kết quả thực:
+Kết quả thật:
 
 ```text
 bo: 1
@@ -184,8 +241,8 @@ bo: 3
 bo: 4
 ```
 
-Vì sao: `i < 5` lặp khi i là 1, 2, 3, 4 (4 lần), không lặp khi i bằng 5. Hiểu
-lầm: nghĩ lặp 5 lần (1 đến 5). Cách dùng: dùng `i <= 5` nếu muốn lặp đến 5.
+Vì sao: `i < 5` lặp khi i là 1, 2, 3, 4 (4 lần), không lặp khi i bằng 5. Cách
+sửa: dùng `i <= 5` nếu muốn lặp đến 5.
 
 ## 2. Nhầm `break` và `continue`
 
@@ -195,15 +252,14 @@ Sai (`broken_break_continue.js`):
 for (let i = 1; i <= 4; i++) { if (i === 2) { break; } console.log("br:", i); }
 ```
 
-Kết quả thực:
+Kết quả thật:
 
 ```text
 br: 1
 ```
 
-Vì sao: `break` khi i bằng 2 thoát toàn bộ vòng lặp, chỉ in "br: 1". Hiểu lầm:
-nghĩ `break` chỉ bỏ qua lần hiện tại (đó là việc của `continue`). Cách dùng:
-dùng `continue` nếu chỉ muốn bỏ qua lần hiện tại.
+Vì sao: `break` khi i bằng 2 thoát toàn bộ vòng lặp, chỉ in "br: 1". Cách sửa:
+dùng `continue` nếu chỉ muốn bỏ qua lần hiện tại; khi đó in 1, 3, 4.
 
 ## 3. Lặp thêm một lần vì `<=`
 
@@ -213,7 +269,7 @@ Sai (`broken_loop_extra.js`):
 for (let i = 0; i <= 3; i++) { console.log("bo2:", i); }
 ```
 
-Kết quả thực:
+Kết quả thật:
 
 ```text
 bo2: 0
@@ -222,16 +278,16 @@ bo2: 2
 bo2: 3
 ```
 
-Vì sao: `i <= 3` với i bắt đầu từ 0 lặp 4 lần (0, 1, 2, 3), không phải 3 lần. Hiểu
-lầm: nghĩ `<= 3` nghĩa là lặp 3 lần. Cách dùng: dùng `i < 3` nếu muốn lặp 3 lần
-từ 0, hoặc `i <= 2`.
+Vì sao: `i <= 3` với i bắt đầu từ 0 lặp 4 lần (0, 1, 2, 3), không phải 3 lần. Cách
+sửa: đếm từ 0 thì dùng `i < 3` để lặp 3 lần.
 
 # Tóm tắt
 
 - `for`: lặp số lần cố định; thứ tự chạy là khởi tạo → kiểm tra điều kiện →
   chạy khối lệnh → bước → kiểm tra lại.
-- `while`: lặp khi điều kiện đúng, tự thay đổi biến để vòng lặp dừng.
-- `for...of`: lặp qua từng phần tử của mảng hằng hoặc chuỗi.
+- `while`: lặp khi điều kiện đúng; phải tự thay đổi biến, nếu không sẽ lặp vô hạn
+  (tắt bằng `Ctrl + C`).
+- `for...of`: lặp qua từng phần tử của mảng hoặc từng ký tự của chuỗi.
 - `break`: thoát toàn bộ vòng lặp; `continue`: bỏ qua lần hiện tại.
 
 Bài tiếp theo: `009-functions` — khai báo, gọi hàm, tham số mặc định, giá trị

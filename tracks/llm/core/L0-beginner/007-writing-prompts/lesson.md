@@ -4,7 +4,7 @@ track: llm/core
 level: L0
 prereqs:
   - tracks/llm/core/L0-beginner/006-dividing-work-with-ai
-status: draft
+status: verified
 scene3d: null
 sources:
   - https://aistudio.google.com/docs/prompting-strategies  # chỉ dẫn rõ, ràng buộc, ví dụ, bối cảnh, thẻ hoặc tiêu đề, tài liệu dài đặt trước câu hỏi, thử nhiều vòng

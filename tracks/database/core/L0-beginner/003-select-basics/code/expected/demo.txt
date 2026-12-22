@@ -1,0 +1,23 @@
+-- SELECT * FROM san_pham
+1 | Máy tính | 15000000 | Điện tử
+2 | Chuột | 250000 | Điện tử
+3 | Ghế | 900000 | Nội thất
+-- SELECT ten, gia FROM san_pham
+Máy tính | 15000000
+Chuột | 250000
+Ghế | 900000
+-- SELECT loai FROM san_pham
+Điện tử
+Điện tử
+Nội thất
+-- SELECT DISTINCT loai FROM san_pham
+Điện tử
+Nội thất
+-- SELECT ten, gia - 50000 AS gia_giam FROM san_pham
+Máy tính | 14950000
+Chuột | 200000
+Ghế | 850000
+-- SELECT ten, gia FROM san_pham
+Máy tính | 15000000
+Chuột | 250000
+Ghế | 900000

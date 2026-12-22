@@ -8,7 +8,9 @@ scene3d: null
 sources:
   - https://javascript.info/hello-world  # chạy script bằng `node my.js`
   - https://eloquentjavascript.net/  # Eloquent JavaScript 3rd ed., ch. 2 Program Structure, console.log (p. 26)
-  - https://nodejs.org/dist/index.json  # Node.js LTS danh sách phiên bản (kiểm tra v26.15.1 là LTS); máy học chạy v22.24.0
+  - https://nodejs.org/en/download  # cách cài trên từng hệ điều hành
+  - https://nodejs.org/dist/index.json  # danh sách phiên bản; v26.15.1 (17/12/2026) là bản LTS mới nhất
+  - https://github.com/nodejs/Release  # lịch hỗ trợ: v22 hết hỗ trợ ngày 30/4/2027
 video:
   youtube: null
   tiktok: null
@@ -18,9 +20,9 @@ video:
 
 Sau bài này, người học làm được:
 
-- Kiểm tra Node.js đã cài bằng `node --version`.
+- Cài Node.js và kiểm tra bằng `node --version`.
 - Viết file `.js` chứa lệnh `console.log(...)` và chạy bằng `node ten_file.js`.
-- Giải thích Node.js chạy file JavaScript từ trên xuống dưới, mỗi lệnh một dòng.
+- Giải thích thứ tự Node.js chạy các lệnh trong một file.
 - Đọc ba lỗi đầu tiên (`ReferenceError`, `SyntaxError`, `TypeError`) và sửa để chạy được.
 
 # Giải thích
@@ -32,28 +34,34 @@ trình nhỏ nhất. Mọi bài sau đều cần chạy file `.js`, nên bài n�
 ## 1. Node.js là gì
 
 **Node.js** (viết tắt Node) là một chương trình cho phép chạy JavaScript
-ngoài trình duyệt web. Thay vì chỉ chạy trong trình duyệt, JavaScript giờ chạy
-được trực tiếp trên máy tính, giống Python hay Java. Node.js dùng engine V8
-của Chrome để hiểu và chạy code JavaScript.
+ngoài trình duyệt web. JavaScript là ngôn ngữ; Node.js là nơi chạy ngôn ngữ đó
+trên máy tính của bạn. Bên trong Node.js là V8, bộ máy đọc và chạy JavaScript,
+cũng là bộ máy của trình duyệt Chrome.
 
-Trang chủ https://nodejs.org/ ghi bản LTS (hỗ trợ dài hạn) hiện tại là
-Node.js v26.15.1 (xem chi tiết tại https://nodejs.org/dist/index.json).
-Máy dùng để học trong repo này cài **Node.js v22.24.0**; cả hai đều là bản LTS
-và code trong bài chạy được trên cả hai. Lưu ý: track `nodejs/javascript` chỉ
-dạy ngôn ngữ JavaScript; phần runtime (`fs`, stream, HTTP...) nằm ở
-`nodejs/core`.
+Track này chỉ dạy ngôn ngữ JavaScript. Những việc riêng của Node.js như đọc
+file hay tạo server nằm ở track `nodejs/core`.
 
-Mở terminal và gõ:
+## 2. Cài Node.js
+
+1. Mở https://nodejs.org/en/download, chọn hệ điều hành của bạn.
+2. Chọn bản có chữ **LTS** (Long Term Support, bản được sửa lỗi trong thời gian
+   dài). Tháng 12/2026, bản LTS mới nhất là v26.15.1.
+3. Cài xong, mở một cửa sổ terminal **mới** rồi kiểm tra.
+
+Kết quả trong khóa này được chạy trên v22.24.0, một bản LTS cũ hơn. Các bài L0
+chỉ dùng phần cơ bản của ngôn ngữ nên bạn cứ cài bản LTS mới.
+
+Lệnh kiểm tra:
 
 ```bash
 node --version
 ```
 
-Kết quả dạng `v22.24.0` nghĩa là đã cài xong. Nếu báo "command not found",
-Node.js chưa có trong PATH; cài lại từ https://nodejs.org/ hoặc dùng trình
-quản lý gói của hệ điều hành.
+Kết quả dạng `v26.15.1` nghĩa là đã cài xong. Nếu máy báo không tìm thấy lệnh
+`node` (`command not found` hoặc `not recognized`), hãy đóng terminal, mở lại và
+thử lần nữa trước khi cài lại.
 
-## 2. Chạy chương trình JavaScript đầu tiên
+## 3. Chạy chương trình JavaScript đầu tiên
 
 JavaScript được viết vào file văn bản có đuôi `.js`. Chạy file bằng lệnh
 `node ten_file.js`. Node.js đọc file từ trên xuống dưới, chạy từng lệnh một,
@@ -61,11 +69,11 @@ xong lệnh này mới sang lệnh kế tiếp.
 
 `console.log("...")` in chuỗi nằm trong dấu nháy ra màn hình (console).
 Đây là cách hiển thị kết quả khi chạy JavaScript bằng Node.js. Trong trình
-duyệt web có thể dùng `alert(...)`, nhưng `alert` không tồn tại trong Node.js —
-chạy file `.js` bằng `node` thì phải dùng `console.log`.
+duyệt web có thể dùng `alert(...)`, nhưng Node.js không có `alert`.
 
-Dấu `;` ở cuối dòng không bắt buộc; xuống dòng là hết câu lệnh (nhưng viết dấu
-`;` cũng được và không gây lỗi).
+Dấu `;` đánh dấu hết một câu lệnh. Khi bạn quên, JavaScript thường tự hiểu chỗ
+xuống dòng là hết câu, nhưng có vài trường hợp nó đoán sai. Khóa này luôn viết
+`;`.
 
 # Ví dụ
 
@@ -101,13 +109,13 @@ Tên: Lan
 Lớp: JavaScript L0
 ```
 
-Gợi ý: mỗi dòng là một lệnh `console.log()` với chuỗi trong dấu nháy kép. Dòng
-đầu đã cho sẵn; hãy tự viết hai dòng còn lại vào file trước khi xem đáp án.
+Gợi ý: nhìn dòng đầu xem chữ cần in được đặt trong cặp dấu gì. Chép khung dưới
+đây, điền các chỗ `____`, rồi chạy trước khi xem đáp án.
 
 ```js
 console.log("=== DANH THIẾP ===");
-console.log(____);   // BẠN ĐIỀN 1: dòng "Tên: Lan"
-console.log(____);   // BẠN ĐIỀN 2: dòng "Lớp: JavaScript L0"
+console.log(____);
+____(____);
 ```
 
 Đáp án (`we_do_name_card.js`):
@@ -126,8 +134,7 @@ Tên: Lan
 Lớp: JavaScript L0
 ```
 
-Điểm cần nhớ: ba lệnh `console.log()` chạy lần lượt từ trên xuống, mỗi lệnh
-in một dòng. Thiếu dấu nháy hay gõ sai tên hàm làm kết quả sai ngay.
+Thử đổi chỗ hai dòng cuối rồi chạy lại: thứ tự in đổi theo thứ tự lệnh.
 
 ## Tự làm (You Do)
 
@@ -205,14 +212,13 @@ sửa: đổi thành `console.log("Xin chào");`.
 
 # Tóm tắt
 
-- Node.js cho phép chạy JavaScript ngoài trình duyệt; kiểm tra bằng
-  `node --version` (máy học dùng v22.24.0, bản LTS hiện tại v26.15.1).
+- Node.js chạy JavaScript ngoài trình duyệt; cài bản LTS, kiểm tra bằng
+  `node --version`.
 - Viết code vào file `.js`, chạy bằng `node ten_file.js`; Node.js chạy từ trên
   xuống dưới.
 - `console.log("...")` in chuỗi ra màn hình; `alert` chỉ dùng trong trình
   duyệt, không dùng trong Node.js.
-- Đọc `TypeError`, `SyntaxError`, `ReferenceError`: chúng chỉ dòng và chỗ sai
-  để sửa.
+- Thông báo lỗi có tên lỗi (`TypeError`, `SyntaxError`, `ReferenceError`) và số
+  dòng; đọc hai thứ đó trước khi sửa.
 
-Bài tiếp theo: `002-variables` — dùng `let` và `const` để nhớ giá trị và đặt
-ràng buộc khi nào dùng từng loại.
+Bài tiếp theo: `002-variables` — dùng `let` và `const` để nhớ giá trị.

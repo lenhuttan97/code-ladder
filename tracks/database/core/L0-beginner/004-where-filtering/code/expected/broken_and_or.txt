@@ -1,0 +1,6 @@
+-- SELECT ma, tieu_de, loai, gia FROM sach WHERE loai = 'Tin học' OR loai = 'Văn học' AND gia < 80000
+1 | Lập trình Python | Tin học | 120000
+2 | Cơ sở dữ liệu | Tin học | 95000
+4 | Dế Mèn phiêu lưu ký | Văn học | 60000
+6 | Văn học thế giới | Văn học | 70000
+7 | Python nâng cao | Tin học | 150000

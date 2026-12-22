@@ -1,10 +1,10 @@
 CREATE TABLE don_hang (
     ma INTEGER PRIMARY KEY,
     khach_hang TEXT,
-    tong_tien REAL
+    so_luong INTEGER,
+    don_gia INTEGER
 );
-INSERT INTO don_hang VALUES (1, 'Nguyễn Văn A', 1200000.0);
-INSERT INTO don_hang VALUES (2, 'Trần Thị B', 850000.0);
-INSERT INTO don_hang VALUES (3, 'Nguyễn Văn A', 400000.0);
-SELECT * FROM don_hang;
-SELECT DISTINCT khach_hang FROM don_hang;
+INSERT INTO don_hang VALUES (1, 'Lan', 2, 35000);
+INSERT INTO don_hang VALUES (2, 'Minh', 1, 25000);
+INSERT INTO don_hang VALUES (3, 'Lan', 3, 30000);
+SELECT khach_hang, so_luong FROM don_hang;

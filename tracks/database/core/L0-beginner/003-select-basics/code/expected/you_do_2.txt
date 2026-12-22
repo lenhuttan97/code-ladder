@@ -1,0 +1,4 @@
+-- SELECT khach_hang, so_luong FROM don_hang
+Lan | 2
+Minh | 1
+Lan | 3

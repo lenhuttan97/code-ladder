@@ -1,9 +1,10 @@
-CREATE TABLE sinh_vien (
+CREATE TABLE san_pham (
     ma INTEGER PRIMARY KEY,
     ten TEXT,
-    diem REAL
+    gia INTEGER,
+    loai TEXT
 );
-INSERT INTO sinh_vien VALUES (1, 'Nguyễn Văn A', 8.5);
-INSERT INTO sinh_vien VALUES (2, 'Trần Thị B', 9.0);
-SELECT * FROM sinh_vien;
-SELECT ten, diem FROM sinh_vien;
+INSERT INTO san_pham VALUES (1, 'Máy tính', 15000000, 'Điện tử');
+INSERT INTO san_pham VALUES (2, 'Chuột', 250000, 'Điện tử');
+INSERT INTO san_pham VALUES (3, 'Ghế', 900000, 'Nội thất');
+SELECT ma, ten FROM san_pham;

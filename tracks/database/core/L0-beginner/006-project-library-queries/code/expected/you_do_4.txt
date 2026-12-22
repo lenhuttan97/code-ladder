@@ -1,0 +1,5 @@
+-- SELECT DISTINCT tac_gia FROM sach WHERE gia < 90000 ORDER BY tac_gia
+Lê Văn C
+Nguyễn Nhật Ánh
+Nguyễn Văn A
+Tô Hoài

@@ -1,6 +1,10 @@
 CREATE TABLE san_pham (
     ma INTEGER PRIMARY KEY,
     ten TEXT,
-    gia REAL
+    gia INTEGER,
+    loai TEXT
 );
-SELECT ten_khong_ton_tai FROM san_pham;
+INSERT INTO san_pham VALUES (1, 'Máy tính', 15000000, 'Điện tử');
+INSERT INTO san_pham VALUES (2, 'Chuột', 250000, 'Điện tử');
+INSERT INTO san_pham VALUES (3, 'Ghế', 900000, 'Nội thất');
+SELECT gia_ban FROM san_pham;

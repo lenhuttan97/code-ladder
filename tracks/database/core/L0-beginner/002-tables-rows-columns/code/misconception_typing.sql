@@ -1,3 +1,4 @@
-CREATE TABLE d (n INTEGER);
-INSERT INTO d VALUES ('abc');
-SELECT n, typeof(n) FROM d;
+CREATE TABLE diem_thi (so INTEGER);
+INSERT INTO diem_thi VALUES ('9');
+INSERT INTO diem_thi VALUES ('chín');
+SELECT so, typeof(so) FROM diem_thi;

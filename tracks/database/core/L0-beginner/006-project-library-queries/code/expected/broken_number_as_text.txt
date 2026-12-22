@@ -1,0 +1,1 @@
+-- SELECT ma, tieu_de, gia FROM sach WHERE gia > '100000đ'

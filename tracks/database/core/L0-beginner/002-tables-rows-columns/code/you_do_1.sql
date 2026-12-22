@@ -1,6 +1,6 @@
 CREATE TABLE mon_hoc (
     ma INTEGER PRIMARY KEY,
-    ten TEXT,
+    ten TEXT NOT NULL,
     so_tin_chi INTEGER
 );
 INSERT INTO mon_hoc VALUES (101, 'Lập trình Python', 3);

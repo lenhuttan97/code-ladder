@@ -1,0 +1,4 @@
+-- SELECT ma, tieu_de, gia FROM sach LIMIT 3
+1 | Lập trình Python | 120000
+2 | Cơ sở dữ liệu | 95000
+3 | Tôi thấy hoa vàng trên cỏ xanh | 85000

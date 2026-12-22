@@ -1,20 +1,8 @@
 -- SELECT ma, tieu_de, gia FROM sach WHERE loai = 'Tin học'
-1 | Lập trình Python | 120000.0
-2 | Cơ sở dữ liệu | 95000.0
-7 | Python nâng cao | 150000.0
+1 | Lập trình Python | 120000
+2 | Cơ sở dữ liệu | 95000
+7 | Python nâng cao | 150000
 -- SELECT ma, tieu_de, gia FROM sach ORDER BY gia DESC LIMIT 3
-7 | Python nâng cao | 150000.0
-1 | Lập trình Python | 120000.0
-5 | Hóa học cơ bản | 110000.0
--- SELECT ma, tieu_de FROM sach WHERE nam_xuat_ban IS NULL
-4 | Dế Mười Phiêu Ký
--- SELECT ma, tieu_de FROM sach WHERE tac_gia = 'Nguyễn Văn A' OR loai = 'Khoa học'
-1 | Lập trình Python
-5 | Hóa học cơ bản
-6 | Văn học thế giới
-7 | Python nâng cao
-8 | NULL
--- SELECT ma, tieu_de, gia FROM sach WHERE gia >= 70000 AND gia <= 100000 ORDER BY gia
-6 | Văn học thế giới | 70000.0
-3 | Tôi thấy hoa vàng trên cỏ xanh | 85000.0
-2 | Cơ sở dữ liệu | 95000.0
+7 | Python nâng cao | 150000
+1 | Lập trình Python | 120000
+5 | Hóa học cơ bản | 110000

@@ -1,0 +1,4 @@
+-- SELECT ma, tieu_de, nam_xuat_ban FROM sach WHERE nam_xuat_ban IS NOT NULL ORDER BY nam_xuat_ban LIMIT 3
+3 | Tôi thấy hoa vàng trên cỏ xanh | 2010
+6 | Văn học thế giới | 2015
+8 | NULL | 2018

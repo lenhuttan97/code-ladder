@@ -9,7 +9,8 @@ status: verified
 scene3d: null
 sources:
   - https://javascript.info/comparison  # so sánh > < >= <=, == vs ===
-  - https://javascript.info/logical-operators  # && || !, giá trị truthy/falsy, ??
+  - https://javascript.info/logical-operators  # && || !, giá trị truthy/falsy
+  - https://javascript.info/nullish-coalescing-operator  # ?? và khác biệt với ||
   - https://eloquentjavascript.net/  # Eloquent JavaScript 3rd ed., ch. 1, so sánh và logic (pp. 16–18)
 video:
   youtube: null
@@ -21,16 +22,15 @@ video:
 Sau bài này, người học làm được:
 
 - Dùng `> < >= <=` để so sánh số và giải thích kết quả `true`/`false`.
-- Dùng `===` và `!==` để so sánh đúng kiểu, biết tại sao tránh `==`.
+- Dùng `===` và `!==` để so sánh, giải thích vì sao tránh `==`.
 - Dùng `&&`, `||`, `!` và phân biệt giá trị truthy/falsy.
-- Dùng `??` và nói rõ khi nào khác với `||` (trên `0` và `''`).
+- Chọn giữa `??` và `||` khi đặt giá trị thay thế.
 
 # Giải thích
 
-Ở bài 004 bạn đã học chuyển đổi kiểu ngầm/tường minh; ở bài 005 bạn đã học
-toán tử số học. Bài này dạy so sánh và logic — cần cho rẽ nhánh (bài 007) và
-kiểm tra điều kiện trong chương trình. Vì `==` ép kiểu như bài 004, nên dùng
-`===`.
+Ở bài 004 bạn đã thấy JavaScript tự chuyển kiểu; ở bài 005 bạn đã tính toán với
+số. Bài này dạy cách đặt câu hỏi đúng/sai cho chương trình: đủ tuổi chưa, có tên
+chưa, giỏ hàng có trống không. Bài 007 sẽ dùng câu trả lời để rẽ nhánh.
 
 ## 1. So sánh `> < >= <=`
 
@@ -38,40 +38,43 @@ kiểm tra điều kiện trong chương trình. Vì `==` ép kiểu như bài 0
 quả luôn là `true` hoặc `false`.
 
 - `5 > 3` → `true`
-- `5 < 3` → `false`
-- `5 >= 5` → `true`
+- `5 >= 5` → `true` (bằng nhau vẫn thỏa `>=`)
 - `3 <= 2` → `false`
 
-## 2. `===` và `!==` (tránh `==`)
+## 2. Bằng nhau: `===` và `!==`
 
-`===` so sánh cả giá trị lẫn kiểu. `'5' === 5` là `false` vì kiểu khác.
-`!==` là phân biệt. `==` so sánh lỏng lẻo (ép kiểu), ví dụ `0 == ''` là `true`
-vì `Number('')` là `0`, nên `0 == 0`. Dễ gây hiểu lầm, nên **không dùng `==`**,
-dùng `===`.
+`===` hỏi "có cùng kiểu và cùng giá trị không?". `!==` hỏi ngược lại.
 
-- `null === undefined` → `false` (khác kiểu)
-- `null == undefined` là `true`, nhưng `null === undefined` là `false` — thêm
-  lý do để dùng `===`.
+- `5 === 5` → `true`
+- `'5' === 5` → `false`: một bên là chuỗi, một bên là số.
+- `'5' !== 5` → `true`
 
-## 3. Logic `&&`, `||`, `!` và truthy/falsy
+JavaScript còn có `==`. Nó tự chuyển kiểu trước khi so sánh (chuyển đổi ngầm ở
+bài 004), nên cho kết quả khó đoán: `0 == ''` là `true` vì `''` được chuyển
+thành `0`. Trong khóa này ta luôn dùng `===`.
 
-`&&` (và), `||` (hoặc), `!` (phủ định).
-Giá trị **falsy** (được coi là false): `0`, `''`, `null`, `undefined`,
-`NaN`, `false`. Còn lại là truthy.
+## 3. Logic `&&`, `||`, `!` và giá trị falsy
 
-- `true && false` → `false`
-- `true || false` → `true`
-- `!true` → `false`
+- `a && b` (và): đúng khi cả hai cùng đúng.
+- `a || b` (hoặc): đúng khi có ít nhất một bên đúng.
+- `!a` (không): đảo ngược, `!true` là `false`.
 
-## 4. `??` so với `||`
+Khi JavaScript cần đúng/sai mà gặp một giá trị khác, nó xét như `Boolean()` ở
+bài 004. Các giá trị bị coi là sai gọi là **falsy**: `false`, `0`, `''`, `null`,
+`undefined`, `NaN`. Gần như mọi giá trị còn lại là **truthy** (coi là đúng), kể
+cả chuỗi `'0'`.
 
-`a ?? b` trả về `a` nếu `a` không phải `null`/`undefined`, ngược lại `b`.
-`a || b` trả về `b` nếu `a` falsy (bao gồm `0` và `''`).
+## 4. Giá trị thay thế: `||` và `??`
 
-- `0 || 10` → `10` (vì `0` falsy)
-- `0 ?? 10` → `0` (vì `0` không null/undefined)
-- `'' || 'x'` → `'x'`
-- `'' ?? 'x'` → `''` (chuỗi rỗng không phải null/undefined)
+Với `||`, kết quả không nhất thiết là `true`/`false`. `a || b` trả về `a` nếu `a`
+truthy, ngược lại trả về `b`. Người ta hay dùng nó để đặt giá trị thay thế:
+`ten || 'khách'`.
+
+Cách đó có bẫy: `0` và `''` cũng falsy nên bị thay mất, dù có khi chúng là dữ
+liệu thật. `a ?? b` chỉ lấy `b` khi `a` là `null` hoặc `undefined`.
+
+- `0 || 10` → `10`, còn `0 ?? 10` → `0`
+- `null || 10` → `10`, và `null ?? 10` → `10`
 
 # Ví dụ
 
@@ -79,166 +82,199 @@ Các file dưới đây nằm trong `code/`; `bash code/run.sh` chạy và kiể
 cả.
 
 ## Ví dụ mẫu (I Do): `comparison.js`
+
+Một quán cà phê xét đơn của khách. File có ba phần, mỗi phần kèm kết quả ngay
+bên dưới.
+
+Phần 1, so sánh:
+
 ```js
-console.log('5 > 3:', 5 > 3);   // true
-console.log('5 < 3:', 5 < 3);   // false
-console.log('5 >= 5:', 5 >= 5);  // true
-console.log('3 <= 2:', 3 <= 2);  // false
-
-console.log("'5' === 5:", '5' === 5);       // false
-console.log('5 === 5:', 5 === 5);         // true
-console.log('null === undefined:', null === undefined);  // false
-
-console.log("0 == '':", 0 == '');  // true — không nên dùng ==
-
-console.log('true && false:', true && false);  // false
-console.log('true || false:', true || false);  // true
-console.log('!true:', !true);  // false
-
-console.log('Boolean(0):', Boolean(0));      // false
-console.log("Boolean(''):", Boolean(''));     // false
-console.log('Boolean(null):', Boolean(null));   // false
-console.log('Boolean(undefined):', Boolean(undefined)); // false
-console.log('Boolean(NaN):', Boolean(NaN));    // false
-
-console.log('0 || 10:', 0 || 10);   // 10
-console.log('0 ?? 10:', 0 ?? 10);   // 0
-console.log("'' || 'x':", '' || 'x'); // x
-console.log("'' ?? 'x':", '' ?? 'x'); // (chuỗi rỗng)
-
-console.log("Number(''):", Number(''));   // 0
-console.log('Number.isNaN(NaN):', Number.isNaN(NaN)); // true
+const tuoi = 19;
+const maNhap = '5';
+console.log('Đủ 18 tuổi:', tuoi >= 18);
+console.log('Mã nhập === 5:', maNhap === 5);
+console.log('Đổi sang số rồi so:', Number(maNhap) === 5);
 ```
-Kết quả:
+
 ```text
-5 > 3: true
-5 < 3: false
-5 >= 5: true
-3 <= 2: false
-'5' === 5: false
-5 === 5: true
-null === undefined: false
-0 == '': true
-true && false: false
-true || false: true
-!true: false
-Boolean(0): false
-Boolean(''): false
-Boolean(null): false
-Boolean(undefined): false
-Boolean(NaN): false
-0 || 10: 10
-0 ?? 10: 0
-'' || 'x': x
-'' ?? 'x': 
-Number(''): 0
-Number.isNaN(NaN): true
+Đủ 18 tuổi: true
+Mã nhập === 5: false
+Đổi sang số rồi so: true
 ```
-Vì sao viết thế này?
 
-- `5 >= 5` là `true` vì bằng nhau vẫn thỏa `>=`.
-- `'5' === 5` là `false`: chuỗi khác số, strict so sánh cả kiểu.
-- `0 == ''` là `true` vì `==` ép kiểu: `Number('')` là `0`, nên `0 == 0`.
-- `Boolean` của tất cả giá trị falsy là `false`.
-- `0 || 10` là `10` nhưng `0 ?? 10` là `0`: `||` bị lừa bởi `0` falsy, `??` không.
-- `Number.isNaN(NaN)` là `true`: dùng hàm này để kiểm tra `NaN`, không phải `===`.
+`maNhap` là chuỗi vì người dùng gõ vào. Thay vì dùng `==` để JavaScript tự
+chuyển, ta tự gọi `Number()` rồi so bằng `===`; người đọc thấy rõ chỗ chuyển
+kiểu.
+
+Phần 2, ghép điều kiện:
+
+```js
+const coThe = false;
+const laSinhNhat = true;
+console.log('Giảm giá:', coThe || laSinhNhat);
+console.log('Quà tặng:', coThe && laSinhNhat);
+console.log('Mời làm thẻ:', !coThe);
+```
+
+```text
+Giảm giá: true
+Quà tặng: false
+Mời làm thẻ: true
+```
+
+Giảm giá chỉ cần một lý do nên dùng `||`. Quà tặng cần đủ cả hai nên dùng `&&`.
+
+Phần 3, giá trị thay thế:
+
+```js
+const ghiChu = '';
+const soDuong = 0;
+console.log('Ghi chú:', ghiChu || 'không có');
+console.log('Đường (dùng ||):', soDuong || 2);
+console.log('Đường (dùng ??):', soDuong ?? 2);
+```
+
+```text
+Ghi chú: không có
+Đường (dùng ||): 2
+Đường (dùng ??): 0
+```
+
+Ghi chú rỗng thì thay bằng chữ khác là hợp lý, `||` làm đúng việc. Còn khách
+chọn 0 thìa đường là lựa chọn thật: `||` đổi thành 2 thìa là sai đơn, `??` giữ
+đúng số `0`.
 
 ## Cùng làm (We Do): `we_do_comparison.js`
 
-Yêu cầu: với `tuoi = 19` và `coPhuHuynh = true`, tính `duocPhep = tuoi >= 18
-&& coPhuHuynh` (đủ 18 tuổi và có phụ huynh), rồi in `duocPhep`. Kết quả
-cần đạt: `true`. Điền vào hai chỗ trống sau, chạy `node we_do_comparison.js`.
-Gợi ý: `>=` là so sánh, `&&` yêu cầu cả hai điều kiện.
+Yêu cầu: một phim dành cho người từ 18 tuổi, và khách phải có vé. Với
+`tuoi = 19`, `coVe = true`, tính `duocVao` rồi in ra; sau đó in xem khách có bị
+từ chối không. Kết quả cần đạt: `true`, `false`. Chép khung dưới đây, điền các
+chỗ `____`, rồi chạy `node we_do_comparison.js`. Gợi ý: người đúng 18 tuổi có
+được vào không? Thiếu một trong hai điều kiện thì sao?
+
 ```js
-let tuoi = 19;
-let coPhuHuynh = true;
-let duocPhep = tuoi ____ 18 ____ coPhuHuynh;
-console.log(duocPhep);
+const tuoi = 19;
+const coVe = true;
+const duocVao = tuoi ____ 18 ____ coVe;
+console.log(duocVao);
+console.log(____duocVao);
 ```
+
 Đáp án (`we_do_comparison.js`):
+
 ```js
-let tuoi = 19;
-let coPhuHuynh = true;
-let duocPhep = tuoi >= 18 && coPhuHuynh;
-console.log(duocPhep);
+const tuoi = 19;
+const coVe = true;
+const duocVao = tuoi >= 18 && coVe;
+console.log(duocVao);
+console.log(!duocVao);
 ```
+
 Kết quả:
+
 ```text
 true
+false
 ```
+
+Đổi `tuoi` thành `18`, rồi `17`, chạy lại từng lần. Nếu bạn điền `>` thay cho
+`>=`, chỉ giá trị `18` mới làm lộ lỗi.
 
 ## Tự làm (You Do)
 
 1. **`you_do_1.js`** — in `10 > 5` và `10 < 5`. Kết quả: `true`, `false`.
 2. **`you_do_2.js`** — in `'5' === 5` và `5 === 5`. Kết quả: `false`, `true`.
 3. **`you_do_3.js`** — in `Boolean('')` và `Boolean('0')`. Kết quả: `false`, `true`.
-4. **`you_do_4.js`** — in `null || 5` và `null ?? 5`. Kết quả: `5`, `5`.
-Giải pháp các bài này nằm trong `code/` và được `run.sh` kiểm tra.
+4. **`you_do_4.js`** — học sinh được `diemThuong = 0`, giá trị thay thế là `5`.
+   In kết quả khi dùng `??`, rồi khi dùng `||`. Kết quả: `0`, `5`. Dòng nào giữ
+   đúng điểm của học sinh?
+
+Đáp án các bài này nằm trong `code/` và được `run.sh` kiểm tra.
 
 # Lỗi hay gặp
 
 Mỗi lỗi/hiểu lầm dưới đây có file `broken_*.js` trong `code/`; `run.sh` chạy
-thử và xác nhận kết quả thực. Nhiều mục là hiểu lầm, không phải lỗi thật.
+và kiểm tra kết quả. Cả bốn đều không báo lỗi, chỉ cho kết quả khác điều bạn
+nghĩ, nên càng khó phát hiện.
 
-## 1. Suy luận `0 == ''` là false
+## 1. Nghĩ `0 == ''` là `false`
 
 Sai (`broken_eq_loose.js`):
+
 ```js
 console.log(0 == '');
 ```
-Kết quả thực:
+
+Kết quả thật:
+
 ```text
 true
 ```
-Vì sao: `==` ép kiểu theo quy tắc bài 004: `Number('')` là `0`, nên `0 == ''`
-trở thành `0 == 0`, kết quả `true`. Hiểu lầm: nghĩ là `false`.
-Khác biệt: `0 === ''` là `false` (strict). Cách dùng: luôn dùng `===`.
 
-## 2. Suy luận `'5' === 5` là true
+Vì sao: `==` ép kiểu theo quy tắc bài 004: `Number('')` là `0`, nên `0 == ''`
+trở thành `0 == 0`, kết quả `true`. Cách sửa: dùng `===`; `0 === ''` là `false`.
+
+## 2. Nghĩ `'5' === 5` là `true`
 
 Sai (`broken_strict_number_string.js`):
+
 ```js
 console.log('5' === 5);
 ```
-Kết quả thực:
+
+Kết quả thật:
+
 ```text
 false
 ```
-Vì sao: `===` so sánh cùng kiểu, chuỗi `'5'` khác số `5`. Hiểu lầm: nghĩ là
-`true`. Cách dùng: `===` là chuẩn, tránh `==`.
 
-## 3. Suy luận `NaN === NaN` là true
+Vì sao: hai bên khác kiểu, chuỗi và số. Cách sửa: chuyển kiểu trước rồi mới so,
+`Number('5') === 5` là `true`. Đừng đổi sang `==` cho "chạy được".
+
+## 3. Nghĩ `NaN === NaN` là `true`
 
 Sai (`broken_nan.js`):
+
 ```js
 console.log(NaN === NaN);
 ```
-Kết quả thực:
+
+Kết quả thật:
+
 ```text
 false
 ```
-Vì sao: `NaN` không bằng bất cứ gì, kể cả chính nó. Hiểu lầm: nghĩ là `true`.
-Cách kiểm tra đúng: `Number.isNaN(NaN)` là `true`.
 
-## 4. Suy luận `0 || 10` và `0 ?? 10` giống nhau
+Vì sao: theo quy định của ngôn ngữ, `NaN` không bằng giá trị nào, kể cả chính
+nó. Cách sửa: kiểm tra bằng `Number.isNaN(...)`.
+
+## 4. Nghĩ `0 || 10` và `0 ?? 10` giống nhau
 
 Sai (`broken_or_vs_nullish.js`):
+
 ```js
 console.log(0 || 10);
 console.log(0 ?? 10);
 ```
-Kết quả thực:
+
+Kết quả thật:
+
 ```text
 10
 0
 ```
+
 Vì sao: `0` falsy nên `||` trả về `10`; nhưng `0` không null/undefined nên
-`??` trả về `0`. Hiểu lầm: nghĩ cả hai đều `10` hoặc đều `0`.
+`??` trả về `0`. Cách sửa: dùng `??` khi `0` hoặc `''` là dữ liệu hợp lệ.
 
 # Tóm tắt
 
 - So sánh: `> < >= <=`; kết quả luôn `true`/`false`.
-- `===` / `!==`: so sánh đúng kiểu; `==` ép kiểu, dễ hiểu lầm, nên bỏ qua.
-- `&& || !`: logic; `0`, `''`, `null`, `undefined`, `NaN`, `false` là falsy.
-- `??`: trả về trái nếu không null/undefined; khác `||` trên `0` và `''`.
+- `===` / `!==`: so cả kiểu lẫn giá trị; không dùng `==`.
+- `&&` cần cả hai đúng, `||` cần một bên đúng, `!` đảo ngược.
+- Falsy: `false`, `0`, `''`, `null`, `undefined`, `NaN`; còn lại coi là truthy.
+- Kiểm tra `NaN` bằng `Number.isNaN(...)`.
+- `a ?? b` chỉ lấy `b` khi `a` là `null`/`undefined`; `a || b` lấy `b` cả khi `a`
+  là `0` hoặc `''`.
+
 Bài tiếp theo: `007-conditionals` — rẽ nhánh if/else, switch, toán tử ba ngôi.

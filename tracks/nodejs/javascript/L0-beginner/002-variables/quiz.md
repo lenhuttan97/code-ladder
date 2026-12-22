@@ -5,7 +5,7 @@
 3. Tên biến hợp lệ phải tuân theo ba quy tắc gì? `camelCase` là gì, hãy ví
    dụ hai tên biến theo quy ước này.
 4. `name` và `Name` là cùng một biến không? Vì sao?
-5. Dòng `age = age + 1` chạy được như thế nào? Dấu `=` có phải là dấu "bằng
+5. Biến `age` đang là `5`. Dòng `age = age + 1` chạy từng bước như thế nào? Dấu `=` có phải là dấu "bằng
    nhau" trong toán học không?
 6. **Đoán output.**
    ```js
@@ -35,8 +35,8 @@
 <summary>Đáp án gợi ý</summary>
 
 1. `let` cho phép gán lại giá trị nhiều lần; `const` gán một lần, giá trị không
-   được thay đổi sau đó. Dùng `const` khi giá trị không đổi (năm sinh, hằng
-   số), dùng `let` khi giá trị sẽ được cập nhật (tuổi, tổng cộng dồn).
+   được thay đổi sau đó. Viết `const` trước, chỉ đổi sang `let` khi cần
+   gán lại (biến đếm, tổng cộng dồn).
 2. `var` là cách khai báo cũ (trước 2015) có đặc điểm gây nhầm lẫn: cho phép
    khai báo lại cùng tên không báo lỗi, phạm vi hoạt động lạ. JavaScript hiện
    đại dùng `let` và `const`.
@@ -46,14 +46,14 @@
 4. Không. JavaScript phân biệt hoa thường, nên `name`, `Name`, `NAME` là ba
    biến khác nhau.
 5. Không phải dấu bằng toán học. Dấu `=` là mệnh lệnh gán: Node.js đọc giá trị
-   cũ của `age` (5), cộng 1 thành 6, rồi gán 6 lại cho `age`. Kết quả in `6`.
+   cũ của `age` (5), cộng 1 thành 6, rồi gán 6 lại cho `age`.
 6. `6`.
-7. `SyntaxError: Identifier 'y' has already been declared`, vì `const` không
-   được khai báo lại cùng tên. Sửa: dùng `let` cho biến thứ hai, hoặc đổi tên
-   biến.
-8. `ReferenceError: Cannot access 'z' before initialization`, vì `let` tạo
-   khoảng thời gian chết từ đầu phạm vi đến dòng khai báo; dùng `z` trước khi
-   khai báo báo lỗi. Sửa: khai báo `let z = 5;` trước `console.log(z)`.
+7. `SyntaxError: Identifier 'y' has already been declared`, vì một tên chỉ
+   được khai báo một lần. Sửa: đổi tên biến thứ hai; hoặc nếu muốn đổi giá trị,
+   khai báo `let y = 1;` rồi viết `y = 2;`. Đáp án sai thường gặp: chỉ đổi
+   `const` thứ hai thành `let`, vẫn báo đúng lỗi này.
+8. `ReferenceError: Cannot access 'z' before initialization`, vì dòng
+   `let z = 5;` chưa chạy tới nên `z` chưa dùng được. Sửa: khai báo `let z = 5;` trước `console.log(z)`.
 9. Sai. `const` không cho phép gán lại; `x = 6;` báo
    `TypeError: Assignment to constant variable.`. `const` khác
    `let`.

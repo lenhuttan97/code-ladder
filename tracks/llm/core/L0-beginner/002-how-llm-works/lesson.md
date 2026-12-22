@@ -4,7 +4,7 @@ track: llm/core
 level: L0
 prereqs:
   - tracks/llm/core/L0-beginner/001-what-is-generative-ai
-status: draft
+status: verified
 scene3d: null
 sources:
   - https://developers.google.com/machine-learning/crash-course/llm  # token, bảng xác suất, khoảng 4 ký tự tiếng Anh mỗi token, mô hình N-gram
@@ -157,17 +157,17 @@ So với LLM thật: LLM không cần thấy nguyên từ "xin" mới xử lý �
 def generate(start, length):
     result = [start]
     for _ in range(length):
-        next_word = ____          # BẠN ĐIỀN 1: đoán từ kế tiếp của từ cuối cùng trong result
+        next_word = ____
         if next_word is None:
             break
-        result.____(next_word)    # BẠN ĐIỀN 2: thêm từ vừa đoán vào cuối danh sách
+        ____
     return " ".join(result)
 
 
 print(generate("tôi", 4))
 ```
 
-Gợi ý: `predict` nhận một từ; từ cuối của danh sách là `result[-1]`; thêm vào cuối danh sách dùng `append`.
+Gợi ý: đoán tiếp thì phải dựa vào từ nào trong `result`? Đoán xong mà không cất từ đó lại thì lần lặp sau có gì để dựa vào?
 
 Đáp án (file `we_do_next_word.py`, đã chạy và kiểm tra):
 

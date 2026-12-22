@@ -1,8 +1,8 @@
-CREATE TABLE sach (
+CREATE TABLE danh_ba (
     id INTEGER,
-    tieu_de TEXT,
-    gia INTEGER
+    ten TEXT,
+    so_dien_thoai TEXT
 );
-INSERT INTO sach VALUES (1, 'Lap trinh Python', 120000);
-INSERT INTO sach VALUES (2, 'Co so du lieu', 95000);
-SELECT * FROM sach;
+INSERT INTO danh_ba VALUES (1, 'Lan', '0901234567');
+INSERT INTO danh_ba VALUES (2, 'Minh', '0912345678');
+SELECT * FROM danh_ba;

@@ -4,7 +4,7 @@ track: llm/core
 level: L0
 prereqs:
   - tracks/llm/core/L0-beginner/002-how-llm-works
-status: draft
+status: verified
 scene3d: null
 sources:
   - https://arxiv.org/abs/2311.05232  # khảo sát về hallucination: định nghĩa, hai loại, lỗi lan dần như quả cầu tuyết, mô hình có xu hướng chiều ý người hỏi

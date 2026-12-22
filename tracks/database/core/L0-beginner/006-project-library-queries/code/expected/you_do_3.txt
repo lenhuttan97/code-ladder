@@ -1,0 +1,2 @@
+-- SELECT ma, tieu_de FROM sach WHERE tieu_de LIKE '%học%' AND loai <> 'Khoa học'
+6 | Văn học thế giới

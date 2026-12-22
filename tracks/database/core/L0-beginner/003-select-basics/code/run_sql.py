@@ -1,15 +1,15 @@
-import sqlite3
 import re
+import sqlite3
 import sys
 
 
 def collapse_ws(s):
-    """Thu gon khoang trang trong cau lenh SQL de in header gọn."""
-    return re.sub(r'\s+', ' ', s).strip()
+    """Thu gọn khoảng trắng để in câu lệnh trên một dòng."""
+    return re.sub(r"\s+", " ", s).strip()
 
 
 def split_statements(script):
-    """Cat script thanh tung cau lenh; khong cat o dau ; nam trong chuoi."""
+    """Cắt script thành từng câu lệnh; không cắt ở dấu ; nằm trong chuỗi."""
     buffer = ""
     for piece in script.split(";"):
         buffer += piece + ";"
@@ -21,9 +21,7 @@ def split_statements(script):
 
 
 def run_sql(path):
-    """Mo co so du lieu SQLite trong bo nho boi sqlite3 (truong trinh Python)
-    chay tung lenh trong file .sql, in header '-- <cau lenh>' truoc tung
-    ket qua SELECT, va in NULL thanh tu 'NULL' thay cho o trong."""
+    """Chạy file .sql trên một CSDL trong bộ nhớ, in kết quả từng câu SELECT."""
     conn = sqlite3.connect(":memory:")
     cur = conn.cursor()
     had_error = False
@@ -41,8 +39,7 @@ def run_sql(path):
             continue
         if cur.description is not None:
             print("-- " + collapse_ws(stmt))
-            rows = cur.fetchall()
-            for row in rows:
+            for row in cur.fetchall():
                 print(" | ".join("NULL" if c is None else str(c) for c in row))
     conn.close()
     if had_error:

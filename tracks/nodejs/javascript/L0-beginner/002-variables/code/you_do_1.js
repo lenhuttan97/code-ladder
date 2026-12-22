@@ -1,4 +1,4 @@
-let pet_name = "Miu";
-let pet_age = 2;
-console.log("Tên thú cưng:", pet_name);
-console.log("Tuổi:", pet_age);
+const petName = "Miu";
+const petAge = 2;
+console.log("Tên thú cưng:", petName);
+console.log("Tuổi:", petAge);

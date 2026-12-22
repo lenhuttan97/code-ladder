@@ -1,4 +1,2 @@
--- SELECT ma, tieu_de, gia FROM sach WHERE loai = 'Tin học'
-1 | Lập trình Python | 120000.0
-2 | Cơ sở dữ liệu | 95000.0
-7 | Python nâng cao | 150000.0
+-- SELECT * FROM sach WHERE tac_gia = 'Tô Hoài'
+4 | Dế Mèn phiêu lưu ký | Tô Hoài | 60000 | Văn học | NULL

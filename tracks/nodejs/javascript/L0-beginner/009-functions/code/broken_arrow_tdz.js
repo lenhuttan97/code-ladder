@@ -1,10 +1,7 @@
-console.log(xin(5));
-function xin(ten) {
-  return "chao " + ten;
+console.log(chao("Lan"));
+function chao(ten) {
+  return "Chào " + ten;
 }
-try {
-  console.log(tinh(2, 3));
-} catch (e) {
-  console.log(e.name + ": " + e.message);
-}
+
+console.log(tinh(2, 3));
 const tinh = (a, b) => a + b;

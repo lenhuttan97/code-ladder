@@ -1,8 +1,10 @@
 CREATE TABLE san_pham (
     ma INTEGER PRIMARY KEY,
     ten TEXT,
-    gia REAL
+    gia INTEGER,
+    loai TEXT
 );
-INSERT INTO san_pham VALUES (1, 'Máy tính', 15000000.5);
-INSERT INTO san_pham VALUES (2, 'Chuột', 250000.0);
-SELECT ma, ten, gia * 2 AS gia_nhan FROM san_pham;
+INSERT INTO san_pham VALUES (1, 'Máy tính', 15000000, 'Điện tử');
+INSERT INTO san_pham VALUES (2, 'Chuột', 250000, 'Điện tử');
+INSERT INTO san_pham VALUES (3, 'Ghế', 900000, 'Nội thất');
+SELECT ten, gia / 1000 AS gia_nghin_dong FROM san_pham;

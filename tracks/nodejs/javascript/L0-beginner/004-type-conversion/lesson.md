@@ -21,15 +21,15 @@ video:
 Sau bài này, người học làm được:
 
 - Giải thích sự khác biệt giữa chuyển đổi kiểu ngầm (tự động) và tường minh (dùng `String()`, `Number()`, `Boolean()`).
-- Dùng `String()`, `Number()`, `Boolean()` để chuyển đổi giá trị sang kiểu mong muốn và giải thích kết quả với `null`, `undefined`, chuỗi không phải số.
-- Nhận ra và tránh bẫy `"5" + 1` (nối chuỗi thay vì cộng số).
-- Giải thích kết quả của `Number()` với chuỗi không phải số, chuỗi rỗng, `null`, `undefined` và của `Boolean` với các giá trị falsy.
+- Dùng `String()`, `Number()`, `Boolean()` để chuyển giá trị sang kiểu mong muốn.
+- Nhận ra và sửa bẫy `"5" + 1` (nối chuỗi thay vì cộng số).
+- Đoán kết quả của `Number()` với chuỗi rỗng và chuỗi không phải số, của `Boolean()` với `0`, `""` và `"0"`.
 
 # Giải thích
 
-Ở bài 003, bạn đã biết mỗi giá trị có một kiểu và dùng `typeof` để kiểm tra. Bài này dạy cách chuyển đổi giữa các kiểu — đôi khi JavaScript tự làm, đôi khi bạn phải làm chủ động.
+Ở bài 003, bạn đã biết mỗi giá trị có một kiểu và dùng `typeof` để kiểm tra. Bài này dạy cách chuyển giá trị từ kiểu này sang kiểu khác.
 
-JavaScript rất "dễ dãi": khi bạn áp dụng một toán tử cho giá trị sai kiểu, nó cố gắng chuyển đổi kiểu một cách lặng lẽ, gọi là **chuyển đổi kiểu ngầm** (implicit coercion). Quy tắc này thường không theo ý bạn, nên cần nắm rõ để tránh lỗi.
+Việc này gặp hằng ngày: thứ người dùng gõ vào luôn là chuỗi, kể cả khi họ gõ số. Bạn có thể tự chuyển, gọi là chuyển đổi **tường minh**. Nếu bạn không chuyển, JavaScript thường lặng lẽ tự làm theo quy tắc riêng, gọi là chuyển đổi **ngầm** (implicit coercion).
 
 ## 1. Chuyển đổi kiểu tường minh
 
@@ -40,17 +40,17 @@ Dùng hàm dựng sẵn để ép kiểu chủ động:
 - `Boolean(giá trị)`: chuyển sang boolean. `0`, `""`, `null`, `undefined`, `NaN` → `false`; giá trị khác → `true`.
 
 ```js
-console.log(String(123));   // "123"
+console.log(String(123));   // 123 (giờ là chuỗi)
 console.log(Number("456")); // 456
 console.log(Boolean(0));    // false
 ```
 
 ## 2. Chuyển đổi kiểu ngầm và bẫy `"5" + 1`
 
-Khi dùng toán tử `+` với một chuỗi, JavaScript chuyển số kia sang chuỗi và nối chuỗi, thay vì cộng số:
+Khi dùng toán tử `+` với một chuỗi, JavaScript chuyển giá trị còn lại sang chuỗi rồi nối, thay vì cộng số:
 
 ```js
-console.log("5" + 1); // "51" (không phải 6)
+console.log("5" + 1); // 51 (không phải 6)
 ```
 
 Để cộng số, phải chuyển chuỗi sang số trước:
@@ -101,15 +101,15 @@ Vì sao viết thế này?
 
 ## Cùng làm (We Do): `we_do_convert.js`
 
-Yêu cầu: với `input = "25"` (chuỗi từ ô nhập liệu), chuyển thành số bằng `Number(input)`, lưu vào `age`. In kiểu của `input`, kiểu của `age`, rồi `age + 1` và `"Tuổi: " + age`. Kết quả cần đạt: `string`, `number`, `26`, `Tuổi: 25`. Điền vào hai chỗ trống dưới đây, rồi chạy `node we_do_convert.js`. Gợi ý: phải dùng `Number(input)` trước khi cộng, nếu không `"25" + 1` sẽ ra `"251"`.
+Yêu cầu: với `input = "25"` (chuỗi từ ô nhập liệu), chuyển nó thành số và lưu vào `age`. In kiểu của `input`, kiểu của `age`, rồi `age + 1` và `"Tuổi: " + age`. Kết quả cần đạt: `string`, `number`, `26`, `Tuổi: 25`. Chép khung dưới đây, điền các chỗ `____`, rồi chạy `node we_do_convert.js`. Gợi ý: nếu dòng thứ ba in ra `251` thì `age` đang là kiểu gì?
 
 ```js
 let input = "25";
-let age = ____;      // BẠN ĐIỀN 1: chuyển input sang số
+let age = ____;
 console.log(typeof input);
-console.log(typeof age);
-console.log(____);   // BẠN ĐIỀN 2: in kết quả age + 1
-console.log("Tuổi: " + age);
+console.log(____ age);
+console.log(age + 1);
+console.log(____ + age);
 ```
 
 Đáp án (`we_do_convert.js`):
@@ -246,6 +246,6 @@ Vì sao: `.toFixed()` là hàm của **số**, không phải chuỗi. `"10"` là
 - `"5" + 1` cho `"51"` (nối chuỗi); phải dùng `Number("5") + 1` để ra `6`.
 - `Number()` của chuỗi không phải số cho `NaN`; `null` thành số là `0`, `undefined` thành số là `NaN`.
 - `Boolean("0")` là `true` (chuỗi không rỗng); `Boolean(0)` là `false`.
-- Gọi hàm của kiểu khác trên giá trị sai kiểu báo `TypeError`.
+- Gọi hàm của số trên một chuỗi (`"10".toFixed(2)`) báo `TypeError`.
 
 Bài tiếp theo: `005-operators` — dùng toán tử số học, gán, tăng giảm.

@@ -1,9 +1,7 @@
-CREATE TABLE nhan_vien (
+CREATE TABLE ghi_chu (
     ma INTEGER PRIMARY KEY,
-    ho_ten TEXT,
-    luong REAL,
-    phong TEXT
+    noi_dung TEXT NOT NULL
 );
-INSERT INTO nhan_vien VALUES (1, 'Nguyễn Văn A', 12000000.0, 'Kỹ thuật');
-INSERT INTO nhan_vien VALUES (2, 'Trần Thị B', 10000000.0, 'Nhân sự');
-SELECT * FROM nhan_vien;
+INSERT INTO ghi_chu VALUES (NULL, 'Mua sữa');
+INSERT INTO ghi_chu VALUES (NULL, 'Gọi cho mẹ');
+SELECT * FROM ghi_chu;

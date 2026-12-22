@@ -1,37 +1,42 @@
 # Quiz: Tra cứu thư viện sách
 
-1. Bảng `sach` có các cột gì? Liệt kê từng cột và kiểu dữ liệu.
-2. Câu 1: Liệt kê tất cả sách loại 'Tin học'. Viết truy vấn.
-3. Câu 2: Liệt kê 3 cuốn sách đắt nhất. Viết truy vấn.
-4. Câu 3: Liệt kê sách chưa có năm xuất bản. Viết truy vấn.
-5. Câu 4: Liệt kê sách của tác giả 'Nguyễn Văn A' hoặc loại 'Khoa học'. Viết truy vấn.
-6. Câu 5: Liệt kê sách có giá từ 70000 đến 100000, sắp xếp tăng dần theo giá. Viết truy vấn.
-7. Tìm lỗi:
+Các câu dùng bảng `sach` 8 cuốn của bài. Cố viết truy vấn trước khi xem lại bài.
+
+1. Nêu bốn bước đổi một câu hỏi thành truy vấn, và phần SQL ứng với mỗi bước.
+2. Viết truy vấn: cuốn Văn học rẻ nhất là cuốn nào (`ma`, `tieu_de`, `gia`)?
+3. Viết truy vấn: hiệu sách có những loại sách nào, mỗi loại hiện một lần?
+4. Viết truy vấn: sách xuất bản trước 2016, cũ nhất đứng đầu (`ma`, `tieu_de`,
+   `nam_xuat_ban`). Cuốn chưa rõ năm có xuất hiện không?
+5. Khách hỏi "sách Văn học và Khoa học". Vì sao không dùng `AND`?
+6. **Đoán output.** Trả về những mã nào, theo thứ tự nào?
    ```sql
-   SELECT ma, tieu_de FROM sach WHERE nam_xuat_ban = NULL;
+   SELECT ma FROM sach WHERE gia < 90000 ORDER BY gia DESC LIMIT 2;
    ```
-   (bảng `sach` đã được tạo ở trên). SQLite in ra gì? Sửa thế nào?
-8. **Trắc nghiệm.** Câu 2 (`ORDER BY gia DESC LIMIT 3`) nếu đổi thành `ORDER BY gia LIMIT 3` (bỏ `DESC`) thì kết quả đổi ra gì?
-   A. 3 cuốn đắt nhất.
-   B. 3 cuốn rẻ nhất.
-   C. Báo lỗi.
-9. **Trắc nghiệm.** `LIMIT` phải được đặt sau `ORDER BY` không?
-   A. Phải, nếu không kết quả không được sắp xếp trước khi giới hạn.
-   B. Không, vị trí của `LIMIT` không quan trọng.
+7. **Tìm lỗi.** Bạn cần cuốn đắt nhất và viết
+   `SELECT * FROM sach ORDER BY gia LIMIT 1;`. Kết quả là cuốn nào? Sửa thế nào?
+8. **Tìm lỗi.** `SELECT ma FROM sach WHERE tieu_de = NULL;` không ra hàng nào dù cuốn
+   số 8 chưa có tên. Sửa thế nào?
+9. Truy vấn của bạn trả về kết quả rỗng và không báo lỗi. Nêu hai việc bạn kiểm tra.
+10. **Trắc nghiệm.** Câu nào cần `ORDER BY`?
+    A. "Sách nào của Tô Hoài?"
+    B. "Hai cuốn mới nhất?"
+    C. "Sách nào chưa có tên?"
 
 <details>
 <summary>Đáp án gợi ý</summary>
 
-1. `ma` (INTEGER PRIMARY KEY), `tieu_de` (TEXT), `tac_gia` (TEXT), `gia` (REAL), `loai` (TEXT), `nam_xuat_ban` (INTEGER).
-2. `SELECT ma, tieu_de, gia FROM sach WHERE loai = 'Tin học';`
-3. `SELECT ma, tieu_de, gia FROM sach ORDER BY gia DESC LIMIT 3;`
-4. `SELECT ma, tieu_de FROM sach WHERE nam_xuat_ban IS NULL;`
-5. `SELECT ma, tieu_de FROM sach WHERE tac_gia = 'Nguyễn Văn A' OR loai = 'Khoa học';`
-6. `SELECT ma, tieu_de, gia FROM sach WHERE gia >= 70000 AND gia <= 100000 ORDER BY gia;`
-7. In kết quả rỗng (không hàng). `NULL` không bằng chính nó. Sửa: `WHERE nam_xuat_ban IS NULL`.
-8. B. Bỏ `DESC` thành sắp xếp tăng dần, nên lấy 3 cuốn rẻ nhất thay vì 3 cuốn đắt nhất.
-   Sai lầm thường gặp: cho là 3 cuốn đắt nhất (A).
-9. A. Nếu không `ORDER BY` trước, thứ tự hàng không được bảo đảm, `LIMIT` có thể lấy hàng bất kỳ.
-   Sai lầm thường gặp: cho vị trí của `LIMIT` không quan trọng (B).
+1. Cột (`SELECT`), hàng (`WHERE`), thứ tự (`ORDER BY`), số lượng (`LIMIT`).
+2. `SELECT ma, tieu_de, gia FROM sach WHERE loai = 'Văn học' ORDER BY gia LIMIT 1;`,
+   ra mã 4.
+3. `SELECT DISTINCT loai FROM sach;`.
+4. `SELECT ma, tieu_de, nam_xuat_ban FROM sach WHERE nam_xuat_ban < 2016 ORDER BY
+   nam_xuat_ban;`, ra mã 3, 6. Cuốn 4 không xuất hiện vì `NULL < 2016` là "chưa biết".
+5. Một cuốn chỉ có một loại nên không thỏa cả hai. Dùng `OR` hoặc `IN`.
+6. 3 rồi 6 (85000, 70000).
+7. Ra cuốn rẻ nhất, mã 8. Thêm `DESC`.
+8. `WHERE tieu_de IS NULL`.
+9. Ví dụ: có dùng `= NULL` không; có dùng `AND` trên cùng một cột không; chữ trong
+   nháy có gõ đúng dấu, đúng hoa thường không; có so số với chữ không.
+10. B.
 
 </details>

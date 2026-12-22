@@ -1,5 +1,5 @@
 let name = "Lan";
-let age = 20;
+const age = 20;
 name = "Minh";
 console.log("Tên:", name, "tuổi:", age);
 const birthYear = 2006;
