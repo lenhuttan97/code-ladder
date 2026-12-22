@@ -1,0 +1,2 @@
+files now: app.txt
+still in history: +API_KEY=s3cret-123

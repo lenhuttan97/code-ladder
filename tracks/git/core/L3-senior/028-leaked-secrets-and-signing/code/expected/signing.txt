@@ -1,0 +1,4 @@
+N | Boss | Looks like the boss
+G | Lan | Signed by Lan
+N | Lan | Not signed
+Good "git" signature for lan@example.com with

@@ -1,0 +1,3 @@
+found in 1 commit
+after reset, still readable: KEY=s3cret
+gone from this clone

@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Check what is staged, not what is in the working folder.
+set -euo pipefail
+
+status=0
+while IFS= read -r -d '' file; do
+    content="$(git show ":$file" | tr -d '\0')"
+    if grep -qE 'AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----' <<< "$content"; then
+        echo "pre-commit: $file looks like it contains a secret"
+        status=1
+    fi
+    if [[ "$file" == *.py ]] && ! python3 -c 'import ast, sys; ast.parse(sys.stdin.read())' <<< "$content" 2> /dev/null; then
+        echo "pre-commit: $file is not valid Python"
+        status=1
+    fi
+done < <(git diff --cached --name-only --diff-filter=ACMR -z)
+exit "$status"

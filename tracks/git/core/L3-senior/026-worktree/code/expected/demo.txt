@@ -1,0 +1,4 @@
+unfinished work is untouched:  M app.txt
+shop        dc9531e [add-search]
+shop-hotfix 6ee09ca [hotfix]
+hotfix is visible here: Fix price

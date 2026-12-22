@@ -1,0 +1,3 @@
+full: about 1800 KB, 4 commits
+shallow: about 1000 KB, 1 commits
+partial: about 1000 KB, 4 commits

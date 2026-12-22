@@ -16,7 +16,7 @@ Thứ tự giống plan L2, để bài L2 của mỗi track có trước.
 | python/core | 051–058 | 8/8 |
 | nodejs/javascript | 039–047 | 9/9 |
 | java/core | 038–051 | 0/14 |
-| git/core | 024–030 | 0/7 |
+| git/core | 024–030 | 7/7 |
 | llm/core | 034–043 | 0/10 |
 | nodejs/core | 022–028 | 0/7 |
 | database/postgresql | 015–023 | 0/9 |

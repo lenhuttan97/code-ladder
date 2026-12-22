@@ -1,0 +1,4 @@
+# Everything needs a review from the core team.
+*                    @example-org/core
+# Changes to the rules themselves need the leads.
+/.github/            @example-org/leads

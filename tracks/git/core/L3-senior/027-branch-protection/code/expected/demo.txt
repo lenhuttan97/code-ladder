@@ -1,0 +1,6 @@
+1. remote: main needs a review from someone else
+2. remote: main needs a review from someone else
+3. accepted
+4. remote: main cannot be force-pushed
+5. remote: check 'syntax' failed on <commit>
+6. remote: main cannot be deleted

@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# $1 is the file that holds the message.
+first="$(head -n 1 "$1")"
+if ! grep -qE '^(feat|fix|docs|test|chore|refactor)(\([a-z-]+\))?: .+' <<< "$first"; then
+    echo "commit-msg: expected 'type: summary', got '$first'"
+    exit 1
+fi
+if (( ${#first} > 72 )); then
+    echo "commit-msg: the first line has ${#first} characters, the limit is 72"
+    exit 1
+fi

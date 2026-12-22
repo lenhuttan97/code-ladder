@@ -1,0 +1,8 @@
+1. accepted
+pre-commit: settings.py looks like it contains a secret
+2. refused
+pre-commit: app.py is not valid Python
+3. refused
+commit-msg: expected 'type: summary', got 'stuff'
+4. refused
+feat: say hello

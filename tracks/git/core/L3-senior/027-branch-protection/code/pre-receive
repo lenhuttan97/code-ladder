@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# A tiny model of branch protection. It runs on the server, so nobody can skip it.
+# stdin: one "<old> <new> <ref>" line per pushed branch.
+set -euo pipefail
+zero=0000000000000000000000000000000000000000
+
+while read -r old new ref; do
+    [[ "$ref" == refs/heads/main ]] || continue
+    if [[ "$new" == "$zero" ]]; then
+        echo "main cannot be deleted"
+        exit 1
+    fi
+    [[ "$old" == "$zero" ]] && continue
+    if ! git merge-base --is-ancestor "$old" "$new"; then
+        echo "main cannot be force-pushed"
+        exit 1
+    fi
+    reviewed="$(git log -1 --format='%(trailers:key=Reviewed-by,valueonly)' "$new")"
+    author="$(git log -1 --format='%an' "$new")"
+    if [[ -z "$reviewed" || "$reviewed" == "$author" ]]; then
+        echo "main needs a review from someone else"
+        exit 1
+    fi
+    if ! git show "$new:app.py" | python3 -c 'import ast, sys; ast.parse(sys.stdin.read())' 2> /dev/null; then
+        echo "check 'syntax' failed on $(git log -1 --format=%h "$new")"
+        exit 1
+    fi
+done

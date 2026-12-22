@@ -1,0 +1,2 @@
+working folder is fine, the staged version is not:
+pre-commit: app.py is not valid Python
