@@ -1,0 +1,7 @@
+-- order_id | name | total
+103 | Lan | 70000
+101 | Lan | 50000
+102 | Minh | 20000
+-- name | ordered_on
+Lan | 2026-03-01
+Lan | 2026-03-05

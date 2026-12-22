@@ -1,0 +1,8 @@
+-- status
+new
+-- items_before
+2
+-- items_after
+0
+-- customers_left
+0

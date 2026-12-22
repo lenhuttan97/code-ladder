@@ -1,0 +1,7 @@
+-- name | remaining
+Công ty | 2
+Du lịch | 0
+Nhà | 1
+-- title | list_name | due_on
+Mua sữa | Nhà | 2026-03-02
+Gửi báo cáo | Công ty | 2026-03-04

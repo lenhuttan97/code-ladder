@@ -1,0 +1,2 @@
+-- customer_id | product | stars
+NULL | Bút | 4

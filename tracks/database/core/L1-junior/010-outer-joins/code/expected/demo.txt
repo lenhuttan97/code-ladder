@@ -1,0 +1,7 @@
+-- name | order_id | total
+Lan | 101 | 50000
+Lan | 103 | 70000
+Minh | 102 | 20000
+Hoa | NULL | NULL
+-- never_ordered
+Hoa

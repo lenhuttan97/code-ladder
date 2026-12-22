@@ -1,0 +1,5 @@
+-- id | name
+101 | Lan
+102 | Minh
+103 | Lan
+104 | Khách lạ

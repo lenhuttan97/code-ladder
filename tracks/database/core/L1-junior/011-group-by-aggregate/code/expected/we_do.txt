@@ -1,0 +1,5 @@
+-- name | orders | spent
+Lan | 2 | 120000
+Hoa | 1 | 30000
+Minh | 2 | 30000
+Tú | 0 | 0

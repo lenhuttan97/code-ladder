@@ -1,0 +1,10 @@
+-- name | price
+Cặp | 250000
+-- name
+Bút
+Vở
+Cặp
+-- never_sold
+Thước
+-- avg_order
+107000.0

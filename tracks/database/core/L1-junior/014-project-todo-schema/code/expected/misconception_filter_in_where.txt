@@ -1,0 +1,3 @@
+-- name | remaining
+Công ty | 2
+Du lịch | 0

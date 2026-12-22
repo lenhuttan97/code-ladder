@@ -1,0 +1,1 @@
+ERROR: cannot store TEXT value in INTEGER column products.price

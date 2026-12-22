@@ -1,0 +1,2 @@
+-- id | customer_id
+102 | 999

@@ -1,0 +1,5 @@
+-- name | price | type
+Bút | 5000 | integer
+Tẩy | ba nghìn | text
+-- name
+Bút

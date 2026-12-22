@@ -1,0 +1,9 @@
+-- id | name | price
+2 | Vở | 12000
+4 | Vở | 15000
+-- id | name | price
+4 | Vở | 16000
+-- id | name
+2 | Vở
+-- remaining
+3

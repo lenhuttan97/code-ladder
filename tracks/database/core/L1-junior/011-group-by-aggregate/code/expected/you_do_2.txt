@@ -1,0 +1,3 @@
+-- city | customers
+Huế | 2
+Vinh | 1

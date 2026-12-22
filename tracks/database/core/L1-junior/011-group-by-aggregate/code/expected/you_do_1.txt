@@ -1,0 +1,3 @@
+-- city | largest | smallest
+Huế | 70000 | 30000
+Vinh | 20000 | 10000

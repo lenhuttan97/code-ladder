@@ -1,0 +1,3 @@
+ERROR: NOT NULL constraint failed: products.price
+-- total
+0

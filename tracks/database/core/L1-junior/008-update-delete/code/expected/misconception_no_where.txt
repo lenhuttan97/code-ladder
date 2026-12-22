@@ -1,0 +1,5 @@
+-- name | stock
+Bút | 0
+Vở | 0
+Thước | 0
+Vở | 0

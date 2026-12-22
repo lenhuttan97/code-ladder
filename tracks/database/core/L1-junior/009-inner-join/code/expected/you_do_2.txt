@@ -1,0 +1,3 @@
+-- name | total
+Lan | 70000
+Lan | 50000

@@ -1,0 +1,8 @@
+-- orders | revenue | avg_rating
+5 | 180000 | 4.0
+-- city | orders | revenue
+Huế | 3 | 150000
+Vinh | 2 | 30000
+-- customer | spent
+Lan | 120000
+Hoa | 30000

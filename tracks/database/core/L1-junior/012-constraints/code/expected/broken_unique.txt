@@ -1,0 +1,1 @@
+ERROR: UNIQUE constraint failed: customers.email

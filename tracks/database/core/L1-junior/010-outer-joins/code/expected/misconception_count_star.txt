@@ -1,0 +1,2 @@
+-- name | wrong | correct
+Hoa | 1 | 0

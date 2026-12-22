@@ -1,0 +1,3 @@
+-- name | product | quantity
+Lan | Bút | 4
+Minh | Vở | 2

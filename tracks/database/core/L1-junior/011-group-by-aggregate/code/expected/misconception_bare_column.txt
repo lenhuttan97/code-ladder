@@ -1,0 +1,3 @@
+-- city | customer | revenue
+Huế | Lan | 150000
+Vinh | Minh | 30000
