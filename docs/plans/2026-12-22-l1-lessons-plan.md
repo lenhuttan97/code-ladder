@@ -28,7 +28,7 @@ fall into four waves.
 | python/core | 18/18 | 18/18 |
 | java/core | 14/14 | 14/14 |
 | database/core | 9/9 | 8/9 (015 is `draft`: its MySQL part was not run) |
-| dsa/core | 1/21 | 1/21 (018, to review) |
+| dsa/core | 21/21 | 21/21 |
 | waves 2–4 | 0/116 | 0/116 |
 
 ### python/core batches
@@ -55,6 +55,8 @@ fall into four waves.
 - Java lessons: one folder per example (`demo/`, `weDo/`, `youDo1/`, `broken*/`,
   `wrong*/`) with `expected.txt`, and optional `input.txt` and `needs.txt` (extra
   source files). 019 keeps its old layout because the videos use its files.
+- DSA lessons add `test_*.py`: random inputs with a fixed seed, compared with a
+  brute-force version or the standard library.
 - Expected output is written by hand first, then compared with a real run.
 - A lesson is about 280–340 lines, longer than L0, because the examples are
   longer. It still has at most about four new ideas.

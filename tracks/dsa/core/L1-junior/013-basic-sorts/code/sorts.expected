@@ -1,0 +1,4 @@
+selection_sort [2, 2, 5, 9]
+insertion_sort [2, 2, 5, 9]
+merge [2, 2, 5, 9]
+merge_sort [2, 2, 5, 9]

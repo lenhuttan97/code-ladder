@@ -1,0 +1,3 @@
+selection_sort: hơn 100 nghìn lần: True, đã sắp sẵn: 499500
+insertion_sort: hơn 100 nghìn lần: True, đã sắp sẵn: 999
+merge_sort: hơn 100 nghìn lần: False, đã sắp sẵn: 4932

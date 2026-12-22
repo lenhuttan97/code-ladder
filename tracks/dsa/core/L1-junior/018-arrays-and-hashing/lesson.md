@@ -24,14 +24,17 @@ video:
 
 # Mục tiêu
 
+Sau bài này, người học làm được:
+
 - Nhận ra dạng bài "mảng và băm": đề hỏi **đã thấy chưa**, **xuất hiện mấy lần**,
   hoặc **phần còn thiếu ở đâu**.
 - Giải ba bài LeetCode 217, 242, 1 từ cách vét cạn tới cách tối ưu.
-- Nói được độ phức tạp thời gian và bộ nhớ của mỗi cách.
+- Tính độ phức tạp thời gian và bộ nhớ của mỗi cách.
 
 # Giải thích
 
-Cách vét cạn của nhiều bài mảng là hai vòng lặp lồng nhau: với mỗi phần tử, lại
+Bài 011 tự cài bảng băm và cho thấy tra cứu trung bình chỉ tốn một lần so. Từ bài này, ta
+dùng bảng băm có sẵn để giải bài. Cách vét cạn của nhiều bài mảng là hai vòng lặp lồng nhau: với mỗi phần tử, lại
 duyệt cả mảng để tìm "bạn" của nó. Mảng `n` phần tử thì tốn khoảng `n²` bước.
 
 Bảng băm (`set`/`dict` trong Python) tra cứu
@@ -115,6 +118,48 @@ def two_sum(nums: list[int], target: int) -> list[int]:
 Thứ tự "hỏi trước, ghi sau" là chỗ quan trọng: với `[3, 3]` và `target = 6`, số 3
 đầu tiên chưa tìm thấy bạn nên được ghi vào; số 3 thứ hai tìm thấy nó. Nếu ghi
 trước rồi mới hỏi, một phần tử có thể tự ghép với chính nó.
+
+## Cùng làm (We Do): `we_do_first_unique.py`
+
+Đề tự đặt: trả về vị trí của chữ cái **đầu tiên** chỉ xuất hiện một lần trong chuỗi, không
+có thì trả về `-1`.
+
+Điền các chỗ trống. Gợi ý: đọc hết chuỗi rồi mới biết chữ nào xuất hiện một lần, nên cần
+mấy lượt duyệt?
+
+```python
+def first_unique(text):
+    counts = ____
+    for i, letter in enumerate(text):
+        if ____:
+            return i
+    return ____
+```
+
+Đáp án:
+
+```python
+def first_unique(text):
+    counts = Counter(text)
+    for i, letter in enumerate(text):
+        if counts[letter] == 1:
+            return i
+    return -1
+```
+
+`first_unique("banana")` cho `0`, `first_unique("aabbc")` cho `4`, `first_unique("aa")` cho
+`-1`. Hai lượt duyệt nối tiếp nhau vẫn là O(n).
+
+## Tự làm (You Do)
+
+Lời giải nằm trong `you_do.py`, `run.sh` kiểm tra chúng.
+
+1. `common(a, b)`: các giá trị có ở cả hai mảng, mỗi giá trị một lần, xếp tăng dần. Với
+   `[1, 2, 2, 5]` và `[2, 5, 9]`. Kết quả: `[2, 5]`.
+2. `has_close_duplicate(nums, k)`: có hai số bằng nhau cách nhau không quá `k` vị trí không?
+   Với `[1, 2, 3, 1]`: `k = 3` cho `True`, `k = 2` cho `False`. Gợi ý: nhớ vị trí gần nhất.
+3. `can_build(note, letters)`: ghép được `note` từ các chữ cắt ra trong `letters` không, mỗi chữ
+   dùng một lần? `("aab", "baa")` cho `True`, `("aab", "ab")` cho `False`.
 
 # Khác ở Java và Node.js
 
