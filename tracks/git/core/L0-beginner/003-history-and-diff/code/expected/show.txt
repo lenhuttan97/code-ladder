@@ -1,0 +1,15 @@
+$ git show HEAD
+commit 233337a722a4077f602a999b1b3cbe52d790ef9e
+Author: Minh <minh@example.com>
+Date:   Sun Mar 1 14:29:40 2026 +0700
+
+    Raise the tea price
+
+diff --git a/menu.txt b/menu.txt
+index 965845c..4fc1aa3 100644
+--- a/menu.txt
++++ b/menu.txt
+@@ -1,2 +1,2 @@
+-trà 30000
++trà 35000
+ cà phê 25000

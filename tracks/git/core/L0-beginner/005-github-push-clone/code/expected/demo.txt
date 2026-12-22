@@ -1,0 +1,27 @@
+$ git remote add origin ../github.git
+$ git remote -v
+origin	../github.git (fetch)
+origin	../github.git (push)
+$ git push -u origin main
+To ../github.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+# ghi menu.txt: trà 35000 | cà phê 25000
+$ git add menu.txt
+$ git commit -q -m 'Raise the tea price'
+$ git status
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+
+nothing to commit, working tree clean
+$ git push -q
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean

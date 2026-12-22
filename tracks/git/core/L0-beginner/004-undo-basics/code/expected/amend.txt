@@ -1,0 +1,10 @@
+# ghi gio-mo-cua.txt: 8h-22h
+$ git add gio-mo-cua.txt
+$ git commit -q -m 'Add openning hours'
+$ git log --oneline -n 2
+b9ee6ac Add openning hours
+233337a Raise the tea price
+$ git commit -q --amend -m 'Add opening hours'
+$ git log --oneline -n 2
+f5176d2 Add opening hours
+233337a Raise the tea price

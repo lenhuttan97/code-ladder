@@ -1,0 +1,27 @@
+# ghi doi.py: c = 30 | print(c * 9 / 5 + 32)
+$ git add doi.py
+$ git commit -q -m 'Convert 30 C to F'
+# ghi doi.py: c = float(input()) | print(c * 9 / 5 + 32)
+$ git commit -q -am 'Read the temperature from the user'
+# ghi doi.py: c = float(input("Độ C: ")) | print(c * 9 / 5 + 32)
+$ git commit -q -am 'Ask for the temperature in Vietnamese'
+# ghi README.md: # Đổi nhiệt độ |  | Đổi độ C sang độ F.
+$ git add README.md
+$ git commit -q -m 'Add README'
+# ghi README.md: # Đổi nhiệt độ |  | Đổi độ C sang độ F. |  | Chạy: python3 doi.py
+$ git commit -q -am 'Explain how to run the program'
+$ git log --oneline
+a5d292f Explain how to run the program
+5e82faa Add README
+16d9112 Ask for the temperature in Vietnamese
+4214348 Read the temperature from the user
+0da3ff9 Convert 30 C to F
+$ git remote add origin ../github.git
+$ git push -q -u origin main
+$ bash check_repo.sh .
+đạt   thư mục là một repo Git
+đạt   có README.md và đã commit
+đạt   có ít nhất 5 commit
+đạt   không có hai thông điệp trùng nhau
+đạt   mọi thay đổi đã được commit
+đạt   đã đẩy hết lên origin

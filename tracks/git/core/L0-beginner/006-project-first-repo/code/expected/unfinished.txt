@@ -1,0 +1,8 @@
+# ghi README.md: # Bài tập
+$ bash check_repo.sh .
+đạt   thư mục là một repo Git
+thiếu có README.md và đã commit
+thiếu có ít nhất 5 commit
+thiếu không có hai thông điệp trùng nhau
+thiếu mọi thay đổi đã được commit
+thiếu đã đẩy hết lên origin

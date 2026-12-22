@@ -1,0 +1,7 @@
+$ git config --global user.name 'Lan Nguyen'
+$ git config --global user.email lan@example.com
+$ git config --global init.defaultBranch main
+$ git config --global --list
+user.name=Lan Nguyen
+user.email=lan@example.com
+init.defaultbranch=main

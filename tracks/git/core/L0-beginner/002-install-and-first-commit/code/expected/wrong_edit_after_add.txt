@@ -1,0 +1,13 @@
+# ghi menu.txt: trà 30000
+$ git add menu.txt
+# ghi menu.txt: trà 35000
+$ git commit -m 'Add tea to the menu'
+[main (root-commit) d0edb8e] Add tea to the menu
+ 1 file changed, 1 insertion(+)
+ create mode 100644 menu.txt
+$ git status --short
+ M menu.txt
+$ git show HEAD:menu.txt
+trà 30000
+$ cat menu.txt
+trà 35000

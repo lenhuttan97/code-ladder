@@ -1,0 +1,17 @@
+# ghi menu.txt: trà 3500
+$ git status --short
+ M menu.txt
+$ git diff
+diff --git a/menu.txt b/menu.txt
+index 4fc1aa3..b74b6c6 100644
+--- a/menu.txt
++++ b/menu.txt
+@@ -1,2 +1 @@
+-trà 35000
+-cà phê 25000
++trà 3500
+$ git restore menu.txt
+$ git status --short
+$ cat menu.txt
+trà 35000
+cà phê 25000

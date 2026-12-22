@@ -1,0 +1,11 @@
+$ git remote add origin ../github.git
+$ git push -q -u origin main
+# ghi ngay-2.txt: học git push
+$ git add ngay-2.txt
+$ git commit -q -m 'Add day 2'
+$ git log --oneline origin/main
+1148965 Add day 1
+$ git push -q
+$ git log --oneline origin/main
+8088d12 Add day 2
+1148965 Add day 1

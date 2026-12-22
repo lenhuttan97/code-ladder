@@ -1,0 +1,13 @@
+$ git diff HEAD~2 HEAD
+diff --git a/menu.txt b/menu.txt
+index 828360f..4fc1aa3 100644
+--- a/menu.txt
++++ b/menu.txt
+@@ -1 +1,2 @@
+-trà 30000
++trà 35000
++cà phê 25000
+$ git log '--format=%h %an: %s'
+233337a Minh: Raise the tea price
+f9429c2 Lan: Add coffee to the menu
+11b19db Lan: Add tea to the menu

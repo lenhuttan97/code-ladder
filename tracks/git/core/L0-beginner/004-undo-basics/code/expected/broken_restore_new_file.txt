@@ -1,0 +1,3 @@
+# ghi nhap.txt: ghi chú riêng
+$ git restore nhap.txt
+error: pathspec 'nhap.txt' did not match any file(s) known to git

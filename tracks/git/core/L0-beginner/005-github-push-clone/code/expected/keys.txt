@@ -1,0 +1,5 @@
+$ ls ssh
+id_ecdsa
+id_ecdsa.pub
+# loại khóa trong id_ecdsa.pub:
+ecdsa-sha2-nistp384 lan@example.com

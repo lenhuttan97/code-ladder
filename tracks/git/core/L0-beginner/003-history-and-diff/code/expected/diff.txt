@@ -1,0 +1,21 @@
+# ghi menu.txt: trà 35000 | cà phê 25000 | nước cam 40000
+$ git diff
+diff --git a/menu.txt b/menu.txt
+index 4fc1aa3..5daa513 100644
+--- a/menu.txt
++++ b/menu.txt
+@@ -1,2 +1,3 @@
+ trà 35000
+ cà phê 25000
++nước cam 40000
+$ git add menu.txt
+$ git diff
+$ git diff --staged
+diff --git a/menu.txt b/menu.txt
+index 4fc1aa3..5daa513 100644
+--- a/menu.txt
++++ b/menu.txt
+@@ -1,2 +1,3 @@
+ trà 35000
+ cà phê 25000
++nước cam 40000

@@ -1,0 +1,16 @@
+# ghi ngay-1.txt: học git init
+# ghi ngay-2.txt: học git add
+$ git add ngay-1.txt
+$ git commit -m 'Add day 1'
+[main (root-commit) 2f3c3d1] Add day 1
+ 1 file changed, 1 insertion(+)
+ create mode 100644 ngay-1.txt
+$ git add ngay-2.txt
+$ git commit -m 'Add day 2'
+[main e7652da] Add day 2
+ 1 file changed, 1 insertion(+)
+ create mode 100644 ngay-2.txt
+$ git log --oneline
+e7652da Add day 2
+2f3c3d1 Add day 1
+$ git status --short

@@ -1,0 +1,7 @@
+# ghi menu.txt: xóa nhầm hết
+$ git add menu.txt
+$ git restore menu.txt
+$ cat menu.txt
+xóa nhầm hết
+$ git status --short
+M  menu.txt

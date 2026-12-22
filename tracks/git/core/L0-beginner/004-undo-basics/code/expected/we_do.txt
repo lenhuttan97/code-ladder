@@ -1,0 +1,15 @@
+# ghi gio-mo-cua.txt: 8h-22h
+# ghi dia-chi.txt: 12 Hàng Bài
+$ git add gio-mo-cua.txt
+$ git commit -q -m 'Add hours and address'
+$ git status --short
+?? dia-chi.txt
+$ git add dia-chi.txt
+$ git commit -q --amend --no-edit
+$ git status --short
+$ git show --stat --format=%s HEAD
+Add hours and address
+
+ dia-chi.txt    | 1 +
+ gio-mo-cua.txt | 1 +
+ 2 files changed, 2 insertions(+)

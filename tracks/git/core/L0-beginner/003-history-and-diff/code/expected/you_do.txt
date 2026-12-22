@@ -1,0 +1,15 @@
+# ghi menu.txt: trà 35000 | cà phê 28000
+$ git add menu.txt
+# ghi gio-mo-cua.txt: 8h-22h
+$ git status --short
+M  menu.txt
+?? gio-mo-cua.txt
+$ git diff --staged
+diff --git a/menu.txt b/menu.txt
+index 4fc1aa3..0155ba9 100644
+--- a/menu.txt
++++ b/menu.txt
+@@ -1,2 +1,2 @@
+ trà 35000
+-cà phê 25000
++cà phê 28000

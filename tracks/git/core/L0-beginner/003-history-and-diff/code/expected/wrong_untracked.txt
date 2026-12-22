@@ -1,0 +1,4 @@
+# ghi gio-mo-cua.txt: 8h-22h
+$ git diff
+$ git status --short
+?? gio-mo-cua.txt

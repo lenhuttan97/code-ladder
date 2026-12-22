@@ -1,0 +1,11 @@
+$ git clone github.git may-moi
+Cloning into 'may-moi'...
+done.
+$ cd may-moi
+$ ls
+menu.txt
+$ git log --oneline
+f9429c2 Add coffee to the menu
+11b19db Add tea to the menu
+$ git remote
+origin

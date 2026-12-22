@@ -1,0 +1,30 @@
+$ git init
+Initialized empty Git repository in /home/lan/quan-nuoc/.git/
+# ghi menu.txt: trà 30000
+$ git status
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	menu.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
+$ git add menu.txt
+$ git status
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+	new file:   menu.txt
+
+$ git commit -m 'Add tea to the menu'
+[main (root-commit) db306c7] Add tea to the menu
+ 1 file changed, 1 insertion(+)
+ create mode 100644 menu.txt
+$ git status
+On branch main
+nothing to commit, working tree clean

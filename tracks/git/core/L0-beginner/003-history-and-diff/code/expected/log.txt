@@ -1,0 +1,28 @@
+$ git log
+commit 233337a722a4077f602a999b1b3cbe52d790ef9e
+Author: Minh <minh@example.com>
+Date:   Sun Mar 1 14:29:40 2026 +0700
+
+    Raise the tea price
+
+commit f9429c2e162083cfe21d4421e2c27edd02708054
+Author: Lan <lan@example.com>
+Date:   Sun Mar 1 14:28:40 2026 +0700
+
+    Add coffee to the menu
+
+commit 11b19db52b6c5cc938a0c53b637104eb96abeb81
+Author: Lan <lan@example.com>
+Date:   Sun Mar 1 14:27:40 2026 +0700
+
+    Add tea to the menu
+$ git log --oneline
+233337a Raise the tea price
+f9429c2 Add coffee to the menu
+11b19db Add tea to the menu
+$ git log --oneline -- menu.txt
+233337a Raise the tea price
+f9429c2 Add coffee to the menu
+11b19db Add tea to the menu
+$ git log --oneline -n 1
+233337a Raise the tea price

@@ -1,0 +1,12 @@
+# ghi menu.txt: trà 35000 | cà phê 28000
+# ghi nhap.txt: ghi chú riêng
+$ git add menu.txt nhap.txt
+$ git status --short
+M  menu.txt
+A  nhap.txt
+$ git restore --staged nhap.txt
+$ git status --short
+M  menu.txt
+?? nhap.txt
+$ cat nhap.txt
+ghi chú riêng
