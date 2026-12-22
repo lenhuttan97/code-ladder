@@ -8,8 +8,8 @@ status: verified
 scene3d: null
 sources:
   - https://javascript.info/operators  # toán tử số học, gán, tăng giảm, độ ưu tiên
-  - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Arithmetic_Operators  # + - * / % **
-  - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Assignment_Operators  # =, +=, -=
+  - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators  # danh sách toán tử số học và gán
+  - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence  # thứ tự ưu tiên, ** cao hơn * / %
   - https://eloquentjavascript.net/  # Eloquent JavaScript 3rd ed., ch. 1, toán tử và độ ưu tiên (pp. 12–13)
 video:
   youtube: null
@@ -17,9 +17,10 @@ video:
 ---
 
 # Mục tiêu
+
 Sau bài này, người học làm được:
 
-- Giải thích toán tử số học `+ - * / % **` và kết quả của phép chia `/` và lấy dư `%`.
+- Dùng toán tử số học `+ - * / % **` và phân biệt chia `/` với lấy dư `%`.
 - Dùng gán `=` và gán kết hợp `+=`, `-=` để cập nhật giá trị biến.
 - Dùng `++`, `--` và nói rõ sự khác nhau giữa viết trước (`++x`) và viết sau (`x++`).
 - Dùng ngoặc đơn `( )` để kiểm soát độ ưu tiên của toán tử.
@@ -31,13 +32,15 @@ cách tính toán với số — cần thiết cho hầu hết mọi chương tr
 
 ## 1. Toán tử số học
 
-`+ - * /` là cộng, trừ, nhân, chia. `%` lấy dư. `**` lũy thừa. `/` cho kết quả số thực khi
-không chia hết, không làm tròn: `10 / 3` → `3.3333333333333335`,
-`6 / 3` → `2` (không làm tròn). `1 / 0` → `Infinity`, không báo lỗi.
+`+ - * /` là cộng, trừ, nhân, chia. `%` lấy phần dư. `**` là lũy thừa.
 
-- `10 / 3` → `3.3333333333333335`
-- `10 % 3` → `1`
-- `2 ** 3` → `8`
+- `6 / 3` → `2`
+- `10 / 3` → `3.3333333333333335`: không chia hết thì ra số thập phân. Máy chỉ
+  lưu được một số chữ số nhất định nên đây là số gần đúng, chữ số cuối bị lệch.
+- `10 % 3` → `1`: 10 chia 3 được 3, dư 1.
+- `2 ** 3` → `8`: 2 nhân với chính nó 3 lần.
+- `1 / 0` → `Infinity` (vô cực), không báo lỗi.
+
 Toán tử `+` với chuỗi (nối chuỗi) là bài 004; ở bài này chỉ dùng `+` với số.
 
 ## 2. Gán và gán kết hợp
@@ -54,11 +57,12 @@ tương tự `diem -= 3` là `diem = diem - 3`, dùng để cập nhật biến.
 
 ## 4. Độ ưu tiên
 
-JavaScript tính `*` `/` `%` `**` trước `+` `-`; cùng cấp tính từ trái sang
-phải. Muốn thay đổi thứ tự, dùng ngoặc đơn `( )` — phép trong ngoặc tính trước
-cả.
+JavaScript tính `**` trước, rồi tới `*` `/` `%`, sau cùng là `+` `-`. Các phép
+cùng cấp trong hai nhóm sau tính từ trái sang phải. Muốn đổi thứ tự, dùng ngoặc
+đơn `( )`: phép trong ngoặc được tính trước.
 
 # Ví dụ
+
 Các file dưới đây nằm trong `code/`; `bash code/run.sh` chạy và kiểm tra tất
 cả.
 
@@ -67,6 +71,7 @@ cả.
 ```js
 let a = 10;
 let b = 3;
+
 console.log(a + b);   // 13
 console.log(a - b);   // 7
 console.log(a * b);   // 30
@@ -76,18 +81,22 @@ console.log(a % b);   // 1
 console.log(7 % 2);   // 1
 console.log(2 % 7);   // 2
 console.log(a ** b);  // 1000
+
 let diem = 50;
 diem += 5;
 diem -= 3;
 console.log(diem);    // 52
+
 let x = 1;
 x++;
 console.log(x);       // 2
+
 let y = 1;
 console.log(y++);     // 1 (giá trị cũ, rồi mới tăng)
 console.log(y);       // 2
-console.log(2 + 3 * 4);     // 14 — nhân trước
-console.log((2 + 3) * 4);   // 20 — ngoặc trước
+
+console.log(2 + 3 * 4);     // 14 (nhân trước)
+console.log((2 + 3) * 4);   // 20 (ngoặc trước)
 ```
 
 Kết quả:
@@ -120,18 +129,18 @@ Vì sao viết thế này?
 
 ## Cùng làm (We Do): `we_do_operators.js`
 
-Yêu cầu: với `canh = 4` (cạnh hình vuông), tính `dienTich = canh * canh` và in
-ra. Tăng `canh` lên 1 (`canh++`), tính lại `dienTich`, rồi in `dienTich` và
-`canh`. Kết quả cần đạt: `16`, `25`, `5`. Điền vào hai chỗ trống sau rồi chạy
-`node we_do_operators.js`. Gợi ý: `dienTich` tính bằng `canh * canh`; tăng
-`canh` bằng `canh++`.
+Yêu cầu: với `canh = 4` (cạnh hình vuông), tính `dienTich` và in ra. Tăng
+`canh` lên 1 bằng toán tử ở mục 3, tính lại `dienTich`, rồi in `dienTich` và
+`canh`. Kết quả cần đạt: `16`, `25`, `5`. Chép khung dưới đây, điền các chỗ
+`____`, rồi chạy `node we_do_operators.js`. Gợi ý: diện tích hình vuông là cạnh
+nhân cạnh; `canh` đổi thì `dienTich` có tự đổi theo không?
 
 ```js
 let canh = 4;
-let dienTich = ____;   // tính diện tích ban đầu
+let dienTich = ____;
 console.log(dienTich);
-____;                  // tăng canh lên 1
-dienTich = canh * canh;
+____;
+dienTich = ____;
 console.log(dienTich);
 console.log(canh);
 ```
@@ -156,8 +165,7 @@ Kết quả:
 5
 ```
 
-Điểm cần nhớ: `canh++` thay đổi `canh` thành `5`, nên `dienTich` tính lại là
-`5 * 5 = 25`.
+`dienTich` không tự đổi khi `canh` đổi. Nó giữ `16` cho tới khi bạn gán lại.
 
 ## Tự làm (You Do)
 
@@ -171,11 +179,12 @@ Kết quả:
 
 4. **`you_do_4.js`** — in `(10 - 2) * 3 + 4 % 2`. Kết quả: `24`.
 
-Giải pháp các bài này nằm trong `code/` và được `run.sh` kiểm tra.
+Đáp án các bài này nằm trong `code/` và được `run.sh` kiểm tra.
 
 # Lỗi hay gặp
-Mỗi mục dưới đây có file `broken_*.js` trong `code/`; `run.sh` chạy thử và
-đã xác nhận kết quả thật dưới đây. Một số mục là hiểu lầm, không phải lỗi thật.
+
+Mỗi mục dưới đây có file `broken_*.js` trong `code/`; `run.sh` chạy và
+kiểm tra kết quả. Mục 3 và 4 không báo lỗi, chỉ cho kết quả khác điều bạn nghĩ.
 
 ## 1. Tăng một số trực tiếp
 
@@ -228,9 +237,8 @@ Kết quả thật:
 5
 ```
 
-Vì sao: `x++` trả về giá trị cũ `5` (tạm tăng `x` thành `6`), sau gán `5`
-quay lại vào `x`, nên `x` vẫn là `5`. Sửa: `x++;` đơn lẻ (x thành `6`),
-hoặc `x = ++x;`.
+Vì sao: `x++` tăng `x` thành `6` nhưng trả về giá trị cũ `5`; phép gán lại đặt
+`5` vào `x`. Sửa: viết `x++;` một mình, không gán.
 
 ## 4. Đoán sai kết quả vì độ ưu tiên
 
@@ -251,10 +259,12 @@ Vì sao: `*` được tính trước `-` (độ ưu tiên cao hơn), nên `2 * 3
 `10 - 6 = 4`. Để trừ trước, dùng ngoặc: `(10 - 2) * 3` cho `24`.
 
 # Tóm tắt
-- Số học: `+ - * / % **`; chia `/` cho số thực, `%` lấy dư, `**` lũy thừa;
+
+- Số học: `+ - * / % **`; chia `/` có thể ra số thập phân, `%` lấy dư, `**` lũy thừa;
   `1 / 0` cho `Infinity`, không báo lỗi.
 - Gán: `=`, `+=`, `-=` (viết tắt của `diem = diem + 5`).
 - Tăng giảm: `x++` trả về giá trị cũ rồi tăng; `++x` tăng trước rồi trả về.
-- Độ ưu tiên: `* / % **` trước `+ -`; dùng `( )` khi muốn thay đổi thứ tự.
+- Độ ưu tiên: `**`, rồi `* / %`, rồi `+ -`; dùng `( )` khi muốn thay đổi thứ tự.
 - `++` cần biến `let`; `const` thì không tăng được.
+
 Bài tiếp theo: `006-comparison-logic` — so sánh `===` và logic `&&`, `||`.

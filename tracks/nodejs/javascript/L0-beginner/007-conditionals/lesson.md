@@ -21,7 +21,7 @@ Sau bài này, người học làm được:
 - Dùng `if / else if / else` để rẽ nhánh theo nhiều điều kiện.
 - Dùng `switch` để chọn một trong nhiều giá trị khớp với một biểu thức.
 - Dùng toán tử ba ngôi `cond ? a : b` để viết nhánh ngắn gọn.
-- Áp dụng truthy/falsy (từ bài 006) làm điều kiện trong `if`.
+- Đoán đúng nhánh nào chạy khi điều kiện là giá trị truthy/falsy (bài 006).
 
 # Giải thích
 
@@ -30,15 +30,40 @@ dùng các biểu thức đó làm điều kiện để chương trình quyết 
 
 ## 1. if / else if / else
 
-`if` kiểm tra điều kiện; nếu đúng thì chạy khối lệnh, không thì qua `else if`
-hoặc `else`. Chỉ có một nhánh chạy, và các điều kiện được kiểm tra từ trên xuống,
-ví dụ `if (diem >= 90) { ... } else if (diem >= 80) { ... } else { ... }`.
+`if` kiểm tra điều kiện trong ngoặc. Nếu đúng, nó chạy khối lệnh trong `{ }`;
+nếu sai, nó xuống `else if` kế tiếp, cuối cùng là `else`.
+
+```js
+if (diem >= 90) {
+  console.log("A");
+} else if (diem >= 80) {
+  console.log("B");
+} else {
+  console.log("C");
+}
+```
+
+Các điều kiện được xét từ trên xuống. Gặp điều kiện đúng đầu tiên thì chạy nhánh
+đó và bỏ qua phần còn lại, nên nhiều nhất một nhánh được chạy.
 
 ## 2. switch
 
 `switch` lấy một biểu thức, so sánh với từng `case` bằng `===`. Khi khớp, chạy
-các lệnh từ case đó cho đến khi gặp `break`. `default` chạy khi không có case
-nào khớp, ví dụ `switch (loai) { case "B": gia = 70; break; default: gia = 50; }`.
+các lệnh từ `case` đó cho đến khi gặp `break`. `default` chạy khi không có `case`
+nào khớp.
+
+```js
+switch (loai) {
+  case "B":
+    gia = 70;
+    break;
+  default:
+    gia = 50;
+}
+```
+
+Hợp khi so một biến với vài giá trị cố định. Khi cần so lớn hơn, nhỏ hơn thì
+dùng `if`.
 
 ## 3. Toán tử ba ngôi `?:`
 
@@ -61,17 +86,27 @@ cả.
 
 ```js
 let diem = 85;
-if (diem >= 90) { console.log("A"); }
-else if (diem >= 80) { console.log("B"); }
-else if (diem >= 70) { console.log("C"); }
-else { console.log("D"); }
+if (diem >= 90) {
+  console.log("A");
+} else if (diem >= 80) {
+  console.log("B");
+} else if (diem >= 70) {
+  console.log("C");
+} else {
+  console.log("D");
+}
 
 let loai = "B";
 let gia;
 switch (loai) {
-  case "A": gia = 100; break;
-  case "B": gia = 70; break;
-  default: gia = 50;
+  case "A":
+    gia = 100;
+    break;
+  case "B":
+    gia = 70;
+    break;
+  default:
+    gia = 50;
 }
 console.log(gia);
 
@@ -95,21 +130,31 @@ falsy
 
 Vì sao viết thế này?
 
-- `diem = 85` khớp nhánh `diem >= 80`, in "B"; các nhánh sau bị bỏ qua.
+- Điều kiện xếp từ cao xuống thấp. `85 >= 90` sai, `85 >= 80` đúng nên in "B";
+  `85 >= 70` cũng đúng nhưng không được xét tới.
 - `switch` so sánh `loai` với `"B"` bằng `===`, gán `gia = 70`, `break` thoát.
-- `tuoi >= 18` là `true`, nên `ketQua` là "đủ tuổi".
+- Chỉ có hai khả năng và cần gán một giá trị, nên dùng `?:` cho gọn. `tuoi >= 18`
+  là `true`, nên `ketQua` là "đủ tuổi".
 - `x = 0` là falsy, nên `msg` là "falsy".
 
 ## Cùng làm (We Do): `we_do_conditionals.js`
 
-Yêu cầu: với `gio = 14`, gán `chao` bằng toán tử ba ngôi: "buổi sáng" nếu
-`gio < 12`, "buổi chiều" nếu `gio < 18`, ngược lại "buổi tối". Sau đó in
-`chao`. Kết quả cần đạt: "buổi chiều". Điền vào hai chỗ trống sau, chạy
-`node we_do_conditionals.js`. Gợi ý: sắp xếp các điều kiện từ bé đến lớn.
+Yêu cầu: với `gio = 14`, gán cho `chao` chữ "buổi sáng" nếu trước 12 giờ, "buổi
+chiều" nếu từ 12 đến trước 18 giờ, còn lại là "buổi tối", rồi in `chao`. Kết quả
+cần đạt: `buổi chiều`. Chép khung dưới đây, điền các chỗ `____`, rồi chạy
+`node we_do_conditionals.js`. Gợi ý: khi đã xuống tới nhánh thứ hai thì bạn biết
+chắc điều gì về `gio`?
 
 ```js
 let gio = 14;
-let chao = gio ____ 12 ? "buổi sáng" : gio ____ 18 ? "buổi chiều" : "buổi tối";
+let chao;
+if (gio < 12) {
+  chao = "buổi sáng";
+} ____ (____) {
+  chao = "buổi chiều";
+} ____ {
+  chao = "buổi tối";
+}
 console.log(chao);
 ```
 
@@ -117,7 +162,14 @@ console.log(chao);
 
 ```js
 let gio = 14;
-let chao = gio < 12 ? "buổi sáng" : gio < 18 ? "buổi chiều" : "buổi tối";
+let chao;
+if (gio < 12) {
+  chao = "buổi sáng";
+} else if (gio < 18) {
+  chao = "buổi chiều";
+} else {
+  chao = "buổi tối";
+}
 console.log(chao);
 ```
 
@@ -127,6 +179,9 @@ Kết quả:
 buổi chiều
 ```
 
+Nhánh thứ hai không cần viết `gio >= 12 && gio < 18`: xuống tới đây nghĩa là
+`gio < 12` đã sai. Đổi `gio` thành `9` và `20` để thử hai nhánh còn lại.
+
 ## Tự làm (You Do)
 
 1. **`you_do_1.js`** — với `hang = "tot"`, viết switch in "đạt tiêu chuẩn" nếu
@@ -135,18 +190,18 @@ buổi chiều
 2. **`you_do_2.js`** — với `tuoi = 16`, viết if/else in "đủ tuổi" nếu `tuoi >=
    18`, ngược lại "chưa đủ tuổi". Kết quả: `chưa đủ tuổi`.
 
-3. **`you_do_3.js`** — với `ten = ""`, viết `let thongBao = ten ? ten : "khách";
-   in `thongBao`. Kết quả: `khách`.
+3. **`you_do_3.js`** — với `ten = ""`, dùng toán tử ba ngôi gán `thongBao` bằng `ten`
+   nếu có tên, ngược lại bằng `"khách"`, rồi in `thongBao`. Kết quả: `khách`.
 
 4. **`you_do_4.js`** — với `diem = 65`, viết if/else if/else in "C" nếu
    `diem >= 70`, "D" nếu `diem >= 60`, ngược lại "F". Kết quả: `D`.
 
-Giải pháp các bài này nằm trong `code/` và được `run.sh` kiểm tra.
+Đáp án các bài này nằm trong `code/` và được `run.sh` kiểm tra.
 
 # Lỗi hay gặp
 
 Mỗi lỗi/hiểu lầm dưới đây có file `broken_*.js` trong `code/`; `run.sh` chạy
-thử và xác nhận kết quả thực.
+và kiểm tra kết quả. Cả bốn đều không báo lỗi, chỉ chạy sai ý.
 
 ## 1. Quên `break` trong `switch`
 
@@ -162,17 +217,17 @@ switch (loai) {
 console.log(gia);
 ```
 
-Kết quả thực:
+Kết quả thật:
 
 ```text
 50
 ```
 
 Vì sao: không có `break`, JavaScript chạy tiếp case tiếp theo (fall-through),
-nên `gia` cuối cùng là `50`. Hiểu lầm: nghĩ chỉ chạy case khớp. Cách dùng:
-luôn thêm `break` sau mỗi case nếu không muốn fall-through.
+nên `gia` thành `70` rồi bị ghi đè thành `50`. Cách sửa: thêm `break` cuối mỗi
+`case`.
 
-## 2. Suy luận `switch` dùng `==` không phải `===`
+## 2. Nghĩ `switch` khớp cả khi khác kiểu
 
 Sai (`broken_switch_loose.js`):
 
@@ -184,14 +239,14 @@ switch (x) {
 }
 ```
 
-Kết quả thực:
+Kết quả thật:
 
 ```text
 không khớp
 ```
 
-Vì sao: `switch` so sánh bằng `===`, `"5"` (chuỗi) khác `5` (số). Hiểu lầm:
-nghĩ `"5"` khớp `5`. Cách dùng: case phải cùng kiểu.
+Vì sao: `switch` so sánh bằng `===`, `"5"` (chuỗi) khác `5` (số). Cách
+sửa: `switch (Number(x))`, hoặc viết `case "5":`.
 
 ## 3. Thứ tự điều kiện sai trong `if / else if`
 
@@ -203,16 +258,16 @@ if (diem >= 60) { console.log("D"); }
 else if (diem >= 90) { console.log("A"); }
 ```
 
-Kết quả thực:
+Kết quả thật:
 
 ```text
 D
 ```
 
 Vì sao: các điều kiện được kiểm tra từ trên xuống. Với `diem = 95`, `diem >= 60`
-đã đúng nên in "D", nhánh `diem >= 90` không bao giờ chạy. Hiểu lầm: nghĩ
-JavaScript tìm điều kiện lớn nhất khớp. Cách dùng: đặt điều kiện lớn hơn trước,
-ví dụ `diem >= 90` trước `diem >= 60`.
+đã đúng nên in "D", nhánh `diem >= 90` không bao giờ chạy.
+JavaScript lấy điều kiện đúng đầu tiên, không tìm điều kiện khớp nhất. Cách sửa:
+đặt `diem >= 90` trước `diem >= 60`.
 
 ## 4. Gán thay vì so sánh: `if (x = 5)`
 
@@ -220,25 +275,25 @@ Sai (`broken_assign.js`):
 
 ```js
 let x = 0;
-if (x = 5) { console.log("chay"); }
+if (x = 5) { console.log("chạy"); }
 console.log("x =", x);
 ```
 
-Kết quả thực:
+Kết quả thật:
 
 ```text
-chay
+chạy
 x = 5
 ```
 
 Vì sao: `x = 5` là gán, không phải so sánh. `x` trở thành 5 (truthy), nên khối
-lệnh luôn chạy. Hiểu lầm: nghĩ `if (x = 5)` kiểm tra `x` bằng 5. Cách dùng:
-dùng `x === 5` để so sánh.
+lệnh luôn chạy, và giá trị cũ của `x` bị mất. Cách sửa: `if (x === 5)`. Khai báo
+`x` bằng `const` cũng giúp lộ lỗi này, vì phép gán sẽ báo `TypeError`.
 
 # Tóm tắt
 
-- `if / else if / else`: một nhánh chạy, điều kiện kiểm tra từ trên xuống — đặt
-  điều kiện lớn hơn trước.
+- `if / else if / else`: xét từ trên xuống, chạy nhánh đúng đầu tiên; với `>=`,
+  đặt mốc cao trước.
 - `switch`: so sánh `===`, cần `break` để tránh fall-through, `default` mặc định.
 - `cond ? a : b`: nhánh ngắn gọn, chỉ dùng đơn giản; lồng nhau đọc khó.
 - Truthy/falsy: `0`, `''`, `null`, `undefined`, `NaN`, `false` không chạy `if`.

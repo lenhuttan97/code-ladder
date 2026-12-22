@@ -1,5 +1,5 @@
 ---
-title: "Mã_nhai dự án: máy tính dòng lệnh"
+title: "Mini-project: máy tính dòng lệnh"
 track: nodejs/javascript
 level: L0
 prereqs:
@@ -21,51 +21,65 @@ video:
   youtube: null
   tiktok: null
 ---
+
 # Mục tiêu
 
 Sau bài này, người học làm được:
-- Viết chương trình JavaScript đọc đối số từ `process.argv`.
-- Dùng `Number()` để ép chuỗi đối số sang số.
-- Viết 3 hàm nhỏ: `parse`, `calc`, `formatResult`.
-- Xử lý lỗi bằng `if` (chia cho 0, không phải số, thiếu đối số), không dùng `try/catch`.
+
+- Viết chương trình JavaScript đọc đối số dòng lệnh từ `process.argv`.
+- Chuyển đối số từ chuỗi sang số và phát hiện đối số không phải số.
+- Chia chương trình thành ba hàm nhỏ: `parse`, `calc`, `formatResult`.
+- Xử lý ba tình huống lỗi bằng `if`: thiếu đối số, không phải số, chia cho 0.
 
 # Giải thích
 
-Bài 001–009 đã học biến, kiểu dữ liệu, toán tử, rẽ nhánh, vòng lặp và hàm.
+Bài 001–009 đã dạy từng mảnh: biến, kiểu, toán tử, rẽ nhánh, vòng lặp, hàm. Bài
+này ghép chúng thành một chương trình dùng được: gõ `node calc.js 6 + 3`, máy in
+`Kết quả: 9`. Chỉ có một thứ mới là `process.argv`.
 
-## 1. `process.argv` — đọc đối số dòng lệnh
+## 1. Đọc đối số dòng lệnh: `process.argv`
 
-Khi chạy `node calc.js 6 + 3`, `process.argv` là:
-`[".../node", ".../calc.js", "6", "+", "3"]`. `[2]`, `[3]`, `[4]` là ba đối số
-(số đầu, phép toán, số thứ hai). Mảng là bài L1 011; chỉ cần lấy theo vị trí
-từ 0.
-## 2. `Number()` trên đối số
+Những gì bạn gõ sau `node` được Node.js đặt vào mảng `process.argv`. Với
+`node calc.js 6 + 3`:
 
-Tất cả đối số từ `process.argv` là chuỗi. Dùng `Number()` để ép sang số.
-`Number("abc")` trả về `NaN` (không phải số), và `1 / 0` trong JS trả về
-`Infinity` (không báo lỗi), nên chương trình phải tự kiểm tra `b === 0` trước
-khi chia.
-## 3. Ba hàm nhỏ: `parse`, `calc`, `formatResult`
+| Vị trí | Giá trị |
+|---|---|
+| `process.argv[0]` | đường dẫn tới chương trình `node` |
+| `process.argv[1]` | đường dẫn tới `calc.js` |
+| `process.argv[2]` | `"6"` |
+| `process.argv[3]` | `"+"` |
+| `process.argv[4]` | `"3"` |
 
-- `parse(text)`: dùng `Number(text)` để ép chuỗi sang số.
-- `calc(a, op, b)`: dùng `if / else if` chọn phép toán, kiểm tra `b === 0` trước
-  khi chia. Trả về một số, hoặc một chuỗi thông báo lỗi (`"Lỗi: chia cho 0"`).
-- `formatResult(result)`: định dạng chuỗi in ra `"Kết quả: <giá trị>"`.
+Vị trí đếm từ 0, nên phần bạn gõ bắt đầu ở `[2]`. Lấy một vị trí không có thì
+được `undefined`. Mảng được học kỹ ở bài 011.
 
-**Tham số** là tên trong khai báo (`a`, `op`, `b` trong `calc`); **đối số** là
-giá trị truyền khi gọi (`calc(10, "/", 0)`).
-## 4. Xử lý lỗi bằng `if` (chưa học `try/catch`)
+## 2. Đối số luôn là chuỗi
 
-- Thiếu đối số: `process.argv[2]` là `undefined`.
-- Không phải số: `Number.isNaN(...)` là `true`.
-- Chia cho 0: kiểm tra `b === 0` trước khi chia, in `"Lỗi: chia cho 0"`.
-- `typeof ketQua === "string"` (bài 003) phân biệt lỗi (chuỗi) với kết quả (số).
+`"6" + "3"` là `"63"` (bài 004), nên phải gọi `Number()` trước khi tính. Người
+dùng gõ `abc` thì `Number("abc")` là `NaN`; kiểm tra bằng `Number.isNaN(...)`.
+
+## 3. Chia việc cho ba hàm
+
+- `parse(text)`: chuỗi vào, số ra.
+- `calc(a, op, b)`: chọn phép toán và tính. Khi không tính được, nó trả về một
+  chuỗi thông báo lỗi.
+- `formatResult(result)`: tạo dòng chữ để in ra.
+
+Mỗi hàm làm một việc nên khi kết quả sai, bạn biết nên xem hàm nào. Phần còn lại
+của file đọc đối số, kiểm tra, rồi gọi ba hàm này.
+
+## 4. Kiểm tra trước, tính sau
+
+Chương trình xét theo thứ tự: đủ đối số chưa, có phải số không, rồi mới tính.
+`calc` tự xét trường hợp chia cho 0, vì JavaScript không báo lỗi mà cho
+`Infinity`.
 
 # Ví dụ
 
-File `calc.js` nằm trong `code/`; `bash code/run.sh` chạy và kiểm tra tất cả.
+Các file dưới đây nằm trong `code/`; `bash code/run.sh` chạy và kiểm tra tất
+cả.
 
-## I Do — ví dụ mẫu: `calc.js`
+## Ví dụ mẫu (I Do): `calc.js`
 
 ```js
 function parse(text) {
@@ -84,11 +98,6 @@ function calc(a, op, b) {
       return "Lỗi: chia cho 0";
     }
     return a / b;
-  } else if (op === "%") {
-    if (b === 0) {
-      return "Lỗi: chia cho 0";
-    }
-    return a % b;
   } else {
     return "Lỗi: phép toán không hỗ trợ";
   }
@@ -103,7 +112,7 @@ const op = process.argv[3];
 const bStr = process.argv[4];
 
 if (aStr === undefined || op === undefined || bStr === undefined) {
-  console.log("Lỗi: cần 3 đối số (số phép_tính số), ví dụ: node calc.js 6 + 3");
+  console.log("Lỗi: cần 3 đối số, ví dụ: node calc.js 6 + 3");
 } else {
   const a = parse(aStr);
   const b = parse(bStr);
@@ -120,74 +129,127 @@ if (aStr === undefined || op === undefined || bStr === undefined) {
 }
 ```
 
-**Vì sao viết thế này?**
+Chạy thử:
 
-- `process.argv[2]`, `[3]`, `[4]` lấy ba đối số theo vị trí.
-- `Number()` ép chuỗi thành số; `Number("abc")` thành `NaN`; `1 / 0` là `Infinity`.
+```text
+$ node calc.js 6 + 3
+Kết quả: 9
+$ node calc.js 10 / 4
+Kết quả: 2.5
+$ node calc.js 6 '*' 3
+Kết quả: 18
+$ node calc.js 10 / 0
+Lỗi: chia cho 0
+$ node calc.js abc + 2
+Lỗi: đối số không phải số
+$ node calc.js
+Lỗi: cần 3 đối số, ví dụ: node calc.js 6 + 3
+```
 
-## Cùng làm (We Do): `we_do_calc.js`
+Vì sao viết thế này?
 
-Yêu cầu: điền vào 2 chỗ trống trong hàm `calc` để kiểm tra chia cho 0, rồi chạy
-`node we_do_calc.js 10 / 4` → `Kết quả: 2.5`; `node we_do_calc.js 8 / 0` →
-`Lỗi: chia cho 0`. Gợi ý: dùng `b === 0` và trả về `"Lỗi: chia cho 0"`.
+- `aStr`, `bStr` là chuỗi, `a`, `b` là số. Hai tên khác nhau để không nhầm cái
+  nào đã chuyển.
+- Kiểm tra `undefined` trên `aStr`, trước khi gọi `parse`. Sau khi chuyển thì
+  `undefined` đã thành `NaN`, không phân biệt được "thiếu" với "gõ sai".
+- `calc` trả về số khi tính được, chuỗi khi có lỗi. `typeof ketQua === "string"`
+  (bài 003) cho biết là trường hợp nào. Bài 027 có cách báo lỗi gọn hơn.
+- `'*'` phải có dấu nháy, lý do ở mục "Lỗi hay gặp" số 4.
+
+## Cùng làm (We Do): `we_do_bill.js`
+
+Một chương trình nhỏ hơn nhưng cùng bộ khung: nhận giá và số lượng, in thành
+tiền. Kết quả cần đạt:
+
+```text
+$ node we_do_bill.js 15000 4
+Thành tiền: 60000 đồng
+$ node we_do_bill.js 15000 abc
+Lỗi: đối số không phải số
+$ node we_do_bill.js 15000
+Lỗi: cần giá và số lượng
+```
+
+Chép khung dưới đây, điền các chỗ `____`, rồi chạy cả ba lệnh trên. Gợi ý: giá
+nằm ở vị trí 2 thì số lượng nằm ở đâu? Vị trí không có gì cho giá trị nào?
 
 ```js
-function calc(a, op, b) {
-  if (op === "+") {
-    return a + b;
-  } else if (op === "-") {
-    return a - b;
-  } else if (op === "*") {
-    return a * b;
-  } else if (op === "/") {
-    if (b ____ 0) {      // BẠN ĐIỀN 1: so sánh b bằng 0
-      return ____;       // BẠN ĐIỀN 2: thông báo lỗi
-    }
-    return a / b;
-  } else if (op === "%") {
-    if (b === 0) {
-      return "Lỗi: chia cho 0";
-    }
-    return a % b;
+function thanhTien(gia, soLuong) {
+  ____ gia * soLuong;
+}
+
+const giaStr = process.argv[2];
+const soLuongStr = process.argv[____];
+
+if (giaStr === ____ || soLuongStr === ____) {
+  console.log("Lỗi: cần giá và số lượng");
+} else {
+  const gia = ____(giaStr);
+  const soLuong = ____(soLuongStr);
+  if (Number.isNaN(gia) || Number.isNaN(soLuong)) {
+    console.log("Lỗi: đối số không phải số");
   } else {
-    return "Lỗi: phép toán không hỗ trợ";
+    console.log("Thành tiền: " + thanhTien(gia, soLuong) + " đồng");
   }
 }
 ```
 
-Đáp án (file `we_do_calc.js` trong `code/` đã điền đầy đủ):
+Đáp án (`we_do_bill.js`):
 
-- BẠN ĐIỀN 1: `===`
-- BẠN ĐIỀN 2: `"Lỗi: chia cho 0"`
+```js
+function thanhTien(gia, soLuong) {
+  return gia * soLuong;
+}
+
+const giaStr = process.argv[2];
+const soLuongStr = process.argv[3];
+
+if (giaStr === undefined || soLuongStr === undefined) {
+  console.log("Lỗi: cần giá và số lượng");
+} else {
+  const gia = Number(giaStr);
+  const soLuong = Number(soLuongStr);
+  if (Number.isNaN(gia) || Number.isNaN(soLuong)) {
+    console.log("Lỗi: đối số không phải số");
+  } else {
+    console.log("Thành tiền: " + thanhTien(gia, soLuong) + " đồng");
+  }
+}
+```
+
+Nếu lệnh thứ ba in "đối số không phải số", bạn đã kiểm tra `undefined` sau khi
+chuyển kiểu.
 
 ## Tự làm (You Do)
 
-1. **`you_do_1.js`** — thêm phép lũy thừa `^`. Chạy `node you_do_1.js 2 ^ 5`
-   → `Kết quả: 32`.
-2. **`you_do_2.js`** — định dạng đầu ra `"a op b = kết quả"`. Chạy
-   `node you_do_2.js 6 + 3` → `6 + 3 = 9`.
-3. **`you_do_3.js`** — thêm phép lấy dư `%`. Chạy `node you_do_3.js 10 % 3`
-   → `Kết quả: 1`.
-4. **`you_do_4.js`** — viết hàm `laSo(x)` kiểm tra số trước khi tính. Chạy
-   `node you_do_4.js 6 + 3` → `Kết quả: 9`.
+Có thể chép `calc.js` ra file mới rồi sửa.
 
-Giải pháp các bài này nằm trong `code/` và được `run.sh` kiểm tra.
+1. **`you_do_1.js`** — thêm phép lũy thừa, ký hiệu `^`. Chạy
+   `node you_do_1.js 2 '^' 5` → `Kết quả: 32`.
+2. **`you_do_2.js`** — in cả phép tính. Chạy `node you_do_2.js 6 + 3` →
+   `6 + 3 = 9`.
+3. **`you_do_3.js`** — thêm phép lấy dư `%`, có kiểm tra chia cho 0. Chạy
+   `node you_do_3.js 10 % 3` → `Kết quả: 1`.
+4. **`you_do_4.js`** — viết hàm `laSo(x)` trả về `true` khi `x` không phải `NaN`,
+   dùng nó thay cho `Number.isNaN(...)` ở phần kiểm tra. Chạy
+   `node you_do_4.js 6 + 3` → `Kết quả: 9`, `node you_do_4.js 6 + ba` →
+   `Lỗi: đối số không phải số`.
+
+Đáp án các bài này nằm trong `code/` và được `run.sh` kiểm tra. Các file đáp án
+chỉ giữ phép toán đang học cho ngắn.
 
 # Lỗi hay gặp
 
-## 1. Chia cho 0 không kiểm tra → `Infinity`
+## 1. Chia cho 0 mà không kiểm tra
 
 Sai (`broken_div0.js`):
 
 ```js
-function calc(a, op, b) {
-  if (op === "/") {
-    return a / b;   // không kiểm tra b === 0
-  }
-  return a + b;
+function chia(a, b) {
+  return a / b;
 }
 
-console.log("10 / 0 =", calc(10, "/", 0));
+console.log("10 / 0 =", chia(10, 0));
 ```
 
 Kết quả thật:
@@ -196,65 +258,73 @@ Kết quả thật:
 10 / 0 = Infinity
 ```
 
-Vì sao: `10 / 0` trong JS là `Infinity`, không báo lỗi. Nếu không kiểm tra
-`b === 0`, in `Infinity` thay vì thông báo lỗi. Cách dùng: kiểm tra `b === 0`
-trước khi chia.
+Vì sao: với JavaScript, chia cho 0 không phải lỗi mà cho `Infinity`. Cách sửa:
+xét `b === 0` trước khi chia và trả về thông báo.
 
-## 2. Đối số không phải số → `NaN`
+## 2. Không kiểm tra đối số có phải số
 
 Sai (`broken_nan.js`):
 
 ```js
-console.log(Number("abc"));
+const a = Number("abc");
+console.log("Kết quả: " + (a + 2));
 ```
 
 Kết quả thật:
 
 ```text
-NaN
+Kết quả: NaN
 ```
 
-Vì sao: `Number("abc")` là `NaN`. Các phép tính với `NaN` đều cho `NaN`. Cách
-dùng: kiểm tra `Number.isNaN(...)` trước khi tính.
+Vì sao: `Number("abc")` là `NaN`, và mọi phép tính với `NaN` đều cho `NaN`, nên
+người dùng thấy một kết quả vô nghĩa thay vì lời nhắc. Cách sửa: kiểm tra
+`Number.isNaN(a)` trước khi tính.
 
-## 3. Thiếu đối số → `undefined`
+## 3. Quên trường hợp thiếu đối số
 
-Sai (`broken_missing_args.js`):
+Sai (`broken_missing_args.js`), chạy `node broken_missing_args.js` không kèm gì:
 
 ```js
-console.log(process.argv[2]);
+const text = process.argv[2];
+console.log(text);
+console.log(Number(text));
 ```
 
-Chạy `node broken_missing_args.js` (không truyền đối số):
+Kết quả thật:
 
 ```text
 undefined
+NaN
 ```
 
-Vì sao: `process.argv[2]` là `undefined` khi không có đối số. Cách dùng: kiểm tra
-`aStr === undefined` trước khi dùng.
+Vì sao: không có đối số thì `process.argv[2]` là `undefined`, chuyển sang số
+thành `NaN`. Cách sửa: so `text === undefined` trước, để báo đúng là thiếu đối
+số.
 
-## 4. Phép `*` trong shell phải được đặt trong dấu nháy
+## 4. Gõ `*` không có dấu nháy
 
-Chạy `node calc.js 6 * 3` (không đặt dấu nháy quanh `*`) trong thư mục có 2 tập tin
-`a.txt`, `b.txt`: shell mở rộng `*` thành `a.txt b.txt`, chương trình nhận
-`6 a.txt b.txt 3` và báo:
+Sai: chạy `node calc.js 6 * 3` trong thư mục có hai file `a.txt` và `b.txt`.
+
+Kết quả thật:
 
 ```text
 Lỗi: đối số không phải số
 ```
 
-Vì sao: `Number("a.txt")` là `NaN`. Cách dùng: luôn đặt `*` trong dấu nháy,
+Vì sao: trước khi chạy `node`, terminal của Linux và macOS thay `*` bằng tên mọi
+file trong thư mục. Chương trình nhận `6 a.txt b.txt 3`, nên `op` là `"a.txt"`,
+`bStr` là `"b.txt"`, và `Number("b.txt")` là `NaN`. Cách sửa: đặt trong dấu nháy,
 `node calc.js 6 '*' 3`.
 
 # Tóm tắt
 
-- `process.argv` đọc đối số dòng lệnh; lấy 3 đối số bằng
-  `process.argv[2]`, `[3]`, `[4]` (mảng là bài L1 011).
-- `Number()` ép chuỗi sang số; `Number("abc")` là `NaN`; `1 / 0` là `Infinity`.
-- 3 hàm nhỏ: `parse` (ép kiểu), `calc` (chọn phép toán), `formatResult` (in ra).
-- Xử lý lỗi bằng `if`: thiếu đối số, không phải số, chia cho 0 (không dùng
-  `try/catch`).
-- Phép `*` trong shell phải được đặt trong dấu nháy (`node calc.js 6 '*' 3`).
+- Đối số dòng lệnh nằm trong `process.argv`, bắt đầu từ `[2]`, và luôn là chuỗi.
+- Thứ tự kiểm tra: thiếu đối số (`undefined`), không phải số (`NaN`), rồi mới
+  tính.
+- Chia cho 0 cho `Infinity`, chương trình phải tự kiểm tra.
+- Mỗi hàm làm một việc: `parse` chuyển kiểu, `calc` tính, `formatResult` tạo dòng
+  chữ.
+- Đặt `*` trong dấu nháy khi gõ ở terminal.
 
-Bài này kết thúc khóa L0 nodejs/javascript; bài kế tiếp: L1 011-arrays.
+Bạn đã học xong bậc L0. Bài tiếp theo, mở đầu bậc L1: `011-arrays` — tạo, sửa và
+duyệt mảng.

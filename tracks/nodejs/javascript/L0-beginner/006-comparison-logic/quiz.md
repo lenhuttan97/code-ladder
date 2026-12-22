@@ -1,12 +1,14 @@
 # Quiz: So sánh và logic
 
-1. Phân biệt `==` và `===`. Tại sao nên dùng `===` và tránh `==`? (hiểu lầm)
-2. `0 == ''` trả về gì? Tại sao không phải `false`? (hiểu lầm)
-3. `'5' === 5` trả về gì? Tại sao không phải `true`? (hiểu lầm)
-4. `NaN === NaN` trả về gì? Tại sao? (hiểu lầm)
+1. Phân biệt `==` và `===`. Tại sao nên dùng `===` và tránh `==`?
+2. `0 == ''` trả về gì? Vì sao?
+3. `'5' === 5` trả về gì? Muốn so hai giá trị này như hai số thì viết thế nào?
+4. Biến `x` có thể đang là `NaN`. Viết biểu thức kiểm tra điều đó. Vì sao
+   `x === NaN` không dùng được?
 5. `true && false`, `true || false`, `!true` lần lượt trả về gì?
-6. `0 || 10` trả về gì? `0 ?? 10` trả về gì? Chúng khác nhau ở đâu? (hiểu lầm)
-7. `Boolean(0)`, `Boolean('')`, `Boolean(null)`, `Boolean(undefined)`, `Boolean(NaN)` lần lượt trả về gì?
+6. `0 || 10` trả về gì? `0 ?? 10` trả về gì? Chúng khác nhau ở đâu?
+7. Trong các giá trị `0`, `'0'`, `''`, `' '`, `null`, `NaN`, `-1`, giá trị nào là
+   truthy?
 8. **Đoán output.**
    ```js
    console.log(5 >= 5);
@@ -19,14 +21,13 @@
    console.log('' || 'x');
    console.log('' ?? 'x');
    ```
-   Màn hình in ra gì? (lưu ý dòng hai)
-10. **Đoán output.**
+   Màn hình in ra gì?
+10. **Tìm lỗi.** Khách đặt âm lượng `0` (tắt tiếng) nhưng loa vẫn kêu ở mức 50.
     ```js
-    console.log(null ?? 5);
-    console.log(0 ?? 5);
-    console.log(undefined || 5);
+    const amLuong = 0;
+    console.log(amLuong || 50);
     ```
-    Màn hình in ra gì? Giải thích ngắn vì sao `??` và `||` khác nhau trên `0`.
+    Lỗi ở đâu? Sửa thế nào?
 
 <details>
 <summary>Đáp án gợi ý</summary>
@@ -35,16 +36,19 @@
    `0 == ''` là `true` nhưng `0 === ''` là `false`. Nên dùng `===` để tránh bẫy
    ép kiểu. Đáp án sai thường gặp: cho hai toán tử giống nhau.
 2. `true`. `==` ép kiểu: `Number('')` là `0`, nên `0 == ''` trở thành
-   `0 == 0`, kết quả `true`. Không phải vì chuỗi rỗng "falsy" đơn thuần.
+   `0 == 0`, kết quả `true`. Không phải vì cả hai đều falsy: `null == 0` lại là
+   `false`.
    Đáp án sai thường gặp: `false`.
-3. `false`. `===` yêu cầu cùng kiểu, chuỗi `'5'` khác số `5`. Đáp án sai:
-   `true`.
-4. `false`. `NaN` không bằng bất cứ gì, kể cả chính nó. Đáp án sai: `true`.
+3. `false`. `===` yêu cầu cùng kiểu, chuỗi `'5'` khác số `5`. So như hai số:
+   `Number('5') === 5`. Đáp án sai thường gặp: đổi sang `==`.
+4. `Number.isNaN(x)`. `NaN` không bằng giá trị nào, kể cả chính nó, nên
+   `x === NaN` luôn là `false`.
 5. `false`, `true`, `false`.
 6. `0 || 10` → `10` (vì `0` falsy); `0 ?? 10` → `0` (vì `0` không phải
-   `null`/`undefined`). Khác nhau: `||` bị lừa bởi `0` falsy, `??` không.
-   Đáp án sai: nghĩ cả hai đều `10` hoặc đều `0`.
-7. `false`, `false`, `false`, `false`, `false`. (tất cả là falsy)
+   `null`/`undefined`). Khác nhau: `||` thay mọi giá trị falsy, `??` chỉ thay
+   `null`/`undefined`. Đáp án sai thường gặp: nghĩ cả hai đều `10` hoặc đều `0`.
+7. `'0'`, `' '` và `-1`. Đáp án sai thường gặp: coi `'0'` là falsy (nó là chuỗi
+   không rỗng) hoặc coi số âm là falsy.
 8. In ba dòng:
    ```text
    true
@@ -52,7 +56,7 @@
    false
    ```
    (`5 >= 5` là `true`; `null === undefined` là `false`; `0 == undefined` là
-   `false` vì `undefined` chỉ lỏng với `null`, không với `0`.) Đáp án sai:
+   `false` vì với `==`, `undefined` chỉ bằng `null` và chính nó.) Đáp án sai:
    nghĩ `0 == undefined` là `true`.
 9. In hai dòng:
    ```text
@@ -62,15 +66,7 @@
    (`'' || 'x'` là `'x'` vì chuỗi rỗng falsy; `'' ?? 'x'` là chuỗi rỗng vì
    chuỗi rỗng không phải `null`/`undefined`.) Đáp án sai: nghĩ dòng hai là
    `'x'`.
-10. In ba dòng:
-    ```text
-    5
-    0
-    5
-    ```
-    (`null ?? 5` → `5` vì `null` là nullish; `0 ?? 5` → `0` vì `0` không
-    nullish; `undefined || 5` → `5` vì `undefined` falsy.) Giải thích: `||`
-    xem `0` là falsy nên lấy bên phải, còn `??` chỉ xem `null`/`undefined` là
-    "trống" nên giữ `0`.
+10. `0` là falsy nên `||` lấy `50`, bỏ mất lựa chọn thật của khách. Sửa:
+    `amLuong ?? 50`, in `0`.
 
 </details>

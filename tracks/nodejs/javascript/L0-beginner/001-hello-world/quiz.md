@@ -6,8 +6,8 @@
    bằng `node`? `alert` có chạy trong Node.js không?
 4. Hàm `console.log(...)` làm gì? Dấu nháy quanh chuỗi có được in ra màn hình
    không?
-5. Node.js chạy file `.js` theo thứ tự nào? Mỗi lệnh nằm trên một dòng có
-   bắt buộc không?
+5. Node.js chạy các lệnh trong file `.js` theo thứ tự nào? Dấu `;` dùng để làm
+   gì?
 6. **Đoán output.** File `test.js` có hai dòng:
    ```js
    console.log("Xin chào");
@@ -20,8 +20,8 @@
    thiếu dấu nháy đóng?
 9. Bạn dùng `alert("Xin chào")` trong file `.js` rồi chạy bằng `node`. Chuyện
    gì xảy ra? Sửa thế nào?
-10. Theo https://nodejs.org/, bản LTS hiện tại của Node.js là gì? Máy dùng để
-    học trong repo này chạy bản nào?
+10. Trên trang tải Node.js có bản ghi chữ LTS. Chữ đó cho biết điều gì, và cài
+    xong bạn làm gì để biết máy đã nhận Node.js?
 
 <details>
 <summary>Đáp án gợi ý</summary>
@@ -29,16 +29,15 @@
 1. Kiểm tra: `node --version`. Chạy file: `node hello.js`.
 2. Node.js là chương trình cho phép chạy JavaScript ngoài trình duyệt, trực
    tiếp trên máy tính (dùng engine V8 của Chrome). Trong trình duyệt JavaScript
-   chỉ chạy trên trang web và có các hàm như `alert`; trong Node.js dùng
-   `console.log` và có thể truy cập hệ thống qua `nodejs/core`.
+   chạy cùng trang web và có các hàm như `alert`; Node.js không có `alert`.
+   Đáp án sai thường gặp: coi Node.js là một ngôn ngữ lập trình.
 3. `alert` chỉ có trong trình duyệt web, không tồn tại trong Node.js, nên
    chạy bằng `node` báo `ReferenceError: alert is not defined`. Phải dùng
    `console.log`. Đáp án sai thường gặp: nghĩ `alert` cũng chạy trong Node.js.
 4. `console.log(...)` in giá trị của các đối số ra màn hình console. Dấu nháy
-   không được in ra, chỉ delimit chuỗi.
+   không được in ra, nó chỉ đánh dấu chỗ chuỗi bắt đầu và kết thúc.
 5. Node.js đọc file từ trên xuống dưới, chạy từng lệnh một, xong lệnh này mới
-   sang lệnh kế tiếp. Mỗi lệnh thường viết trên một dòng (không bắt buộc dấu
-   `;`).
+   sang lệnh kế tiếp. Dấu `;` đánh dấu hết một câu lệnh.
 6. In hai dòng:
    ```text
    Xin chào
@@ -52,9 +51,8 @@
    hàm là `TypeError` (lỗi lúc chạy).
 9. Báo `ReferenceError: alert is not defined`, vì `alert` không có trong
    Node.js. Sửa: đổi thành `console.log("Xin chào");`.
-10. Bản LTS hiện tại là Node.js v26.15.1 (theo https://nodejs.org/, kiểm tra
-    ngày 20/12/2026); máy học dùng Node.js v22.24.0. Cả hai là bản LTS và
-    code bài chạy được trên cả hai. (Thông tin này thay đổi theo thời gian;
-    hãy kiểm tra lại nodejs.org khi dùng sau này.)
+10. LTS (Long Term Support) là bản được sửa lỗi trong thời gian dài, hợp để học
+    và làm dự án. Kiểm tra bằng cách mở terminal mới và gõ `node --version`; máy
+    in ra số phiên bản là được.
 
 </details>

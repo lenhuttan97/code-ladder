@@ -15,7 +15,7 @@ runtime. Phần runtime (npm, `fs`, stream, HTTP...) nằm ở `nodejs/core`;
 framework ở `nodejs/express` và `nodejs/nestjs`. Mini-project ghi rõ bằng
 chữ "Mini-project".
 
-Giấy phép nguồn: *You Don't Know JS Yet* (CC BY-NC-ND 4.0) cấm dùng thương mại. Kênh sẽ bật kiếm tiền, nên chỉ đọc để kiểm chứng; giải thích, ví dụ và hình phải tự làm, không diễn giải theo sách.
+Giấy phép nguồn: javascript.info (dựa trên CC BY-NC), *Eloquent JavaScript* (CC BY-NC) và *You Don't Know JS Yet* (CC BY-NC-ND 4.0) đều cấm dùng thương mại. Kênh sẽ bật kiếm tiền, nên chỉ đọc ba nguồn này để kiểm chứng; giải thích, ví dụ và hình phải tự làm, không diễn giải theo sách.
 
 ## L0 — Beginner
 Mục tiêu bậc: đọc và chạy được chương trình JavaScript đơn giản.

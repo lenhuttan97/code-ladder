@@ -7,7 +7,8 @@ prereqs:
 status: verified
 scene3d: null
 sources:
-  - https://javascript.info/function-basics  # khai báo, gọi hàm, tham số, trả về, hàm mũi tên
+  - https://javascript.info/function-basics  # khai báo, gọi hàm, tham số, trả về
+  - https://javascript.info/arrow-functions-basics  # hàm mũi tên
   - https://eloquentjavascript.net/  # Eloquent JavaScript 3rd ed., ch. 3, hàm
 video:
   youtube: null
@@ -25,7 +26,7 @@ Sau bài này, người học làm được:
 
 # Giải thích
 
-Ở bài 008 bạn đã học vòng lặp. Bài này dạy hàm — gói một đoạn code lại để dùng lại nhiều lần.
+Ở bài 008 bạn đã học vòng lặp. Vòng lặp lặp lại code tại một chỗ; **hàm** (function) gói một đoạn code lại, đặt tên, để gọi ở nhiều chỗ khác nhau. Sửa một lần trong hàm là mọi chỗ gọi đều đổi theo.
 
 **Tham số** là tên trong khai báo hàm (`ten` trong `function chao(ten)`); **đối số** là giá trị truyền khi gọi (`"Lan"` trong `chao("Lan")`).
 
@@ -41,7 +42,7 @@ function chao(ten) {
 
 ## 2. Tham số và giá trị trả về
 
-Hàm nhận tham số, xử lý, rồi dùng `return` để trả về kết quả. Không có `return` thì trả về `undefined`.
+Hàm nhận tham số, xử lý, rồi dùng `return` để trả về kết quả. Không có `return` thì trả về `undefined`. `return` khác `console.log`: `return` đưa giá trị cho chỗ gọi dùng tiếp, `console.log` chỉ in ra màn hình.
 
 ```js
 function cong(a, b) {
@@ -51,7 +52,7 @@ function cong(a, b) {
 
 ## 3. Tham số mặc định
 
-Có thể gán giá trị mặc định cho tham số: `function ten(a = giaTriMacDinh)`. Khi gọi không truyền đối số, giá trị mặc định được dùng.
+Có thể gán giá trị mặc định cho tham số: `function tenHam(a = giaTriMacDinh)`. Khi gọi không truyền đối số, giá trị mặc định được dùng.
 
 ```js
 function chaoMacDinh(ten = "bạn") {
@@ -61,7 +62,7 @@ function chaoMacDinh(ten = "bạn") {
 
 ## 4. Hàm mũi tên (arrow function)
 
-Viết ngắn gọn hơn: `(thamSo) => bieuThuc`. Nếu dùng ngoặc nhọn `{ }`, phải tự viết `return`; không ngoặc thì biểu thức được trả về.
+Viết ngắn gọn hơn: `(thamSo) => bieuThuc`. Không có ngoặc nhọn `{ }` thì giá trị của biểu thức được trả về luôn; có `{ }` thì phải tự viết `return`.
 
 ```js
 const nhan = (a, b) => a * b;
@@ -111,7 +112,7 @@ Kết quả:
 ```text
 Xin chào, Lan
 5
-19
+18
 Xin chào, bạn
 Xin chào, Lan
 12
@@ -122,22 +123,27 @@ TOI
 Vì sao viết thế này?
 
 - `chao("Lan")` gọi hàm `chao` với đối số `"Lan"`, in "Xin chào, Lan".
-- `cong(2, 3)` trả về `5`; `chuoiDai("tôi yêu javascript")` trả về `19`.
+- `cong(2, 3)` trả về `5`; `chuoiDai("tôi yêu javascript")` trả về `18`, tính cả hai dấu cách.
 - `chaoMacDinh()` dùng giá trị mặc định `"bạn"`; `chaoMacDinh("Lan")` dùng `"Lan"`.
 - `nhan(3, 4)` trả về `12`; `hoa("toi")` dùng `toUpperCase()` trả về `"TOI"`.
-- `console.log(cong)` in tham chiếu hàm, không gọi nó.
+- `console.log(cong)` không có `()` nên hàm không chạy; màn hình in ra chính cái hàm.
 
 ## Cùng làm (We Do): `we_do_functions.js`
 
-Yêu cầu: viết hàm `dienTichChuNhat(rong, dai)` trả về `rong * dai`, rồi gọi
-với `rong = 4`, `dai = 6` và in kết quả. Kết quả cần đạt: `24`. Điền vào hai
-chỗ trống sau, chạy `node we_do_functions.js`. Gợi ý: dùng `return rong * dai`.
+Yêu cầu: viết hàm `dienTichChuNhat(rong, dai)` trả về diện tích, rồi gọi
+với `rong = 4`, `dai = 6` và in kết quả. Viết thêm bản hàm mũi tên `chuVi` trả
+về chu vi. Kết quả cần đạt: `24`, `20`. Chép khung dưới đây, điền các chỗ
+`____`, rồi chạy `node we_do_functions.js`. Gợi ý: nếu màn hình in `undefined`
+thì hàm đang thiếu từ khóa nào?
 
 ```js
 function dienTichChuNhat(rong, dai) {
-  ____ ____;
+  ____ rong * dai;
 }
-console.log(dienTichChuNhat(4, 6));
+console.log(dienTichChuNhat(____, ____));
+
+const chuVi = (rong, dai) ____ (rong + dai) * 2;
+console.log(chuVi(4, 6));
 ```
 
 Đáp án (`we_do_functions.js`):
@@ -147,13 +153,20 @@ function dienTichChuNhat(rong, dai) {
   return rong * dai;
 }
 console.log(dienTichChuNhat(4, 6));
+
+const chuVi = (rong, dai) => (rong + dai) * 2;
+console.log(chuVi(4, 6));
 ```
 
 Kết quả:
 
 ```text
 24
+20
 ```
+
+`chuVi` không có `{ }` nên không cần `return`. Thử thêm `{ }` quanh biểu thức mà
+không thêm `return`: kết quả thành `undefined`.
 
 ## Tự làm (You Do)
 
@@ -166,44 +179,38 @@ Kết quả:
 3. **`you_do_3.js`** — viết hàm mũi tên `luong = () => 100`, gọi và in. Kết
    quả: `100`.
 
-4. **`you_do_4.js`** — viết hàm `batThuong(ten = "khach")` in "Xin chào, " +
-   ten, gọi không tham số và gọi có tham số "Lan". Kết quả: `Xin chào, khách`
+4. **`you_do_4.js`** — viết hàm `chaoKhach` có tham số `ten`, mặc định là
+   `"khách"`, in lời chào. Gọi một lần không truyền gì, một lần truyền `"Lan"`. Kết quả: `Xin chào, khách`
    và `Xin chào, Lan`.
 
-Giải pháp các bài này nằm trong `code/` và được `run.sh` kiểm tra.
+Đáp án các bài này nằm trong `code/` và được `run.sh` kiểm tra.
 
 # Lỗi hay gặp
 
 Mỗi lỗi/hiểu lầm dưới đây có file `broken_*.js` trong `code/`; `run.sh` chạy
-thử và xác nhận kết quả thực.
+và kiểm tra kết quả.
 
-## 1. Khai báo hàm gọi trước được, const arrow không
+## 1. Gọi hàm mũi tên trước khi khai báo
 
 Sai (`broken_arrow_tdz.js`):
 
 ```js
-console.log(xin(5));
-function xin(ten) {
-  return "chao " + ten;
+console.log(chao("Lan"));
+function chao(ten) {
+  return "Chào " + ten;
 }
-try {
-  console.log(tinh(2, 3));
-} catch (e) {
-  console.log(e.name + ": " + e.message);
-}
+
+console.log(tinh(2, 3));
 const tinh = (a, b) => a + b;
 ```
 
-Kết quả thật:
+Lỗi thật (dòng đầu vẫn in được `Chào Lan`):
 
 ```text
-chao 5
 ReferenceError: Cannot access 'tinh' before initialization
 ```
 
-Lưu ý: `try { ... } catch (e) { ... }` bắt lỗi để chương trình in ra thông báo thay vì dừng; bạn chưa cần học kỹ, chỉ cần đọc kết quả.
-
-Vì sao: hàm khai báo `function` được JavaScript đọc trước khi chạy (hoisting), gọi trước khai báo vẫn chạy. Nhưng `const` tạo ràng buộc, hàm mũi tên `tinh` chưa khởi tạo khi gọi nên báo `ReferenceError`. Hiểu lầm: nghĩ gọi hàm bất cứ ở đâu được. Cách dùng: khai báo trước khi gọi.
+Vì sao: JavaScript chuẩn bị sẵn các hàm khai báo bằng `function` trước khi chạy file, nên gọi `chao` ở phía trên vẫn được. `tinh` là một biến `const`, theo đúng luật ở bài 002: chưa chạy tới dòng khai báo thì chưa dùng được. Cách sửa: khai báo hàm trước, gọi sau.
 
 ## 2. Hàm không có return
 
@@ -222,7 +229,7 @@ Kết quả thật:
 undefined
 ```
 
-Vì sao: hàm không có `return`, trả về `undefined`. Hiểu lầm: nghĩ hàm trả về `a * b`. Cách dùng: thêm `return a * b;`.
+Vì sao: hàm không có `return`, trả về `undefined`. Phép nhân vẫn được tính nhưng kết quả bị bỏ đi. Cách sửa: `return a * b;`.
 
 ## 3. Quên ngoặc khi gọi hàm
 
@@ -241,14 +248,14 @@ Kết quả thật:
 [Function: cong]
 ```
 
-Vì sao: `cong` (không ngoặc) in tham chiếu hàm, không gọi nó. `cong(2, 3)` mới gọi và trả về `5`. Hiểu lầm: nghĩ `console.log(cong)` chạy hàm. Cách dùng: luôn dùng `cong(...)` với ngoặc.
+Vì sao: `cong` không có `()` chỉ là tên của hàm, hàm chưa chạy. Cách sửa: `console.log(cong(2, 3));`, in `5`.
 
 # Tóm tắt
 
-- `function ten(cacThamSo) { ... }` khai báo hàm, gọi bằng `ten(cacDoiSo)`; tham số ≠ đối số.
+- `function ten(cacThamSo) { ... }` khai báo hàm, gọi bằng `ten(cacDoiSo)`; tham số là tên lúc khai báo, đối số là giá trị lúc gọi.
 - `return` trả về kết quả; không có `return` trả về `undefined`.
 - Tham số mặc định được dùng khi gọi không truyền đối số.
 - Hàm mũi tên `(a, b) => a * b` viết ngắn gọn; dùng `{ }` thì phải tự viết `return`; phải khai báo trước khi gọi.
-- Luôn dùng `ten(...)` với ngoặc để gọi hàm; `ten` alone in ra tham chiếu hàm.
+- Phải có `()` thì hàm mới chạy.
 
 Bài tiếp theo: `010-project-calculator` — máy tính dòng lệnh.

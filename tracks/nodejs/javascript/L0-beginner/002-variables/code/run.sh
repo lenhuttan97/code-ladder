@@ -23,7 +23,7 @@ check_fail() {
 check variables.js $'Tên: Minh tuổi: 20\nNăm sinh: 2006'
 check we_do_swap.js $'Trước: trái phải\nSau: phải trái'
 check you_do_1.js $'Tên thú cưng: Miu\nTuổi: 2'
-check you_do_2.js $'Hà Nội Việt Nam\nHà NộiViệt Nam'
+check you_do_2.js $'Hà Nội Việt Nam\nHà Nội, Việt Nam'
 check you_do_3.js $'Giá: 15000 đồng\nSố lượng: 4'
 
 check_fail broken_const_redeclare.js "SyntaxError: Identifier 'x' has already been declared"

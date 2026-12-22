@@ -1,4 +1,5 @@
-let tuoi = 19;
-let coPhuHuynh = true;
-let duocPhep = tuoi >= 18 && coPhuHuynh;
-console.log(duocPhep);
+const tuoi = 19;
+const coVe = true;
+const duocVao = tuoi >= 18 && coVe;
+console.log(duocVao);
+console.log(!duocVao);

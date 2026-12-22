@@ -2,16 +2,14 @@
 
 1. Khai báo hàm và gọi hàm khác nhau như thế nào?
 2. `return` trong hàm làm gì? Nếu hàm không có `return`, trả về gì?
-3. Tham số mặc định là gì? Khi nào giá trị mặc định được dùng? (hiểu lầm)
-4. Hàm mũi tên `(a, b) => a * b` khác hàm `function` khai báo thường ở điểm nào? (hiểu lầm)
-5. **Đoán output.**
+3. Tham số mặc định là gì? Khi nào giá trị mặc định được dùng?
+4. `return a * b;` và `console.log(a * b);` trong một hàm khác nhau thế nào?
+5. Viết lại hàm này thành hàm mũi tên gọn nhất có thể.
    ```js
    function cong(a, b) {
      return a + b;
    }
-   console.log(cong(2, 3));
    ```
-   Màn hình in ra gì?
 6. **Đoán output.**
    ```js
    function chaoMacDinh(ten = "bạn") {
@@ -33,7 +31,7 @@
    }
    console.log(nhan2(3, 4));
    ```
-   Màn hình in ra gì?
+   Màn hình in ra gì? Sửa thế nào?
 9. **Đoán output.**
    ```js
    function cong(a, b) {
@@ -54,21 +52,20 @@
 
 1. Khai báo hàm dùng `function ten(...) { ... }` để định nghĩa; gọi hàm dùng
    `ten(...)` để thực thi. Hàm chỉ chạy khi được gọi.
-2. `return` tra về kết quả khỏi hàm. Nếu không có `return`, hàm trả về
+2. `return` trả kết quả cho chỗ gọi và kết thúc hàm. Nếu không có `return`, hàm trả về
    `undefined`.
 3. Tham số mặc định là giá trị được gán trước trong khai báo (ví dụ `ten =
-   "bạn"`). Nó được dùng khi gọi hàm không truyền đối số cho tham số đó. Hiểu
-   lầm: nghĩ giá trị mặc định luôn dùng, bất kể có truyền đối số hay không.
-4. Hàm mũi tên viết ngắn gọn hơn. Điểm khác quan trọng: hàm mũi tên khai báo
-   bằng `const` phải được đặt TRƯỚC khi gọi, nếu không báo `ReferenceError`;
-   còn `function` khai báo có thể gọi trước khai báo (hoisting). Hiểu lầm:
-   nghĩ gọi hàm mũi tên bất cứ ở đâu được.
-5. `5`.
+   "bạn"`). Nó được dùng khi gọi hàm không truyền đối số cho tham số đó. Đáp
+   án sai thường gặp: nghĩ giá trị mặc định luôn dùng, bất kể có truyền đối số hay không.
+4. `return` đưa giá trị cho chỗ gọi, có thể gán vào biến hoặc tính tiếp.
+   `console.log` chỉ in ra màn hình; hàm vẫn trả về `undefined`. Đáp án sai thường
+   gặp: coi hai lệnh như nhau vì đều "thấy kết quả".
+5. `const cong = (a, b) => a + b;`. Đáp án sai thường gặp:
+   `(a, b) => { a + b; }`, có `{ }` mà thiếu `return` nên trả về `undefined`.
 6. `Xin chào, bạn` (dùng giá trị mặc định `"bạn"`).
 7. `12`. Hàm mũi tên dùng ngoặc nhọn `{ }` nên phải tự viết `return`.
-8. `undefined` (không có `return`).
-9. `[Function: cong]`. `cong` (không ngoặc) in tham chiếu hàm, không gọi
-   hàm. `cong(2, 3)` mới gọi và trả về `5`.
+8. `undefined`, vì hàm không có `return`. Sửa: `return a * b;`.
+9. `[Function: cong]`. `cong` không có `()` nên hàm không chạy. `cong(2, 3)` mới gọi và trả về `5`.
 10. `ReferenceError: Cannot access 'tinh' before initialization`. Vì `tinh`
     khai báo bằng `const` và gọi trước khi khởi tạo. Sửa: dời dòng
     `const tinh = ...` lên trên dòng `console.log(tinh(2, 3))`.

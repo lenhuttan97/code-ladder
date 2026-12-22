@@ -42,9 +42,9 @@ console.log(age);
 
 Kết quả: `20`.
 
-Phép gán tạo biến ngay lần đầu nếu biến chưa có. Gán lần sau thì **ghi đè** (overwrite): giá trị cũ bị quên, giá trị mới thay vào. Vì vậy `age = age + 1` chạy được: Node.js đọc giá trị cũ của `age` (20), cộng 1 thành 21, rồi gán 21 lại cho `age`. Dấu `=` không phải "bằng nhau" trong toán học; nó là mệnh lệnh "đặt giá trị bên phải vào tên bên trái".
+Chỉ viết `let` một lần, lúc tạo biến. Những lần sau viết `age = 21;`, không có `let`. Mỗi lần gán lại sẽ **ghi đè** (overwrite): giá trị cũ mất, giá trị mới thay vào. Vì vậy `age = age + 1` chạy được: Node.js đọc giá trị cũ của `age` (20), cộng 1 thành 21, rồi gán 21 lại cho `age`. Dấu `=` không phải "bằng nhau" trong toán học; nó là mệnh lệnh "đặt giá trị bên phải vào tên bên trái".
 
-Biến `let` đổi được giá trị mọi lúc. Ví dụ `x = 5` rồi `x = "năm"` là hợp lý: tên `x` chỉ trỏ sang giá trị khác (JavaScript cho phép biến đổi kiểu, khác Java).
+Biến `let` nhận được cả giá trị khác loại: đang giữ số `5` vẫn gán được chữ `"năm"`. JavaScript cho phép, nhưng code như vậy khó đọc nên hãy tránh.
 
 ## 2. `const` cho giá trị không đổi
 
@@ -57,7 +57,9 @@ console.log("Năm sinh:", birthYear);
 
 Kết quả: `Năm sinh: 2006`.
 
-Nếu cố gán lại `birthYear = 2007`, Node.js báo `TypeError: Assignment to constant variable.`. Dùng `const` khi giá trị thực sự không đổi trong suốt chương trình (ví dụ năm sinh, hằng số); dùng `let` khi giá trị sẽ được cập nhật (ví dụ tuổi, tổng cộng dồn).
+Nếu cố gán lại `birthYear = 2007`, Node.js báo `TypeError: Assignment to constant variable.`. 
+
+Cách chọn: viết `const` trước. Khi thấy mình cần gán lại (ví dụ biến đếm, tổng cộng dồn), đổi nó thành `let`. Người đọc thấy `const` là biết ngay giá trị này không bị thay ở dòng nào phía dưới. Trong các bài sau, nhiều ví dụ ngắn dùng `let` để bạn tiện đổi giá trị khi thử.
 
 ## 3. Quy tắc đặt tên biến
 
@@ -75,7 +77,7 @@ Các file dưới đây nằm trong `code/`; `bash code/run.sh` chạy và kiể
 
 ```js
 let name = "Lan";
-let age = 20;
+const age = 20;
 name = "Minh";
 console.log("Tên:", name, "tuổi:", age);
 const birthYear = 2006;
@@ -91,22 +93,22 @@ Năm sinh: 2006
 
 Vì sao viết thế này?
 
-- `let name` và `let age` tạo hai biến để giữ dữ liệu, thay vì viết lại chuỗi.
+- `name` dùng `let` vì dòng thứ ba gán lại nó. `age` không bị gán lại nên dùng `const`.
 - Dòng `name = "Minh"` ghi đè giá trị cũ `"Lan"` bằng `"Minh"`.
 - `console.log` với nhiều giá trị cách nhau bằng dấu phẩy tự chèn một dấu cách giữa các giá trị.
-- `const birthYear` không đổi sau khi gán; dùng để lưu năm sinh.
+- `birthYear` cũng là `const`: năm sinh không đổi.
 
 ## Cùng làm (We Do): `we_do_swap.js`
 
-Yêu cầu: viết chương trình có hai biến `left = "trái"`, `right = "phải"`, in ra trước khi đổi chỗ, đổi giá trị hai biến cho nhau, rồi in ra sau khi đổi chỗ. Kết quả cần đạt: `Trước: trái phải` rồi `Sau: phải trái`. Điền vào hai chỗ trống dưới đây, rồi chạy `node we_do_swap.js`. Gợi ý: nếu gán thẳng `left = right` thì giá trị cũ của `left` mất trước khi kịp chép sang `right`. Hãy dùng một biến tạm để giữ `left` lại.
+Yêu cầu: viết chương trình có hai biến `left = "trái"`, `right = "phải"`, in ra trước khi đổi chỗ, đổi giá trị hai biến cho nhau, rồi in ra sau khi đổi chỗ. Kết quả cần đạt: `Trước: trái phải` rồi `Sau: phải trái`. Chép khung dưới đây, điền các chỗ `____`, rồi chạy `node we_do_swap.js`. Gợi ý: sau dòng `left = right`, giá trị cũ của `left` còn nằm ở đâu?
 
 ```js
 let left = "trái";
 let right = "phải";
 console.log("Trước:", left, right);
-let tam = left;
-left = ____;      // BẠN ĐIỀN 1: gán giá trị bên phải
-right = ____;     // BẠN ĐIỀN 2: gán giá trị cũ về bên phải
+const temp = ____;
+left = right;
+right = ____;
 console.log("Sau:", left, right);
 ```
 
@@ -116,9 +118,9 @@ console.log("Sau:", left, right);
 let left = "trái";
 let right = "phải";
 console.log("Trước:", left, right);
-let tam = left;
+const temp = left;
 left = right;
-right = tam;
+right = temp;
 console.log("Sau:", left, right);
 ```
 
@@ -129,7 +131,7 @@ Trước: trái phải
 Sau: phải trái
 ```
 
-Thứ tự ba dòng rất quan trọng: `tam = left` giữ giá trị cũ, `left = right` gán giá trị bên phải, rồi `right = tam` trả giá trị cũ về bên phải. Thử bỏ dòng `tam = left` để thấy kết quả sai.
+`temp` giữ giá trị cũ của `left` trước khi `left` bị ghi đè. Thử thay `right = temp` bằng `right = left`: cả hai biến đều thành `phải`, vì chữ `trái` đã mất.
 
 ## Tự làm (You Do)
 
@@ -137,7 +139,7 @@ Làm lần lượt từ gần ví dụ mẫu đến khác đi. Đáp án nằm t
 
 1. **`you_do_1.js`** — tạo hai biến `petName` và `petAge` cho một con thú cưng, in chúng với nhãn. Kết quả mong đợi: `Tên thú cưng: Miu` rồi `Tuổi: 2`.
 
-2. **`you_do_2.js`** — tạo hai biến `city` và `country`, in chúng trên một dòng bằng một lệnh `console.log()`, rồi in lại cách khác với dấu phẩy. Kết quả mong đợi: `Hà Nội Việt Nam` rồi `Hà Nội, Việt Nam`.
+2. **`you_do_2.js`** — tạo hai biến `city` và `country`, in chúng cách nhau bằng dấu cách, rồi in lại có dấu phẩy ở giữa. Gợi ý: dấu `+` nối các chuỗi lại, ví dụ `"a" + ", " + "b"`. Kết quả mong đợi: `Hà Nội Việt Nam` rồi `Hà Nội, Việt Nam`.
 
 3. **`you_do_3.js`** — tạo hai biến `price = 15000`, `quantity = 4`, in `Giá: 15000 đồng` rồi `Số lượng: 4`.
 
@@ -160,7 +162,7 @@ Lỗi thật:
 SyntaxError: Identifier 'x' has already been declared
 ```
 
-Vì sao: `const` không được khai báo lại cùng tên trong cùng phạm vi. Cách sửa: dùng `let` nếu cần gán lại, hoặc dùng tên khác cho biến thứ hai.
+Vì sao: mỗi tên chỉ được khai báo một lần trong cùng một khối code, với cả `const` lẫn `let`. Cách sửa: đặt tên khác cho biến thứ hai. Nếu ý bạn là đổi giá trị, khai báo `let x = 1;` rồi viết `x = 2;`.
 
 ## 2. Gán lại `const`
 
@@ -194,7 +196,7 @@ Lỗi thật:
 ReferenceError: Cannot access 'y' before initialization
 ```
 
-Vì sao: `let` tạo khoảng thời gian chết (temporal dead zone) từ đầu phạm vi đến dòng khai báo; dùng `y` ở đó báo lỗi. Cách sửa: khai báo `let y = 5;` trước khi dùng `console.log(y)`.
+Vì sao: file có khai báo `y`, nhưng dòng khai báo chưa chạy tới nên `y` chưa dùng được. Khoảng từ đầu khối code tới dòng khai báo gọi là *temporal dead zone*. Cách sửa: khai báo `let y = 5;` trước khi dùng `console.log(y)`.
 
 ## 4. Tên biến bắt đầu bằng chữ số
 
@@ -214,7 +216,8 @@ Vì sao: tên biến không được bắt đầu bằng chữ số. Cách sửa
 
 # Tóm tắt
 
-- `let` khai báo biến có thể gán lại giá trị; `const` khai báo biến giá trị không đổi, gán lại báo `TypeError`, khai báo lại báo `SyntaxError`.
+- `let` khai báo biến gán lại được; `const` thì không, gán lại báo `TypeError`. Viết `const` trước, đổi sang `let` khi cần gán lại.
+- Khai báo hai lần cùng một tên báo `SyntaxError`.
 - Tên biến không bắt đầu bằng chữ số, không trùng từ khóa, phân biệt hoa thường; quy ước `camelCase` như `petName`, `birthYear`.
 - Tránh `var` (cách cũ, gây nhầm lẫn); dùng `let` và `const`.
 - Dùng biến trước khi khai báo gây `ReferenceError`; tên sai luật gây `SyntaxError`.

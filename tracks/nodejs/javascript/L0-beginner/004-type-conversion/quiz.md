@@ -19,14 +19,20 @@
    "10".toFixed(2);
    ```
    Node.js báo gì? Vì sao? Sửa thế nào?
-8. Một bạn nói: "`"5" + 1` cho `6` vì JavaScript tự ép kiểu số." Đúng hay sai? Giải thích.
+8. **Đoán output.**
+   ```js
+   console.log(3 + 4 + "5");
+   console.log("3" + 4 + 5);
+   ```
+   Màn hình in ra gì? Vì sao hai dòng khác nhau?
 9. **Đoán output.**
    ```js
    console.log(Number("abc"));
    console.log(NaN + 1);
    ```
    Màn hình in ra gì? Tại sao không báo lỗi?
-10. `Boolean("0")` và `Boolean(0)` lần lượt trả về gì? Tại sao khác nhau?
+10. Người dùng để trống ô nhập tuổi, chương trình nhận `""` và tính `Number("")`.
+    Vì sao kết quả này nguy hiểm hơn `NaN`?
 
 <details>
 <summary>Đáp án gợi ý</summary>
@@ -36,7 +42,7 @@
 3. `"5" - 1` in `4`; `"5" * "2"` in `10`. `-` và `*` chỉ có ý nghĩa với số, nên JavaScript chuyển `"5"` thành số trước. Khác `"5" + 1` vì `+` với chuỗi là nối chuỗi.
 4. `Number("abc")` → `NaN` (chuyển đổi thất bại, không báo lỗi); `Number("")` → `0`; `Number(null)` → `0`; `Number(undefined)` → `NaN`.
 5. `Boolean(0)` → `false`; `Boolean("")` → `false`; `Boolean(null)` → `false`; `Boolean("0")` → `true` (chuỗi không rỗng đều là true, kể cả `"0"`). Đáp án sai thường gặp: nghĩ `"0"` thành `false`.
-6. In bốn dòng:
+6. In ba dòng:
    ```text
    string
    number
@@ -44,13 +50,13 @@
    ```
    (`input` vẫn là chuỗi nên `typeof` là `string`; `age` là số nên `number`; `age + 1` là `26`.)
 7. `TypeError: "10".toFixed is not a function`, vì `.toFixed()` là hàm của số, `"10"` là chuỗi. Sửa: `Number("10").toFixed(2)`.
-8. Sai. `"5" + 1` cho `"51"` (nối chuỗi), không phải `6`. JavaScript tự ép kiểu nhưng theo quy tắc nối chuỗi khi có một chuỗi trong `+`. Để ra `6` phải dùng `Number("5") + 1`.
+8. In `75` rồi `345`. Phép `+` chạy từ trái sang phải: dòng đầu cộng `3 + 4` thành `7` rồi mới nối `"5"`; dòng sau gặp chuỗi ngay từ đầu nên nối hết. Đáp án sai thường gặp: cả hai đều là `12`.
 9. In hai dòng:
    ```text
    NaN
    NaN
    ```
    `Number("abc")` trả về `NaN` (không báo lỗi), và mọi phép tính với `NaN` đều cho `NaN`.
-10. `Boolean("0")` → `true`; `Boolean(0)` → `false`. `"0"` là chuỗi không rỗng nên là `true`; `0` là giá trị falsy nên là `false`.
+10. `Number("")` là `0`, trông như một tuổi hợp lệ, nên chương trình chạy tiếp với dữ liệu sai mà không ai biết. `NaN` thì kiểm tra được bằng `Number.isNaN(...)`. Cách tránh: kiểm tra chuỗi rỗng trước khi chuyển.
 
 </details>

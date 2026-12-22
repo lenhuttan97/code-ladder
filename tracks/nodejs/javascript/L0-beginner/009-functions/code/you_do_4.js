@@ -1,5 +1,5 @@
-function batThuong(ten = "khach") {
+function chaoKhach(ten = "khách") {
   console.log("Xin chào, " + ten);
 }
-batThuong();
-batThuong("Lan");
+chaoKhach();
+chaoKhach("Lan");

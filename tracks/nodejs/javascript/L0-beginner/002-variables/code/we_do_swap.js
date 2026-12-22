@@ -1,7 +1,7 @@
 let left = "trái";
 let right = "phải";
 console.log("Trước:", left, right);
-let tam = left;
+const temp = left;
 left = right;
-right = tam;
+right = temp;
 console.log("Sau:", left, right);
