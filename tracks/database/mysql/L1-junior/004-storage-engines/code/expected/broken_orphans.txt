@@ -1,0 +1,1 @@
+ERROR 1452 (23000) at line 4: Cannot add or update a child row: a foreign key constraint fails (`broken_orphans`.`#sql-temp`, CONSTRAINT `children_ibfk_1` FOREIGN KEY (`parent_id`) REFERENCES `parents` (`id`))

@@ -1,0 +1,7 @@
+                     QUERY PLAN
+-----------------------------------------------------
+ Bitmap Heap Scan on notes
+   Recheck Cond: (tags @> '{"nhãn 77"}'::text[])
+   ->  Bitmap Index Scan on notes_tags_idx
+         Index Cond: (tags @> '{"nhãn 77"}'::text[])
+(4 rows)

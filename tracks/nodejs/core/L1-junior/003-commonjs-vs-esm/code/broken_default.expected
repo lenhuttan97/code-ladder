@@ -1,0 +1,1 @@
+SyntaxError: The requested module './price.js' does not provide an export named 'default'

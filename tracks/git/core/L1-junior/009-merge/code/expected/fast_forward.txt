@@ -1,0 +1,12 @@
+$ git log --all --graph '--format=%s (%D)'
+* Add hours (add-hours)
+* Add menu (HEAD -> main)
+$ git merge add-hours --stat
+Updating bcb9da3..ccabf99
+Fast-forward
+ hours.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 hours.txt
+$ git log --graph '--format=%s (%D)'
+* Add hours (HEAD -> main, add-hours)
+* Add menu ()

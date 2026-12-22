@@ -1,0 +1,3 @@
+ERROR:  invalid input value for enum post_status: "publish"
+LINE 1: UPDATE posts SET status = 'publish' WHERE id = 3;
+                                  ^

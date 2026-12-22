@@ -1,0 +1,4 @@
+        enum_range
+--------------------------
+ {draft,review,published}
+(1 row)

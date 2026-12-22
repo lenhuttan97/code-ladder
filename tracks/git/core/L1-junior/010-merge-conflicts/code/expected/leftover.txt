@@ -1,0 +1,8 @@
+$ git diff --check
+price.py:1: leftover conflict marker
+price.py:3: leftover conflict marker
+price.py:5: leftover conflict marker
+$ git add price.py
+$ git commit -q --no-edit
+$ python3 price.py
+SyntaxError: invalid syntax

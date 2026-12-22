@@ -1,0 +1,26 @@
+$ git merge raise-price
+Auto-merging menu.txt
+CONFLICT (content): Merge conflict in menu.txt
+Automatic merge failed; fix conflicts and then commit the result.
+$ git status --short
+UU menu.txt
+$ cat menu.txt
+<<<<<<< HEAD
+trà đào 30000
+=======
+trà 35000
+>>>>>>> raise-price
+bánh 45000
+$ git diff --check
+$ git add menu.txt
+$ git commit -q --no-edit
+$ git log --graph --format=%s
+*   Merge branch 'raise-price'
+|\  
+| * Raise tea price
+* | Rename tea
+|/  
+* Add menu
+$ cat menu.txt
+trà đào 35000
+bánh 45000

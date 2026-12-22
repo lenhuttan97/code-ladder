@@ -1,0 +1,17 @@
+   title
+-----------
+ Học index
+(1 row)
+
+ tag | notes
+-----+-------
+ học |     1
+ nhà |     1
+ sql |     1
+(3 rows)
+
+   title   | pinned
+-----------+--------
+ Mua sữa   | t
+ Học index | f
+(2 rows)

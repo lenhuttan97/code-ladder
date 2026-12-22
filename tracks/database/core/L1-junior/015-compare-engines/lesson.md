@@ -4,14 +4,14 @@ track: database/core
 level: L1
 prereqs:
   - tracks/database/core/L1-junior/014-project-todo-schema
-status: draft
+status: verified
 scene3d: null
 sources:
   - https://sqlite.org/whentouse.html  # khi nào SQLite hợp, khi nào không
   - https://sqlite.org/stricttables.html  # bảng STRICT, từ 3.37.0
   - https://docs.docker.com/get-started/  # image, container
   - https://hub.docker.com/_/postgres  # POSTGRES_PASSWORD
-  - https://hub.docker.com/_/mysql  # MYSQL_ROOT_PASSWORD, thẻ lts
+  - https://hub.docker.com/_/mysql  # MYSQL_ROOT_PASSWORD
   - https://www.postgresql.org/docs/current/sql-syntax-lexical.html  # nháy đơn, nháy kép
   - https://dev.mysql.com/doc/refman/9.7/en/sql-mode.html  # ANSI_QUOTES, PIPES_AS_CONCAT
 video:
@@ -133,10 +133,8 @@ Lý do của từng quyết định:
 
 ## Cùng làm (We Do): tới lượt MySQL
 
-Phần này **chưa được chạy thử trên máy viết bài (UNVERIFIED)**; lệnh lấy theo tài liệu của image.
-
 ```bash
-docker run -d --rm --name learn-mysql -e MYSQL_ROOT_PASSWORD=____ mysql:lts
+docker run -d --rm --name learn-mysql -e MYSQL_ROOT_PASSWORD=____ mysql:8.4
 docker exec -it ____ mysql -uroot -plearn
 ```
 
@@ -155,7 +153,22 @@ nối thì chờ rồi thử lại.
 
 Đáp án: `learn`, `learn-mysql`, `AUTO_INCREMENT`.
 
-Theo bảng ở mục 3, `LIKE 'b%'` sẽ tìm ra `Bút`. Nối chuỗi dùng `CONCAT` vì `||` có nghĩa khác.
+Kết quả của hai câu `SELECT` (chạy trên MySQL 8.4.13):
+
+```text
++------+
+| name |
++------+
+| Bút  |
++------+
++------------------+
+| CONCAT('a', 'b') |
++------------------+
+| ab               |
++------------------+
+```
+
+Đúng như bảng ở mục 3, `LIKE 'b%'` tìm ra `Bút`. Nối chuỗi dùng `CONCAT` vì `||` có nghĩa khác.
 
 ## Tự làm (You Do)
 

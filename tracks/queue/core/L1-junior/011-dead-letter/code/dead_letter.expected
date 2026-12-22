@@ -1,0 +1,4 @@
+Kết quả: [10000, 12000]
+Hàng chính còn 0 - dead letter có 2
+JSONDecodeError | {hỏng
+KeyError | {"quantity": 3}

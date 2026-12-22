@@ -1,0 +1,13 @@
+# minh
+$ git switch -q -c add-milk
+$ git push -q -u origin add-milk
+$ git log --format=%s origin/main..add-milk
+feat: add milk
+$ git diff --stat origin/main...add-milk
+ menu.txt | 1 +
+ 1 file changed, 1 insertion(+)
+# after review
+$ git push -q
+$ git log --format=%s origin/main..origin/add-milk
+fix: correct milk price
+feat: add milk

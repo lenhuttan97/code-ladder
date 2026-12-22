@@ -1,0 +1,16 @@
+$ git status --short
+ M price.py
+?? README.md
+$ git add price.py
+$ git commit -q -m 'fix(price): reject negative quantity' -m 'A typo in the form sent -1 and produced a refund.'
+$ git add README.md
+$ git commit -q -m 'docs: add readme'
+$ git log --format=%s
+docs: add readme
+fix(price): reject negative quantity
+chore: add project skeleton
+$ git log -1 --format=%B HEAD~1
+fix(price): reject negative quantity
+
+A typo in the form sent -1 and produced a refund.
+

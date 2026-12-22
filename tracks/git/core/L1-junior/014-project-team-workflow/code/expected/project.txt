@@ -1,0 +1,33 @@
+# minh
+$ git switch -q -c feat/hours
+$ git push -q -u origin feat/hours
+# lan
+$ git pull -q
+$ git switch -q -c fix/tea-price
+$ git push -q -u origin fix/tea-price
+# merge the first pull request
+$ git switch -q fix/tea-price
+$ git merge -q main
+Auto-merging menu.txt
+CONFLICT (content): Merge conflict in menu.txt
+Automatic merge failed; fix conflicts and then commit the result.
+$ git status --short
+UU menu.txt
+$ git add menu.txt
+$ git commit -q --no-edit
+$ git push -q
+# merge the second pull request
+# minh
+$ git switch -q main
+$ git pull -q
+$ cat menu.txt
+Mở cửa 8h
+trà 35000
+$ git log --first-parent --format=%s
+Merge pull request #2 from lan/fix/tea-price
+Merge pull request #1 from minh/feat/hours
+chore: ignore local settings
+Add menu
+$ git ls-files
+.gitignore
+menu.txt

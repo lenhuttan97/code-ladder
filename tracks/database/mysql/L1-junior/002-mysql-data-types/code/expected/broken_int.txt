@@ -1,0 +1,1 @@
+ERROR 1264 (22003) at line 2: Out of range value for column 'balance' at row 1

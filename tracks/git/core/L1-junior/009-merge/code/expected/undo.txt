@@ -1,0 +1,8 @@
+$ git log --format=%s -1
+Merge branch 'experiment'
+$ git reset --hard -q ORIG_HEAD
+$ git log --format=%s
+Add address
+Add menu
+$ git branch --no-merged
+  experiment

@@ -1,0 +1,5 @@
+$ git log --reverse --format=%s --extended-regexp --grep '^(feat|fix|docs|test|chore|refactor)(\([a-z-]+\))?!?: '
+feat: add cart
+docs: explain setup
+fix(cart): keep items after reload
+feat!: drop old price format

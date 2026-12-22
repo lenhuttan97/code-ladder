@@ -1,0 +1,7 @@
+giây 0: thử lại sau 1 giây
+giây 0: dead letter
+giây 1: thử lại sau 2 giây
+giây 3: đã gửi
+giây 5: trùng, bỏ qua
+Hộp thư: ['lan@example.com']
+Dead letter: {'id': 'dk-2', 'body': 'sai-dia-chi', 'reason': 'địa chỉ sai'}

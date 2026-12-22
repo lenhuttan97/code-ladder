@@ -1,0 +1,4 @@
+$ git merge -q --no-edit rename
+$ git status --short
+$ python3 report.py
+ImportError: cannot import name 'tax' from 'tax' (tax.py)

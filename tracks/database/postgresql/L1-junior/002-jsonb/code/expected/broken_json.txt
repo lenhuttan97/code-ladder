@@ -1,0 +1,5 @@
+ERROR:  invalid input syntax for type json
+LINE 1: INSERT INTO products VALUES (4, 'Bút', 5000, '{size: "S"}');
+                                                     ^
+DETAIL:  Token "size" is invalid.
+CONTEXT:  JSON data, line 1: {size...

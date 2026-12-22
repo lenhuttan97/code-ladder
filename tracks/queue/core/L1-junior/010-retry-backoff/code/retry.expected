@@ -1,0 +1,6 @@
+Lịch chờ: [1, 2, 4, 8, 16, 32, 60, 60]
+giây 0: lan@example.com lần 1 - dịch vụ quá tải, chờ 1 giây
+giây 0: sai-dia-chi lần 1 - bỏ: địa chỉ sai
+giây 1: lan@example.com lần 2 - dịch vụ quá tải, chờ 2 giây
+giây 3: lan@example.com lần 3 - dịch vụ quá tải, chờ 4 giây
+giây 7: lan@example.com lần 4 - xong

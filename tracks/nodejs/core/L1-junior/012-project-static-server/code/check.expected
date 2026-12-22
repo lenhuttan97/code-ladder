@@ -1,0 +1,8 @@
+GET / 200 text/html; charset=utf-8 72
+GET /style.css 200 text/css; charset=utf-8 20
+HEAD /style.css?v=2 200 text/css; charset=utf-8 0
+GET /khong-co.html 404 text/plain; charset=utf-8 18
+GET /../package.json 404 text/plain; charset=utf-8 18
+GET /..%2fpackage.json 404 text/plain; charset=utf-8 18
+GET /% 404 text/plain; charset=utf-8 18
+POST / 405 text/plain; charset=utf-8 20

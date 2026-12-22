@@ -1,0 +1,23 @@
+                                   Table "public.products"
+   Column   |           Type           | Collation | Nullable |           Default
+------------+--------------------------+-----------+----------+------------------------------
+ id         | bigint                   |           | not null | generated always as identity
+ name       | text                     |           | not null |
+ price      | numeric(12,2)            |           | not null |
+ active     | boolean                  |           | not null | true
+ created_at | timestamp with time zone |           | not null | now()
+Indexes:
+    "products_pkey" PRIMARY KEY, btree (id)
+Check constraints:
+    "products_name_check" CHECK (length(name) <= 100)
+
+ id | name | price | active
+----+------+-------+--------
+  1 | Trà  |  0.10 | t
+  2 | Bánh |  0.20 | t
+(2 rows)
+
+ exact |     approximate
+-------+---------------------
+  0.30 | 0.30000000000000004
+(1 row)

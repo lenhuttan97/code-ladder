@@ -1,0 +1,25 @@
+    title    | first_tag | tag_count
+-------------+-----------+-----------
+ Học SQL     | sql       |         2
+ Index là gì | sql       |         2
+ Ghi chú     | NULL      |         0
+(3 rows)
+
+    title
+-------------
+ Học SQL
+ Index là gì
+(2 rows)
+
+     tag     | count
+-------------+-------
+ sql         |     2
+ beginner    |     1
+ performance |     1
+(3 rows)
+
+    title    |  status
+-------------+-----------
+ Học SQL     | published
+ Index là gì | review
+(2 rows)

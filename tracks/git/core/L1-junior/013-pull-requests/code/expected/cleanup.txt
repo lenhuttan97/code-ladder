@@ -1,0 +1,11 @@
+# minh
+# lan
+# minh
+$ git switch -q main
+$ git pull -q --prune
+$ git branch -d add-milk
+Deleted branch add-milk (was 060ced6).
+$ git branch -a
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main

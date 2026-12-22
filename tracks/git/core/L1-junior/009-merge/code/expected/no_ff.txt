@@ -1,0 +1,11 @@
+$ git merge --no-ff -q --no-edit add-hours
+$ git log --graph --format=%s
+*   Merge branch 'add-hours'
+|\  
+| * Fix hours
+| * Add hours
+|/  
+* Add menu
+$ git log --first-parent --format=%s
+Merge branch 'add-hours'
+Add menu

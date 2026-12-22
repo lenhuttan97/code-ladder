@@ -1,0 +1,9 @@
+ sku |  name
+-----+--------
+ BUT | Bút bi
+(1 row)
+
+ sku
+-----
+ VO
+(1 row)

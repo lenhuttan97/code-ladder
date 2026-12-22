@@ -1,0 +1,13 @@
+                      QUERY PLAN
+-------------------------------------------------------
+ Bitmap Heap Scan on products
+   Recheck Cond: (attrs @> '{"code": 500}'::jsonb)
+   ->  Bitmap Index Scan on products_attrs_idx
+         Index Cond: (attrs @> '{"code": 500}'::jsonb)
+(4 rows)
+
+                     QUERY PLAN
+----------------------------------------------------
+ Seq Scan on products
+   Filter: ((attrs ->> 'code'::text) = '500'::text)
+(2 rows)

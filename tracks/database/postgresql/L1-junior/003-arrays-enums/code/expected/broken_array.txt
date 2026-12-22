@@ -1,0 +1,4 @@
+ERROR:  malformed array literal: "["sql"]"
+LINE 1: UPDATE posts SET tags = '["sql"]' WHERE id = 3;
+                                ^
+DETAIL:  "[" must introduce explicitly-specified array dimensions.

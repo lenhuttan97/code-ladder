@@ -1,0 +1,9 @@
+$ git switch sale
+error: Your local changes to the following files would be overwritten by checkout:
+	menu.txt
+
+Aborting
+$ cat menu.txt
+trà 32000
+$ git branch --show-current
+main

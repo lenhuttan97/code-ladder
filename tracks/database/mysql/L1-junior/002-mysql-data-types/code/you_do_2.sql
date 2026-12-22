@@ -1,0 +1,5 @@
+CREATE TABLE t (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(5));
+INSERT INTO t (name) VALUES ('a'), ('b'), ('c');
+DELETE FROM t WHERE id = 3;
+INSERT INTO t (name) VALUES ('d');
+SELECT id FROM t ORDER BY id;

@@ -1,0 +1,3 @@
+CREATE TABLE tags (name VARCHAR(30) UNIQUE);
+INSERT INTO tags VALUES ('má');
+INSERT INTO tags VALUES ('ma');

@@ -1,0 +1,11 @@
+# minh
+# lan
+# minh
+$ git fetch -q
+$ git log --format=%s add-milk..origin/main
+docs: add address
+$ git merge -q --no-edit origin/main
+$ git push -q
+$ git diff --stat origin/main...add-milk
+ milk.txt | 1 +
+ 1 file changed, 1 insertion(+)
