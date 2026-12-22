@@ -1,0 +1,3 @@
+64 cells, mark when pushed: 64 pushes
+64 cells, mark when popped: 12869 pushes
+rows shared: [[1, 0, 0], [1, 0, 0]]

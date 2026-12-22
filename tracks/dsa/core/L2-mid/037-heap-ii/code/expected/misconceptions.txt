@@ -1,0 +1,3 @@
+heap is not sorted: [1, 2, 4, 5, 3]
+wrong side kept: [1, 2] expected [4, 5]
+TypeError: '<' not supported between instances of 'dict' and 'dict'

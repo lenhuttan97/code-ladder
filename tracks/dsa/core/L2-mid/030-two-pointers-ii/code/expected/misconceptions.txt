@@ -1,0 +1,2 @@
+no skip: [[-1, 0, 1], [-1, 0, 1]]
+move taller: 3 expected 12

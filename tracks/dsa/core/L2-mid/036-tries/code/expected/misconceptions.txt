@@ -1,0 +1,3 @@
+search ban: False | starts_with ban: True
+search without is_word: True
+shared default: {'a': [1], 'b': [1]}

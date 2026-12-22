@@ -1,0 +1,3 @@
+greedy coins: 3 | dp: 2
+highest only: 3 | both: 24
+25 houses without a table: 392835 calls
