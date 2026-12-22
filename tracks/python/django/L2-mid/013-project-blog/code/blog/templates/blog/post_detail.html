@@ -1,0 +1,12 @@
+{% extends "blog/base.html" %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+  <h1>{{ post.title }}{% if not post.is_published %} (bản nháp){% endif %}</h1>
+  {{ post.body|linebreaks }}
+  {% if post.author == user %}<a href="{% url 'post-update' post.pk %}">Sửa</a>{% endif %}
+  <h2>Bình luận</h2>
+  {% for comment in comments %}<p>{{ comment.author.username }}: {{ comment.text }}</p>{% endfor %}
+  {% if user.is_authenticated and post.is_published %}
+    <form method="post" action="{% url 'comment-create' post.pk %}">{% csrf_token %}{{ form.as_div }}<button>Gửi</button></form>
+  {% endif %}
+{% endblock %}

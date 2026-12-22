@@ -1,0 +1,7 @@
+{"id": 1, "name": "Trà", "category": "Đồ uống", "price": 30, "sale_price": 25, "final_price": 25, "reviews": [{"stars": 5, "text": "ngon"}]}
+False
+  name: Đừng viết hoa cả tên. (invalid)
+  category: Object with name=Kẹo does not exist. (does_not_exist)
+  price: Ensure this value is greater than or equal to 1. (min_value)
+saved: 2 35 cost: 0
+partial: False {'sale_price': [ErrorDetail(string='Giá giảm phải thấp hơn giá gốc.', code='invalid')]}

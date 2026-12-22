@@ -1,0 +1,5 @@
+get, no match: DoesNotExist: Product matching query does not exist.
+get, two matches: MultipleObjectsReturned: get() returned more than one Product -- it returned 2!
+first() when empty: None
+join repeats rows: 4 | distinct: 2
+annotate then filter: [('Bánh', 2), ('Đồ uống', 6)] | filter then annotate: [('Bánh', 1), ('Đồ uống', 2)]

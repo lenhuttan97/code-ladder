@@ -1,0 +1,9 @@
+filter:   ['Trà sen']
+exclude:  ['Bánh kem']
+Q or:     ['Bánh mì', 'Cà phê']
+not:      ['Trà đào', 'Cà phê']
+aggregate: {'total': 553, 'average': 77.0}
+annotate: Đồ uống 3 14200
+annotate: Bánh 2 4500
+annotate: Kẹo 0 None
+having:    ['Đồ uống']

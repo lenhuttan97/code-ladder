@@ -1,0 +1,7 @@
+201 201 201 
+3 http://testserver/api/products/?page=2 {'id': 1, 'name': 'Trà', 'category': 'Đồ uống', 'price': 30, 'average_stars': 4.5}
+['Cà phê', 'Trà']
+['Cà phê']
+[{'id': 1, 'stars': 4, 'text': ''}, {'id': 2, 'stars': 5, 'text': ''}]
+28 204
+{'detail': 'nhóm còn sản phẩm'} 405

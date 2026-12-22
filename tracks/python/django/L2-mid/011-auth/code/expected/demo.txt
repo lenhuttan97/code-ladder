@@ -1,0 +1,6 @@
+stored as: pbkdf2_sha256 | contains the password: False
+right: lan | wrong: None
+123 refused: 2 reason(s)
+password1234 refused: 1 reason(s)
+before: False
+same object: False | fetched again: True

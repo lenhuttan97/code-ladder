@@ -1,0 +1,7 @@
+<p>Xin chào {{ user.username }}</p>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Đăng xuất</button></form>
+{% for note in notes %}
+  <p>{{ note.text }}
+    {% if perms.notes.publish_note %}<button form="publish-{{ note.pk }}">Đăng</button>{% endif %}
+  </p>
+{% endfor %}

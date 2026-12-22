@@ -1,0 +1,4 @@
+{% for recipe in recipe_list %}
+  <p><a href="{{ recipe.get_absolute_url }}">{{ recipe.title }}</a> ({{ recipe.minutes }} phút, {{ recipe.author.username }})</p>
+{% endfor %}
+{% if page_obj.has_next %}<a href="{% querystring page=page_obj.next_page_number %}">Trang sau</a>{% endif %}

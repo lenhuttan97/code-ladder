@@ -1,0 +1,4 @@
+tags, nothing prepared: 11 queries
+prefetch_related: 2 queries
+filter after prefetch: 12 queries
+Prefetch object: 2 queries
