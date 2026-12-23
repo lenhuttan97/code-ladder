@@ -11,7 +11,7 @@ catalog_version: 1
 ## Scene 1 — Hook
 
 - type: hook
-- duration: 4.4s
+- duration: 3.8s
 - transition_in: cut
 - layout: nội dung trong x 120–960, y 240–1380 (rộng hơn vùng an toàn 9:16: cần chỗ cho chữ to)
 - camera: drift
@@ -30,7 +30,7 @@ catalog_version: 1
 ## Scene 3 — Analogy
 
 - type: analogy
-- duration: 8.5s
+- duration: 8.24s
 - transition_in: xfade
 - layout: nội dung trong x 120–960, y 240–1380 (rộng hơn vùng an toàn 9:16: cần chỗ cho chữ to)
 - camera: drift
@@ -40,18 +40,18 @@ catalog_version: 1
 ## Scene 4 — Token: một mẩu chữ
 
 - type: board
-- duration: 9.5s
+- duration: 9.2s
 - transition_in: xfade
 - layout: nội dung trong x 120–960, y 240–1380 (rộng hơn vùng an toàn 9:16: cần chỗ cho chữ to)
 - camera: drift
 - voiceover: Trước hết, nó cắt câu thành những mẩu nhỏ, gọi là token. Từ hay gặp thì để nguyên. Từ hiếm thì cắt ra. Như từ unwatched trong tiếng Anh có thể thành ba mẩu.
-- slots: {"board.layout": "flow", "board.items": [{"t": "un", "at": "từ unwatched"}, {"t": "watch", "at": "có thể thành"}, {"t": "ed", "at": "ba mẩu"}], "board.title": "Token: một mẩu chữ", "board.kicker": "unwatched"}
-- beats: "từ unwatched" → un; "có thể thành" → watch; "ba mẩu" → ed
+- slots: {"board.layout": "rows", "board.items": [{"t": "Từ hay gặp", "s": "để nguyên", "at": "Từ hay gặp", "icon": "check", "c": 1}, {"t": "Từ hiếm", "s": "cắt thành nhiều mẩu", "at": "Từ hiếm", "icon": "pencil", "c": 2}, {"t": "un + watch + ed", "s": "một từ, ba mẩu", "at": "unwatched", "icon": "file", "c": 3}], "board.title": "Token: một mẩu chữ", "board.kicker": "BƯỚC ĐẦU"}
+- beats: "Từ hay gặp" → Từ hay gặp; "Từ hiếm" → Từ hiếm; "unwatched" → un + watch + ed
 
 ## Scene 5 — Vòng lặp bốn bước
 
 - type: board
-- duration: 9.5s
+- duration: 9.44s
 - transition_in: xfade
 - layout: nội dung trong x 120–960, y 240–1380 (rộng hơn vùng an toàn 9:16: cần chỗ cho chữ to)
 - camera: drift
@@ -62,29 +62,29 @@ catalog_version: 1
 ## Scene 6 — Mỗi vòng thêm một chữ
 
 - type: board
-- duration: 9.3s
+- duration: 8.64s
 - transition_in: xfade
 - layout: nội dung trong x 120–960, y 240–1380 (rộng hơn vùng an toàn 9:16: cần chỗ cho chữ to)
 - camera: drift
 - voiceover: Xem thử nhé. Câu đang có là: Hôm nay trời rất. Nó chọn chữ nóng. Câu mới thành: Hôm nay trời rất nóng. Rồi nó đọc lại cả câu này, và đoán tiếp.
-- slots: {"board.layout": "rows", "board.items": [{"t": "Hôm nay trời rất ___", "at": "Hôm nay trời rất"}, {"t": "Hôm nay trời rất nóng ___", "at": "Hôm nay trời rất nóng"}, {"t": "…rất nóng, nên ___", "at": "đoán tiếp"}], "board.title": "Mỗi vòng thêm một chữ", "board.kicker": "CHẠY THỬ"}
-- beats: "Hôm nay trời rất" → Hôm nay trời rất ___; "Hôm nay trời rất nóng" → Hôm nay trời rất nóng ___; "đoán tiếp" → …rất nóng, nên ___
+- slots: {"board.layout": "rows", "board.items": [{"t": "Hôm nay trời rất ___", "at": "Hôm nay trời rất"}, {"t": "…trời rất nóng ___", "at": "Hôm nay trời rất nóng"}, {"t": "…rất nóng, nên ___", "at": "đoán tiếp"}], "board.title": "Mỗi vòng thêm một chữ", "board.kicker": "CHẠY THỬ"}
+- beats: "Hôm nay trời rất" → Hôm nay trời rất ___; "Hôm nay trời rất nóng" → …trời rất nóng ___; "đoán tiếp" → …rất nóng, nên ___
 
-## Scene 7 — versus
+## Scene 7 — Soạn sẵn hay viết dần?
 
 - type: board
-- duration: 8.5s
+- duration: 7.66s
 - transition_in: xfade
 - layout: nội dung trong x 120–960, y 240–1380 (rộng hơn vùng an toàn 9:16: cần chỗ cho chữ to)
 - camera: drift
 - voiceover: Nhìn nó gõ, bạn dễ tưởng nó soạn xong trong đầu rồi. Thật ra không có bản nháp nào hết. Chữ vừa viết ra quyết định luôn chữ tiếp theo.
-- slots: {"board.layout": "versus", "board.items": [{"t": "Hay nghĩ", "at": "soạn xong trong đầu", "l": ["Soạn sẵn cả câu", "Rồi gõ ra cho mình xem"], "c": "err", "icon": "cross"}, {"t": "Thực ra", "at": "Chữ vừa viết", "l": ["Viết từng token", "Chữ trước dẫn chữ sau"], "c": "ok", "icon": "check"}], "board.kicker": "CÚ LẬT"}
+- slots: {"board.layout": "versus", "board.items": [{"t": "Hay nghĩ", "at": "soạn xong trong đầu", "l": ["Soạn sẵn cả câu", "Rồi gõ ra cho mình xem"], "c": "err", "icon": "cross"}, {"t": "Thực ra", "at": "Chữ vừa viết", "l": ["Viết từng token", "Chữ trước dẫn chữ sau"], "c": "ok", "icon": "check"}], "board.title": "Soạn sẵn hay viết dần?", "board.kicker": "CÚ LẬT"}
 - beats: "soạn xong trong đầu" → Hay nghĩ; "Chữ vừa viết" → Thực ra
 
 ## Scene 8 — React
 
 - type: react
-- duration: 2.9s
+- duration: 2.5s
 - transition_in: xfade
 - layout: nội dung trong x 120–960, y 240–1380 (rộng hơn vùng an toàn 9:16: cần chỗ cho chữ to)
 - camera: drift
@@ -94,18 +94,18 @@ catalog_version: 1
 ## Scene 9 — Mang về ba ý
 
 - type: board
-- duration: 10.3s
+- duration: 10.04s
 - transition_in: xfade
 - layout: nội dung trong x 120–960, y 240–1380 (rộng hơn vùng an toàn 9:16: cần chỗ cho chữ to)
 - camera: drift
 - voiceover: Ba ý mang về. Token là một mẩu chữ. AI viết bằng cách đoán token kế tiếp, lặp đi lặp lại. Và câu trả lời là bản vừa viết ra, không phải bản lấy từ trong kho.
-- slots: {"board.layout": "rows", "board.items": [{"t": "Token = một mẩu chữ", "at": "Token là"}, {"t": "Đoán, gắn, lặp lại", "at": "AI viết bằng cách"}, {"t": "Vừa viết ra, không lấy từ kho", "at": "bản vừa viết ra"}], "board.title": "Mang về ba ý", "board.kicker": "TÓM TẮT"}
-- beats: "Token là" → Token = một mẩu chữ; "AI viết bằng cách" → Đoán, gắn, lặp lại; "bản vừa viết ra" → Vừa viết ra, không lấy từ kho
+- slots: {"board.layout": "rows", "board.items": [{"t": "Token = một mẩu chữ", "at": "Token là"}, {"t": "Đoán, gắn, lặp lại", "at": "AI viết bằng cách"}, {"t": "Không lấy sẵn từ kho", "at": "bản vừa viết ra"}], "board.title": "Mang về ba ý", "board.kicker": "TÓM TẮT"}
+- beats: "Token là" → Token = một mẩu chữ; "AI viết bằng cách" → Đoán, gắn, lặp lại; "bản vừa viết ra" → Không lấy sẵn từ kho
 
 ## Scene 10 — Cta
 
 - type: cta
-- duration: 9.0s
+- duration: 9.06s
 - transition_in: xfade
 - layout: nội dung trong x 120–960, y 240–1380 (rộng hơn vùng an toàn 9:16: cần chỗ cho chữ to)
 - camera: drift

@@ -1,0 +1,311 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--scene-bg, var(--night, #0f1b2d));
+      color: var(--text, #e8eef7);
+      font-family: var(--font-body, "Inter", system-ui, sans-serif);
+    }
+    #hook-clip {
+      position: absolute;
+      inset: 0;
+      background: var(--scene-bg, var(--night, #0f1b2d));
+      overflow: hidden;
+    }
+    .content-column {
+      position: absolute;
+      left: 120px;
+      top: 240px;
+      width: 840px;
+      height: 1140px;
+      box-sizing: border-box;
+      padding-right: 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      text-align: left;
+    }
+    #hook-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55em;
+      margin: 0;
+      font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+      font-weight: 500;
+      font-size: 38px;
+      line-height: 1;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted, #93a6c2);
+      white-space: nowrap;
+    }
+    #hook-kicker .kicker-star {
+      color: var(--accent, #4fc3f7);
+    }
+    #hook-number-wrap {
+      display: flex;
+      align-items: baseline;
+      justify-content: flex-start;
+      gap: 8px;
+      flex: none;
+      transform-origin: left center;
+    }
+    #hook-number-value {
+      font-family: var(--font-display, "EB Garamond", Georgia, serif);
+      font-weight: 400;
+      font-size: 560px;
+      line-height: 0.82;
+      letter-spacing: -0.06em;
+      color: var(--c-6, #ffd23f);
+      text-shadow: 0 0 80px color-mix(in srgb, var(--c-6, #ffd23f) 35%, transparent);
+    }
+    #hook-number-unit {
+      font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+      font-weight: 600;
+      font-size: 200px;
+      line-height: 1;
+      color: var(--muted, #93a6c2);
+    }
+    #hook-question {
+      margin: 0;
+      max-width: 768px;
+      font-family: var(--font-display, "EB Garamond", Georgia, serif);
+      font-weight: 400;
+      font-size: 132px;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: var(--text, #e8eef7);
+      overflow-wrap: break-word;
+    }
+    #hook-question .hook-word {
+      display: inline-block;
+    }
+    #hook-stage {
+      display: none;
+      flex: 1 1 0;
+      min-height: 0;
+      box-sizing: border-box;
+      width: calc(100% + 72px);
+      margin: 34px 0;
+      padding: 26px 0 0;
+      justify-content: center;
+      border-radius: 24px;
+      background: color-mix(in srgb, var(--brand, #4fc3f7) 22%, var(--card, #17283f));
+      overflow: hidden;
+    }
+    #hook-stage.is-on {
+      display: flex;
+    }
+    #hook-mascot {
+      height: 100%;
+      width: auto;
+    }
+    .is-wide #hook-stage {
+      grid-column: 2;
+      grid-row: 2;
+      width: 520px;
+      height: 660px;
+      margin: 0;
+    }
+    .is-wide #hook-stage.is-on ~ #hook-question {
+      grid-column: 1;
+      grid-row: 2;
+      max-width: 1000px;
+      font-size: 132px;
+    }
+    .is-wide .content-column {
+      left: 160px;
+      top: 110px;
+      width: 1600px;
+      height: 760px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-content: center;
+      align-items: center;
+      column-gap: 80px;
+      row-gap: 28px;
+    }
+    .is-wide .kicker {
+      grid-column: 1 / -1;
+      justify-self: start;
+      margin: 0;
+    }
+    .is-wide #hook-question {
+      max-width: 1500px;
+      font-size: 150px;
+    }
+    .is-wide #hook-number-value {
+      font-size: 420px;
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="hook"
+    data-width="1080"
+    data-height="1920"
+    data-composition-variables='[{"id":"hook-text","type":"string","label":"Hook text","default":"Vì sao 90% thời gian Java chạy trong JVM?"},{"id":"hook-number","type":"string","label":"Hook number (empty: no number)","default":""},{"id":"hook-icon","type":"string","label":"Hook icon","default":""},{"id":"hook-pose","type":"string","label":"Mascot pose when there is no number: stand, wave, point, think, cheer, shrug (empty: none)","default":""}]'
+  >
+    <div id="hook-clip" class="clip" data-start="0" data-duration="4" data-track-index="0" data-track-kind="graphics">
+      <div class="content-column">
+        <div id="hook-kicker" class="kicker">
+          <svg class="kicker-star" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2L4.2 19.8"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span id="hook-kicker-text">CON SỐ</span>
+        </div>
+        <div id="hook-number-wrap">
+          <div id="hook-number-value">90</div>
+          <div id="hook-number-unit">%</div>
+        </div>
+        <div id="hook-stage"><img id="hook-mascot" alt="" /></div>
+        <h1 id="hook-question">Vì sao 90% thời gian Java chạy trong JVM?</h1>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      // 16:9 projects mark the scene clip so the .is-wide rules below take over the 9:16 layout.
+      var wideHost = document.querySelector('[data-composition-id="hook"]');
+      var wide = !!wideHost && Number(wideHost.getAttribute("data-width")) > Number(wideHost.getAttribute("data-height"));
+      if (wide) document.getElementById("hook-clip").classList.add("is-wide");
+      var hyperframes = window.__hyperframes;
+      var vars =
+        hyperframes && typeof hyperframes.getVariables === "function"
+          ? hyperframes.getVariables()
+          : {};
+      var pick = function (key, fallback) {
+        var value = vars[key];
+        return value === undefined || value === null || value === "" ? fallback : String(value);
+      };
+
+      var questionText = pick("hook-text", "Vì sao 90% thời gian Java chạy trong JVM?");
+      var numberEl = document.getElementById("hook-number-value");
+      var rawNumber = pick("hook-number", "");
+      var target = Number(rawNumber);
+      var hasNumber = rawNumber !== "" && Number.isFinite(target);
+      if (hasNumber) numberEl.textContent = String(target);
+      else {
+        document.getElementById("hook-number-wrap").style.display = "none";
+        document.getElementById("hook-kicker-text").textContent = "CÂU HỎI";
+        var pose = pick("hook-pose", "");
+        if (pose) {
+          var mascot = document.getElementById("hook-mascot");
+          mascot.src = "assets/mascot-full-" + pose + ".svg";
+          document.getElementById("hook-stage").classList.add("is-on");
+        }
+      }
+
+      var question = document.getElementById("hook-question");
+      var qWords = questionText.trim().split(/\s+/);
+      question.textContent = "";
+      var numberWord = null;
+      var lastWord = null;
+      qWords.forEach(function (word, index) {
+        if (index > 0) question.appendChild(document.createTextNode(" "));
+        var span = document.createElement("span");
+        span.className = "hook-word";
+        if (/\d/.test(word) && !numberWord) {
+          numberWord = span;
+          span.id = "hook-question-number";
+        }
+        span.textContent = word;
+        question.appendChild(span);
+      });
+      var wordEls = question.querySelectorAll(".hook-word");
+      if (wordEls.length) {
+        lastWord = wordEls[wordEls.length - 1];
+        if (lastWord.id !== "hook-question-number") lastWord.id = "hook-question-last";
+      }
+      if (numberWord === lastWord) lastWord = null;
+
+      var unit = document.getElementById("hook-number-unit");
+      var wrap = document.getElementById("hook-number-wrap");
+      var cssVar = function (name, fallback) {
+        var value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        return value || fallback;
+      };
+      var HIGHLIGHT = cssVar("--c-6", "#ffd23f");
+      var tl = gsap.timeline({ paused: true });
+      if (document.getElementById("hook-stage").classList.contains("is-on")) {
+        tl.fromTo("#hook-mascot", { rotation: -3, transformOrigin: "50% 100%" }, { rotation: 3, duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 7 }, 0);
+      }
+      if (numberWord) {
+        tl.fromTo(
+          numberEl,
+          { color: HIGHLIGHT },
+          { color: "#e8eef7", duration: 0.4, ease: "power2.out", immediateRender: false },
+          1.5,
+        );
+        tl.fromTo(
+          numberWord,
+          { color: "#e8eef7" },
+          { color: HIGHLIGHT, duration: 0.4, ease: "power2.out", immediateRender: false },
+          1.5,
+        );
+      }
+      if (lastWord) {
+        if (numberWord) {
+          tl.fromTo(
+            numberWord,
+            { color: HIGHLIGHT },
+            { color: "#e8eef7", duration: 0.4, ease: "power2.out", immediateRender: false },
+            3.5,
+          );
+        }
+        tl.fromTo(
+          lastWord,
+          { color: "#e8eef7" },
+          { color: HIGHLIGHT, duration: 0.4, ease: "power2.out", immediateRender: false },
+          3.5,
+        );
+        tl.fromTo(
+          lastWord,
+          { color: HIGHLIGHT },
+          { color: "#e8eef7", duration: 0.4, ease: "power2.out", immediateRender: false },
+          5.5,
+        );
+      } else if (numberWord) {
+        tl.fromTo(
+          numberWord,
+          { color: HIGHLIGHT },
+          { color: "#e8eef7", duration: 0.4, ease: "power2.out", immediateRender: false },
+          3.5,
+        );
+      }
+      tl.fromTo(
+        numberEl,
+        { color: "#e8eef7" },
+        { color: HIGHLIGHT, duration: 0.4, ease: "power2.out", immediateRender: false },
+        5.5,
+      );
+      tl.fromTo(
+        wrap,
+        { scale: 1 },
+        { scale: 1.04, duration: 0.5, ease: "power2.out", immediateRender: false },
+        5.5,
+      );
+      tl.fromTo(
+        unit,
+        { color: "#93a6c2" },
+        { color: "#e8eef7", duration: 0.4, ease: "power2.out", immediateRender: false },
+        5.5,
+      );
+
+      // Camera: slow drift over the whole clip so a held frame never sits still.
+      var driftClip = document.getElementById("hook-clip");
+      tl.fromTo(document.querySelector('[data-composition-id="hook"] .content-column'), { scale: 1, transformOrigin: "50% 50%" },
+        { scale: 1.035, duration: Number(driftClip.getAttribute("data-duration")), ease: "none", immediateRender: false }, 0);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>
