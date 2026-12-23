@@ -1,0 +1,10 @@
+== dev
+page-size: 5
+mailer: console
+đổi shop.page-size: 5 -> 30
+page-size mới: 30
+== prod
+page-size: 50
+mailer: smtp
+đổi shop.page-size: 50 -> 30
+page-size mới: 30

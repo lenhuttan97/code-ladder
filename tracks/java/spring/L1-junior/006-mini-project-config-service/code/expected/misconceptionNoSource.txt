@@ -1,0 +1,2 @@
+số nguồn: 0
+context vẫn khởi động

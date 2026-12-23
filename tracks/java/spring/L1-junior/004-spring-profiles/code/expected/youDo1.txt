@@ -1,0 +1,1 @@
+không đặt profile, FakePayment có mặt: true

@@ -1,0 +1,2 @@
+1. hai lần lấy cùng một giỏ: true
+2. context đã đóng, @PreDestroy của prototype không chạy

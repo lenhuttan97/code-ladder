@@ -1,0 +1,4 @@
+lưu đơn DH-1
+  giữ hàng cho đơn DH-1
+  gửi mail cho đơn DH-1 trên luồng main
+publishEvent đã trả về

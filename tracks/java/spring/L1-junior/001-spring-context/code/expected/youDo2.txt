@@ -1,0 +1,2 @@
+mặc định: sms
+số bean Notifier: 2

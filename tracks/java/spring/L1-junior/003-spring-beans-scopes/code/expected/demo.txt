@@ -1,0 +1,6 @@
+1. constructor
+2. @PostConstruct: mở kết nối
+singleton cùng đối tượng: true
+prototype cùng đối tượng: false
+sắp đóng context
+3. @PreDestroy: đóng kết nối

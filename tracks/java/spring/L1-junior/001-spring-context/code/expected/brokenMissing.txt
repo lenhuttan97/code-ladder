@@ -1,0 +1,2 @@
+UnsatisfiedDependencyException
+nguyên nhân: No qualifying bean of type 'brokenMissing.Notifier' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {}

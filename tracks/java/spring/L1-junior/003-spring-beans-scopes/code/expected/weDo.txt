@@ -1,0 +1,5 @@
+repository mở
+service bắt đầu
+-- đang chạy --
+service dừng
+repository đóng

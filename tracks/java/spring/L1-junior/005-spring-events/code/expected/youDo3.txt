@@ -1,0 +1,2 @@
+từ chối: email sai
+sự kiện đã nhận: [codeladder@example.com]

@@ -1,0 +1,2 @@
+shop.api-key = ***
+shop.page-size = 20

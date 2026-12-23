@@ -1,0 +1,5 @@
+profile: prod
+mailer: gửi qua SMTP
+shop.name: Cửa hàng Code Ladder
+shop.page-size: 50
+shop.currency: VND

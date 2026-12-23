@@ -1,0 +1,2 @@
+email: đã đặt sách
+cùng một đối tượng: true

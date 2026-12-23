@@ -1,0 +1,1 @@
+IllegalStateException: Required key 'shop.api-key' not found

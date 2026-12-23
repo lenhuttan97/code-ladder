@@ -1,0 +1,2 @@
+FullConfig: holder dùng đúng bean pool? true
+LiteConfig: holder dùng đúng bean pool? false
