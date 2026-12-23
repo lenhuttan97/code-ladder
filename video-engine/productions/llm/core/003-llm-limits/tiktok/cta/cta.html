@@ -1,0 +1,295 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--scene-bg, var(--night, #0f1b2d));
+      color: var(--text, #e8eef7);
+      font-family: var(--font-body, "Inter", system-ui, sans-serif);
+    }
+    #cta-clip {
+      position: absolute;
+      inset: 0;
+      background: var(--scene-bg, var(--night, #0f1b2d));
+      overflow: hidden;
+    }
+    .content-column {
+      position: absolute;
+      left: var(--content-left, 120px);
+      top: var(--content-top, 240px);
+      width: var(--content-width, 840px);
+      height: var(--content-height, 1140px);
+      box-sizing: border-box;
+      padding-right: 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      text-align: left;
+    }
+    #cta-kicker {
+      flex: none;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55em;
+      margin: 0;
+      font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+      font-weight: 500;
+      font-size: 38px;
+      line-height: 1;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted, #93a6c2);
+      white-space: nowrap;
+    }
+    #cta-kicker .kicker-star {
+      color: var(--accent, #4fc3f7);
+    }
+    #cta-headline {
+      flex: none;
+      margin: 26px 0 0 0;
+      max-width: 768px;
+      font-family: var(--font-display, "EB Garamond", Georgia, serif);
+      font-weight: 400;
+      font-size: 220px;
+      line-height: 0.92;
+      letter-spacing: -0.035em;
+      color: var(--text, #e8eef7);
+      overflow-wrap: break-word;
+    }
+    #cta-headline .cta-word {
+      display: inline-block;
+    }
+    #cta-next-card {
+      flex: 1;
+      min-height: 0;
+      margin-top: 28px;
+      box-sizing: border-box;
+      padding: 44px 40px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--card, #17283f);
+      border-radius: 18px;
+      border: 4px solid rgba(147, 166, 194, 0.55);
+      box-shadow: var(--shadow, 0 2px 6px rgba(0, 0, 0, 0.25));
+      overflow: hidden;
+    }
+    #cta-next-lesson {
+      margin: 0;
+      font-family: var(--font-display, "EB Garamond", Georgia, serif);
+      font-weight: 400;
+      font-size: 172px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--text, #e8eef7);
+      overflow-wrap: break-word;
+    }
+    #cta-next-lesson .cta-word {
+      display: inline-block;
+    }
+    #cta-next-foot {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    #cta-arrow {
+      width: 136px;
+      height: 136px;
+      flex: none;
+      color: var(--accent, #4fc3f7);
+    }
+    #cta-arrow path {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 3.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    #cta-channel {
+      flex: 1;
+      text-align: right;
+      font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+      font-weight: 500;
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: 0.04em;
+      color: var(--muted, #93a6c2);
+      white-space: nowrap;
+    }
+    .is-wide .content-column {
+      left: 160px;
+      top: 110px;
+      width: 1600px;
+      height: 760px;
+      padding-right: 0;
+    }
+    .is-wide #cta-headline {
+      max-width: none;
+      font-size: 168px;
+    }
+    .is-wide #cta-next-card {
+      margin-top: 64px;
+    }
+    .is-wide #cta-next-lesson {
+      font-size: 136px;
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="cta"
+    data-width="1080"
+    data-height="1920"
+    data-composition-variables='[{"id":"cta-next-lesson","type":"string","label":"Next lesson","default":"Bài tiếp: Vòng lặp trong Java"}]'
+  >
+    <div id="cta-clip" class="clip" data-start="0" data-duration="7.96" data-track-index="0" data-track-kind="graphics">
+      <div class="content-column">
+        <div id="cta-kicker" class="kicker">
+          <svg class="kicker-star" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2L4.2 19.8"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span>BÀI KẾ TIẾP</span>
+        </div>
+        <h1 id="cta-headline">Học tiếp nhé!</h1>
+        <div id="cta-next-card">
+          <h2 id="cta-next-lesson">Vòng lặp trong Java</h2>
+          <div id="cta-next-foot">
+            <svg id="cta-arrow" viewBox="0 0 72 72" aria-hidden="true">
+              <path d="M12 36h46M40 18l18 18-18 18" />
+            </svg>
+            <div id="cta-channel">CODE-LADDER · VIDEO MỖI TUẦN</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      // 16:9 projects mark the scene clip so the .is-wide rules above take over the 9:16 layout.
+      var wideHost = document.querySelector('[data-composition-id="cta"]');
+      var wide = !!wideHost && Number(wideHost.getAttribute("data-width")) > Number(wideHost.getAttribute("data-height"));
+      if (wide) document.getElementById("cta-clip").classList.add("is-wide");
+      // A short video ends by pointing at its own full version, not at the next lesson.
+      else document.querySelector("#cta-kicker span").textContent = "BẢN ĐẦY ĐỦ";
+      var hyperframes = window.__hyperframes;
+      var vars =
+        hyperframes && typeof hyperframes.getVariables === "function"
+          ? hyperframes.getVariables()
+          : {};
+      var pick = function (key, fallback) {
+        var value = vars[key];
+        return value === undefined || value === null || value === "" ? fallback : String(value);
+      };
+
+      var lessonText = pick("cta-next-lesson", "Bài tiếp: Vòng lặp trong Java");
+      lessonText = lessonText.replace(/^\s*Bài\s+tiếp\s*:\s*/i, "");
+      var lessonEl = document.getElementById("cta-next-lesson");
+      var lWords = lessonText.trim().split(/\s+/);
+      lessonEl.textContent = "";
+      var lessonKey = null;
+      lWords.forEach(function (word, index) {
+        if (index > 0) lessonEl.appendChild(document.createTextNode(" "));
+        var span = document.createElement("span");
+        span.className = "cta-word";
+        span.textContent = word;
+        if (index === lWords.length - 1) {
+          span.id = "cta-lesson-key";
+          lessonKey = span;
+        }
+        lessonEl.appendChild(span);
+      });
+
+      var headline = document.getElementById("cta-headline");
+      var hWords = "Học tiếp nhé!".split(/\s+/);
+      headline.textContent = "";
+      var headlineKey = null;
+      hWords.forEach(function (word, index) {
+        if (index > 0) headline.appendChild(document.createTextNode(" "));
+        var span = document.createElement("span");
+        span.className = "cta-word";
+        span.textContent = word;
+        if (index === 1) {
+          span.id = "cta-headline-key";
+          headlineKey = span;
+        }
+        headline.appendChild(span);
+      });
+
+      var arrow = document.getElementById("cta-arrow");
+      var cssVar = function (name, fallback) {
+        var value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        return value || fallback;
+      };
+      var BRAND = cssVar("--brand", "#4fc3f7");
+      var tl = gsap.timeline({ paused: true });
+      if (lessonKey) {
+        tl.fromTo(
+          arrow,
+          { color: BRAND },
+          { color: "#93a6c2", duration: 0.4, ease: "power2.out", immediateRender: false },
+          1.5,
+        );
+        tl.fromTo(
+          arrow,
+          { x: 0 },
+          { x: 16, duration: 0.5, ease: "power2.out", immediateRender: false },
+          1.5,
+        );
+        tl.fromTo(
+          lessonKey,
+          { color: "#e8eef7" },
+          { color: BRAND, duration: 0.4, ease: "power2.out", immediateRender: false },
+          1.5,
+        );
+        tl.fromTo(
+          lessonKey,
+          { color: BRAND },
+          { color: "#e8eef7", duration: 0.4, ease: "power2.out", immediateRender: false },
+          3.5,
+        );
+      }
+      if (headlineKey) {
+        tl.fromTo(
+          headlineKey,
+          { color: "#e8eef7" },
+          { color: BRAND, duration: 0.4, ease: "power2.out", immediateRender: false },
+          3.5,
+        );
+        tl.fromTo(
+          headlineKey,
+          { color: BRAND },
+          { color: "#e8eef7", duration: 0.4, ease: "power2.out", immediateRender: false },
+          5.5,
+        );
+      }
+      tl.fromTo(
+        arrow,
+        { color: "#93a6c2" },
+        { color: BRAND, duration: 0.4, ease: "power2.out", immediateRender: false },
+        5.5,
+      );
+      tl.fromTo(
+        arrow,
+        { x: 16 },
+        { x: 0, duration: 0.5, ease: "power2.out", immediateRender: false },
+        5.5,
+      );
+
+      // Camera: slow drift over the whole clip so a held frame never sits still.
+      var driftClip = document.getElementById("cta-clip");
+      tl.fromTo(document.querySelector('[data-composition-id="cta"] .content-column'), { scale: 1, transformOrigin: "50% 50%" },
+        { scale: 1.035, duration: Number(driftClip.getAttribute("data-duration")), ease: "none", immediateRender: false }, 0);
+      window.__timelines["cta"] = tl;
+    })();
+  </script>
+</template>

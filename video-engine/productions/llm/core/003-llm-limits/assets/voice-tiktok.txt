@@ -1,0 +1,9 @@
+AI kể tên một cuốn sách không hề có, mà giọng vẫn chắc nịch!
+Ví dụ, bạn nhờ nó giới thiệu một cuốn sách nuôi mèo. Nó đưa đủ tên sách, tên tác giả, cả số trang. Bạn đi tìm thì không có cuốn nào như vậy.
+Chuyện này gọi là hallucination, tức là bịa mà nghe như thật. AI viết bằng cách chọn mẩu chữ hợp với câu đang viết. Không có bước nào hỏi: điều này có thật không?
+Thiếu thông tin thì nó vẫn phải chọn một chữ. Mà tên tác giả, tên tạp chí, số trang đều có khuôn quen. Nó ghép theo khuôn, nên nhìn y như thật.
+Đã sai một chữ, chữ sau lại dựa vào chỗ sai đó. Giống như quả cầu tuyết lăn xuống dốc, càng lăn càng to.
+Vậy hỏi lại lần nữa cho chắc nhé? Không ăn thua đâu. Nó chỉ chạy lại đúng vòng đó, vẫn thiếu thông tin như cũ. Câu mới khác đi, chứ chưa chắc đúng hơn.
+Ơ, vậy phải làm sao?
+Làm ba việc này nhé. Dặn nó: không đủ thông tin thì cứ nói không biết. Đưa tài liệu thật cho nó đọc. Rồi tự tra lại tên riêng, con số, trích dẫn.
+AI còn ba giới hạn khác nữa, mỗi cái có một cách xử lý riêng. Bản đầy đủ có trong mô tả và bình luận nhé.
