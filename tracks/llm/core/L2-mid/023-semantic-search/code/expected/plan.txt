@@ -1,0 +1,13 @@
+<=> (cosine, đúng với index)
+    Limit
+      ->  Index Scan using docs_embedding on docs
+<-> (L2, khác với index)
+    Limit
+      ->  Sort
+            ->  Seq Scan on docs
+                  Disabled: true
+1 - (<=>) DESC
+    Limit
+      ->  Sort
+            ->  Seq Scan on docs
+                  Disabled: true

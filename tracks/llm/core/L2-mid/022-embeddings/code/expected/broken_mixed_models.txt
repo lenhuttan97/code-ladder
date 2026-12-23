@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "broken_mixed_models.py", line 5, in <module>
+    print(cosine(query, document))
+          ~~~~~~^^^^^^^^^^^^^^^^^
+  File "similarity.py", line 18, in cosine
+    return dot(a, b) / math.sqrt(dot(a, a) * dot(b, b))
+           ~~~^^^^^^
+  File "similarity.py", line 14, in dot
+    return sum(x * y for x, y in zip(a, b, strict=True))
+  File "similarity.py", line 14, in <genexpr>
+    return sum(x * y for x, y in zip(a, b, strict=True))
+                                 ~~~^^^^^^^^^^^^^^^^^^^
+ValueError: zip() argument 2 is longer than argument 1

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "broken_overlap.py", line 3, in <module>
+    chunks = by_chars(documents()["giao-hang.md"], size=200, overlap=200)
+  File "chunking.py", line 14, in by_chars
+    return [text[start : start + size] for start in range(0, len(text) - overlap, step)]
+                                                    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: range() arg 3 must not be zero

@@ -1,0 +1,4 @@
+e5               top-1 12/16  top-3 15/16
+e5-no-prefix     top-1 12/16  top-3 14/16
+nomic            top-1  4/16  top-3  8/16
+nomic-no-prefix  top-1  4/16  top-3  6/16

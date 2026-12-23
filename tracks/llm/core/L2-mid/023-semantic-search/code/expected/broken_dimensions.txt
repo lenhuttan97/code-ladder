@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "broken_dimensions.py", line 5, in <module>
+    conn.execute("INSERT INTO docs VALUES (99, 'store', 'thử', %s)", (literal(other),))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/psycopg/connection.py", line 316, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.DataException: expected 384 dimensions, not 768

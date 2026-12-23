@@ -1,0 +1,2 @@
+recipe       dot=0.74  cosine=0.991
+long_report  dot=3.10  cosine=0.685

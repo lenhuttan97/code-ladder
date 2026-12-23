@@ -1,0 +1,6 @@
+Câu hỏi: Tôi quên pass thì làm sao?
+Số chiều: 384
+3 số đầu: [0.0509, -0.0446, 0.0081]
+0.830  Đổi mật khẩu trong mục Cài đặt, phần Bảo mật.
+0.798  Đơn hàng được hoàn tiền sau 5 đến 7 ngày làm việc.
+0.781  Cửa hàng mở cửa từ 8 giờ sáng đến 9 giờ tối.

@@ -1,0 +1,17 @@
+Hỏi: Tôi quên pass thì làm sao?
+  Từ khóa:
+    0.010  Đơn hàng được hoàn tiền sau 5 đến 7 ngày làm việc.
+    0.010  Chúng tôi chấp nhận thẻ ngân hàng và ví điện tử.
+  Vector:
+    0.165  Muốn xóa tài khoản, hãy gửi yêu cầu cho bộ phận hỗ trợ.
+    0.170  Đổi mật khẩu trong mục Cài đặt, phần Bảo mật.
+    0.170  Kiểm tra tình trạng đơn bằng mã vận đơn trên trang theo dõi.
+Hỏi: Mua về không ưng thì đem đổi được tới khi nào?
+  Từ khóa:
+    0.006  Đổi mật khẩu trong mục Cài đặt, phần Bảo mật.
+    0.006  Đơn hàng được hoàn tiền sau 5 đến 7 ngày làm việc.
+    0.006  Sản phẩm điện tử được bảo hành 12 tháng.
+  Vector:
+    0.158  Bạn có thể trả hàng trong vòng 30 ngày kể từ khi nhận.
+    0.172  Đơn hàng được hoàn tiền sau 5 đến 7 ngày làm việc.
+    0.175  Cửa hàng mở cửa từ 8 giờ sáng đến 9 giờ tối.

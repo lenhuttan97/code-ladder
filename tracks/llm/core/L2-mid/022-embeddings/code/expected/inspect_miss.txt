@@ -1,0 +1,6 @@
+[nomic] Công ty cần chứng từ mua hàng thì lấy ở đâu?
+  đứng đầu: 0.722  Chúng tôi chấp nhận thẻ ngân hàng và ví điện tử.
+  đúng:     0.633  Hóa đơn điện tử được gửi vào email đăng ký.
+[e5] Công ty cần chứng từ mua hàng thì lấy ở đâu?
+  đứng đầu: 0.835  Đơn hàng được hoàn tiền sau 5 đến 7 ngày làm việc.
+  đúng:     0.803  Hóa đơn điện tử được gửi vào email đăng ký.

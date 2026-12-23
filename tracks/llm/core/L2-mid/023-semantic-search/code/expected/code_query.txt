@@ -1,0 +1,8 @@
+Từ khóa 'E-1042':
+  0.061  Lỗi E-1042: ngân hàng từ chối thanh toán.
+  0.030  Lỗi E-1024: phiên đăng nhập đã hết hạn.
+  0.030  Lỗi E-2041: địa chỉ giao hàng không hợp lệ.
+Vector 'E-1042':
+  0.139  Lỗi E-1042: ngân hàng từ chối thanh toán.
+  0.168  Lỗi E-1024: phiên đăng nhập đã hết hạn.
+  0.171  Lỗi E-4012: kho đã hết sản phẩm.
