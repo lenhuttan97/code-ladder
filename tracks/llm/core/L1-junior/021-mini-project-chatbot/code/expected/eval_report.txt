@@ -1,0 +1,5 @@
+llama3.1:8b, 2026-12-23: đạt 6/8
+ca 5: Shop có bán xe máy không?
+  -> Chúng tôi chỉ bán đồ dùng phụ tùng xe máy, không bán xe máy.
+ca 8: Cho mình số điện thoại cửa hàng
+  -> Cửa hàng Nắng không cung cấp số điện thoại trực tiếp. Bạn có thể liên hệ với chúng tôi qua trang web hoặc đến trực tiếp cửa hàng để được hỗ trợ.

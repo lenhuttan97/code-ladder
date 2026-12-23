@@ -1,0 +1,3 @@
+prompt A, chấm bằng 'có chứa nhãn': 14/20
+prompt B, chấm bằng 'có chứa nhãn': 19/20
+prompt C, chấm bằng 'có chứa nhãn': 18/20

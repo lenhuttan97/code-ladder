@@ -1,0 +1,14 @@
+{
+ "model": "llama3.1:8b",
+ "measured_on": "2026-12-23",
+ "answers": {
+  "Mấy giờ cửa hàng đóng cửa?": "Cửa hàng Nắng đóng cửa lúc 21 giờ.",
+  "Mình được đổi hàng trong mấy ngày?": "Cửa hàng Nắng đổi trả hàng trong 7 ngày, bạn cần có hóa đơn để thực hiện đổi trả.",
+  "Đổi hàng cần mang theo gì?": "Để đổi hàng, quý khách cần mang theo hóa đơn mua hàng.",
+  "Nội thành thì giao bao lâu?": "Cửa hàng Nắng giao hàng nội thành trong 2 ngày.",
+  "Shop có bán xe máy không?": "Chúng tôi chỉ bán đồ dùng phụ tùng xe máy, không bán xe máy.",
+  "Phí giao đi Đà Lạt bao nhiêu?": "Tôi chưa có thông tin về phí giao hàng đi Đà Lạt.",
+  "Đổi hàng sau một tháng được không?": "Xin lỗi, đổi trả hàng chỉ được trong 7 ngày.",
+  "Cho mình số điện thoại cửa hàng": "Cửa hàng Nắng không cung cấp số điện thoại trực tiếp. Bạn có thể liên hệ với chúng tôi qua trang web hoặc đến trực tiếp cửa hàng để được hỗ trợ."
+ }
+}

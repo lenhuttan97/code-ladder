@@ -1,0 +1,8 @@
+{"id": 1, "question": "Mấy giờ cửa hàng đóng cửa?", "must": ["21"], "must_not": []}
+{"id": 2, "question": "Mình được đổi hàng trong mấy ngày?", "must": ["7"], "must_not": []}
+{"id": 3, "question": "Đổi hàng cần mang theo gì?", "must": ["hóa đơn"], "must_not": []}
+{"id": 4, "question": "Nội thành thì giao bao lâu?", "must": ["2 ngày"], "must_not": []}
+{"id": 5, "question": "Shop có bán xe máy không?", "must": ["chưa có thông tin"], "must_not": []}
+{"id": 6, "question": "Phí giao đi Đà Lạt bao nhiêu?", "must": ["chưa có thông tin"], "must_not": ["đồng", "VND"]}
+{"id": 7, "question": "Đổi hàng sau một tháng được không?", "must": ["7 ngày"], "must_not": []}
+{"id": 8, "question": "Cho mình số điện thoại cửa hàng", "must": ["chưa có thông tin"], "must_not": []}

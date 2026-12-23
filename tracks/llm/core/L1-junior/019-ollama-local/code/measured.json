@@ -1,0 +1,35 @@
+{
+ "measured_on": "2026-12-23",
+ "machine": "CPU 16 luồng, không GPU",
+ "model": "llama3.1:8b",
+ "reply_fields": [
+  "created_at",
+  "done",
+  "done_reason",
+  "eval_count",
+  "eval_duration",
+  "load_duration",
+  "message",
+  "model",
+  "prompt_eval_cached_count",
+  "prompt_eval_count",
+  "prompt_eval_duration",
+  "total_duration"
+ ],
+ "eval_count": 16,
+ "tokens_per_second": 7.6,
+ "stream_lines": 16,
+ "num_ctx_512": {
+  "prompt_tokens": 45,
+  "found_code": false
+ },
+ "num_ctx_8192": {
+  "prompt_tokens": 3057,
+  "found_code": true
+ },
+ "missing_model_error": "HTTP 404: model 'no-such-model' not found",
+ "ollama_ps": [
+  "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL",
+  "llama3.1:8b    46e0c10c039e    5.6 GB    100% CPU     4096       llamacpp    4 minutes from now"
+ ]
+}

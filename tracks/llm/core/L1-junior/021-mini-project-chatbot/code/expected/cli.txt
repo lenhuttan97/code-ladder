@@ -1,0 +1,5 @@
+Bạn: Mấy giờ mở cửa?
+Bot: Cửa hàng mở từ 8 giờ tới 21 giờ.
+Bạn: Đổi hàng thế nào?
+Bot: Bạn được đổi trong 7 ngày, nhớ mang hóa đơn.
+Đã dùng 0.0007 / 0.0200 USD

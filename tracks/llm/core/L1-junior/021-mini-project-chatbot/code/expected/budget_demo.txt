@@ -1,0 +1,7 @@
+Bạn: Câu 1
+Bot: Dạ có ạ.
+Bạn: Câu 2
+Bot: Dạ có ạ.
+Bạn: Câu 3
+Bot: (dừng: đã dùng 0.0102 USD, câu này có thể tốn thêm 0.0052 USD)
+Số lần gọi mô hình: 2

@@ -1,0 +1,2 @@
+ca 1, prompt A: shipping
+ca 1, prompt B: <example><message>Đơn của mình chưa tới</message><label>shipping</label></example>

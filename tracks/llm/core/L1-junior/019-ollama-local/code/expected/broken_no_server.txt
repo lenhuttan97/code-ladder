@@ -1,0 +1,1 @@
+ollama.OllamaError: không nối được tới http://127.0.0.1:1 ([Errno 111] Connection refused). Đã chạy `ollama serve` chưa?

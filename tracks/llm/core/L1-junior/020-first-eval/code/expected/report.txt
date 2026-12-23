@@ -1,0 +1,6 @@
+llama3.1:8b, chạy ngày 2026-12-23, 20 ca
+prompt A: 14/20   shipping 4/6  return 4/5  other 5/5  hard 1/4
+prompt B:  0/20   shipping 0/6  return 0/5  other 0/5  hard 0/4
+prompt C: 18/20   shipping 5/6  return 5/5  other 5/5  hard 3/4
+B so với A: sửa được [], làm hỏng [1, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17]
+C so với A: sửa được [2, 11, 18, 20], làm hỏng []

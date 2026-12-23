@@ -1,0 +1,1 @@
+Đã gửi khoảng 3057 token, với num_ctx=512 mô hình chỉ đọc 45. Không có lỗi nào.

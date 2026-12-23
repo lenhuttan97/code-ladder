@@ -1,0 +1,1 @@
+bot.BudgetExceeded: đã dùng 0.0000 USD, câu này có thể tốn thêm 0.0052 USD

@@ -1,0 +1,7 @@
+Đo ngày 2026-12-23, CPU 16 luồng, không GPU, llama3.1:8b
+16 token ra, 7.6 token/giây, stream 16 dòng
+NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL
+llama3.1:8b    46e0c10c039e    5.6 GB    100% CPU     4096       llamacpp    4 minutes from now
+num_ctx_512: mô hình đọc 45 token, trả được mã bí mật: False
+num_ctx_8192: mô hình đọc 3057 token, trả được mã bí mật: True
+Lỗi khi sai tên: HTTP 404: model 'no-such-model' not found

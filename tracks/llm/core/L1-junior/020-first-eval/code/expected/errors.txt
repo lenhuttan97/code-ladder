@@ -1,0 +1,8 @@
+prompt B: 20 ca sai
+  ca  1: '<example><message>Đơn của m...'   đúng ra shipping
+  ca  2: '<example><message>Sao đơn đ...'   đúng ra shipping
+  ca  3: '<example><message>Cho mình ...'   đúng ra shipping
+  ca  4: '<label>shipping</label>'          đúng ra shipping
+prompt C: 2 ca sai
+  ca  3: 'other'                            đúng ra shipping
+  ca 19: 'return'                           đúng ra shipping
