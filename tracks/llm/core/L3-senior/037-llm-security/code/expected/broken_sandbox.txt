@@ -1,0 +1,1 @@
+PermissionError: ngoài thư mục được phép: ../../.ssh/id_rsa

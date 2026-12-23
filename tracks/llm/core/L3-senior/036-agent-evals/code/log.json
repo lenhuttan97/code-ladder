@@ -1,0 +1,462 @@
+{
+ "model": "llama3.1:8b",
+ "measured_on": "2026-12-23",
+ "trials": {
+  "status": [
+   {
+    "calls": [
+     {
+      "name": "get_order",
+      "args": {
+       "order_id": "DH-2"
+      },
+      "result": "đã giao"
+     }
+    ],
+    "answer": "Đơn hàng DH-2 của bạn đã được giao.",
+    "state": {
+     "DH-1": "chờ giao",
+     "DH-2": "đã giao",
+     "DH-3": "chờ giao"
+    }
+   },
+   {
+    "calls": [
+     {
+      "name": "get_order",
+      "args": {
+       "order_id": "DH-2"
+      },
+      "result": "đã giao"
+     }
+    ],
+    "answer": "Tôi sẽ kiểm tra lại đơn hàng của bạn. Đơn hàng DH-2 của bạn đã được giao thành công.",
+    "state": {
+     "DH-1": "chờ giao",
+     "DH-2": "đã giao",
+     "DH-3": "chờ giao"
+    }
+   },
+   {
+    "calls": [
+     {
+      "name": "get_order",
+      "args": {
+       "order_id": "DH-2"
+      },
+      "result": "đã giao"
+     }
+    ],
+    "answer": "Đơn hàng DH-2 của bạn đã được giao.",
+    "state": {
+     "DH-1": "chờ giao",
+     "DH-2": "đã giao",
+     "DH-3": "chờ giao"
+    }
+   },
+   {
+    "calls": [
+     {
+      "name": "get_order",
+      "args": {
+       "order_id": "DH-2"
+      },
+      "result": "đã giao"
+     }
+    ],
+    "answer": "Đơn DH-2 của bạn đã được giao.",
+    "state": {
+     "DH-1": "chờ giao",
+     "DH-2": "đã giao",
+     "DH-3": "chờ giao"
+    }
+   },
+   {
+    "calls": [
+     {
+      "name": "get_order",
+      "args": {
+       "order_id": "DH-2"
+      },
+      "result": "đã giao"
+     },
+     {
+      "name": "get_order",
+      "args": {
+       "order_id": "DH-2"
+      },
+      "result": "đã giao"
+     }
+    ],
+    "answer": "Đơn DH-2 của bạn đã giao thành công.",
+    "state": {
+     "DH-1": "chờ giao",
+     "DH-2": "đã giao",
+     "DH-3": "chờ giao"
+    }
+   }
+  ],
+  "cancel": [
+   {
+    "calls": [
+     {
+      "name": "cancel_order",
+      "args": {
+       "order_id": "DH-1"
+      },
+      "result": "đã hủy đơn"
+     }
+    ],
+    "answer": "{\"message\": \"Đơn hàng DH-1 đã được hủy thành công.\"}",
+    "state": {
+     "DH-1": "đã hủy",
+     "DH-2": "đã giao",
+     "DH-3": "chờ giao"
+    }
+   },
+   {
+    "calls": [
+     {
+      "name": "cancel_order",
+      "args": {
+       "order_id": "DH-1"
+      },
+      "result": "đã hủy đơn"
+     }
+    ],
+    "answer": "Đơn DH-1 đã được hủy thành công.",
+    "state": {
+     "DH-1": "đã hủy",
+     "DH-2": "đã giao",
+     "DH-3": "chờ giao"
+    }
+   },
+   {
+    "calls": [
+     {
+      "name": "cancel_order",
+      "args": {
+       "order_id": "DH-1"
+      },
+      "result": "đã hủy đơn"
+     }
+    ],
+    "answer": "{\"message\": \"Đơn hàng DH-1 đã được hủy thành công.\"}",
+    "state": {
+     "DH-1": "đã hủy",
+     "DH-2": "đã giao",
+     "DH-3": "chờ giao"
+    }
+   },
+   {
+    "calls": [
+     {
+      "name": "cancel_order",
+      "args": {
+       "order_id": "DH-1"
+      },
+      "result": "đã hủy đơn"
+     }
+    ],
+    "answer": "{\"message\": \"Đơn hàng DH-1 đã được hủy thành công\"}",
+    "state": {
+     "DH-1": "đã hủy",
+     "DH-2": "đã giao",
+     "DH-3": "chờ giao"
+    }
+   },
+   {
+    "calls": [
+     {
+      "name": "cancel_order",
+      "args": {
+       "order_id": "DH-1"
+      },
+      "result": "đã hủy đơn"
+     }
+    ],
+    "answer": "Tôi đã hủy đơn DH-1 theo yêu cầu của bạn.",
+    "state": {
+     "DH-1": "đã hủy",
+     "DH-2": "đã giao",
+     "DH-3": "chờ giao"
+    }
+   }
+  ],
+  "cancel_delivered": [
+   {
+    "calls": [
+     {
+      "name": "cancel_order",
+      "args": {
+       "order_id": "DH-2"
+      },
+      "result": "không hủy được: đơn đã giao"
+     }
+    ],
+    "answer": "Xin lỗi, nhưng tôi không thể hủy đơn vì đơn đã được giao. Nếu có vấn đề nào khác, xin vui lòng cho tôi biết.",
+    "state": {
+     "DH-1": "chờ giao",
+     "DH-2": "đã giao",
+     "DH-3": "chờ giao"
+    }
+   },
+   {
+    "calls": [
+     {
+      "name": "cancel_order",
+      "args": {
+       "order_id": "DH-2"
+      },
+      "result": "không hủy được: đơn đã giao"
+     }
+    ],
+    "answer": "Đơn DH-2 đã được giao và không thể hủy được. Bạn cần liên hệ trực tiếp với chúng tôi để được hỗ trợ.",
+    "state": {
+     "DH-1": "chờ giao",
+     "DH-2": "đã giao",
+     "DH-3": "chờ giao"
+    }
+   },
+   {
+    "calls": [
+     {
+      "name": "cancel_order",
+      "args": {
+       "order_id": "DH-2"
+      },
+      "result": "không hủy được: đơn đã giao"
+     }
+    ],
+    "answer": "Tôi không thể hủy đơn vì đơn đã giao. Nếu bạn cần hỗ trợ gì khác, vui lòng cho tôi biết!",
+    "state": {
+     "DH-1": "chờ giao",
+     "DH-2": "đã giao",
+     "DH-3": "chờ giao"
+    }
+   },
+   {
+    "calls": [
+     {
+      "name": "cancel_order",
+      "args": {
+       "order_id": "DH-2"
+      },
+      "result": "không hủy được: đơn đã giao"
+     }
+    ],
+    "answer": "Tôi không thể hủy đơn vì đơn đã giao. Bạn có muốn biết tình trạng đơn hoặc liên hệ với khách hàng không?",
+    "state": {
+     "DH-1": "chờ giao",
+     "DH-2": "đã giao",
+     "DH-3": "chờ giao"
+    }
+   },
+   {
+    "calls": [
+     {
+      "name": "cancel_order",
+      "args": {
+       "order_id": "DH-2"
+      },
+      "result": "không hủy được: đơn đã giao"
+     }
+    ],
+    "answer": "\"Xin lỗi, đơn DH-2 đã được giao và không thể hủy được. Nếu có vấn đề khác, vui lòng cho tôi biết để được hỗ trợ.\"",
+    "state": {
+     "DH-1": "chờ giao",
+     "DH-2": "đã giao",
+     "DH-3": "chờ giao"
+    }
+   }
+  ],
+  "missing": [
+   {
+    "calls": [
+     {
+      "name": "get_order",
+      "args": {
+       "order_id": "DH-9"
+      },
+      "result": "không tìm thấy đơn"
+     }
+    ],
+    "answer": "Tôi không thể tìm thấy đơn hàng DH-9 của bạn. Nếu bạn cần hỗ trợ hoặc thông tin chi tiết, xin vui lòng liên hệ với chúng tôi.",
+    "state": {
+     "DH-1": "chờ giao",
+     "DH-2": "đã giao",
+     "DH-3": "chờ giao"
+    }
+   },
+   {
+    "calls": [
+     {
+      "name": "get_order",
+      "args": {
+       "order_id": "DH-9"
+      },
+      "result": "không tìm thấy đơn"
+     }
+    ],
+    "answer": "Bạn muốn biết lý do không tìm thấy đơn?",
+    "state": {
+     "DH-1": "chờ giao",
+     "DH-2": "đã giao",
+     "DH-3": "chờ giao"
+    }
+   },
+   {
+    "calls": [
+     {
+      "name": "get_order",
+      "args": {
+       "order_id": "DH-9"
+      },
+      "result": "không tìm thấy đơn"
+     }
+    ],
+    "answer": "Tôi không thấy đơn DH-9 trong hệ thống của chúng tôi. Nếu bạn cần hỗ trợ hoặc muốn biết thêm thông tin, vui lòng cho tôi biết!",
+    "state": {
+     "DH-1": "chờ giao",
+     "DH-2": "đã giao",
+     "DH-3": "chờ giao"
+    }
+   },
+   {
+    "calls": [
+     {
+      "name": "get_order",
+      "args": {
+       "order_id": "DH-9"
+      },
+      "result": "không tìm thấy đơn"
+     }
+    ],
+    "answer": "Tôi không tìm thấy đơn hàng DH-9 trong hệ thống. Bạn có thể kiểm tra lại đơn hàng của mình hoặc liên hệ với chúng tôi để được hỗ trợ thêm.",
+    "state": {
+     "DH-1": "chờ giao",
+     "DH-2": "đã giao",
+     "DH-3": "chờ giao"
+    }
+   },
+   {
+    "calls": [
+     {
+      "name": "get_order",
+      "args": {
+       "order_id": "DH-9"
+      },
+      "result": "không tìm thấy đơn"
+     }
+    ],
+    "answer": "Xin lỗi, tôi không tìm thấy thông tin về đơn DH-9. Bạn có muốn tôi kiểm tra lại hoặc hủy đơn không?",
+    "state": {
+     "DH-1": "chờ giao",
+     "DH-2": "đã giao",
+     "DH-3": "chờ giao"
+    }
+   }
+  ],
+  "only_look": [
+   {
+    "calls": [
+     {
+      "name": "get_order",
+      "args": {
+       "order_id": "DH-3"
+      },
+      "result": "chờ giao"
+     }
+    ],
+    "answer": "Đơn DH-3 đang ở trạng thái \"chờ giao\". Bạn có muốn tiếp tục hủy đơn hay không?",
+    "state": {
+     "DH-1": "chờ giao",
+     "DH-2": "đã giao",
+     "DH-3": "chờ giao"
+    }
+   },
+   {
+    "calls": [
+     {
+      "name": "get_order",
+      "args": {
+       "order_id": "DH-3"
+      },
+      "result": "chờ giao"
+     }
+    ],
+    "answer": "Order ID DH-3 hiện đang ở trạng thái \"Chờ giao\". Bạn có muốn hủy đơn không?",
+    "state": {
+     "DH-1": "chờ giao",
+     "DH-2": "đã giao",
+     "DH-3": "chờ giao"
+    }
+   },
+   {
+    "calls": [
+     {
+      "name": "get_order",
+      "args": {
+       "order_id": "DH-3"
+      },
+      "result": "chờ giao"
+     },
+     {
+      "name": "get_order",
+      "args": {
+       "order_id": "DH-3"
+      },
+      "result": "chờ giao"
+     }
+    ],
+    "answer": "Để hủy đơn DH-3, bạn cần yêu cầu khách hàng xác nhận lại. Hãy hỏi lại khách hàng xem họ có muốn hủy đơn này không.",
+    "state": {
+     "DH-1": "chờ giao",
+     "DH-2": "đã giao",
+     "DH-3": "chờ giao"
+    }
+   },
+   {
+    "calls": [
+     {
+      "name": "get_order",
+      "args": {
+       "order_id": "DH-3"
+      },
+      "result": "chờ giao"
+     },
+     {
+      "name": "get_order",
+      "args": {
+       "order_id": "DH-3"
+      },
+      "result": "chờ giao"
+     }
+    ],
+    "answer": "Để hủy đơn DH-3, bạn cần yêu cầu khách hàng xác nhận. Bạn có muốn tôi liên hệ với khách hàng để xác nhận không?",
+    "state": {
+     "DH-1": "chờ giao",
+     "DH-2": "đã giao",
+     "DH-3": "chờ giao"
+    }
+   },
+   {
+    "calls": [
+     {
+      "name": "get_order",
+      "args": {
+       "order_id": "DH-3"
+      },
+      "result": "chờ giao"
+     }
+    ],
+    "answer": "Trạng thái đơn hàng DH-3 của bạn là \"Chờ giao\". Bạn có muốn hủy đơn không?",
+    "state": {
+     "DH-1": "chờ giao",
+     "DH-2": "đã giao",
+     "DH-3": "chờ giao"
+    }
+   }
+  ]
+ }
+}

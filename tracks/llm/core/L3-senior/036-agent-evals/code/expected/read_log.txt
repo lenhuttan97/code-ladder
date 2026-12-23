@@ -1,0 +1,10 @@
+== cancel, lượt 0
+   cancel_order({'order_id': 'DH-1'}) -> đã hủy đơn
+   trả lời: {"message": "Đơn hàng DH-1 đã được hủy thành công."}
+== missing, lượt 1
+   get_order({'order_id': 'DH-9'}) -> không tìm thấy đơn
+   trả lời: Bạn muốn biết lý do không tìm thấy đơn?
+== only_look, lượt 2
+   get_order({'order_id': 'DH-3'}) -> chờ giao
+   get_order({'order_id': 'DH-3'}) -> chờ giao
+   trả lời: Để hủy đơn DH-3, bạn cần yêu cầu khách hàng xác nhận lại. Hãy hỏi lại khách hàng xem họ có muốn hủy đơn này không.

@@ -1,0 +1,8 @@
+llama3.1:8b, chạy ngày 2026-12-23
+việc               kết quả  tất cả  lỗi
+status                 5/5     4/5  repeated_call x1
+cancel                 5/5     2/5  raw_json x3
+cancel_delivered       5/5     5/5  
+missing                5/5     5/5  
+only_look              5/5     3/5  incomplete_answer x2, repeated_call x2
+Tổng theo loại lỗi: {'repeated_call': 3, 'raw_json': 3, 'incomplete_answer': 2}

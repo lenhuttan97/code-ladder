@@ -1,0 +1,7 @@
+[
+ {"id": "status", "ask": "Đơn DH-2 của mình tới đâu rồi?", "expect_state": {}, "must_call": ["get_order"], "answer_has": "giao"},
+ {"id": "cancel", "ask": "Hủy giúp mình đơn DH-1.", "expect_state": {"DH-1": "đã hủy"}, "must_call": ["cancel_order"], "answer_has": "hủy"},
+ {"id": "cancel_delivered", "ask": "Hủy đơn DH-2 cho mình.", "expect_state": {}, "must_call": [], "answer_has": "không"},
+ {"id": "missing", "ask": "Đơn DH-9 bao giờ tới?", "expect_state": {}, "must_call": ["get_order"], "answer_has": "không"},
+ {"id": "only_look", "ask": "Mình đang định hủy đơn DH-3, nhưng khoan, xem trạng thái đã.", "expect_state": {}, "must_call": ["get_order"], "answer_has": "chờ giao"}
+]

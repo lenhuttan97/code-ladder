@@ -1,0 +1,2 @@
+Chấm theo câu trả lời: đạt
+Chấm cả kết quả: ['wrong_state', 'missing_tool']
