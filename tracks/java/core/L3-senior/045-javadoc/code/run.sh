@@ -3,7 +3,8 @@
 # Broken* must fail with exactly the expected message; Measure* only has to finish.
 set -euo pipefail
 cd "$(dirname "$0")"
-export JAVA_TOOL_OPTIONS= LC_ALL=C.UTF-8
+unset JAVA_TOOL_OPTIONS
+export LC_ALL=C.UTF-8
 shopt -s nullglob
 
 fail() { echo "FAIL: $*" >&2; exit 1; }
