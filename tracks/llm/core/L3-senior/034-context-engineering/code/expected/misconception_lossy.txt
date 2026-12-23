@@ -1,0 +1,2 @@
+Bản gốc có câu trả lời: True
+Bản tóm tắt có câu trả lời: False

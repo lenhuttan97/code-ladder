@@ -1,0 +1,6 @@
+chaining       2 lượt gọi -> 'Xin lỗi vì đơn DH-7 trễ.'
+cổng chặn      1 lượt gọi -> None
+routing        2 lượt gọi -> 'Mình hướng dẫn bạn đổi hàng.'
+sectioning     2 lượt gọi -> ['promise']
+voting         3 lượt gọi -> True
+orchestrator   5 lượt gọi -> 'Còn hàng, 99k, ship 20k.'

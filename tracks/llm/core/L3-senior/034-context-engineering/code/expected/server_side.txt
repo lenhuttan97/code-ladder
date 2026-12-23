@@ -1,0 +1,2 @@
+anthropic-beta: context-management-2025-06-27
+{"edits": [{"type": "clear_tool_uses_20250919", "trigger": {"type": "input_tokens", "value": 30000}, "keep": {"type": "tool_uses", "value": 3}}]}

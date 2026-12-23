@@ -1,0 +1,4 @@
+request 1 (claude-haiku-5-5): 2316 ký tự
+request 2 (claude-haiku-5-5): 2315 ký tự
+request 3 (claude-haiku-5-5): 2280 ký tự
+request 4 (claude-sonnet-5-6): 147 ký tự

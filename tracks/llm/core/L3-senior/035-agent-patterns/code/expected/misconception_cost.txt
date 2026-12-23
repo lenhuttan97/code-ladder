@@ -1,0 +1,4 @@
+một lượt               1 lượt      360 USD / 100.000 yêu cầu
+chaining 2 bước        2 lượt      720 USD / 100.000 yêu cầu
+voting 3 phiếu         3 lượt    1,080 USD / 100.000 yêu cầu
+orchestrator 4 worker  6 lượt    2,160 USD / 100.000 yêu cầu

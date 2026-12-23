@@ -1,0 +1,4 @@
+giữ nguyên                1868 token ước lượng
+xóa kết quả cũ, giữ 1      766 token ước lượng
+tóm tắt (compaction)        33 token ước lượng
+chỉ đưa mục lục             21 token ước lượng

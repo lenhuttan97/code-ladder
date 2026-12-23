@@ -1,0 +1,1 @@
+ValueError: tên ghi chú không hợp lệ: ../../etc/passwd
