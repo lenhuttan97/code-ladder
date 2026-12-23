@@ -73,6 +73,8 @@ Q yêu cầu: xong video đang làm thì dừng, merge vào `master` và push. K
 - Giọng thật khoảng 4,4 âm tiết mỗi giây, nhanh hơn mức 3,9 ở trên. Bản dài cần từ
   khoảng 1.250 âm tiết để đủ 5 phút: 001 (1.113) và 002 (1.088) phải thêm cảnh.
 - Hình SVG và file âm thanh trong `library/` không vào git; bản gốc nằm trên máy.
+- Cảnh `react` 9:16: câu hai dòng chạm mép dưới thẻ, giữ `react.caption` trong một
+  dòng (khoảng 20 ký tự).
 - Lệnh cho mỗi video: `build_project` → `xfade` → `check` → `snapshot` → `render` →
   `frame_check` → `loudness master` → `srt` (bản dài).
 
@@ -86,7 +88,7 @@ Q yêu cầu: xong video đang làm thì dừng, merge vào `master` và push. K
 | 004 choosing-ai-tools | todo | todo | |
 | 005 ai-fluency-4d | todo | todo | |
 | 006 dividing-work-with-ai | todo | todo | |
-| 007 writing-prompts | todo | todo | |
+| 007 writing-prompts | xong, chờ Q xem | storyboard xong | ngắn: 68,9 s, 1080×1920, `OK: 69 khung, không lỗi`, `[DAT] I=-14.00 LUFS, TP=-3.90 dBTP` |
 | 008 checking-ai-answers | storyboard xong | storyboard xong | chưa render |
 | 009 responsible-ai-use | storyboard xong | storyboard xong | chưa render |
 | 010 what-is-ai-agent | storyboard xong | storyboard xong | chưa render |
