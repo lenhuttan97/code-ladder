@@ -21,6 +21,21 @@ OUT=$REPO/video-engine/out/<group>-<track>-<nnn>-<slug>-<fmt>   # final name, no
 cd $REPO/video-engine/tools                      # uv commands run here
 ```
 
+## Fast path: Steps 12–16 from the storyboard
+
+When every scene of the video is written in `STORYBOARD-<fmt>.md` (slots with
+`at` anchors), one command does Steps 12–15, then `xfade` is Step 16:
+
+```sh
+uv run python -m video_tools.build_project $PROD <fmt>   # voice, timings, scenes, index.html, real durations
+uv run python -m video_tools.xfade $P                    # once after each build
+```
+
+It can run again after any storyboard change: `index.html` is generated, never
+edited by hand, and unchanged lines keep their recording. Column `khop` is the
+share of script words whisper heard; under 70 % read `assets/transcript.json`.
+Use the manual steps below only for a project with hand-made scenes.
+
 ## Steps
 
 | Step | Do | Done when (go on) | Not met |

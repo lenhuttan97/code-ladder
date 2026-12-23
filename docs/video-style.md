@@ -339,6 +339,11 @@ Tư thế (mỗi tư thế đã gắn sẵn một biểu cảm):
 | `cheer` | `happy` | code chạy đúng, chốt ý |
 | `shrug` | `oops` | phần Lỗi hay gặp |
 
+**Hình người trong ví dụ** (Q, 2026-12-23): khi cảnh cần một người (minh hoạ, đoạn
+chat, nhân vật của tình huống) thì dùng chính mascot, tên gọi **Code Ladder**.
+Không vẽ nhân vật khác. Quy tắc "không đặt mascot trong cảnh sơ đồ" vẫn giữ cho
+sơ đồ kỹ thuật không có người.
+
 **Khung hình:** bộ `code-editorial` của HyperFrames (Q chọn ngày 2026-12-15,
 sau khi bản draft TikTok đầu tiên kiểu ByteByteGo bị chê đơn điệu). Thông số gốc:
 `.claude/skills/hyperframes/assets/frame-presets/code-editorial/FRAME.md`. Mỗi

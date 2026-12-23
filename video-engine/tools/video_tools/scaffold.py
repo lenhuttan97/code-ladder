@@ -1,7 +1,7 @@
-"""Scaffold mot production video: STORYBOARD.md + du an HyperFrames.
+"""Scaffold mot production video: STORYBOARD-<fmt>.md + du an HyperFrames.
 
 Tao `video-engine/productions/<track>/<slug>/` voi:
-- STORYBOARD.md (tu template, duong dan lesson duoc dien neu ton tai),
+- STORYBOARD-<fmt>.md (tu template, duong dan lesson duoc dien neu ton tai),
 - <fmt>/ = du an HyperFrames chay duoc: chép du an mau tu
   `scenes/hyperframes/gallery/` (hyperframes.json, package.json, meta.json,
   transitions.js, kit.css), them `index.html` goc co kich thuoc theo fmt
@@ -113,7 +113,7 @@ def _root_html(width: int, height: int) -> str:
 def scaffold(track: str, slug: str, fmt: str, repo_root: Path) -> Path:
     """Tao va tra ve duong dan video-engine/productions/<track>/<slug>/.
 
-    - STORYBOARD.md tu template, thay duong dan lesson (bao loi neu khong tim thay).
+    - STORYBOARD-<fmt>.md tu template, thay duong dan lesson; file da viet thi giu nguyen.
     - <fmt>/ = du an HyperFrames chay duoc (du an mau tu gallery + index.html goc).
     - Ngu duong dan da ton tai hoac fmt khong ho tro -> ScaffoldError.
     """
@@ -121,24 +121,24 @@ def scaffold(track: str, slug: str, fmt: str, repo_root: Path) -> Path:
         raise ScaffoldError(f"khong ho tro dinh dang: {fmt}")
 
     target = repo_root / "video-engine" / "productions" / track / slug
-    if target.exists():
-        raise ScaffoldError(f"da ton tai: {target}")
+    fmt_dir = target / fmt
+    if fmt_dir.exists():
+        raise ScaffoldError(f"da ton tai: {fmt_dir}")
 
     lesson = _find_lesson(track, slug, repo_root)
     if lesson is None:
         raise ScaffoldError(f"khong tim thay lesson.md cho track={track}, slug={slug}")
 
-    target.mkdir(parents=True)
+    target.mkdir(parents=True, exist_ok=True)
 
-    # STORYBOARD.md tu template, dien duong dan lesson.
-    text = TEMPLATE.read_text(encoding="utf-8")
-    lesson_rel = lesson.relative_to(repo_root).as_posix()
-    placeholder = "tracks/<track>/L<n>-<level>/<nnn>-<slug>/lesson.md"
-    text = text.replace(placeholder, lesson_rel)
-    (target / "STORYBOARD.md").write_text(text, encoding="utf-8")
+    storyboard = target / f"STORYBOARD-{fmt}.md"
+    if not storyboard.exists():
+        lesson_rel = lesson.relative_to(repo_root).as_posix()
+        placeholder = "tracks/<track>/L<n>-<level>/<nnn>-<slug>/lesson.md"
+        text = TEMPLATE.read_text(encoding="utf-8").replace(placeholder, lesson_rel)
+        storyboard.write_text(text.replace("format: tiktok", f"format: {fmt}", 1), encoding="utf-8")
 
     # Du an HyperFrames <fmt>/: chép du an tu gallery, them index.html goc.
-    fmt_dir = target / fmt
     fmt_dir.mkdir()
     for name in _GALLERY_FILES:
         src = GALLERY / name

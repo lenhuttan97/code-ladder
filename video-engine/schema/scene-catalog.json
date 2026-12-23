@@ -11,7 +11,8 @@
       "slots": [
         { "name": "hook.text", "type": "text", "required": true },
         { "name": "hook.number", "type": "number", "required": false },
-        { "name": "hook.icon", "type": "asset", "required": false }
+        { "name": "hook.icon", "type": "asset", "required": false },
+        { "name": "hook.pose", "type": "enum", "options": ["stand", "wave", "point", "think", "cheer", "shrug"], "required": false }
       ]
     },
     "title": {
@@ -125,6 +126,20 @@
       "levels": ["L0", "L1", "L2", "L3", "L4"],
       "slots": [
         { "name": "cta.next_lesson", "type": "text", "required": true }
+      ]
+    },
+    "board": {
+      "engine": "hyperframes",
+      "levels": ["L0", "L1", "L2", "L3", "L4"],
+      "slots": [
+        { "name": "board.layout", "type": "enum", "options": ["cards", "rows", "chat", "bars", "flow", "versus", "big"], "required": true },
+        { "name": "board.items", "type": "json", "required": true },
+        { "name": "board.kicker", "type": "text", "required": false },
+        { "name": "board.title", "type": "text", "required": false },
+        { "name": "board.note", "type": "text", "required": false },
+        { "name": "board.loop", "type": "text", "required": false },
+        { "name": "board.verdict", "type": "text", "required": false },
+        { "name": "board.verdict_at", "type": "text", "required": false }
       ]
     },
     "intro": {

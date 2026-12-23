@@ -95,7 +95,7 @@ snippets. Link each problem and paraphrase it; never copy LeetCode statement tex
 
 ## Video pipeline
 
-lesson → scaffold → STORYBOARD.md + build list → `check_storyboard` → Q review → library → voice (TTS) → transcribe → fill scenes → `check` → `frame_check` → `loudness master` → Q preview → render.
+lesson → scaffold → STORYBOARD-<fmt>.md + build list → `check_storyboard` → Q review → library → voice (TTS) → transcribe → fill scenes → `check` → `frame_check` → `loudness master` → Q preview → render.
 
 Every video runs the 22-step process of `docs/specs/2026-12-19-video-skills.md`
 as a full SDD run, tracked in `video-engine/productions/<group>/<track>/<nnn>-<slug>/PLAN-<fmt>.md`
@@ -115,6 +115,7 @@ Installed tools:
 |---|---|---|
 | Scaffold | `video_tools.scaffold` | `uv run python -m video_tools.scaffold <track> <slug> <fmt>` from `video-engine/tools/` |
 | Render 2D / preview / check | HyperFrames | skills in `.claude/skills/` (`skills-lock.json`); CLI via `npx hyperframes`; check with `npx hyperframes doctor` |
+| Build a project from `STORYBOARD-<fmt>.md` | `video_tools.build_project` | `uv run python -m video_tools.build_project <production> <fmt>` from `video-engine/tools/`: records each line (unchanged lines are kept), word timings, scene copies, `index.html`; replaces hand-filling and `retime`. Then run `xfade` once |
 | Encode / loudness | FFmpeg | system package; `uv run python -m video_tools.loudness master <in> <out>` |
 | Voice-over (Vietnamese) | VieNeu-TTS | `video-engine/voice/tts.py`: `uv run python tts.py <in.txt> <out.wav> --voice <name>` from `video-engine/voice/`; model cached in `~/.cache/huggingface` |
 | Subtitles | whisper.cpp | used by `npx hyperframes transcribe` |

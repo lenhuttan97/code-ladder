@@ -57,6 +57,31 @@
     #react-caption .accent {
       color: var(--c-4, #ff6fae);
     }
+    .is-wide #react-stage {
+      left: 160px;
+      top: 110px;
+      width: 1600px;
+      height: 760px;
+    }
+    .is-wide #react-mascot {
+      left: 200px;
+      top: 140px;
+      width: 560px;
+      height: 710px;
+    }
+    .is-wide .react-pose svg {
+      height: 710px;
+    }
+    .is-wide #react-caption {
+      left: 800px;
+      top: 110px;
+      width: 900px;
+      height: 760px;
+      display: grid;
+      align-content: center;
+      text-align: left;
+      font-size: 104px;
+    }
   </style>
   <div
     id="root"
@@ -80,6 +105,10 @@
   <script>
     (function () {
       window.__timelines = window.__timelines || {};
+      // 16:9 projects mark the scene clip so the .is-wide rules above take over the 9:16 layout.
+      var wideHost = document.querySelector('[data-composition-id="react"]');
+      var wide = !!wideHost && Number(wideHost.getAttribute("data-width")) > Number(wideHost.getAttribute("data-height"));
+      if (wide) document.getElementById("react-clip").classList.add("is-wide");
       var hyperframes = window.__hyperframes;
       var vars = hyperframes && typeof hyperframes.getVariables === "function" ? hyperframes.getVariables() : {};
       var pick = function (key, fallback) {

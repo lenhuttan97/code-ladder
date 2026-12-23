@@ -11,20 +11,24 @@ Mọi thứ chạy local trên CPU. Công cụ đã cài được ghi trong `AGE
 > `docs/specs/2026-12-19-video-skills.md` và ba skill `video-script`,
 > `video-storyboard`, `video-build`. Khi file này khác với spec, spec đúng.
 
+> Cách nhanh (từ 2026-12-23): khi mọi cảnh đã viết trong `STORYBOARD-<fmt>.md`,
+> `video_tools.build_project` làm bước 5–7 và cắt khoảng lặng, sau đó chạy
+> `video_tools.xfade` một lần. Xem skill `video-build`, "Fast path".
+
 ## Tóm tắt
 
 | Bước | Việc | Lệnh (chạy trong `video-engine/tools/` trừ khi ghi khác) | Kết quả | Trạng thái bài |
 |---|---|---|---|---|
 | 0 | Bài học đã kiểm chứng | — | `lesson.md`, `code/` chạy được, test pass | `verified` |
-| 1 | Tạo khung video (scaffold) | `uv run python -m video_tools.scaffold <track> <slug> <fmt>` (ví dụ `java/core 000-what-is-java tiktok`) | `STORYBOARD.md` + `<fmt>/` dự án HyperFrames | `verified` (giữ) |
-| 1b | Viết STORYBOARD.md + danh sách cần dựng | đọt tay `STORYBOARD.md` (mẫu `video-engine/templates/storyboard.md`); điền ô, SFX, chuyển cảnh, `NEW:` cho tài sản chưa dựng | `STORYBOARD.md` đã điền | `verified` |
-| 2 | Kiểm tra storyboard | `uv run python -m video_tools.check_storyboard STORYBOARD.md [--final] [--voice <giọng>.wav]` | báo lỗi/cảnh báo (id không có trong kho, `NEW:` chưa dựng, `monetized_ok: false`, giọng vs storyboard chênh lệch > 10%) | `verified` |
+| 1 | Tạo khung video (scaffold) | `uv run python -m video_tools.scaffold <track> <slug> <fmt>` (ví dụ `java/core 000-what-is-java tiktok`) | `STORYBOARD-<fmt>.md` + `<fmt>/` dự án HyperFrames | `verified` (giữ) |
+| 1b | Viết STORYBOARD-<fmt>.md + danh sách cần dựng | đọt tay `STORYBOARD-<fmt>.md` (mẫu `video-engine/templates/storyboard.md`); điền ô, SFX, chuyển cảnh, `NEW:` cho tài sản chưa dựng | `STORYBOARD-<fmt>.md` đã điền | `verified` |
+| 2 | Kiểm tra storyboard | `uv run python -m video_tools.check_storyboard STORYBOARD-<fmt>.md [--final] [--voice <giọng>.wav]` | báo lỗi/cảnh báo (id không có trong kho, `NEW:` chưa dựng, `monetized_ok: false`, giọng vs storyboard chênh lệch > 10%) | `verified` |
 | 3 | Q duyệt storyboard | Q xem bảng storyboard trên giấy trước khi thu giọng | duyệt hoặc yêu cầu sửa | `scripted` |
 | 4 | Dựng tài sản vào kho | thêm file vào `video-engine/library/` theo `index.json`, đọc giấy phép nguồn, ghi `last_verified` | mục lục `index.json` cập nhật | `scripted` |
 |  | Kiểm tra kho tài sản | `uv run python -m video_tools.library check` | `OK: N tài sản, không lỗi` | `scripted` |
 | 5 | Thu giọng đọc (VieNeu-TTS) | `cd video-engine/voice && uv run python tts.py ../productions/<track>/<slug>/assets/voice-tiktok.txt ../productions/<track>/<slug>/assets/voice-tiktok.wav --voice "Hải Đăng"` | `assets/voice-tiktok.wav` (lưu cạnh `assets/voice-tiktok.txt` trong production) | `scripted` |
 | 6 | Làm phụ đề | `npx hyperframes transcribe ../assets/voice-tiktok.wav --model small --language vi` (chạy trong `<format>/` của production) | transcript có mốc thời gian từng từ | `scripted` |
-| 7 | Điền biến vào cảnh | điền `data-variable-values` của mỗi scene từ transcript + slots trong `STORYBOARD.md` | dự án `<format>/` sẵn sàng render | `scripted` |
+| 7 | Điền biến vào cảnh | điền `data-variable-values` của mỗi scene từ transcript + slots trong `STORYBOARD-<fmt>.md` | dự án `<format>/` sẵn sàng render | `scripted` |
 | 8 | Render bản thảo | `npx hyperframes render --quality draft -o "$(git rev-parse --show-toplevel)/video-engine/out/<group>-<track>-<nnn>-<format>-draft.mp4"` | file MP4 draft | `scripted` |
 | 9 | Kiểm tra khung hình | `uv run python -m video_tools.frame_check <draft.mp4> --format <format>` | không có khung trống, frame 0 không trống, coverage hình chính ≥ 0.60, không đứng yên quá lâu | `scripted` |
 | 10 | Master âm lượng | `uv run python -m video_tools.loudness master <voice-mix.wav> <voice-mix-mastered.wav>` | `I ≈ -14 LUFS ± 1`, `TP ≤ -1.5 dBTP`; file mastered thay file giọng trộn trong project | `scripted` |
@@ -58,20 +62,20 @@ uv run python -m video_tools.scaffold java 000-what-is-java tiktok
 ```
 
 Lệnh này:
-- Tạo `video-engine/productions/<track>/<slug>/STORYBOARD.md` từ mẫu `video-engine/templates/storyboard.md`, điền đường dẫn `lesson` nếu `tracks/<track>/L<...>/<slug>/lesson.md` tồn tại (ngược lại báo lỗi).
+- Tạo `video-engine/productions/<track>/<slug>/STORYBOARD-<fmt>.md` từ mẫu `video-engine/templates/storyboard.md`, điền đường dẫn `lesson` nếu `tracks/<track>/L<...>/<slug>/lesson.md` tồn tại (ngược lại báo lỗi).
 - Tạo `<fmt>/` là dự án HyperFrames chạy được: `index.html` (kích thước theo fmt: tiktok 1080×1920, youtube 1920×1080), `hyperframes.json`, `package.json`, `meta.json`, `transitions.js`, `kit.css`, thư mục `_kit`, mọi thư mục cảnh trong `video-engine/scenes/hyperframes/` (trừ `_kit` và `gallery`), font vào `assets/fonts/`.
 - Báo lỗi nếu thư mục đã tồn tại, định dạng không hỗ trợ, hoặc không tìm thấy `lesson.md`.
 
 Scaffold chỉ tạo khung; `status` vẫn là `verified`. Chỉ đổi thành `scripted` sau bước 3 (Q duyệt storyboard).
 
-## 1b. Viết STORYBOARD.md + danh sách cần dựng
+## 1b. Viết STORYBOARD-<fmt>.md + danh sách cần dựng
 
-Điền `STORYBOARD.md` theo mẫu: frontmatter (`format`, `lesson`, `level`, `catalog_version: 1`), mỗi cảnh là `## Scene N — Title` với `type`, `duration`, `transition_in`, `voiceover`, `slots` (JSON), `beats`, `sound` (danh sách cue `id @ offset` hoặc `id @ "từ neo"`). Cuối bảng là **Danh sách cần dựng** = mọi `NEW:`. Dựng xong thì vào kho, thay `NEW:` bằng id thực.
+Điền `STORYBOARD-<fmt>.md` theo mẫu: frontmatter (`format`, `lesson`, `level`, `catalog_version: 1`), mỗi cảnh là `## Scene N — Title` với `type`, `duration`, `transition_in`, `voiceover`, `slots` (JSON), `beats`, `sound` (danh sách cue `id @ offset` hoặc `id @ "từ neo"`). Cuối bảng là **Danh sách cần dựng** = mọi `NEW:`. Dựng xong thì vào kho, thay `NEW:` bằng id thực.
 
 ## 2. Kiểm tra storyboard
 
 ```sh
-uv run python -m video_tools.check_storyboard STORYBOARD.md [--final] [--voice <giọng>.wav]
+uv run python -m video_tools.check_storyboard STORYBOARD-<fmt>.md [--final] [--voice <giọng>.wav]
 ```
 
 - `--final`: đánh dấu `NEW:` chưa dựng thành lỗi (mặc định chỉ cảnh báo). Dùng khi tất cả `NEW:` đã được dựng vào kho và đang chuẩn bị render.
@@ -125,7 +129,7 @@ npx hyperframes transcribe ../assets/voice-tiktok.wav --model small --language v
 
 ## 7. Điền biến vào cảnh
 
-Điền `data-variable-values` của mỗi sub-composition từ transcript (mốc từng từ) và các slot trong `STORYBOARD.md`. Phụ đề lấy chữ từ kịch bản, chỉ lấy mốc thời gian từ transcript.
+Điền `data-variable-values` của mỗi sub-composition từ transcript (mốc từng từ) và các slot trong `STORYBOARD-<fmt>.md`. Phụ đề lấy chữ từ kịch bản, chỉ lấy mốc thời gian từ transcript.
 
 Bước 7 phụ thuộc vào bước 6 (cần transcript), không chạy song song với bước 6.
 
