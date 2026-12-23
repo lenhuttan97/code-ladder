@@ -1,0 +1,9 @@
+MCP là gì, mà ai làm AI cũng nhắc tới?
+Có ba ứng dụng AI, và bốn dịch vụ: lịch, email, kho file, bảng tính. Nếu mỗi cặp tự nối theo một kiểu riêng, thì cần tới mười hai bộ nối.
+Giờ nghĩ tới cái ổ cắm điện. Hãng quạt không cần biết nhà bạn dùng điện của ai, vì hai bên đã thống nhất hình dạng ổ cắm.
+MCP là một thoả thuận chung như vậy, để nối ứng dụng AI với dữ liệu và công cụ. Mỗi bên làm phần của mình một lần, chỉ còn bảy phần.
+Một kết nối có ba bên. Ứng dụng AI là nơi bạn trò chuyện. MCP server là chương trình đứng giữa. Dịch vụ thật là nơi giữ lịch, email, và file của bạn.
+Nhưng có chuẩn không có nghĩa là an toàn. Chuẩn chỉ giúp hai bên hiểu nhau. Nó không nói ai viết ra server, hay server đó có tốt không.
+Cắm vừa chưa chắc đã an toàn!
+Nên trước khi bật một kết nối, bạn dành một phút hỏi bốn câu. Ai viết server này? Xin quyền gì? Dữ liệu đi đâu? Và có đọc nội dung của người lạ không?
+Vậy MCP là ổ cắm chung giữa AI và dữ liệu của bạn. Còn cắm cái gì vào, bạn vẫn phải xem kỹ. Bản đầy đủ ở mô tả và bình luận nhé!

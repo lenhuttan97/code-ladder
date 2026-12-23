@@ -8,7 +8,7 @@ catalog_version: 1
 ## Scene 1 — Mồi
 
 - type: hook
-- duration: 3.1s
+- duration: 3.72s
 - transition_in: cut
 - layout: câu hỏi lớn trong x 120–888
 - camera: drift
@@ -27,18 +27,18 @@ catalog_version: 1
 ## Scene 3 — Vấn đề 12 bộ nối
 
 - type: board
-- duration: 7.8s
+- duration: 8.08s
 - transition_in: xfade
 - layout: big, cột x 120–960, y 240–1380
 - camera: drift
 - voiceover: "Có ba ứng dụng AI, và bốn dịch vụ: lịch, email, kho file, bảng tính. Nếu mỗi cặp tự nối theo một kiểu riêng, thì cần tới mười hai bộ nối."
 - slots: {"board.layout": "big", "board.items": [{"t": "3 × 4", "s": "ứng dụng AI × dịch vụ: lịch, email, file, bảng tính", "c": 1, "at": "ba ứng dụng AI"}, {"t": "12", "s": "bộ nối, nếu mỗi cặp một kiểu", "c": "warn", "at": "mười hai bộ nối"}], "board.kicker": "VẤN ĐỀ"}
-- beats: "ba ứng dụng AI" → hiện 3 × 4; "mười hai bộ nối" → hiện 12
+- beats: "ba ứng dụng AI" → 3 × 4; "mười hai bộ nối" → 12
 
 ## Scene 4 — Ổ cắm điện
 
 - type: analogy
-- duration: 7.2s
+- duration: 6.7s
 - transition_in: xfade
 - layout: nhãn trên, hình dưới, x 120–960; hình được chạm 960 vì không phải chữ cần đọc
 - camera: drift
@@ -48,42 +48,42 @@ catalog_version: 1
 ## Scene 5 — MCP: 7 phần
 
 - type: board
-- duration: 7.8s
+- duration: 7.78s
 - transition_in: xfade
 - layout: big, cột x 120–960, y 240–1380
 - camera: drift
 - voiceover: "MCP là một thoả thuận chung như vậy, để nối ứng dụng AI với dữ liệu và công cụ. Mỗi bên làm phần của mình một lần, chỉ còn bảy phần."
 - slots: {"board.layout": "big", "board.items": [{"t": "3 + 4", "s": "mỗi bên làm phần của mình một lần", "c": 1, "at": "một lần"}, {"t": "7", "s": "phần, thay vì 12", "c": "ok", "at": "bảy phần"}], "board.kicker": "CÁCH GIẢI"}
-- beats: "một lần" → hiện 3 + 4; "bảy phần" → hiện 7
+- beats: "một lần" → 3 + 4; "bảy phần" → 7
 - sound: sfx__ui__ding-success__v1 @ "bảy phần"
 
 ## Scene 6 — Ba bên
 
 - type: board
-- duration: 8.3s
+- duration: 9.72s
 - transition_in: xfade
 - layout: flow, cột x 120–960, y 240–1380
 - camera: drift
 - voiceover: "Một kết nối có ba bên. Ứng dụng AI là nơi bạn trò chuyện. MCP server là chương trình đứng giữa. Dịch vụ thật là nơi giữ lịch, email, và file của bạn."
 - slots: {"board.layout": "flow", "board.items": [{"t": "Ứng dụng AI", "s": "nơi bạn trò chuyện", "icon": "chat", "at": "Ứng dụng AI"}, {"t": "MCP server", "s": "chương trình đứng giữa", "icon": "plug", "at": "MCP server"}, {"t": "Dịch vụ thật", "s": "lịch, email, file", "icon": "calendar", "at": "Dịch vụ thật"}], "board.title": "Ba bên trong một kết nối"}
-- beats: "Ứng dụng AI" → hiện Ứng dụng AI; "MCP server" → hiện MCP server; "Dịch vụ thật" → hiện Dịch vụ thật
+- beats: "Ứng dụng AI" → Ứng dụng AI; "MCP server" → MCP server; "Dịch vụ thật" → Dịch vụ thật
 
 ## Scene 7 — Cú lật: chuẩn khác an toàn
 
 - type: board
-- duration: 7.4s
+- duration: 7.72s
 - transition_in: xfade
 - layout: versus, cột x 120–960, y 240–1380
 - camera: drift
 - voiceover: "Nhưng có chuẩn không có nghĩa là an toàn. Chuẩn chỉ giúp hai bên hiểu nhau. Nó không nói ai viết ra server, hay server đó có tốt không."
 - slots: {"board.layout": "versus", "board.items": [{"t": "Chuẩn nói", "icon": "plug", "l": ["Hai bên hiểu nhau"], "c": "ok", "at": "hai bên hiểu nhau"}, {"t": "Chuẩn không nói", "icon": "warning", "l": ["Ai viết server đó", "Server có tốt không"], "c": "err", "at": "ai viết ra server"}], "board.kicker": "CÁI BẪY"}
-- beats: "hai bên hiểu nhau" → hiện Chuẩn nói; "ai viết ra server" → hiện Chuẩn không nói
+- beats: "hai bên hiểu nhau" → Chuẩn nói; "ai viết ra server" → Chuẩn không nói
 - sound: sfx__ui__error-buzz__v1 @ "không có nghĩa là an toàn"
 
 ## Scene 8 — Phản ứng
 
 - type: react
-- duration: 2.4s
+- duration: 2.18s
 - transition_in: xfade
 - layout: mascot giữa, câu chữ dưới
 - camera: drift
@@ -93,18 +93,18 @@ catalog_version: 1
 ## Scene 9 — Bốn câu hỏi
 
 - type: board
-- duration: 8.5s
+- duration: 8.34s
 - transition_in: xfade
 - layout: rows, cột x 120–960, y 240–1380
 - camera: drift
 - voiceover: "Nên trước khi bật một kết nối, bạn dành một phút hỏi bốn câu. Ai viết server này? Xin quyền gì? Dữ liệu đi đâu? Và có đọc nội dung của người lạ không?"
 - slots: {"board.layout": "rows", "board.items": [{"t": "Ai viết?", "icon": "person", "at": "Ai viết"}, {"t": "Xin quyền gì?", "icon": "key", "at": "Xin quyền gì"}, {"t": "Dữ liệu đi đâu?", "icon": "globe", "at": "Dữ liệu đi đâu"}, {"t": "Có đọc nội dung người lạ?", "icon": "mail", "at": "đọc nội dung của người lạ"}], "board.title": "Bốn câu trước khi bật"}
-- beats: "Ai viết" → hiện Ai viết?; "Xin quyền gì" → hiện Xin quyền gì?; "Dữ liệu đi đâu" → hiện Dữ liệu đi đâu?; "đọc nội dung của người lạ" → hiện Có đọc nội dung người lạ?
+- beats: "Ai viết" → Ai viết?; "Xin quyền gì" → Xin quyền gì?; "Dữ liệu đi đâu" → Dữ liệu đi đâu?; "đọc nội dung của người lạ" → Có đọc nội dung người lạ?
 
 ## Scene 10 — Chốt
 
 - type: cta
-- duration: 8.3s
+- duration: 9.98s
 - transition_in: xfade
 - layout: thẻ bài kế tiếp, tên bài tối đa 2 dòng
 - camera: drift
