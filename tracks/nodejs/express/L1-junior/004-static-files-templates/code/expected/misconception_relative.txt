@@ -1,0 +1,4 @@
+chạy trong thư mục dự án:
+GET /css/site.css -> 200 h1 { color: teal; }
+chạy từ thư mục khác:
+GET /css/site.css -> 404

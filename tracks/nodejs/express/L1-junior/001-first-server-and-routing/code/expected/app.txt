@@ -1,0 +1,6 @@
+GET / -> 200 Trang chủ
+GET /books?author=B -> 200 [{"id":2,"title":"Học Git","author":"B"}]
+GET /books/1 -> 200 {"id":1,"title":"Học SQL","author":"Code Ladder"}
+GET /books/99 -> 404 không có sách này
+DELETE /books/1 -> 204
+POST /books -> 404

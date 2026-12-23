@@ -1,0 +1,3 @@
+GET /sum?a=2&b=3 -> 200 {"total":5}
+GET /sum?a=2 -> 200 {"total":2}
+GET /sum?a=hai -> 400 {"error":"NOT_A_NUMBER"}

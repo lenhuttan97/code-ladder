@@ -1,0 +1,3 @@
+GET / -> 200 trang chủ
+  [log] chỉ chạy khi chưa route nào trả lời
+GET /other -> 404

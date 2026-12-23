@@ -1,0 +1,2 @@
+GET /docs/guide/routing/basic -> 200 ["guide","routing","basic"]
+GET /docs -> 404

@@ -1,0 +1,4 @@
+GET /a -> 200 a
+GET /a -> 200 a
+GET /b -> 200 b
+GET /stats -> 200 {"a":2,"b":1}

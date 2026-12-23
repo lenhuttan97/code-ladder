@@ -1,0 +1,2 @@
+GET /greet -> 200 Chào bạn
+GET /greet/Code%20Ladder -> 200 Chào Code Ladder

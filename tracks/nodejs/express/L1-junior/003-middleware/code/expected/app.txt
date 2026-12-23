@@ -1,0 +1,8 @@
+  [log] GET /public
+GET /public -> 200 ai cũng xem được
+  [log] GET /private
+GET /private -> 401 {"error":"NO_KEY"}
+  [log] GET /private
+GET /private -> 200 xin chào Code Ladder
+  [log] GET /missing
+GET /missing -> 404

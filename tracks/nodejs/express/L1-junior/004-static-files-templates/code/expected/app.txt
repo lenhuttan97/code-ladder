@@ -1,0 +1,10 @@
+GET / -> 200 <!doctype html>
+<meta charset="utf-8">
+<title>Code Ladder</title>
+<link rel="stylesheet" href="/css/site.css">
+<h1>Code Ladder</h1>
+GET /css/site.css -> 200 h1 { color: teal; }
+GET /assets/css/site.css -> 200 h1 { color: teal; }
+GET /.secret -> 404
+GET /..%2fapp.js -> 404
+GET /api/status -> 200 {"ok":true}

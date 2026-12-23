@@ -1,0 +1,4 @@
+GET / -> 200 chủ
+GET / -> 200 chủ
+GET /missing -> 404
+GET /stats -> 200 {"/":2}

@@ -1,0 +1,3 @@
+GET /style.css -> 200 body { font-family: sans-serif; }
+  [log] /
+GET / -> 200 chủ

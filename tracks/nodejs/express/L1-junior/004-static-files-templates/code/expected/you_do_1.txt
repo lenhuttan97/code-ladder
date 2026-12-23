@@ -1,0 +1,2 @@
+GET /hello?name=Code%20Ladder -> 200 <h1>Chào Code Ladder</h1>
+GET /hello?name=%3Cscript%3E -> 200 <h1>Chào &lt;script&gt;</h1>

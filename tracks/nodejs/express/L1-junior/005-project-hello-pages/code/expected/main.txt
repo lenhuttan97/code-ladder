@@ -1,0 +1,6 @@
+  [log] GET /team/code_ladder 200
+GET /team/code_ladder -> 200 <!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/style.css"><title>Code Ladder</title><h1>Code Ladder</h1><p>tác giả</p>
+  [log] GET /team/x 404
+GET /team/x -> 404 <!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/style.css"><title>Không thấy</title><h1>404</h1>
+  [log] GET /style.css 200
+GET /style.css -> 200 body { font-family: sans-serif; }

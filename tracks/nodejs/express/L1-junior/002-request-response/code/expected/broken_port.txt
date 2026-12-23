@@ -1,0 +1,7 @@
+node:net:2618
+    validatePort(options.port, 'options.port');
+    ^
+
+RangeError [ERR_SOCKET_BAD_PORT]: options.port should be >= 0 and < 65536. Received type number (70000).
+  code: 'ERR_SOCKET_BAD_PORT'
+}

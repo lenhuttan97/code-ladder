@@ -1,0 +1,2 @@
+lần gửi thứ hai: ERR_HTTP_HEADERS_SENT
+GET / -> 400 thiếu tên

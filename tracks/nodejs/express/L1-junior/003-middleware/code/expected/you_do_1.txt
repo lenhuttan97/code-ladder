@@ -1,0 +1,2 @@
+POST /notes -> 201 {"text":"mua sữa"}
+POST /notes -> 415 {"error":"JSON_REQUIRED"}

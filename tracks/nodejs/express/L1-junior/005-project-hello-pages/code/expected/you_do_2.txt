@@ -1,0 +1,2 @@
+GET /about/ -> 301 Moved Permanently. Redirecting to /about
+GET /about -> 200 giới thiệu

@@ -1,0 +1,2 @@
+GET /contact -> 200 Liên hệ: codeladder@example.com
+GET /constructor -> 404 không có trang này

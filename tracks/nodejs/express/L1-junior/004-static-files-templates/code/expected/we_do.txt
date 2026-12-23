@@ -1,0 +1,2 @@
+GET /static/css/site.css -> 200 h1 { color: teal; }
+GET /css/site.css -> 404

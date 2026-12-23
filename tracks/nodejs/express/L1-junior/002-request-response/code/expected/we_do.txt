@@ -1,0 +1,1 @@
+PUT /settings/theme -> 200 {"name":"theme","value":"dark"}

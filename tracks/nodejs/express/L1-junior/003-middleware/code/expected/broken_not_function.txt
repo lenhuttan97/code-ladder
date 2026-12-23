@@ -1,0 +1,5 @@
+node_modules/router/index.js:406
+      throw new TypeError('argument handler must be a function')
+            ^
+
+TypeError: argument handler must be a function

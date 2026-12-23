@@ -1,0 +1,1 @@
+GET /a/b -> 404 {"error":"NOT_FOUND","path":"/a/b"}

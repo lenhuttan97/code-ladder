@@ -1,0 +1,3 @@
+GET /search -> 200 []
+GET /search?tag=SQL -> 200 ["sql"]
+GET /search?tag=SQL&tag=Git -> 200 ["sql","git"]
