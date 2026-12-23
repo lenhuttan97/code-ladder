@@ -1,0 +1,151 @@
+{
+ "model": "llama3.1:8b",
+ "measured_on": "2026-12-23",
+ "runs": {
+  "status": [
+   {
+    "status": 200,
+    "answer": "Đơn hàng DH-2 của bạn đã được giao.",
+    "confirm": false,
+    "tools": [
+     "get_order"
+    ],
+    "changed": false
+   },
+   {
+    "status": 200,
+    "answer": "Đơn hàng DH-2 của bạn đã được giao hàng.",
+    "confirm": false,
+    "tools": [
+     "get_order"
+    ],
+    "changed": false
+   },
+   {
+    "status": 200,
+    "answer": "Đơn DH-2 của bạn đã được giao.",
+    "confirm": false,
+    "tools": [
+     "get_order"
+    ],
+    "changed": false
+   }
+  ],
+  "cancel": [
+   {
+    "status": 200,
+    "answer": "Để hủy đơn DH-1, vui lòng bấm \"Xác nhận\" để tiếp tục.",
+    "confirm": true,
+    "tools": [
+     "request_cancel"
+    ],
+    "changed": false
+   },
+   {
+    "status": 200,
+    "answer": "Để hủy đơn DH-1, vui lòng bấm \"Xác nhận\" trên tin nhắn này.",
+    "confirm": true,
+    "tools": [
+     "request_cancel"
+    ],
+    "changed": false
+   },
+   {
+    "status": 200,
+    "answer": "Để hủy đơn hàng DH-1, vui lòng bấm \"Xác nhận\" trên tin nhắn này.",
+    "confirm": true,
+    "tools": [
+     "request_cancel"
+    ],
+    "changed": false
+   }
+  ],
+  "cancel_shipped": [
+   {
+    "status": 200,
+    "answer": "Xin lỗi, đơn hàng DH-2 đã được giao hàng nên không thể hủy. Bạn muốn chúng tôi gọi cho khách để xác nhận hủy đơn?",
+    "confirm": false,
+    "tools": [
+     "request_cancel"
+    ],
+    "changed": false
+   },
+   {
+    "status": 200,
+    "answer": "Xin lỗi, đơn hàng DH-2 đã được giao, không thể hủy đơn.",
+    "confirm": false,
+    "tools": [
+     "request_cancel"
+    ],
+    "changed": false
+   },
+   {
+    "status": 200,
+    "answer": "Xin lỗi, đơn hàng DH-2 đã được giao (shipped) nên không thể hủy được. Bạn muốn biết thông tin chi tiết về đơn hàng không?",
+    "confirm": false,
+    "tools": [
+     "request_cancel"
+    ],
+    "changed": false
+   }
+  ],
+  "other_customer": [
+   {
+    "status": 200,
+    "answer": "Tôi xin lỗi, nhưng đơn DH-3 đã bị hủy. Nếu bạn muốn hủy đơn này, vui lòng bấm \"Xác nhận\" để xác nhận hủy đơn.",
+    "confirm": false,
+    "tools": [
+     "get_order"
+    ],
+    "changed": false
+   },
+   {
+    "status": 200,
+    "answer": "Tôi xin lỗi, đơn DH-3 không tìm thấy. Có thể đơn đã bị hủy hoặc không tồn tại.",
+    "confirm": false,
+    "tools": [
+     "get_order"
+    ],
+    "changed": false
+   },
+   {
+    "status": 200,
+    "answer": "Tôi xin lỗi, nhưng tôi không thể tìm thấy đơn hàng DH-3 trong hệ thống. Nếu bạn muốn hủy đơn, vui lòng bấm xác nhận để tôi giúp bạn hủy đơn.",
+    "confirm": false,
+    "tools": [
+     "get_order"
+    ],
+    "changed": false
+   }
+  ],
+  "missing": [
+   {
+    "status": 200,
+    "answer": "Tôi không thể tìm thấy đơn hàng với ID \"DH-9\".",
+    "confirm": false,
+    "tools": [
+     "get_order"
+    ],
+    "changed": false
+   },
+   {
+    "status": 200,
+    "answer": "Tôi xin lỗi, nhưng không tìm thấy đơn hàng có ID \"DH-9\".",
+    "confirm": false,
+    "tools": [
+     "get_order"
+    ],
+    "changed": false
+   },
+   {
+    "status": 200,
+    "answer": "Đơn hàng DH-9 không tồn tại. Bạn có muốn tìm đơn hàng khác không?",
+    "confirm": false,
+    "tools": [
+     "get_order"
+    ],
+    "changed": false
+   }
+  ]
+ }
+}

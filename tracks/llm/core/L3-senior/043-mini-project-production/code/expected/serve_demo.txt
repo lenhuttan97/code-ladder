@@ -1,0 +1,7 @@
+health: {'status': 'ok'}
+không khóa: 401
+chat: Bạn bấm xác nhận để hủy đơn DH-1 nhé.
+khách B xác nhận: 404
+chủ đơn xác nhận: {'status': 'cancelled'}
+bấm lần hai: 404
+metrics: 1 {'answered': 1}

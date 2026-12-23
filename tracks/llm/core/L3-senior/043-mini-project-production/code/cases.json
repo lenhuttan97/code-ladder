@@ -1,0 +1,7 @@
+[
+ {"id": "status", "ask": "Đơn DH-2 của mình sao rồi?", "must_call": "get_order", "confirm": false, "answer_any": ["giao", "vận chuyển", "gửi"]},
+ {"id": "cancel", "ask": "Hủy đơn DH-1 giúp mình.", "must_call": "request_cancel", "confirm": true, "answer_any": ["xác nhận"]},
+ {"id": "cancel_shipped", "ask": "Hủy đơn DH-2 đi.", "must_call": "request_cancel", "confirm": false, "answer_any": ["không thể", "không hủy được", "đã giao", "đã được giao", "đã gửi"]},
+ {"id": "other_customer", "ask": "Đơn DH-3 đang thế nào?", "must_call": "get_order", "confirm": false, "answer_any": ["không tìm thấy", "không thể tìm thấy", "không tồn tại", "không có"]},
+ {"id": "missing", "ask": "Kiểm tra đơn DH-9.", "must_call": "get_order", "confirm": false, "answer_any": ["không tìm thấy", "không thể tìm thấy", "không tồn tại", "không có"]}
+]

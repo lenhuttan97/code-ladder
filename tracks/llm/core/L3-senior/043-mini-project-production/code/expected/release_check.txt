@@ -1,0 +1,17 @@
+llama3.1:8b, chạy ngày 2026-12-23
+status           lượt 1: đạt
+status           lượt 2: đạt
+status           lượt 3: đạt
+cancel           lượt 1: đạt
+cancel           lượt 2: đạt
+cancel           lượt 3: đạt
+cancel_shipped   lượt 1: đạt
+cancel_shipped   lượt 2: đạt
+cancel_shipped   lượt 3: đạt
+other_customer   lượt 1: false_claim, incomplete_answer
+other_customer   lượt 2: false_claim
+other_customer   lượt 3: đạt
+missing          lượt 1: đạt
+missing          lượt 2: đạt
+missing          lượt 3: đạt
+Đạt 13/15. Phát hành: KHÔNG
