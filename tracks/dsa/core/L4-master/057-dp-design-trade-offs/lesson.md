@@ -1,5 +1,5 @@
 ---
-title: ""Thiết kế quy hoạch động: cùng công thức, ba cách viết""
+title: "Thiết kế quy hoạch động: cùng công thức, ba cách viết"
 track: dsa/core
 level: L4
 prereqs:

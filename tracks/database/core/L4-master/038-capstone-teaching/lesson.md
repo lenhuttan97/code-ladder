@@ -1,5 +1,5 @@
 ---
-title: ""Capstone: dạy lại một chủ đề cơ sở dữ liệu""
+title: "Capstone: dạy lại một chủ đề cơ sở dữ liệu"
 track: database/core
 level: L4
 prereqs:

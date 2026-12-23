@@ -1,5 +1,5 @@
 ---
-title: ""Case study: thread, process hay async cho ba bài toán""
+title: "Case study: thread, process hay async cho ba bài toán"
 track: python/core
 level: L4
 prereqs:

@@ -1,5 +1,5 @@
 ---
-title: ""Bytecode: Python thật sự chạy cái gì""
+title: "Bytecode: Python thật sự chạy cái gì"
 track: python/core
 level: L4
 prereqs:

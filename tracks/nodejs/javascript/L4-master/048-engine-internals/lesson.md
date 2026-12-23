@@ -1,5 +1,5 @@
 ---
-title: ""Bên trong engine: JIT, hidden class và thứ tự thuộc tính""
+title: "Bên trong engine: JIT, hidden class và thứ tự thuộc tính"
 track: nodejs/javascript
 level: L4
 prereqs:

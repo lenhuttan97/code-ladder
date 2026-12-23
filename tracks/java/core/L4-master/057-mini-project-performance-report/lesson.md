@@ -1,5 +1,5 @@
 ---
-title: ""Mini-project: báo cáo tối ưu hiệu năng""
+title: "Mini-project: báo cáo tối ưu hiệu năng"
 track: java/core
 level: L4
 prereqs:

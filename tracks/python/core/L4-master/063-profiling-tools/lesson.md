@@ -1,5 +1,5 @@
 ---
-title: ""Công cụ profile: hỏi chương trình xem nó tốn thời gian ở đâu""
+title: "Công cụ profile: hỏi chương trình xem nó tốn thời gian ở đâu"
 track: python/core
 level: L4
 prereqs:

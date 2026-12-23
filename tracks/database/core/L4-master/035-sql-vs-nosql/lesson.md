@@ -1,5 +1,5 @@
 ---
-title: ""SQL và NoSQL: một cửa hàng, ba cách cất dữ liệu""
+title: "SQL và NoSQL: một cửa hàng, ba cách cất dữ liệu"
 track: database/core
 level: L4
 prereqs:

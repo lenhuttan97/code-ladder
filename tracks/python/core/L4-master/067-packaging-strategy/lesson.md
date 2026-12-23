@@ -1,5 +1,5 @@
 ---
-title: ""Chiến lược đóng gói: pip, Poetry hay uv cho đội của bạn""
+title: "Chiến lược đóng gói: pip, Poetry hay uv cho đội của bạn"
 track: python/core
 level: L4
 prereqs:

@@ -1,5 +1,5 @@
 ---
-title: ""Type checking quy mô lớn: siết dần, không chặn ai""
+title: "Type checking quy mô lớn: siết dần, không chặn ai"
 track: python/core
 level: L4
 prereqs:

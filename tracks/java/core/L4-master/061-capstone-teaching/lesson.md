@@ -1,5 +1,5 @@
 ---
-title: ""Capstone: dạy lại một ý khó của Java""
+title: "Capstone: dạy lại một ý khó của Java"
 track: java/core
 level: L4
 prereqs:

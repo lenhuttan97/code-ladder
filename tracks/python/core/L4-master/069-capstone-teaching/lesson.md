@@ -1,5 +1,5 @@
 ---
-title: ""Capstone: dạy lại một chủ đề Python""
+title: "Capstone: dạy lại một chủ đề Python"
 track: python/core
 level: L4
 prereqs:

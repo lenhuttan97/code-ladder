@@ -1,5 +1,5 @@
 ---
-title: ""Bảo mật ứng dụng: xác thực, phân quyền và ba lỗi kinh điển""
+title: "Bảo mật ứng dụng: xác thực, phân quyền và ba lỗi kinh điển"
 track: java/core
 level: L4
 prereqs:

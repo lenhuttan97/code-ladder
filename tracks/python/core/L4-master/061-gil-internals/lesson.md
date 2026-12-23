@@ -1,5 +1,5 @@
 ---
-title: ""GIL bên trong: một chìa khóa cho cả trình thông dịch""
+title: "GIL bên trong: một chìa khóa cho cả trình thông dịch"
 track: python/core
 level: L4
 prereqs:

@@ -1,5 +1,5 @@
 ---
-title: ""Bên trong merge: ba bản, một quy tắc""
+title: "Bên trong merge: ba bản, một quy tắc"
 track: git/core
 level: L4
 prereqs:

@@ -1,5 +1,5 @@
 ---
-title: ""Công cụ profile cho JVM: JFR, heap dump, jcmd""
+title: "Công cụ profile cho JVM: JFR, heap dump, jcmd"
 track: java/core
 level: L4
 prereqs:

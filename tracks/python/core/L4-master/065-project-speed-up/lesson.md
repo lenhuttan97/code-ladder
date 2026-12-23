@@ -1,5 +1,5 @@
 ---
-title: ""Mini-project: làm nhanh pipeline dữ liệu""
+title: "Mini-project: làm nhanh pipeline dữ liệu"
 track: python/core
 level: L4
 prereqs:

@@ -1,5 +1,5 @@
 ---
-title: ""Chiến lược kiểm thử: chọn mức test cho từng rủi ro""
+title: "Chiến lược kiểm thử: chọn mức test cho từng rủi ro"
 track: java/core
 level: L4
 prereqs:

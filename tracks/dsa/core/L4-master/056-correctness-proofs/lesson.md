@@ -1,5 +1,5 @@
 ---
-title: ""Chứng minh tính đúng: vì sao thuật toán này không sai""
+title: "Chứng minh tính đúng: vì sao thuật toán này không sai"
 track: dsa/core
 level: L4
 prereqs:

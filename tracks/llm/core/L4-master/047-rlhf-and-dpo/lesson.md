@@ -1,5 +1,5 @@
 ---
-title: ""RLHF và DPO: học từ sở thích""
+title: "RLHF và DPO: học từ sở thích"
 track: llm/core
 level: L4
 prereqs:

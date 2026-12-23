@@ -1,5 +1,5 @@
 ---
-title: ""Kiến trúc JVM: từ file .class tới mã máy""
+title: "Kiến trúc JVM: từ file .class tới mã máy"
 track: java/core
 level: L4
 prereqs:

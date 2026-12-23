@@ -1,5 +1,5 @@
 ---
-title: ""Capstone: viết Git thu nhỏ và dạy lại rebase""
+title: "Capstone: viết Git thu nhỏ và dạy lại rebase"
 track: git/core
 level: L4
 prereqs:

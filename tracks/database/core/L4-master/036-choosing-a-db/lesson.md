@@ -1,5 +1,5 @@
 ---
-title: ""Chọn cơ sở dữ liệu: loại trừ trước, so sánh sau""
+title: "Chọn cơ sở dữ liệu: loại trừ trước, so sánh sau"
 track: database/core
 level: L4
 prereqs:

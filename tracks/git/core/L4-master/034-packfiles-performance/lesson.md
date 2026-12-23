@@ -1,5 +1,5 @@
 ---
-title: ""Packfile: 51 ảnh chụp nhỏ hơn một file gốc""
+title: "Packfile: 51 ảnh chụp nhỏ hơn một file gốc"
 track: git/core
 level: L4
 prereqs:

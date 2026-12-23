@@ -1,5 +1,5 @@
 ---
-title: ""Object model và bộ nhớ: khi nào một đối tượng chết""
+title: "Object model và bộ nhớ: khi nào một đối tượng chết"
 track: python/core
 level: L4
 prereqs:

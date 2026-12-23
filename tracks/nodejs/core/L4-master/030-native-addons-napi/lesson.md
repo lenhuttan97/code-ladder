@@ -1,5 +1,5 @@
 ---
-title: ""Native addon và Node-API: khi nào cần viết C""
+title: "Native addon và Node-API: khi nào cần viết C"
 track: nodejs/core
 level: L4
 prereqs:

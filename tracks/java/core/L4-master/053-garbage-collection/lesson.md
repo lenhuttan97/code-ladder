@@ -1,5 +1,5 @@
 ---
-title: ""Garbage collection: ai còn với tới được thì sống""
+title: "Garbage collection: ai còn với tới được thì sống"
 track: java/core
 level: L4
 prereqs:

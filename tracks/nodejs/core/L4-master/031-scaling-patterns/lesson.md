@@ -1,5 +1,5 @@
 ---
-title: ""Mở rộng quy mô: từ một tiến trình tới nhiều máy""
+title: "Mở rộng quy mô: từ một tiến trình tới nhiều máy"
 track: nodejs/core
 level: L4
 prereqs:

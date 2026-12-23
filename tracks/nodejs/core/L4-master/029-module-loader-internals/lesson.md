@@ -1,5 +1,5 @@
 ---
-title: ""Bộ nạp module: từ chuỗi 'tea' tới một object""
+title: "Bộ nạp module: từ chuỗi 'tea' tới một object"
 track: nodejs/core
 level: L4
 prereqs:

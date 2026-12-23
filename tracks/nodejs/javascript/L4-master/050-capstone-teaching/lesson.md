@@ -1,5 +1,5 @@
 ---
-title: ""Capstone: dạy closure hoặc event loop cho người mới""
+title: "Capstone: dạy closure hoặc event loop cho người mới"
 track: nodejs/javascript
 level: L4
 prereqs:

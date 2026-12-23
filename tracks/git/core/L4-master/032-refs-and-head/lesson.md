@@ -1,5 +1,5 @@
 ---
-title: ""Ref, HEAD và index: nhánh chỉ là một file 41 byte""
+title: "Ref, HEAD và index: nhánh chỉ là một file 41 byte"
 track: git/core
 level: L4
 prereqs:

@@ -1,5 +1,5 @@
 ---
-title: ""Nhận diện dạng bài: từ đề lạ tới pattern đúng""
+title: "Nhận diện dạng bài: từ đề lạ tới pattern đúng"
 track: dsa/core
 level: L4
 prereqs:

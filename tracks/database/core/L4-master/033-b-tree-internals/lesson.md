@@ -1,5 +1,5 @@
 ---
-title: ""Bên trong B-tree: vì sao vài lần đọc là đủ cho một tỷ hàng""
+title: "Bên trong B-tree: vì sao vài lần đọc là đủ cho một tỷ hàng"
 track: database/core
 level: L4
 prereqs:

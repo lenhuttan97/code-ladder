@@ -1,5 +1,5 @@
 ---
-title: ""Trade-off kiến trúc: monolith, monolith chia module, microservice""
+title: "Trade-off kiến trúc: monolith, monolith chia module, microservice"
 track: java/core
 level: L4
 prereqs:

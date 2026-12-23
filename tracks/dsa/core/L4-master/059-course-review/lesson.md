@@ -1,5 +1,5 @@
 ---
-title: ""Tổng hợp toàn khóa: bảng tra, khuôn mẫu và kế hoạch ôn""
+title: "Tổng hợp toàn khóa: bảng tra, khuôn mẫu và kế hoạch ôn"
 track: dsa/core
 level: L4
 prereqs:

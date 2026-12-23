@@ -1,5 +1,5 @@
 ---
-title: ""MVCC và WAL: đọc không chờ ghi, sập nguồn không mất dữ liệu""
+title: "MVCC và WAL: đọc không chờ ghi, sập nguồn không mất dữ liệu"
 track: database/core
 level: L4
 prereqs:

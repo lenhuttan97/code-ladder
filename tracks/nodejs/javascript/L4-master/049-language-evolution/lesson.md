@@ -1,5 +1,5 @@
 ---
-title: ""Chuẩn ECMAScript: dùng tính năng mới mà không liều""
+title: "Chuẩn ECMAScript: dùng tính năng mới mà không liều"
 track: nodejs/javascript
 level: L4
 prereqs:

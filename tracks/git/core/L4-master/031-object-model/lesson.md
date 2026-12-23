@@ -1,5 +1,5 @@
 ---
-title: ""Blob, tree, commit: tự tạo một commit không dùng git commit""
+title: "Blob, tree, commit: tự tạo một commit không dùng git commit"
 track: git/core
 level: L4
 prereqs:

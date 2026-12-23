@@ -1,5 +1,5 @@
 ---
-title: ""Nền tảng cho LLM: pipeline có test và có thước đo""
+title: "Nền tảng cho LLM: pipeline có test và có thước đo"
 track: python/core
 level: L4
 prereqs:

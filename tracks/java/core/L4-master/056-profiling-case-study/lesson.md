@@ -1,5 +1,5 @@
 ---
-title: ""Case study: tìm điểm nóng và chứng minh cải thiện""
+title: "Case study: tìm điểm nóng và chứng minh cải thiện"
 track: java/core
 level: L4
 prereqs:

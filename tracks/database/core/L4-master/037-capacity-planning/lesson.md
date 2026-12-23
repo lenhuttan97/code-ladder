@@ -1,5 +1,5 @@
 ---
-title: ""Ước lượng dung lượng: năm phép nhân trước khi mua máy""
+title: "Ước lượng dung lượng: năm phép nhân trước khi mua máy"
 track: database/core
 level: L4
 prereqs:

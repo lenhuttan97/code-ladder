@@ -1,5 +1,5 @@
 ---
-title: ""Phân tích khấu hao: thao tác đôi khi chậm mà tổng vẫn nhanh""
+title: "Phân tích khấu hao: thao tác đôi khi chậm mà tổng vẫn nhanh"
 track: dsa/core
 level: L4
 prereqs:

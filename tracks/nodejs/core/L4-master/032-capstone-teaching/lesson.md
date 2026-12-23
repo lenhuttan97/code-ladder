@@ -1,5 +1,5 @@
 ---
-title: ""Capstone: dạy event loop bằng một người đầu bếp""
+title: "Capstone: dạy event loop bằng một người đầu bếp"
 track: nodejs/core
 level: L4
 prereqs:

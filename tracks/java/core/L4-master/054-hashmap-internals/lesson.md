@@ -1,5 +1,5 @@
 ---
-title: ""Bên trong HashMap: bucket, va chạm và resize""
+title: "Bên trong HashMap: bucket, va chạm và resize"
 track: java/core
 level: L4
 prereqs:

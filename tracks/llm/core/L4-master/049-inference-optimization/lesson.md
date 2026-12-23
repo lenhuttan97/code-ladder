@@ -1,5 +1,5 @@
 ---
-title: ""Tối ưu suy luận: KV cache và batching""
+title: "Tối ưu suy luận: KV cache và batching"
 track: llm/core
 level: L4
 prereqs:

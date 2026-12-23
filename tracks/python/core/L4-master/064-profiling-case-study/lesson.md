@@ -1,5 +1,5 @@
 ---
-title: ""Case study: tối ưu một chương trình chậm, có bằng chứng""
+title: "Case study: tối ưu một chương trình chậm, có bằng chứng"
 track: python/core
 level: L4
 prereqs:
