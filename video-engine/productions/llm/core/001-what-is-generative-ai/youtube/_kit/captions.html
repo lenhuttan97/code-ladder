@@ -1,0 +1,152 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #captions-band .caption-word.is-active {
+      color: var(--c-6, #ffd23f);
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="captions"
+    data-width="1080"
+    data-height="1920"
+    data-composition-variables='[{"id":"captions","type":"string","label":"Caption words JSON","default":"[]"}]'
+  >
+    <div id="captions-band" class="caption-band" aria-hidden="true"></div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {};
+
+      var hyperframes = window.__hyperframes;
+      var vars =
+        hyperframes && typeof hyperframes.getVariables === "function"
+          ? hyperframes.getVariables()
+          : {};
+      var raw = vars.captions;
+      var words = [];
+
+      if (Array.isArray(raw)) {
+        words = raw.slice();
+      } else if (typeof raw === "string" && raw.trim()) {
+        try {
+          words = JSON.parse(raw);
+        } catch (error) {
+          words = [];
+        }
+      }
+      if (!Array.isArray(words)) words = [];
+
+      words = words
+        .filter(function (word) {
+          return word && typeof word.text === "string";
+        })
+        .map(function (word, index) {
+          return {
+            id: word.id || "w" + index,
+            text: word.text,
+            start: Number(word.start),
+            end: Number(word.end),
+          };
+        })
+        .filter(function (word) {
+          return Number.isFinite(word.start) && Number.isFinite(word.end) && word.end > word.start;
+        })
+        .sort(function (a, b) {
+          return a.start - b.start;
+        });
+
+      // Pages of 3-5 words, breaking early after punctuation or a 150 ms pause.
+      function paginate(list) {
+        var groups = [];
+        var current = [];
+        list.forEach(function (word, index) {
+          current.push(word);
+          var next = list[index + 1];
+          var sentenceEnd = /[.!?…]$/.test(word.text.trim());
+          var pause = next ? next.start - word.end >= 0.15 : false;
+          if (current.length === 5 || (current.length >= 3 && (sentenceEnd || pause))) {
+            groups.push(current);
+            current = [];
+          }
+        });
+        if (current.length) groups.push(current);
+
+        while (groups.length > 1) {
+          var last = groups[groups.length - 1];
+          if (last.length >= 3) break;
+          var previous = groups[groups.length - 2];
+          if (previous.length + last.length <= 5) {
+            groups[groups.length - 2] = previous.concat(last);
+            groups.pop();
+          } else {
+            var need = 3 - last.length;
+            groups[groups.length - 1] = previous.splice(previous.length - need, need).concat(last);
+            break;
+          }
+        }
+        return groups;
+      }
+
+      var band = document.getElementById("captions-band");
+      var groups = paginate(words);
+
+      groups.forEach(function (group, groupIndex) {
+        var first = group[0];
+        var last = group[group.length - 1];
+        var open = Math.max(0.1, first.start);
+        var end = Math.max(open + 0.05, last.end);
+
+        var groupEl = document.createElement("div");
+        groupEl.className = "caption-group";
+        groupEl.id = "caption-group-" + groupIndex;
+
+        var pill = document.createElement("div");
+        pill.className = "caption-pill";
+
+        var line = document.createElement("div");
+        line.className = "caption-line";
+
+        group.forEach(function (word, wordIndex) {
+          var wordEl = document.createElement("span");
+          wordEl.className = "caption-word";
+          wordEl.id = "caption-word-" + groupIndex + "-" + wordIndex;
+          wordEl.textContent = word.text;
+          line.appendChild(wordEl);
+
+          tl.set(wordEl, { className: "caption-word" }, open);
+          var activeAt = Math.max(open, word.start);
+          var spokenAt = Math.max(open + 0.001, Math.min(word.end, end));
+          tl.set(wordEl, { className: "caption-word is-active" }, activeAt);
+          tl.set(wordEl, { className: "caption-word is-spoken" }, spokenAt);
+        });
+
+        pill.appendChild(line);
+        groupEl.appendChild(pill);
+        band.appendChild(groupEl);
+
+        tl.set(groupEl, { opacity: 1, visibility: "visible" }, open);
+        tl.fromTo(
+          groupEl,
+          { opacity: 1 },
+          {
+            opacity: 0,
+            duration: 0.12,
+            ease: "power2.in",
+            immediateRender: false,
+          },
+          Math.max(open, end - 0.12),
+        );
+        tl.set(groupEl, { opacity: 0, visibility: "hidden" }, end);
+      });
+
+      // Host, scene root and timeline key all use the composition id "captions".
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

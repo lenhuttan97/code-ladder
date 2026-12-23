@@ -1,0 +1,453 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--scene-bg, var(--night, #0f1b2d));
+      color: var(--text, #e8eef7);
+      font-family: var(--font-body, "Inter", system-ui, sans-serif);
+    }
+    #compare-clip {
+      position: absolute;
+      inset: 0;
+      background: var(--scene-bg, var(--night, #0f1b2d));
+      overflow: hidden;
+    }
+    .content-column {
+      position: absolute;
+      left: 120px;
+      top: 240px;
+      width: 840px;
+      height: 1140px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      text-align: left;
+    }
+    #compare-head {
+      flex: none;
+      height: 38px;
+      margin-bottom: 14px;
+      padding-right: 72px;
+      display: flex;
+      align-items: center;
+    }
+    #compare-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55em;
+      margin: 0;
+      font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+      font-weight: 500;
+      font-size: 38px;
+      line-height: 1;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted, #93a6c2);
+      white-space: nowrap;
+    }
+    #compare-kicker .kicker-star {
+      color: var(--accent, #4fc3f7);
+    }
+    #compare-stack {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .compare-card {
+      flex: 1 1 0;
+      min-height: 0;
+      box-sizing: border-box;
+      background: color-mix(in srgb, var(--side-c) 10%, var(--card, #17283f));
+      border: 4px solid color-mix(in srgb, var(--side-c) 40%, transparent);
+      border-radius: 18px;
+      box-shadow: var(--shadow, 0 2px 6px rgba(0, 0, 0, 0.25));
+      padding: 18px 68px 18px 28px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    #compare-card-left {
+      --side-c: var(--c-5, #ff9f43);
+      border-color: var(--side-c);
+    }
+    #compare-card-right {
+      --side-c: var(--c-1, #4fa8ff);
+    }
+    .compare-card-head {
+      flex: none;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .compare-index {
+      font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+      font-weight: 600;
+      font-size: 30px;
+      line-height: 1;
+      letter-spacing: 0.12em;
+      color: var(--side-c);
+    }
+    .compare-icon {
+      width: 72px;
+      height: 72px;
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .compare-icon svg,
+    .compare-icon img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      opacity: 1;
+    }
+    .compare-main {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .compare-name {
+      flex: none;
+      font-family: var(--font-display, "EB Garamond", Georgia, serif);
+      font-weight: 400;
+      font-size: 88px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--side-c);
+      overflow-wrap: anywhere;
+      overflow: hidden;
+    }
+    .compare-body {
+      flex: none;
+      overflow: hidden;
+      color: var(--syn-default, #d4d4d4);
+      font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+      font-weight: 500;
+      font-size: 30px;
+      line-height: 40px;
+      font-variant-ligatures: none;
+    }
+    .compare-line {
+      white-space: pre;
+      overflow: hidden;
+    }
+    .compare-body.is-facts {
+      color: var(--text, #e8eef7);
+      font-family: var(--font-body, "Inter", system-ui, sans-serif);
+      font-weight: 500;
+      font-size: 34px;
+      line-height: 1.35;
+    }
+    .compare-body.is-facts .compare-line {
+      white-space: normal;
+    }
+    #compare-vs {
+      flex: none;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+      font-weight: 600;
+      font-size: 32px;
+      line-height: 1;
+      letter-spacing: 0.2em;
+      color: var(--muted, #93a6c2);
+      white-space: nowrap;
+    }
+    #compare-verdict {
+      flex: none;
+      min-height: 108px;
+      margin-top: 14px;
+      padding-right: 72px;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      font-family: var(--font-body, "Inter", system-ui, sans-serif);
+      font-weight: 600;
+      font-size: 44px;
+      line-height: 1.22;
+      color: var(--text, #e8eef7);
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="compare"
+    data-width="1080"
+    data-height="1920"
+    data-composition-variables='[{"id":"compare-left","type":"string","label":"Left name and content","default":"Java\nclass Hello {\n  public static void main(String[] a) {\n    System.out.println(\"Hello\");\n  }\n}"},{"id":"compare-right","type":"string","label":"Right name and content","default":"Python\ndef main():\n    print(\"Hello\")\n\nif __name__ == \"__main__\":\n    main()"},{"id":"compare-icon-left","type":"string","label":"Left icon asset","default":""},{"id":"compare-icon-right","type":"string","label":"Right icon asset","default":""},{"id":"compare-verdict","type":"string","label":"Verdict line","default":"Dùng Java khi cần kiểu chặt, dùng Python khi cần viết nhanh"}]'
+  >
+    <div id="compare-clip" class="clip" data-start="0" data-duration="8" data-track-index="0" data-track-kind="graphics">
+      <div class="content-column">
+        <div id="compare-head">
+          <div id="compare-kicker" class="kicker">
+            <svg class="kicker-star" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2L4.2 19.8"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span>SO SÁNH</span>
+          </div>
+        </div>
+        <div id="compare-stack">
+          <div id="compare-card-left" class="compare-card">
+            <div class="compare-card-head">
+              <span id="compare-index-left" class="compare-index">01</span>
+              <div id="compare-icon-left" class="compare-icon"></div>
+            </div>
+            <div class="compare-main">
+              <div id="compare-name-left" class="compare-name"></div>
+              <div id="compare-body-left" class="compare-body"></div>
+            </div>
+          </div>
+          <div id="compare-vs">SO VỚI</div>
+          <div id="compare-card-right" class="compare-card">
+            <div class="compare-card-head">
+              <span id="compare-index-right" class="compare-index">02</span>
+              <div id="compare-icon-right" class="compare-icon"></div>
+            </div>
+            <div class="compare-main">
+              <div id="compare-name-right" class="compare-name"></div>
+              <div id="compare-body-right" class="compare-body"></div>
+            </div>
+          </div>
+        </div>
+        <div id="compare-verdict"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      var hyperframes = window.__hyperframes;
+      var vars =
+        hyperframes && typeof hyperframes.getVariables === "function"
+          ? hyperframes.getVariables()
+          : {};
+      var pick = function (key, fallback) {
+        var value = vars[key];
+        return value === undefined || value === null || value === "" ? fallback : String(value);
+      };
+
+      var builtins = {
+        icon__tech__java__v1:
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill="#0074BD" d="M47.617 98.12s-4.767 2.774 3.397 3.71c9.892 1.13 14.947.968 25.845-1.092 0 0 2.871 1.795 6.873 3.351-24.439 10.47-55.308-.607-36.115-5.969zm-2.988-13.665s-5.348 3.959 2.823 4.805c10.567 1.091 18.91 1.18 33.354-1.6 0 0 1.993 2.025 5.132 3.131-29.542 8.64-62.446.68-41.309-6.336z"/><path fill="#EA2D2E" d="M69.802 61.271c6.025 6.935-1.58 13.17-1.58 13.17s15.289-7.891 8.269-17.777c-6.559-9.215-11.587-13.792 15.635-29.58 0 .001-42.731 10.67-22.324 34.187z"/><path fill="#0074BD" d="M102.123 108.229s3.529 2.91-3.888 5.159c-14.102 4.272-58.706 5.56-71.094.171-4.451-1.938 3.899-4.625 6.526-5.192 2.739-.593 4.303-.485 4.303-.485-4.953-3.487-32.013 6.85-13.743 9.815 49.821 8.076 90.817-3.637 77.896-9.468zM49.912 70.294s-22.686 5.389-8.033 7.348c6.188.828 18.518.638 30.011-.326 9.39-.789 18.813-2.474 18.813-2.474s-3.308 1.419-5.704 3.053c-23.042 6.061-67.544 3.238-54.731-2.958 10.832-5.239 19.644-4.643 19.644-4.643zm40.697 22.747c23.421-12.167 12.591-23.86 5.032-22.285-1.848.385-2.677.72-2.677.72s.688-1.079 2-1.543c14.953-5.255 26.451 15.503-4.823 23.725 0-.002.359-.327.468-.617z"/><path fill="#EA2D2E" d="M76.491 1.587S89.459 14.563 64.188 34.51c-20.266 16.006-4.621 25.13-.007 35.559-11.831-10.673-20.509-20.07-14.688-28.815C58.041 28.42 81.722 22.195 76.491 1.587z"/><path fill="#0074BD" d="M52.214 126.021c22.476 1.437 57-.8 57.817-11.436 0 0-1.571 4.032-18.577 7.231-19.186 3.612-42.854 3.191-56.887.874 0 .001 2.875 2.381 17.647 3.331z"/></svg>',
+        icon__tech__python__v1:
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><linearGradient id="python-original-a" gradientUnits="userSpaceOnUse" x1="70.252" y1="1237.476" x2="170.659" y2="1151.089" gradientTransform="matrix(.563 0 0 -.568 -29.215 707.817)"><stop offset="0" stop-color="#5A9FD4"/><stop offset="1" stop-color="#306998"/></linearGradient><linearGradient id="python-original-b" gradientUnits="userSpaceOnUse" x1="209.474" y1="1098.811" x2="173.62" y2="1149.537" gradientTransform="matrix(.563 0 0 -.568 -29.215 707.817)"><stop offset="0" stop-color="#FFD43B"/><stop offset="1" stop-color="#FFE873"/></linearGradient><path fill="url(#python-original-a)" d="M63.391 1.988c-4.222.02-8.252.379-11.8 1.007-10.45 1.846-12.346 5.71-12.346 12.837v9.411h24.693v3.137H29.977c-7.176 0-13.46 4.313-15.426 12.521-2.268 9.405-2.368 15.275 0 25.096 1.755 7.311 5.947 12.519 13.124 12.519h8.491V67.234c0-8.151 7.051-15.34 15.426-15.34h24.665c6.866 0 12.346-5.654 12.346-12.548V15.833c0-6.693-5.646-11.72-12.346-12.837-4.244-.706-8.645-1.027-12.866-1.008zM50.037 9.557c2.55 0 4.634 2.117 4.634 4.721 0 2.593-2.083 4.69-4.634 4.69-2.56 0-4.633-2.097-4.633-4.69-.001-2.604 2.073-4.721 4.633-4.721z" transform="translate(0 10.26)"/><path fill="url(#python-original-b)" d="M91.682 28.38v10.966c0 8.5-7.208 15.655-15.426 15.655H51.591c-6.756 0-12.346 5.783-12.346 12.549v23.515c0 6.691 5.818 10.628 12.346 12.547 7.816 2.297 15.312 2.713 24.665 0 6.216-1.801 12.346-5.423 12.346-12.547v-9.412H63.938v-3.138h37.012c7.176 0 9.852-5.005 12.348-12.519 2.578-7.735 2.467-15.174 0-25.096-1.774-7.145-5.161-12.521-12.348-12.521h-9.268zM77.809 87.927c2.561 0 4.634 2.097 4.634 4.692 0 2.602-2.074 4.719-4.634 4.719-2.55 0-4.633-2.117-4.633-4.719 0-2.595 2.083-4.692 4.633-4.692z" transform="translate(0 10.26)"/><radialGradient id="python-original-c" cx="1825.678" cy="444.45" r="26.743" gradientTransform="matrix(0 -.24 -1.055 0 532.979 557.576)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B8B8B8" stop-opacity=".498"/><stop offset="1" stop-color="#7F7F7F" stop-opacity="0"/></radialGradient><path opacity=".444" fill="url(#python-original-c)" d="M97.309 119.597c0 3.543-14.816 6.416-33.091 6.416-18.276 0-33.092-2.873-33.092-6.416 0-3.544 14.815-6.417 33.092-6.417 18.275 0 33.091 2.872 33.091 6.417z"/></svg>',
+        icon__tech__nodejs__v1:
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill="url(#a)" d="M66.958.825a6.07 6.07 0 0 0-6.035 0L11.103 29.76c-1.895 1.072-2.96 3.095-2.96 5.24v57.988c0 2.143 1.183 4.167 2.958 5.24l49.82 28.934a6.07 6.07 0 0 0 6.036 0l49.82-28.935c1.894-1.072 2.958-3.096 2.958-5.24V35c0-2.144-1.183-4.167-2.958-5.24z"/><path fill="url(#b)" d="M116.897 29.76 66.841.825A8.161 8.161 0 0 0 65.302.23L9.21 96.798a6.251 6.251 0 0 0 1.657 1.43l50.057 28.934c1.42.833 3.076 1.072 4.615.595l52.66-96.925a3.702 3.702 0 0 0-1.302-1.072z"/><path fill="url(#c)" d="M116.898 98.225c1.42-.833 2.485-2.262 2.958-3.81L65.066.108c-1.42-.238-2.959-.119-4.26.715L11.104 29.639l53.606 98.355c.71-.12 1.54-.358 2.25-.715z"/><defs><linearGradient id="a" x1="34.513" x2="27.157" y1="15.535" y2="30.448" gradientTransform="translate(-129.242 -73.715) scale(6.18523)" gradientUnits="userSpaceOnUse"><stop stop-color="#3F873F"/><stop offset=".33" stop-color="#3F8B3D"/><stop offset=".637" stop-color="#3E9638"/><stop offset=".934" stop-color="#3DA92E"/><stop offset="1" stop-color="#3DAE2B"/></linearGradient><linearGradient id="b" x1="30.009" x2="50.533" y1="23.359" y2="8.288" gradientTransform="translate(-129.242 -73.715) scale(6.18523)" gradientUnits="userSpaceOnUse"><stop offset=".138" stop-color="#3F873F"/><stop offset=".402" stop-color="#52A044"/><stop offset=".713" stop-color="#64B749"/><stop offset=".908" stop-color="#6ABF4B"/></linearGradient><linearGradient id="c" x1="21.917" x2="40.555" y1="22.261" y2="22.261" gradientTransform="translate(-129.242 -73.715) scale(6.18523)" gradientUnits="userSpaceOnUse"><stop offset=".092" stop-color="#6ABF4B"/><stop offset=".287" stop-color="#64B749"/><stop offset=".598" stop-color="#52A044"/><stop offset=".862" stop-color="#3F873F"/></linearGradient></defs></svg>',
+      };
+
+      function renderIcon(container, raw) {
+        var value = String(raw || "").trim();
+        if (!value) {
+          container.innerHTML = "";
+          container.style.display = "none";
+          return false;
+        }
+        if (/^<svg[\s>]/i.test(value)) {
+          container.innerHTML = value;
+        } else if (builtins[value]) {
+          container.innerHTML = builtins[value];
+        } else if (/[\/.]/.test(value)) {
+          var img = document.createElement("img");
+          img.src = value;
+          img.alt = "";
+          container.appendChild(img);
+        } else {
+          container.innerHTML = "";
+          container.style.display = "none";
+          return false;
+        }
+        return true;
+      }
+
+      function parseSide(raw) {
+        var text = String(raw || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+        var lines = text.split("\n");
+        var name = (lines.shift() || "").trim();
+        while (lines.length > 0 && lines[lines.length - 1].trim() === "") lines.pop();
+        while (lines.length > 0 && lines[0].trim() === "") lines.shift();
+        return { name: name, lines: lines.slice(0, 6) };
+      }
+
+      function looksLikeCode(lines) {
+        if (!lines.length) return false;
+        return lines.some(function (line) {
+          return /[{}=;]|^\s*(def|class|print|if|for|while|return|import|public|static|const|let|var|function|SELECT|INSERT|UPDATE|DELETE)\b|\(\)/.test(line);
+        });
+      }
+
+      function wrappedLines(text, size, maxWidth, charFactor) {
+        var maxChars = Math.max(1, Math.floor(maxWidth / (size * charFactor)));
+        var words = text.trim().split(/\s+/).filter(Boolean);
+        if (words.length === 0) return 1;
+        var lines = 0;
+        var current = "";
+        words.forEach(function (word) {
+          var candidate = current ? current + " " + word : word;
+          if (candidate.length <= maxChars) {
+            current = candidate;
+            return;
+          }
+          if (current) {
+            lines++;
+            current = "";
+          }
+          while (word.length > maxChars) {
+            lines++;
+            word = word.slice(maxChars);
+          }
+          current = word;
+        });
+        if (current) lines++;
+        return Math.max(1, lines);
+      }
+
+      function fitName(el, text, maxHeight) {
+        var sizes = [88, 78, 68, 60, 52, 46, 40, 36];
+        var chosen = sizes[sizes.length - 1];
+        for (var i = 0; i < sizes.length; i++) {
+          var size = sizes[i];
+          var lineHeight = size * 1.25;
+          var maxLines = Math.max(1, Math.floor(maxHeight / lineHeight));
+          var lineCount = wrappedLines(text, size, 736, 0.48);
+          if (lineCount <= maxLines) {
+            chosen = size;
+            break;
+          }
+        }
+        el.style.fontSize = chosen + "px";
+      }
+
+      function highlightLine(text, language) {
+        if (window.HFSyntax && typeof window.HFSyntax.highlight === "function") {
+          return window.HFSyntax.highlight(text, language);
+        }
+        return String(text)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      function sideLanguage(name, lines) {
+        var value = String(name || "").toLowerCase();
+        if (value.indexOf("javascript") !== -1 || value.indexOf("node") !== -1 || value === "js") {
+          return "javascript";
+        }
+        if (value.indexOf("python") !== -1 || value === "py") return "python";
+        if (value.indexOf("java") !== -1) return "java";
+        if (window.HFSyntax && typeof window.HFSyntax.detectLanguage === "function") {
+          return window.HFSyntax.detectLanguage(lines.join("\n"));
+        }
+        return "java";
+      }
+
+      function setSide(sideKey, nameId, bodyId) {
+        var side = parseSide(pick(sideKey, ""));
+        var nameEl = document.getElementById(nameId);
+        var bodyEl = document.getElementById(bodyId);
+        nameEl.textContent = side.name;
+        bodyEl.innerHTML = "";
+        var isCode = looksLikeCode(side.lines);
+        var language = isCode ? sideLanguage(side.name, side.lines) : "";
+        bodyEl.className = "compare-body" + (side.lines.length ? (isCode ? "" : " is-facts") : "");
+        bodyEl.style.display = side.lines.length ? "block" : "none";
+        side.lines.forEach(function (line) {
+          var lineEl = document.createElement("div");
+          lineEl.className = "compare-line";
+          if (isCode) lineEl.innerHTML = highlightLine(line, language);
+          else lineEl.textContent = line;
+          bodyEl.appendChild(lineEl);
+        });
+        var bodyHeight = side.lines.length
+          ? side.lines.length * (isCode ? 40 : 34 * 1.35)
+          : 0;
+        var gap = side.lines.length ? 8 : 0;
+        fitName(nameEl, side.name, Math.max(40, 335 - gap - bodyHeight));
+        return side;
+      }
+
+      var leftText = pick("compare-left", "Java\nclass Hello {\n  public static void main(String[] a) {\n    System.out.println(\"Hello\");\n  }\n}");
+      var rightText = pick("compare-right", "Python\ndef main():\n    print(\"Hello\")\n\nif __name__ == \"__main__\":\n    main()");
+      setSide("compare-left", "compare-name-left", "compare-body-left");
+      setSide("compare-right", "compare-name-right", "compare-body-right");
+
+      var leftIcon = document.getElementById("compare-icon-left");
+      var rightIcon = document.getElementById("compare-icon-right");
+      renderIcon(leftIcon, pick("compare-icon-left", ""));
+      renderIcon(rightIcon, pick("compare-icon-right", ""));
+
+      var leftCard = document.getElementById("compare-card-left");
+      var rightCard = document.getElementById("compare-card-right");
+      var verdictEl = document.getElementById("compare-verdict");
+      var verdictText = pick("compare-verdict", "");
+      if (verdictText) {
+        verdictEl.textContent = verdictText;
+        verdictEl.style.opacity = "0";
+      } else {
+        verdictEl.style.display = "none";
+      }
+
+      var sideColor = function (el) {
+        return getComputedStyle(el).getPropertyValue("--side-c").trim() || "#4fa8ff";
+      };
+      var LEFT = sideColor(leftCard);
+      var RIGHT = sideColor(rightCard);
+      var DIM = "rgba(147, 166, 194, 0.3)";
+      var NO_GLOW = "0 0 0px rgba(0, 0, 0, 0)";
+      var glow = function (color) {
+        return "0 0 40px " + color;
+      };
+
+      var tl = gsap.timeline({ paused: true });
+      var opts = { duration: 0.4, ease: "power2.out", immediateRender: false, overwrite: "auto" };
+
+      tl.fromTo(leftCard, { boxShadow: NO_GLOW }, { boxShadow: glow(LEFT), ...opts }, 0.3);
+      tl.fromTo(
+        leftCard,
+        { borderColor: LEFT, boxShadow: glow(LEFT) },
+        { borderColor: DIM, boxShadow: NO_GLOW, ...opts },
+        3.5,
+      );
+      tl.fromTo(
+        rightCard,
+        { borderColor: DIM, boxShadow: NO_GLOW },
+        { borderColor: RIGHT, boxShadow: glow(RIGHT), ...opts },
+        3.5,
+      );
+      tl.fromTo(
+        leftCard,
+        { borderColor: DIM },
+        { borderColor: LEFT, ...opts },
+        5.5,
+      );
+      if (verdictText) {
+        tl.fromTo(verdictEl, { opacity: 0 }, { opacity: 1, ...opts }, 5.5);
+      }
+
+      // Camera: slow drift over the whole clip so a held frame never sits still.
+      var driftClip = document.getElementById("compare-clip");
+      tl.fromTo(document.querySelector('[data-composition-id="compare"] .content-column'), { scale: 1, transformOrigin: "50% 50%" },
+        { scale: 1.035, duration: Number(driftClip.getAttribute("data-duration")), ease: "none", immediateRender: false }, 0);
+      window.__timelines["compare"] = tl;
+    })();
+  </script>
+</template>

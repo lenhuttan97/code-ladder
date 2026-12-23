@@ -1,0 +1,9 @@
+Dán bảng điểm cả lớp vào AI, xoá tên là an toàn chưa?
+Khi bấm gửi, nội dung rời khỏi máy bạn, tới máy chủ của nhà cung cấp. Tuỳ công cụ và cài đặt, nó có thể được lưu lại, hoặc dùng để cải thiện dịch vụ.
+Nên trước khi gửi, hãy phân loại giống như đèn giao thông. Xanh thì đưa được. Vàng thì xoá bớt rồi mới đưa. Đỏ thì không đưa.
+Xanh là thứ đã công khai, như bài báo công khai. Vàng là bảng điểm có tên, email của khách. Đỏ là mật khẩu, số căn cước, hồ sơ bệnh của người khác, tài liệu mật của công ty.
+Đèn vàng có hai cách xử lý. Bỏ những cột không cần, như số điện thoại, địa chỉ. Thay tên bằng ký hiệu, như học sinh một, học sinh hai.
+Nhưng xoá tên chưa chắc đã đủ. Thử đọc câu này: nữ hiệu trưởng duy nhất của trường X. Không có tên, mà ai cũng biết đó là ai.
+Không tên mà vẫn lộ!
+Ghép nghề nghiệp, nơi ở, và ngày tháng lại, người khác vẫn đoán ra được. Nên hãy bỏ mọi chi tiết mà việc này không cần, không riêng gì cái tên.
+Vậy xoá tên thôi chưa chắc an toàn. AI cần biết chuyện gì xảy ra, không cần biết xảy ra với ai. Bản đầy đủ ở mô tả và bình luận nhé!
