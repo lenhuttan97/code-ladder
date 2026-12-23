@@ -12,6 +12,7 @@ sources:
   - https://huggingface.co/docs/transformers/tokenizer_summary  # tách từ thành mảnh nhỏ (subword)
   - https://huggingface.co/docs/transformers/generation_strategies  # greedy search và sampling
   - https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/content-generation-parameters  # temperature; Gemini 3.6 Flash trở đi bỏ qua giá trị người dùng đặt (xem ngày 2026-12-22)
+  - https://platform.claude.com/docs/en/api/migration-2026-10-21  # Claude API bỏ temperature, top_p, top_k; gửi lên thì nhận lỗi 400 (xem ngày 2026-12-23)
   - https://github.com/microsoft/generative-ai-for-beginners  # giấy phép MIT; vòng lặp đoán token, temperature
 video:
   youtube: null
@@ -75,7 +76,7 @@ Nếu bước 3 chọn "nóng", đoạn mới là "Hôm nay trời rất nóng" 
 
 Với bảng ở mục 2, temperature thấp gần như luôn ra "đẹp". Temperature cao thì "lạnh" hay "mưa" xuất hiện nhiều hơn.
 
-Trong ứng dụng chat, bạn thường không thấy nút này vì nhà cung cấp đã đặt sẵn. Một số mô hình mới còn không cho chỉnh: tài liệu Google Cloud ghi rằng từ Gemini 3.6 Flash trở đi, giá trị temperature người dùng đặt sẽ bị bỏ qua. Ở bậc này bạn chỉ cần nhớ ý tưởng: cùng một câu hỏi ra hai câu trả lời là chuyện bình thường.
+Trong ứng dụng chat, bạn thường không thấy nút này vì nhà cung cấp đã đặt sẵn. Một số mô hình mới còn không cho chỉnh: tài liệu Google Cloud ghi rằng từ Gemini 3.6 Flash trở đi, giá trị temperature người dùng đặt sẽ bị bỏ qua. Claude API từ phiên bản 2026-10-21 thì bỏ hẳn nút này: gửi temperature lên là bị báo lỗi. Ở bậc này bạn chỉ cần nhớ ý tưởng: cùng một câu hỏi ra hai câu trả lời là chuyện bình thường.
 
 ## 4. Ba giai đoạn: học rộng, học nghề, đi làm
 
