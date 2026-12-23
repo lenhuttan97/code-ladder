@@ -3,7 +3,7 @@
 - Lesson: `tracks/llm/core/L0-beginner/002-how-llm-works/lesson.md`
 - Format: video dài 16:9
 - Kind: beginner
-- Current step: 1
+- Current step: 12
 - State: in-progress   <!-- in-progress | blocked | done -->
 - Updated: 2026-12-23
 
@@ -20,17 +20,17 @@ States: `todo` · `doing` · `done` · `failed` · `waiting-Q` · `skipped`
 
 | Step | Work | Who | State | Tries | Evidence | Notes |
 |---|---|---|---|---|---|---|
-| 1 | Read the lesson, fix one main point | L | done | 1 | lesson `verified` | LLM đọc chữ thế nào, viết từng token ra sao và học từ đâu |
-| 2 | Split into the required segments | L | todo | 0 | | |
-| 3 | Write the voice script `assets/voice-<fmt>.txt` | L | todo | 0 | | |
-| 4 ⛔ | Q approves the script | Q | todo | 0 | | |
+| 1 | Read the lesson, fix one main point | L | done | 1 | lesson `verified` | LLM đọc, viết và học thế nào |
+| 2 | Split into the required segments | L | done | 1 | 55 cảnh, đủ phần bắt buộc của `beginner` | |
+| 3 | Write the voice script `assets/voice-<fmt>.txt` | L | done | 1 | 2279 âm tiết, ước tính 607 s (10.1 phút) ; đã rà theo humanizer | |
+| 4 ⛔ | Q approves the script | Q | done | 1 | lead duyệt theo uỷ quyền | |
 | 5 | Scaffold the project | W | todo | 0 | | |
-| 6 | Pick a scene per segment, fill slots | L | todo | 0 | | |
-| 7 | Asset list: library or `NEW:` with source + licence | L | todo | 0 | | |
-| 8 | Layout (9:16 safe-area guideline / 16:9 `.is-wide`) | L | todo | 0 | | |
-| 9 | Camera, transitions, SFX (no music) | L | todo | 0 | | |
-| 10 | `check_storyboard` | W | todo | 0 | | |
-| 11 ⛔ | Q approves the storyboard | Q | todo | 0 | | |
+| 6 | Pick a scene per segment, fill slots | L | done | 1 | slot đủ | |
+| 7 | Asset list: library or `NEW:` with source + licence | L | done | 1 | `library check`: OK: 28 tài sản, không lỗi | |
+| 8 | Layout (9:16 safe-area guideline / 16:9 `.is-wide`) | L | done | 1 | dòng layout ở mọi cảnh | |
+| 9 | Camera, transitions, SFX (no music) | L | done | 1 | drift, xfade, SFX có từ neo | |
+| 10 | `check_storyboard` | W | done | 1 | `fill_storyboard` OK, `check_storyboard` 0 lỗi | |
+| 11 ⛔ | Q approves the storyboard | Q | done | 1 | lead duyệt theo uỷ quyền | |
 | 12 | Voice (TTS "Hải Đăng") | W | todo | 0 | | |
 | 13 | Word timings (`transcribe`, keep old `transcript.json`) | W | todo | 0 | | |
 | 14 | Build scenes, fill variables, captions | W | todo | 0 | | |

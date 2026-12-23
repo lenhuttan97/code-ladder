@@ -108,7 +108,7 @@ catalog_version: 1
 - layout: thẻ bài kế tiếp, tên bài tối đa 2 dòng
 - camera: drift
 - voiceover: "Vậy học với AI mà quên là vì AI làm hết phần khó. Hãy để nó hỏi, còn bạn trả lời. Bản đầy đủ ở mô tả và bình luận nhé!"
-- slots: {"cta.next_lesson": "Gọi AI từ code"}
+- slots: {"cta.next_lesson": "Học cùng chatbot"}
 
 ## Build list
 

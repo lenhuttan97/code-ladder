@@ -21,8 +21,8 @@ States: `todo` · `doing` · `done` · `failed` · `waiting-Q` · `skipped`
 | Step | Work | Who | State | Tries | Evidence | Notes |
 |---|---|---|---|---|---|---|
 | 1 | Read the lesson, fix one main point | L | done | 1 | `lesson.md` status `verified` | Video này giải quyết: MCP làm gì, không làm gì, một yêu cầu đi thế nào, và bốn câu hỏi trước khi bật. |
-| 2 | Split into the required segments | L | done | 1 | 24 cảnh: hook, title, intro, board, analogy, react, cta | mỗi cảnh một ý; không có code, terminal, mistake |
-| 3 | Write the voice script `assets/voice-<fmt>.txt` | L | done | 1 | 1233 âm tiết, ước tính 302 s | lời đọc nằm ở `voiceover` của storyboard; công cụ sinh `assets/voice-youtube.txt`; đã rà theo `humanizer` |
+| 2 | Split into the required segments | L | done | 1 | 44 cảnh: hook, title, intro, board, analogy, react, cta | mỗi cảnh một ý; không có code, terminal, mistake |
+| 3 | Write the voice script `assets/voice-<fmt>.txt` | L | done | 1 | 2169 âm tiết, ước tính 555 s (9.2 phút) | lời đọc nằm ở `voiceover` của storyboard; công cụ sinh `assets/voice-youtube.txt`; đã rà theo `humanizer` |
 | 4 ⛔ | Q approves the script | Q | done | 1 | xem "Q decisions" |  |
 | 5 | Scaffold the project | W | todo | 0 | | chờ lead sửa xong `scaffold` |
 | 6 | Pick a scene per segment, fill slots | L | done | 1 | mỗi dòng lời một cảnh, slot điền đủ | từ neo `at` đã soát: có nguyên văn, đúng thứ tự |

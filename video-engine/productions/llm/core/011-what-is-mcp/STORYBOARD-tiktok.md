@@ -109,7 +109,7 @@ catalog_version: 1
 - layout: thẻ bài kế tiếp, tên bài tối đa 2 dòng
 - camera: drift
 - voiceover: "Vậy MCP là ổ cắm chung giữa AI và dữ liệu của bạn. Còn cắm cái gì vào, bạn vẫn phải xem kỹ. Bản đầy đủ ở mô tả và bình luận nhé!"
-- slots: {"cta.next_lesson": "Học cùng chatbot"}
+- slots: {"cta.next_lesson": "MCP là gì?"}
 
 ## Build list
 
