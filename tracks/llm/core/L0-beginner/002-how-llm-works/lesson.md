@@ -4,7 +4,7 @@ track: llm/core
 level: L0
 prereqs:
   - tracks/llm/core/L0-beginner/001-what-is-generative-ai
-status: verified
+status: recorded
 scene3d: null
 sources:
   - https://developers.google.com/machine-learning/crash-course/llm  # token, bảng xác suất, khoảng 4 ký tự tiếng Anh mỗi token, mô hình N-gram

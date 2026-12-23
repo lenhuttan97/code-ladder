@@ -264,7 +264,7 @@ catalog_version: 1
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: Giờ mình làm khó nó: sau chữ xin là gì? Năm câu kia không có chữ xin nào, nên máy tí hon chịu, nó nói không biết. LLM thật thì khác. Nó luôn có một bảng điểm, nên nó vẫn chọn một chữ và viết tiếp, nghe rất xuôi, kể cả khi nó đang thiếu thông tin.
-- slots: {"board.layout": "chat", "board.items": [{"t": "Sau chữ “xin” là gì?", "at": "sau chữ xin", "who": "you"}, {"t": "Máy tí hon: không biết.", "at": "nó nói không biết", "who": "ai"}, {"t": "LLM thật: vẫn chọn một chữ và viết tiếp…", "at": "vẫn chọn một chữ", "who": "ai", "mark": "err"}], "board.title": "Gặp chữ chưa thấy bao giờ", "board.kicker": "THỬ LÀM KHÓ NÓ"}
+- slots: {"board.layout": "chat", "board.items": [{"t": "Sau chữ “xin” là gì?", "at": "sau chữ xin", "who": "you"}, {"t": "Máy tí hon: không biết.", "at": "nó nói không biết", "who": "ai"}, {"t": "LLM thật: vẫn chọn một chữ và viết tiếp…", "at": "vẫn chọn một chữ", "who": "ai", "c": "warn"}], "board.title": "Gặp chữ chưa thấy bao giờ", "board.kicker": "THỬ LÀM KHÓ NÓ"}
 - beats: "sau chữ xin" → Sau chữ “xin” là gì?; "nó nói không biết" → Máy tí hon: không biết.; "vẫn chọn một chữ" → LLM thật: vẫn chọn một chữ và viết tiếp…
 
 ## Scene 25 — Không có kho câu trả lời

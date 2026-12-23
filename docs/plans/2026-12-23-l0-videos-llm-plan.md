@@ -78,7 +78,7 @@ rồi bản dài.
 | Bài | Ngắn | Dài | Bằng chứng |
 |---|---|---|---|
 | 001 what-is-generative-ai | xong, chờ Q xem | xong, chờ Q xem | ngắn: 68,4 s, 1080×1920, `OK: 68 khung, không lỗi`, `[DAT] I=-14.00 LUFS, TP=-2.80 dBTP`; dài: 590,5 s, `OK: 590 khung, không lỗi`, I=-14.0 LUFS, TP=-3.4 dBTP, có `.srt` |
-| 002 how-llm-works | xong, chờ Q xem | đã dựng (610,3 s), đang kiểm cổng 1 | ngắn: 69,8 s, `OK: 70 khung, không lỗi`, I=-14.0 LUFS, TP=-3.1 dBTP |
+| 002 how-llm-works | xong, chờ Q xem | xong, chờ Q xem | ngắn: 69,8 s, `OK: 70 khung, không lỗi`, I=-14.0 LUFS, TP=-3.1 dBTP; dài: 585,9 s, `OK: 586 khung, không lỗi`, I=-14.0 LUFS, TP=-3.6 dBTP, có `.srt` |
 | 003 llm-limits | xong, chờ Q xem | kịch bản mới duyệt, ước 10.0 phút | ngắn: 65,0 s, `OK: 65 khung, không lỗi`, I=-14.0 LUFS, TP=-4.0 dBTP |
 | 004 choosing-ai-tools | xong, chờ Q xem | kịch bản mới duyệt, ước 10.0 phút | ngắn: 62,0 s, `OK: 62 khung, không lỗi`, I=-14.0 LUFS, TP=-3.0 dBTP |
 | 005 ai-fluency-4d | xong, chờ Q xem | kịch bản mới duyệt, ước 9.8 phút | ngắn: 63,2 s, `OK: 63 khung, không lỗi`, I=-14.0 LUFS, TP=-4.1 dBTP |
@@ -89,3 +89,13 @@ rồi bản dài.
 | 010 what-is-ai-agent | xong, chờ Q xem | kịch bản mới duyệt, ước 9.3 phút | ngắn: 65,5 s, `OK: 66 khung, không lỗi`, I=-14.0 LUFS, TP=-3.9 dBTP |
 | 011 what-is-mcp | xong, chờ Q xem | kịch bản mới duyệt, ước 9.2 phút | ngắn: 65,4 s, `OK: 65 khung, không lỗi`, I=-14.0 LUFS, TP=-4.4 dBTP |
 | 012 project-ai-study-buddy | storyboard xong | kịch bản mới duyệt, ước 9.3 phút | chưa render |
+
+## Điểm dừng 2026-12-24 00:45
+
+Xong 13/24: ngắn 001–011, dài 001–002. Làm tiếp theo thứ tự:
+
+1. Ngắn 012: bản raw trượt `frame_check` ([9–15 s], [28–32 s]). Kịch bản hai cảnh đó đã sửa (thêm tiêu đề và ý), lời đọc không đổi. Build lại, render, kiểm lại.
+2. Dài 003 → 012: kịch bản đã duyệt và qua `check_storyboard`; chưa build. Mỗi bản render khoảng 10 phút.
+3. Bài nào đủ cả hai bản thì đổi `lesson.md` sang `recorded` (001 và 002 đã đổi).
+
+Bài học cho cổng 1: cảnh chat chỉ có một bong bóng ngắn, hoặc cảnh versus 9:16 không tiêu đề và ít chữ, sẽ trượt `frame_check`; sửa kịch bản trước khi build.
