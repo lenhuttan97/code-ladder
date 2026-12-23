@@ -141,11 +141,11 @@
   <div
     id="root"
     data-composition-id="cta"
-    data-width="1080"
-    data-height="1920"
+    data-width="1920"
+    data-height="1080"
     data-composition-variables='[{"id":"cta-next-lesson","type":"string","label":"Next lesson","default":"Bài tiếp: Vòng lặp trong Java"}]'
   >
-    <div id="cta-clip" class="clip" data-start="0" data-duration="8" data-track-index="0" data-track-kind="graphics">
+    <div id="cta-clip" class="clip" data-start="0" data-duration="12.02" data-track-index="0" data-track-kind="graphics">
       <div class="content-column">
         <div id="cta-kicker" class="kicker">
           <svg class="kicker-star" viewBox="0 0 24 24" aria-hidden="true">
@@ -179,6 +179,8 @@
       var wideHost = document.querySelector('[data-composition-id="cta"]');
       var wide = !!wideHost && Number(wideHost.getAttribute("data-width")) > Number(wideHost.getAttribute("data-height"));
       if (wide) document.getElementById("cta-clip").classList.add("is-wide");
+      // A short video ends by pointing at its own full version, not at the next lesson.
+      else document.querySelector("#cta-kicker span").textContent = "BẢN ĐẦY ĐỦ";
       var hyperframes = window.__hyperframes;
       var vars =
         hyperframes && typeof hyperframes.getVariables === "function"

@@ -1,0 +1,52 @@
+Cùng một câu hỏi, bạn hỏi AI hai lần, nhận hai câu trả lời. Vậy câu nào mới là câu nó nghĩ?
+Xem xong video này, bạn sẽ giải thích được AI là gì, bên trong nó tính toán ra sao, và vì sao nó giỏi như vậy mà vẫn nói sai. Bạn không cần biết lập trình, chỉ cần từng dùng thử một chatbot là đủ.
+Mình đi qua năm phần. AI là gì. Bên trong nó tính ra sao. Hai kiểu AI bạn gặp hằng ngày. Vì sao mấy năm nay nó bùng nổ. Và cuối cùng, vì sao nó vẫn sai. Giữa các phần có câu hỏi nhỏ, bạn nhớ dừng lại tự trả lời nhé.
+Bắt đầu từ chữ AI. Đó là các kỹ thuật giúp máy làm những việc trước đây phải cần tới đầu óc con người. Ví dụ như hiểu câu nói, nhận ra con mèo trong ảnh, gợi ý bài hát, hay viết một đoạn văn.
+Nhiều người nghĩ AI suy nghĩ giống như người, rồi tin nó như tin một người giỏi. Hiểu thế này thì gần với thực tế hơn: AI là phần mềm học các mẫu từ dữ liệu, rồi dùng những mẫu đó để dự đoán.
+Mà AI đâu có ở đâu xa. Sáng nay bạn nhìn vào điện thoại để mở khoá, đó là AI nhận ra khuôn mặt. Hộp thư tự gạt thư rác sang một bên, cũng là AI. Rồi bạn nhờ chatbot viết hộ một cái email, lại là AI. Ba việc khác hẳn nhau, mà ý tưởng bên trong thì rất gần.
+Ủa, gặp từ sáng tới giờ luôn!
+Học mẫu là sao? Ví dụ bạn thuê một người gác cổng để lọc thư rác. Bạn không viết cho họ một nghìn điều luật. Bạn đưa cho họ xem hàng nghìn lá thư, lá nào rác, lá nào thật, đã dán nhãn sẵn. Xem nhiều thì họ tự nhận ra điểm chung.
+Máy cũng học kiểu đó, gọi là học máy. Phần mềm được dạy gọi là mô hình. Quá trình cho nó xem ví dụ rồi chỉnh dần gọi là huấn luyện. Huấn luyện xong, gặp một lá thư mới toanh, nó vẫn chấm được.
+So hai cách làm cho rõ. Cách cũ, người ta viết tay từng luật: có chữ trúng thưởng thì chặn. Kẻ gửi thư rác chỉ cần đổi chữ là lọt. Còn học máy thì không cần viết luật. Có kiểu thư rác mới, mình cho nó xem thêm ví dụ mới, rồi huấn luyện lại.
+Dừng một chút để ôn. Câu một: AI học các mẫu từ đâu? Câu hai: mô hình là gì? Câu ba: huấn luyện là làm gì? Bạn thử trả lời thành tiếng, nói bằng lời của mình, đừng cố nhớ đúng từng chữ.
+Nó học từ dữ liệu, tức là những ví dụ người ta cho xem. Mô hình là phần mềm được dạy bằng các ví dụ đó. Còn huấn luyện là cho nó xem rồi chỉnh dần, tới khi nó nhận ra điểm chung. Được cả ba thì mình sang phần hai.
+Vậy nó chấm kiểu gì?
+Sang phần hai: bên trong AI. Lá thư này, nó chấm: thư rác chín mươi hai phần trăm, thư thật tám phần trăm. Phần lớn mô hình làm như vậy. Chúng không trả lời ngay một đáp án chắc nịch, mà cho mỗi lựa chọn một xác suất, tức là con số từ không đến một trăm phần trăm.
+Có số rồi, ai quyết định? Người làm ra ứng dụng đặt một cái vạch, gọi là ngưỡng. Đặt vạch ở năm mươi phần trăm, lá thư chín mươi hai này bị cho vào thùng rác. Đẩy vạch lên chín mươi lăm, vẫn lá thư đó lại được giữ lại.
+Vậy nên đặt vạch ở đâu? Vạch thấp thì bắt được nhiều thư rác hơn, nhưng dễ chặn nhầm thư thật. Vạch cao thì ít chặn nhầm, nhưng thư rác lọt vào nhiều hơn. Không có mức nào hoàn hảo, người thiết kế phải chọn.
+Giờ thử ngay nhé. Một email được chấm thư rác tám mươi tám phần trăm. Ứng dụng đặt ngưỡng chín mươi lăm phần trăm. Theo bạn, email đó vào thùng rác, hay ở lại hộp thư? Nghĩ ba giây rồi mình nói đáp án.
+Đáp án là ở lại hộp thư, vì tám mươi tám chưa chạm tới chín mươi lăm. Bạn thấy không, ở đây có hai việc tách nhau: máy chấm điểm là một bước, còn quyết định cuối cùng là một bước khác, do cái vạch lo.
+Hoá ra là do cái vạch!
+Còn AI viết chữ thì sao? Nó cũng chấm điểm, nhưng là chấm cho mẩu chữ kế tiếp. Ví dụ câu: Hôm nay trời rất. Chữ đẹp, bốn mươi lăm phần trăm. Chữ nóng, hai mươi lăm. Chữ lạnh, hai mươi. Chữ mưa, tám. Chữ bàn, hai.
+Rồi nó chọn theo một trong hai cách. Cách thứ nhất, luôn lấy số cao nhất, nên lần nào cũng ra chữ đẹp. Cách thứ hai, bốc thăm theo xác suất: cứ một trăm lần thì khoảng bốn mươi lăm lần ra đẹp, hai mươi lăm lần ra nóng.
+Cách nào tốt hơn thì còn tuỳ việc. Luôn lấy số cao nhất thì câu ổn định, hỏi lại vẫn như cũ. Bốc thăm thì câu đa dạng hơn, hợp lúc bạn cần nhiều ý khác nhau, như nghĩ tên quán hay viết lời chúc. Đổi lại, bạn khó đoán trước nó sẽ viết gì.
+Đây chính là câu trả lời cho câu hỏi đầu video. Bạn hỏi hai lần, AI bốc trúng hai chữ khác nhau, nên câu trả lời khác nhau. Nó không giấu sẵn câu nào trong đầu. Cả hai câu đều vừa được viết ra lúc bạn hỏi.
+À, ra là nó bốc thăm!
+Tới lượt bạn đọc bảng điểm. Câu đang có là: tôi đang uống. Cà phê, năm mươi lăm phần trăm. Trà, ba mươi. Nước, mười lăm. Câu một: luôn lấy cao nhất thì ra chữ nào? Câu hai: bốc thăm một trăm lần thì khoảng mấy lần ra trà?
+Lấy cao nhất thì luôn ra cà phê. Còn bốc thăm một trăm lần thì khoảng ba mươi lần ra trà, đúng bằng điểm của nó. Nhiều bạn trả lời là không lần nào. Nhưng điểm thấp hơn đâu có nghĩa là không có cửa.
+Vậy câu nói AI luôn chọn đáp án cao nhất chỉ đúng một nửa. Phần tính xác suất thì đúng với đa số AI bạn gặp. Còn phần chọn thì tuỳ việc: có lúc so với vạch, có lúc lấy cao nhất, có lúc bốc thăm. Cũng có hệ thống chạy bằng luật, chẳng dùng xác suất.
+Phần ba: có hai kiểu AI bạn gặp hằng ngày. Kiểu truyền thống chọn trong những nhãn có sẵn: thư rác hay không, mèo hay chó. Kiểu tạo sinh thì tạo ra thứ chưa từng có: một email mới, một bức ảnh mới, một đoạn nhạc mới.
+Tạo sinh chưa chắc đã thông minh hơn. Muốn phân biệt, bạn hỏi một câu: đầu ra là chọn trong danh sách có sẵn, hay là nội dung mới? Đoán giao dịch thẻ có gian lận không, là truyền thống. Viết bài thơ mùa thu, là tạo sinh.
+Thử thêm một ca nữa. Khách sạn muốn biết khách khen hay chê, qua từng bài đánh giá. Mô hình chấm một bài: khen bảy mươi phần trăm, chê ba mươi. Vạch đặt ở sáu mươi, nên bài này được dán nhãn khen. Tới đây là truyền thống. Rồi khách nhờ AI viết lại lời khen cho hay hơn, thì đoạn viết lại đó là tạo sinh.
+Bốn việc, bạn xếp thử. Một, nhìn ảnh rồi cho biết là mèo hay chó. Hai, tóm tắt báo cáo hai mươi trang thành năm dòng. Ba, viết một đoạn mã từ lời mô tả. Bốn, cho biết giao dịch này có đáng ngờ không.
+Mèo hay chó, và giao dịch đáng ngờ, là truyền thống: chọn trong nhãn có sẵn. Viết mã là tạo sinh. Còn tóm tắt thì nhiều người xếp nhầm. Nội dung gốc có sẵn thật, nhưng năm dòng tóm tắt là chữ mới viết ra, nên nó cũng là tạo sinh.
+Tóm tắt mà cũng là viết mới à?
+Trong nhóm tạo sinh, loại làm việc với chữ gọi là LLM, viết tắt của mô hình ngôn ngữ lớn. Nó chọn một mẩu chữ, gắn vào cuối câu, rồi lại đoán tiếp. Cứ vậy mà ra cả một bài dài. Các chatbot bạn hay dùng có một LLM ở bên trong.
+Nhìn nó chạy từng vòng cho dễ hình dung. Vòng một có hôm nay trời rất, nó chọn chữ nóng. Vòng hai, nó đọc hôm nay trời rất nóng, rồi chọn chữ nên. Vòng ba lại đọc cả câu dài hơn, rồi chọn tiếp. Nó không hề có sẵn đoạn kết trong đầu.
+Tạo sinh cũng không chỉ có chữ. Có mô hình tạo ảnh từ lời mô tả, có mô hình tạo âm thanh. Cách làm chi tiết thì khác, vì chúng không ghép từng mẩu chữ. Nhưng ý chung vẫn vậy: học mẫu từ dữ liệu, rồi tạo ra thứ mới theo mẫu đó.
+Phần bốn: vì sao mấy năm nay AI tạo sinh bùng nổ? Dạy máy học từ chữ không phải chuyện mới. Từ những năm một nghìn chín trăm chín mươi, người ta đã dùng thống kê để máy phân loại câu chữ. Sau đó có mạng nơ-ron, máy xét được nghĩa của từ theo câu xung quanh. Nhưng gặp đoạn văn dài thì nó vẫn đuối.
+Vậy cái gì đã thay đổi?
+Ba thứ gặp nhau cùng lúc. Một là transformer, kiểu thiết kế mô hình ra đời năm hai nghìn không trăm mười bảy. Hai là dữ liệu: sách, bài viết, trang web. Ba là phần cứng, những con chip như GPU tính rất nhiều phép cùng lúc.
+Nói kỹ hơn về transformer một chút. Nó giúp hai việc. Việc đầu, gặp đoạn văn dài, nó tập trung được vào những phần liên quan với nhau. Việc sau, nó chia phép tính ra cho nhiều chỗ cùng làm một lúc. Nhờ vậy huấn luyện nhanh hơn hẳn.
+Còn dữ liệu thì có một điểm rất hay. Lọc thư rác thì phải có người ngồi dán nhãn từng lá. Học viết thì khỏi. Che chữ kế tiếp trong một câu có sẵn, bắt máy đoán, rồi mở ra so. Sách và trang web tự có đáp án ở ngay trong câu.
+Thử bỏ từng thứ xem. Không có dữ liệu, thiết kế hay mấy cũng chẳng có gì để học. Không có chip mạnh, huấn luyện lâu tới mức không ai làm nổi. Không có transformer, mô hình khó dùng hết ý của một đoạn văn dài.
+Vậy là đủ bộ ba rồi!
+Phần cuối: vì sao nó vẫn sai. Mô hình chọn chữ hợp với mẫu đã học. Trong cả quá trình đó, không có bước nào dừng lại hỏi: điều này có thật không? Nên câu rất trôi chảy vẫn có thể sai.
+Còn con số xác suất thì sao, cao vậy mà cũng sai được à? Được chứ. Đó là điểm mô hình tự chấm, dựa trên những gì nó đã học. Dữ liệu học bị thiếu, hoặc gặp chuyện lạ chưa từng thấy, thì nó vẫn có thể rất tự tin và sai.
+Có hai hiểu lầm rất hay gặp. Một là, AI giống công cụ tìm kiếm. Không phải, tìm kiếm đưa bạn trang có sẵn, còn AI tạo sinh viết câu mới. Hai là, chỉ cần thuật toán giỏi là đủ. Bạn vừa thấy rồi đó, thiếu dữ liệu hay thiếu chip thì cũng không xong.
+Thế thì dùng sao cho an toàn?
+Bạn tập giúp mình một thói quen. Khi AI đưa ra tên riêng, con số, hoặc ngày tháng, hãy tra lại trước khi dùng. Còn viết nháp, tóm tắt, gợi ý cách diễn đạt, thì cứ để nó giúp, sai một chút cũng dễ sửa.
+Làm thử một lần nhé. Bạn hỏi transformer ra đời khi nào, AI trả lời: năm hai nghìn không trăm mười bảy. Con số này đúng, nhưng lúc nhận câu trả lời bạn đâu có biết. Thấy có năm, có tên riêng, thì mở nguồn gốc ra so. Đúng thì dùng, mất chưa tới vài phút.
+Trước khi tóm lại, ba câu ôn cuối. Câu một: AI truyền thống và AI tạo sinh khác nhau ở đầu ra thế nào? Câu hai: ba thứ nào làm AI tạo sinh bùng nổ? Câu ba: vì sao một câu rất trôi chảy vẫn có thể sai? Bấm dừng nếu bạn cần thêm giờ.
+So với câu của bạn nhé. AI là phần mềm học mẫu từ dữ liệu. Nó chấm xác suất, rồi chọn. AI truyền thống chọn trong nhãn có sẵn, còn AI tạo sinh làm ra nội dung mới. Nó bùng nổ nhờ transformer, dữ liệu, và phần cứng. Và trôi chảy không có nghĩa là đúng, vì không có bước nào đối chiếu với sự thật.
+Bài sau, mình mở nắp một LLM ra xem nó đọc chữ thế nào, và vì sao từng chữ lại được viết ra lần lượt. Phần bài đọc và câu hỏi ôn tập có trong mô tả. Hẹn gặp lại các bạn!

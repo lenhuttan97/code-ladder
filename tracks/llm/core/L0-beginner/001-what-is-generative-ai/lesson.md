@@ -3,7 +3,7 @@ title: "AI tạo sinh là gì"
 track: llm/core
 level: L0
 prereqs: []
-status: verified
+status: recorded
 scene3d: null
 sources:
   - https://cloud.google.com/learn/what-is-artificial-intelligence  # định nghĩa AI, AI tạo sinh tạo nội dung mới từ mẫu đã học

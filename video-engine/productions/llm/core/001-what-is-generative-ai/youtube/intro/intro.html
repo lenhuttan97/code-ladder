@@ -108,14 +108,14 @@
   <div
     id="root"
     data-composition-id="intro"
-    data-width="1080"
-    data-height="1920"
+    data-width="1920"
+    data-height="1080"
     data-composition-variables='[{"id":"intro-mode","type":"string","label":"short (1.5 s, short video) or long (3.6 s, long video)","default":"long"},{"id":"intro-cmd","type":"string","label":"Command typed after the prompt","default":"./code-ladder"},{"id":"intro-name","type":"string","label":"Channel name; the part after the first dash takes the brand color","default":"code-ladder"},{"id":"intro-tag","type":"string","label":"Tagline (long mode only)","default":"Học lập trình từng bậc"}]'
   >
     <div id="intro-clip" class="clip" data-start="0" data-duration="3.6" data-track-index="0" data-track-kind="graphics">
       <div id="intro-bg"></div>
       <div id="intro-stage">
-        <div id="intro-term">
+        <div id="intro-term" data-layout-allow-occlusion>
           <div id="intro-bar">
             <div class="intro-dot" style="background: var(--err, #ff5c6c)"></div>
             <div class="intro-dot" style="background: var(--c-6, #ffd23f)"></div>
@@ -155,6 +155,7 @@
       var typed = document.getElementById("intro-typed");
       var chars = pick("intro-cmd", "./code-ladder").split("").map(function (ch) {
         var span = document.createElement("span");
+        span.setAttribute("data-layout-allow-occlusion", ""); // the cursor passes over each letter as it is typed
         span.textContent = ch;
         typed.insertBefore(span, document.getElementById("intro-cursor"));
         return span;

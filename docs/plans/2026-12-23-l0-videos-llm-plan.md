@@ -59,7 +59,7 @@ Một video xong khi Step 12–21 đạt và lead đã kiểm độc lập (ph�
 ## Phần B: video thử
 
 - [x] B1. Bài 001 bản ngắn, đủ 22 step, lead xem ảnh khung. Sửa cảnh nếu cần.
-- [ ] B2. Bài 001 bản dài.
+- [x] B2. Bài 001 bản dài.
 
 ## Phần C: các bài 002–012
 
@@ -77,7 +77,7 @@ rồi bản dài.
 
 | Bài | Ngắn | Dài | Bằng chứng |
 |---|---|---|---|
-| 001 what-is-generative-ai | xong, chờ Q xem | cổng 1 đạt (590,4 s), đang render | ngắn: 68,4 s, 1080×1920, `OK: 68 khung, không lỗi`, `[DAT] I=-14.00 LUFS, TP=-2.80 dBTP` |
+| 001 what-is-generative-ai | xong, chờ Q xem | xong, chờ Q xem | ngắn: 68,4 s, 1080×1920, `OK: 68 khung, không lỗi`, `[DAT] I=-14.00 LUFS, TP=-2.80 dBTP`; dài: 590,5 s, `OK: 590 khung, không lỗi`, I=-14.0 LUFS, TP=-3.4 dBTP, có `.srt` |
 | 002 how-llm-works | xong, chờ Q xem | đã dựng (610,3 s), đang kiểm cổng 1 | ngắn: 69,8 s, `OK: 70 khung, không lỗi`, I=-14.0 LUFS, TP=-3.1 dBTP |
 | 003 llm-limits | xong, chờ Q xem | kịch bản mới duyệt, ước 10.0 phút | ngắn: 65,0 s, `OK: 65 khung, không lỗi`, I=-14.0 LUFS, TP=-4.0 dBTP |
 | 004 choosing-ai-tools | xong, chờ Q xem | kịch bản mới duyệt, ước 10.0 phút | ngắn: 62,0 s, `OK: 62 khung, không lỗi`, I=-14.0 LUFS, TP=-3.0 dBTP |

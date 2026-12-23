@@ -165,7 +165,7 @@
     .board-track {
       position: absolute;
       border-radius: 18px;
-      background: var(--card-strong, #1e3350);
+      background: #243b5e;
       overflow: hidden;
     }
     .board-fill {
@@ -198,11 +198,11 @@
   <div
     id="root"
     data-composition-id="board"
-    data-width="1080"
-    data-height="1920"
+    data-width="1920"
+    data-height="1080"
     data-composition-variables='[{"id":"board-layout","type":"string","label":"cards, rows, chat, bars, flow, versus, big","default":"cards"},{"id":"board-items","type":"string","label":"Items JSON; at = seconds from the scene start","default":"[{\"t\":\"Dữ liệu\",\"s\":\"Sách, bài viết, trang web\",\"icon\":\"book\"},{\"t\":\"Phần cứng\",\"s\":\"Chip tính rất nhiều phép cùng lúc\",\"icon\":\"chip\",\"at\":1.5},{\"t\":\"Kiến trúc\",\"s\":\"Transformer, năm 2017\",\"icon\":\"gear\",\"at\":3}]"},{"id":"board-kicker","type":"string","label":"Kicker","default":"Ý CHÍNH"},{"id":"board-title","type":"string","label":"Title","default":""},{"id":"board-note","type":"string","label":"Small note at the bottom","default":""},{"id":"board-loop","type":"string","label":"flow only: true draws the return arrow","default":""},{"id":"board-verdict","type":"string","label":"versus only: closing line","default":""},{"id":"board-verdict-at","type":"string","label":"Seconds at which the verdict shows","default":""}]'
   >
-    <div id="board-clip" class="clip" data-start="0" data-duration="8" data-track-index="0" data-track-kind="graphics">
+    <div id="board-clip" class="clip" data-start="0" data-duration="13.16" data-track-index="0" data-track-kind="graphics">
       <div id="board-column">
         <div id="board-kicker" class="kicker">
           <svg class="kicker-star" viewBox="0 0 24 24" aria-hidden="true">
@@ -302,8 +302,10 @@
         var n = parseInt(hex.slice(1), 16);
         return "rgba(" + (n >> 16) + ", " + ((n >> 8) & 255) + ", " + (n & 255) + ", " + alpha + ")";
       };
-      var IDLE_LINE = "rgba(147, 166, 194, 0.22)";
+      var IDLE_LINE = "rgba(147, 166, 194, 0.4)";
       var CARD = "#17283f";
+      var WAITING = "#26405f"; // a box whose word has not been spoken yet
+      var DIM = 0.42; // its content shows faintly, so the frame is never empty and the viewer sees what is coming
 
       // Sizes come from character counts, not from measured boxes: web fonts may still be loading here.
       var fit = function (text, w, h, max, min, em) {
@@ -393,10 +395,19 @@
           if (b.at < 0.05) {
             Object.assign(b.el.style, on);
           } else {
-            tl.fromTo(b.inner, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, b.at);
+            if (b.secret) {
+              // A punchline stays hidden behind a question mark; the sheen keeps the empty card from reading as background.
+              b.el.style.backgroundImage = "linear-gradient(150deg, " + tint(b.color, 0.42) + ", " + tint(b.color, 0.06) + ")";
+              var veil = make("board-inner board-inner--center", b.el);
+              var mark = make("board-big", veil, "?");
+              mark.style.fontSize = "240px";
+              mark.style.color = tint(b.color, 0.45);
+              tl.fromTo(veil, { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "power1.in" }, Math.max(0, b.at - 0.1));
+            }
+            tl.fromTo(b.inner, { opacity: b.secret ? 0 : DIM, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, b.at);
             tl.fromTo(
               b.el,
-              { borderColor: IDLE_LINE, backgroundColor: "rgba(23, 40, 63, 0.35)", boxShadow: "0 0 0px " + tint(b.color, 0) },
+              { borderColor: IDLE_LINE, backgroundColor: WAITING, boxShadow: "0 0 0px " + tint(b.color, 0) },
               Object.assign({ duration: 0.35, ease: "power2.out" }, on),
               b.at,
             );
@@ -467,25 +478,35 @@
           lightBoxes();
         },
         chat: function () {
-          var maxW = wide ? 1150 : 700;
-          var face = wide ? 150 : 120;
+          var maxW = wide ? 1090 : 640;
+          var face = wide ? 210 : 180;
           var moods = ["talk", "thinking", "happy"];
           var mineCount = 0;
           var pad = 30;
-          var gap = 38;
-          var size = wide ? 50 : 54;
+          var gap = 46;
+          var size = wide ? 76 : 80;
           var measure = function (text, s) {
             var oneLine = text.length * s * 0.545;
             var w = Math.min(maxW, Math.max(260, oneLine + pad * 2 + 24));
             var lines = Math.ceil((oneLine * (oneLine > maxW - pad * 2 ? 1.08 : 1)) / (w - pad * 2));
-            return { w: w, h: Math.max(face, lines * s * 1.3 + pad * 2) };
+            return { w: w, h: Math.max(face * 0.72, lines * s * 1.3 + pad * 2) };
           };
           var total = 0;
           for (; size > 30; size -= 2) {
             total = items.reduce(function (sum, item) { return sum + measure(String(item.t), size).h + gap; }, -gap);
             if (total <= bottom - top) break;
           }
-          var y = top + Math.max(0, (bottom - top - total) / 2);
+          // Smaller letters are worth it when they save a line with one word on it.
+          var linesAt = function (s) {
+            return items.reduce(function (sum, item) { return sum + (measure(String(item.t), s).h - pad * 2) / (s * 1.3); }, 0);
+          };
+          for (var small = size; small >= 54; small -= 2) {
+            if (linesAt(small) < linesAt(size) - 0.9) size = small;
+          }
+          total = items.reduce(function (sum, item) { return sum + measure(String(item.t), size).h + gap; }, -gap);
+          var spare = Math.max(0, bottom - top - total);
+          gap += Math.min(70, spare / (items.length + 1));
+          var y = top + Math.max(0, bottom - top - total - (gap - 46) * (items.length - 1)) / 2;
           items.forEach(function (item, i) {
             var mine = item.who === "you";
             var m = measure(String(item.t), size);
@@ -495,8 +516,8 @@
             var who = make("board-abs", column);
             place(who, mine ? W - face : 0, y + m.h - face, face, face);
             who.style.justifyContent = "center";
-            if (mine) mascot(moods[mineCount++ % moods.length], face, who);
-            else icon("robot", face * 0.8, color, who);
+            if (mine) mascot(moods[mineCount++ % moods.length], face * 1.25, who);
+            else icon("robot", face * 0.72, color, who);
             el.style.borderColor = tint(color, 0.75);
             el.style.backgroundColor = tint(color, 0.16);
             el.style.borderRadius = mine ? "34px 34px 8px 34px" : "34px 34px 34px 8px";
@@ -513,11 +534,12 @@
               icon(item.mark === "ok" ? "check" : "cross", 40, "#0b1220", mark).style.strokeWidth = "3";
             }
             if (atOf(item) > 0.05) {
-              tl.fromTo(who, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, Math.max(0, atOf(item) - 0.1));
+              tl.fromTo(who, { opacity: 0.25 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, Math.max(0, atOf(item) - 0.1));
+              tl.fromTo(inner, { opacity: DIM }, { opacity: 1, duration: 0.3, ease: "power2.out" }, atOf(item));
               tl.fromTo(
                 el,
-                { opacity: 0, scale: 0.85, transformOrigin: mine ? "100% 100%" : "0% 100%" },
-                { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.4)" },
+                { scale: 0.94, borderColor: IDLE_LINE, backgroundColor: WAITING, transformOrigin: mine ? "100% 100%" : "0% 100%" },
+                { scale: 1, borderColor: tint(color, 0.75), backgroundColor: tint(color, 0.16), duration: 0.35, ease: "back.out(1.4)" },
                 atOf(item),
               );
             }
@@ -658,6 +680,7 @@
           var h = wide ? bottom - top : (bottom - top - gap * (n - 1)) / n;
           items.slice(0, n).forEach(function (item, i) {
             var b = box(item, i, wide ? i * (w + gap) : 0, wide ? top : top + i * (h + gap), w, h);
+            boxes[boxes.length - 1].secret = i > 0;
             b.inner.classList.add("board-inner--center");
             var t = make("board-big", b.inner, item.t);
             t.style.color = b.color;
