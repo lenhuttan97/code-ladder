@@ -80,10 +80,10 @@ rồi bản dài.
 | 001 what-is-generative-ai | xong, chờ Q xem | cổng 1 đạt (590,4 s), đang render | ngắn: 68,4 s, 1080×1920, `OK: 68 khung, không lỗi`, `[DAT] I=-14.00 LUFS, TP=-2.80 dBTP` |
 | 002 how-llm-works | xong, chờ Q xem | đã dựng (610,3 s), đang kiểm cổng 1 | ngắn: 69,8 s, `OK: 70 khung, không lỗi`, I=-14.0 LUFS, TP=-3.1 dBTP |
 | 003 llm-limits | xong, chờ Q xem | kịch bản mới duyệt, ước 10.0 phút | ngắn: 65,0 s, `OK: 65 khung, không lỗi`, I=-14.0 LUFS, TP=-4.0 dBTP |
-| 004 choosing-ai-tools | kịch bản duyệt | kịch bản mới duyệt, ước 10.0 phút |  |
+| 004 choosing-ai-tools | xong, chờ Q xem | kịch bản mới duyệt, ước 10.0 phút | ngắn: 62,0 s, `OK: 62 khung, không lỗi`, I=-14.0 LUFS, TP=-3.0 dBTP |
 | 005 ai-fluency-4d | kịch bản duyệt | kịch bản mới duyệt, ước 9.8 phút |  |
-| 006 dividing-work-with-ai | kịch bản duyệt | kịch bản mới duyệt, ước 9.8 phút |  |
-| 007 writing-prompts | dựng lại để đổi CTA | kịch bản mới duyệt, ước 9.6 phút | ngắn: 68,9 s, 1080×1920, `OK: 69 khung, không lỗi`, `[DAT] I=-14.00 LUFS, TP=-3.90 dBTP` |
+| 006 dividing-work-with-ai | xong, chờ Q xem | kịch bản mới duyệt, ước 9.8 phút | ngắn: 69,5 s, `OK: 69 khung, không lỗi`, I=-14.0 LUFS, TP=-3.7 dBTP |
+| 007 writing-prompts | xong, chờ Q xem | kịch bản mới duyệt, ước 9.6 phút | ngắn: 68,9 s, `OK: 69 khung, không lỗi`, I=-14.0 LUFS, TP=-3.9 dBTP |
 | 008 checking-ai-answers | storyboard xong | kịch bản mới duyệt, ước 9.5 phút | chưa render |
 | 009 responsible-ai-use | storyboard xong | kịch bản mới duyệt, ước 9.4 phút | chưa render |
 | 010 what-is-ai-agent | storyboard xong | kịch bản mới duyệt, ước 9.3 phút | chưa render |
