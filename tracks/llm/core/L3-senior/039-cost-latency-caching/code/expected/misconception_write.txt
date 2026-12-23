@@ -1,0 +1,2 @@
+Gửi một lần, không cache: 2.00 USD
+Gửi một lần, có ghi cache: 2.50 USD

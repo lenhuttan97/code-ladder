@@ -1,0 +1,5 @@
+Thứ tự trả về: ['ticket-3', 'ticket-2', 'ticket-1']
+ticket-1: nhãn: shipping
+ticket-2: nhãn: shipping
+ticket-3: errored (invalid_request_error)
+Gọi thường 300 USD, batch 150 USD cho một triệu lần như vậy

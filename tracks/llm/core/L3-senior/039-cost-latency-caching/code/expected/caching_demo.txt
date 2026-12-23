@@ -1,0 +1,12 @@
+không cache: tổng 7.086 USD cho 1.000 cuộc như vậy
+   mới   882  ghi     0  đọc     0
+   mới   879  ghi     0  đọc     0
+   mới   882  ghi     0  đọc     0
+cache: tổng 4.258 USD cho 1.000 cuộc như vậy
+   mới    17  ghi   875  đọc     0
+   mới    14  ghi     0  đọc   875
+   mới    17  ghi     0  đọc   875
+giờ đứng đầu: tổng 8.552 USD cho 1.000 cuộc như vậy
+   mới    16  ghi   888  đọc     0
+   mới    14  ghi   888  đọc     0
+   mới    16  ghi   888  đọc     0

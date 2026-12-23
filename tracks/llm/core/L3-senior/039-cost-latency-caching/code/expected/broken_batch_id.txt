@@ -1,0 +1,1 @@
+anthropic.BadRequestError: 400 custom_id: String should match pattern (request_id: req_fake_0, path: /v1/messages/batches, type: invalid_request_error)

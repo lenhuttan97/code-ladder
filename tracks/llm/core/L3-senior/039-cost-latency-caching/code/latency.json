@@ -1,0 +1,32 @@
+{
+ "model": "llama3.1:8b",
+ "measured_on": "2026-12-23",
+ "static_first": [
+  {
+   "prompt_tokens": 999,
+   "seconds": 50.4
+  },
+  {
+   "prompt_tokens": 996,
+   "seconds": 3.26
+  },
+  {
+   "prompt_tokens": 999,
+   "seconds": 2.06
+  }
+ ],
+ "clock_first": [
+  {
+   "prompt_tokens": 1010,
+   "seconds": 57.07
+  },
+  {
+   "prompt_tokens": 1007,
+   "seconds": 56.31
+  },
+  {
+   "prompt_tokens": 1010,
+   "seconds": 52.38
+  }
+ ]
+}

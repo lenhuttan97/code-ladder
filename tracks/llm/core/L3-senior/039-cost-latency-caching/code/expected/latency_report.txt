@@ -1,0 +1,9 @@
+llama3.1:8b, chạy ngày 2026-12-23, CPU
+phần tĩnh đứng đầu:
+   lượt 1: 999 token prompt, xử lý trong 50.40s
+   lượt 2: 996 token prompt, xử lý trong  3.26s
+   lượt 3: 999 token prompt, xử lý trong  2.06s
+giờ đứng đầu:
+   lượt 1: 1010 token prompt, xử lý trong 57.07s
+   lượt 2: 1007 token prompt, xử lý trong 56.31s
+   lượt 3: 1010 token prompt, xử lý trong 52.38s
