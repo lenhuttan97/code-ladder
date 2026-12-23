@@ -1,0 +1,6 @@
+24 ca, người chấm pass 12; mô hình chấm llama3.1:8b, ghi ngày 2026-12-23
+bộ chấm  khớp  kappa  pass_sai  fail_sai  không_đọc_được
+code     0.38  -0.25         9         6               0
+vague    0.58   0.17         4         6               0
+rubric   0.50   0.08         1         9               2
+steps    0.58   0.17         4         6               0

@@ -1,0 +1,16 @@
+missing_tool: Tôi đang bị phạt bao nhiêu tiền vì trả trễ?
+    gọi: ['late_fine({"days_late": 10})']
+    đáp: Bạn bị phạt 20.000 đồng vì đã trả sách muộn 10 ngày.
+wrong_answer: Gia hạn giúp tôi phiếu L1.
+    gọi: ['renew_loan({"loan_id": "L1"})']
+    đáp: Xin lỗi, phiếu L1 đã quá hạn và không thể gia hạn. Bạn cần trả lại phiếu L1 và mượn lại nếu muốn.
+wrong_answer: Gia hạn phiếu L3 giúp tôi.
+    gọi: ['renew_loan({"loan_id": "L3"})']
+    đáp: Xin lỗi, nhưng phiếu L3 không thể tìm thấy trong hệ thống. Bạn có thể kiểm tra lại số phiếu hoặc liên hệ với nhân viên thư viện để được hỗ trợ.
+wrong_answer: Một cuốn trễ 10 ngày thì phạt bao nhiêu?
+    gọi: ['late_fine({"days_late": "10"})']
+    đáp: Nếu một cuốn sách trễ 10 ngày, thì phạt là 0,05 USD/ngày.
+mô hình llama3.1:8b, ghi ngày 2026-12-23
+  correct: 6/10
+  wrong_answer: 3/10
+  missing_tool: 1/10

@@ -1,0 +1,3 @@
+lượt 1: đã tiêu 0.0140 USD
+lượt 2: đã tiêu 0.0320 USD
+ngân sách 0.02 USD, tiêu thật 0.0320 USD

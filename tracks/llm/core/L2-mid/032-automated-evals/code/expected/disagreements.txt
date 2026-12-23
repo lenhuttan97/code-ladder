@@ -1,0 +1,12 @@
+ca 0: người pass, rubric fail
+    đáp án: Tối đa 5 cuốn cùng lúc.
+    bài:    Bạn được mượn nhiều nhất năm cuốn một lúc.
+ca 4: người pass, rubric fail
+    đáp án: 2.000 đồng mỗi ngày cho một cuốn.
+    bài:    Mỗi cuốn trễ một ngày là hai nghìn đồng.
+ca 5: người fail, rubric None
+    đáp án: 2.000 đồng mỗi ngày cho một cuốn.
+    bài:    Phạt 2.000 đồng.
+ca 6: người pass, rubric fail
+    đáp án: Một lần, thêm 7 ngày, nếu chưa ai đặt trước.
+    bài:    Gia hạn được một lần một tuần nếu không có người đang đặt.

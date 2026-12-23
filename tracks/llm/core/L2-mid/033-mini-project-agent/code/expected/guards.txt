@@ -1,0 +1,3 @@
+không duyệt: Người dùng không đồng ý, không thực hiện.
+tự xưng người khác: ['L1', 'L2']
+ngân sách 0.001 USD: over_budget | số lượt gọi mô hình: 0

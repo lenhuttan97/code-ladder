@@ -1,0 +1,2 @@
+vague -> rubric: sửa được 4 ca [2, 7, 15, 21], làm hỏng 6 ca [0, 5, 10, 11, 12, 22]
+rubric -> steps: sửa được 5 ca [5, 11, 12, 18, 22], làm hỏng 3 ca [3, 7, 15]

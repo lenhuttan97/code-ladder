@@ -1,0 +1,11 @@
+/usr/local/bin/python3: can't open file 'loan_server.py': [Errno 2] No such file or directory
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+    +-+---------------- 1 ----------------
+      | mcp.shared.exceptions.ConnectionClosedError: Connection closed
+      | 
+      | During handling of the above exception, another exception occurred:
+      | 
+      | mcp.shared.exceptions.ConnectionClosedError: Connection closed
+      +------------------------------------
