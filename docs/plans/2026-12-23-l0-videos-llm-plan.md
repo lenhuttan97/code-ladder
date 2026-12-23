@@ -85,7 +85,7 @@ rồi bản dài.
 | 006 dividing-work-with-ai | xong, chờ Q xem | kịch bản mới duyệt, ước 9.8 phút | ngắn: 69,5 s, `OK: 69 khung, không lỗi`, I=-14.0 LUFS, TP=-3.7 dBTP |
 | 007 writing-prompts | xong, chờ Q xem | kịch bản mới duyệt, ước 9.6 phút | ngắn: 68,9 s, `OK: 69 khung, không lỗi`, I=-14.0 LUFS, TP=-3.9 dBTP |
 | 008 checking-ai-answers | xong, chờ Q xem | kịch bản mới duyệt, ước 9.5 phút | ngắn: 64,6 s, `OK: 65 khung, không lỗi`, I=-14.0 LUFS, TP=-3.7 dBTP |
-| 009 responsible-ai-use | storyboard xong | kịch bản mới duyệt, ước 9.4 phút | chưa render |
+| 009 responsible-ai-use | xong, chờ Q xem | kịch bản mới duyệt, ước 9.4 phút | ngắn: 67,1 s, `OK: 67 khung, không lỗi`, I=-14.0 LUFS, TP=-3.9 dBTP |
 | 010 what-is-ai-agent | storyboard xong | kịch bản mới duyệt, ước 9.3 phút | chưa render |
 | 011 what-is-mcp | storyboard xong | kịch bản mới duyệt, ước 9.2 phút | chưa render |
 | 012 project-ai-study-buddy | storyboard xong | kịch bản mới duyệt, ước 9.3 phút | chưa render |

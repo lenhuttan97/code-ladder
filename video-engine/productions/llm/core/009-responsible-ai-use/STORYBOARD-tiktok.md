@@ -33,7 +33,7 @@ catalog_version: 1
 - camera: drift
 - voiceover: "Khi bấm gửi, nội dung rời khỏi máy bạn, tới máy chủ của nhà cung cấp. Tuỳ công cụ và cài đặt, nó có thể được lưu lại, hoặc dùng để cải thiện dịch vụ."
 - slots: {"board.layout": "flow", "board.items": [{"t": "Máy của bạn", "icon": "phone", "at": "rời khỏi máy"}, {"t": "Máy chủ", "s": "của nhà cung cấp", "icon": "globe", "at": "máy chủ"}, {"t": "Có thể bị lưu lại", "s": "tuỳ công cụ và cài đặt", "icon": "data", "c": "warn", "at": "lưu lại"}], "board.kicker": "CHUYỆN GÌ XẢY RA"}
-- beats: "rời khỏi máy" → hiện Máy của bạn; "máy chủ" → hiện Máy chủ; "lưu lại" → hiện Có thể bị lưu lại
+- beats: "rời khỏi máy" → Máy của bạn; "máy chủ" → Máy chủ; "lưu lại" → Có thể bị lưu lại
 
 ## Scene 4 — Đèn giao thông
 
@@ -54,7 +54,7 @@ catalog_version: 1
 - camera: drift
 - voiceover: "Xanh là thứ đã công khai, như bài báo công khai. Vàng là bảng điểm có tên, email của khách. Đỏ là mật khẩu, số căn cước, hồ sơ bệnh của người khác, tài liệu mật của công ty."
 - slots: {"board.layout": "rows", "board.items": [{"t": "Xanh: bài báo công khai", "icon": "check", "c": "ok", "at": "bài báo công khai"}, {"t": "Vàng: bảng điểm có tên", "icon": "warning", "c": "warn", "at": "bảng điểm có tên"}, {"t": "Đỏ: mật khẩu, hồ sơ bệnh", "icon": "lock", "c": "err", "at": "mật khẩu"}], "board.title": "Thông tin nào đèn nào?"}
-- beats: "bài báo công khai" → hiện Xanh: bài báo công khai; "bảng điểm có tên" → hiện Vàng: bảng điểm có tên; "mật khẩu" → hiện Đỏ: mật khẩu, hồ sơ bệnh
+- beats: "bài báo công khai" → Xanh: bài báo công khai; "bảng điểm có tên" → Vàng: bảng điểm có tên; "mật khẩu" → Đỏ: mật khẩu, hồ sơ bệnh
 
 ## Scene 6 — Xử lý đèn vàng
 
@@ -65,18 +65,18 @@ catalog_version: 1
 - camera: drift
 - voiceover: "Đèn vàng có hai cách xử lý. Bỏ những cột không cần, như số điện thoại, địa chỉ. Thay tên bằng ký hiệu, như học sinh một, học sinh hai."
 - slots: {"board.layout": "rows", "board.items": [{"t": "Bỏ cột không cần", "s": "số điện thoại, địa chỉ", "icon": "trash", "at": "Bỏ những cột không cần"}, {"t": "Thay tên bằng ký hiệu", "s": "HS1, HS2, Khách A", "icon": "key", "at": "Thay tên bằng ký hiệu"}], "board.kicker": "ĐÈN VÀNG"}
-- beats: "Bỏ những cột không cần" → hiện Bỏ cột không cần; "Thay tên bằng ký hiệu" → hiện Thay tên bằng ký hiệu
+- beats: "Bỏ những cột không cần" → Bỏ cột không cần; "Thay tên bằng ký hiệu" → Thay tên bằng ký hiệu
 
 ## Scene 7 — Cú lật: không tên vẫn lộ
 
 - type: board
 - duration: 7.5s
 - transition_in: xfade
-- layout: chat, cột x 120–960, y 240–1380
+- layout: cards, cột x 120–960, y 240–1380
 - camera: drift
 - voiceover: "Nhưng xoá tên chưa chắc đã đủ. Thử đọc câu này: nữ hiệu trưởng duy nhất của trường X. Không có tên, mà ai cũng biết đó là ai."
-- slots: {"board.layout": "chat", "board.items": [{"t": "Nữ hiệu trưởng duy nhất của trường X…", "who": "you", "mark": "err", "at": "nữ hiệu trưởng duy nhất"}], "board.kicker": "CÁI BẪY"}
-- beats: "nữ hiệu trưởng duy nhất" → hiện Nữ hiệu trưởng duy nhất của tr
+- slots: {"board.layout": "cards", "board.kicker": "CÁI BẪY", "board.title": "Không tên vẫn lộ", "board.items": [{"t": "“Nữ hiệu trưởng duy nhất của trường X”", "icon": "chat", "c": "warn", "at": "nữ hiệu trưởng duy nhất"}, {"t": "Không có tên", "s": "ai cũng biết đó là ai", "icon": "eye", "c": "err", "at": "Không có tên"}]}
+- beats: "nữ hiệu trưởng duy nhất" → “Nữ hiệu trưởng duy nhất của trường X”; "Không có tên" → Không có tên
 - sound: sfx__ui__error-buzz__v1 @ "ai cũng biết"
 
 ## Scene 8 — Phản ứng
@@ -98,7 +98,7 @@ catalog_version: 1
 - camera: drift
 - voiceover: "Ghép nghề nghiệp, nơi ở, và ngày tháng lại, người khác vẫn đoán ra được. Nên hãy bỏ mọi chi tiết mà việc này không cần, không riêng gì cái tên."
 - slots: {"board.layout": "big", "board.items": [{"t": "Bỏ bớt", "s": "mọi chi tiết mà việc này không cần", "c": 6, "at": "bỏ mọi chi tiết"}], "board.kicker": "CÁCH SỬA"}
-- beats: "bỏ mọi chi tiết" → hiện Bỏ bớt
+- beats: "bỏ mọi chi tiết" → Bỏ bớt
 
 ## Scene 10 — Chốt
 
@@ -108,7 +108,7 @@ catalog_version: 1
 - layout: thẻ bài kế tiếp, tên bài tối đa 2 dòng
 - camera: drift
 - voiceover: "Vậy xoá tên thôi chưa chắc an toàn. AI cần biết chuyện gì xảy ra, không cần biết xảy ra với ai. Bản đầy đủ ở mô tả và bình luận nhé!"
-- slots: {"cta.next_lesson": "AI agent là gì?"}
+- slots: {"cta.next_lesson": "Dùng AI có trách nhiệm"}
 
 ## Build list
 

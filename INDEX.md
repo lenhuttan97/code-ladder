@@ -42,6 +42,7 @@ Bộ cũ `tools/lesson-l2/`, `tools/lesson-l3/`, `tools/lesson-l4/` giữ để 
 | llm/core 006 | ngắn | `llm/L0-beginner/llm-core-006-dividing-work-with-ai-tiktok.mp4` | chờ Q duyệt |
 | llm/core 007 | ngắn | `llm/L0-beginner/llm-core-007-writing-prompts-tiktok.mp4` | chờ Q duyệt |
 | llm/core 008 | ngắn | `llm/L0-beginner/llm-core-008-checking-ai-answers-tiktok.mp4` | chờ Q duyệt |
+| llm/core 009 | ngắn | `llm/L0-beginner/llm-core-009-responsible-ai-use-tiktok.mp4` | chờ Q duyệt |
 | java/core 019 | ngắn | `demo/java-core-019-hashmap-tiktok.mp4` | mẫu |
 | java/core 019 | dài | `demo/java-core-019-hashmap-youtube-sample.mp4` | mẫu, có `.srt` |
 | mọi cảnh | 9:16 | `demo/gallery.mp4` | mẫu |
