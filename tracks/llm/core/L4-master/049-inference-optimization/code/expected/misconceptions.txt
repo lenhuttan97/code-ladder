@@ -1,0 +1,7 @@
+1. positions restart at 0 for the new token
+  same input vector: False
+2. is_causal=True when the query is shorter than the keys
+  new token copies the FIRST value only: True
+  same result without the mask       : False
+3. reusing the cache of another prompt
+  logits still correct: False

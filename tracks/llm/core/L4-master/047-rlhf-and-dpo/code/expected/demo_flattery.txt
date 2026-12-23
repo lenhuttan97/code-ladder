@@ -1,0 +1,2 @@
+before: P(polite) 0.5  P(correct) 1.0
+after : P(polite) 1.0  P(correct) 0.0

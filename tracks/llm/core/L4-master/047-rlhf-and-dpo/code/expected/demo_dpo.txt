@@ -1,0 +1,7 @@
+first preference: ('giờ', ('dạ', 'bảy', '.'), ('hả', 'bảy', '.'))
+loss before training: 0.693 = ln 2 = 0.693
+loss after training below 0.1: True
+seen topics before: P(polite) 0.5  P(correct) 1.0
+seen topics after : P(polite) 1.0  P(correct) 1.0
+new topics  before: P(polite) 0.5  P(correct) 1.0
+new topics  after : P(polite) 1.0  P(correct) 0.9

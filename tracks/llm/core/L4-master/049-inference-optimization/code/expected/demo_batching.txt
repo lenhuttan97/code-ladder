@@ -1,0 +1,2 @@
+static    : 270 forward passes, 32% of the slots do useful work
+continuous: 105 forward passes, 82% of the slots do useful work

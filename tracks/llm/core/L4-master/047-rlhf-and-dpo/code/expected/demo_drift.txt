@@ -1,0 +1,4 @@
+politeness only     60 steps: P(polite) 1.0  P(correct) 0.8  KL 1.8
+politeness only    200 steps: P(polite) 1.0  P(correct) 0.5  KL 4.5
+plus quality pairs  60 steps: P(polite) 1.0  P(correct) 1.0  KL 0.7
+plus quality pairs 200 steps: P(polite) 1.0  P(correct) 0.9  KL 1.8

@@ -1,0 +1,8 @@
+1. a verifier that only looks for the right digit somewhere
+  '0 1 2 3 4 5 6 7 8 9' passes: True
+  checking the final position:   False
+2. a group where every answer gets the same reward
+  advantages: [0.0, 0.0, 0.0, 0.0]
+  advantages: [1.5, -0.5, -0.5, -0.5]
+3. counting only the answer, not the steps
+  visible answer: 3 tokens, generated: 7 tokens

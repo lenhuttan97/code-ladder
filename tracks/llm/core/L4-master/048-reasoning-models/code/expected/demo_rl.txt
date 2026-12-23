@@ -1,0 +1,11 @@
+base model
+  free           2 digits: accuracy 1.0  thinks 0.0  tokens 3.0
+  free           4 digits: accuracy 0.1  thinks 0.0  tokens 3.0
+  forced '='     4 digits: accuracy 0.1
+  forced '>'     4 digits: accuracy 1.0
+after reinforcement learning, length cost 0.02
+  free           2 digits: accuracy 1.0  thinks 0.0  tokens 3.0
+  free           4 digits: accuracy 1.0  thinks 1.0  tokens 7.0
+after reinforcement learning, length cost 0.2
+  free           2 digits: accuracy 1.0  thinks 0.0  tokens 3.0
+  free           4 digits: accuracy 0.0  thinks 0.0  tokens 1.0

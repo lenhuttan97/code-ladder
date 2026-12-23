@@ -1,0 +1,5 @@
+same tokens: True
+without cache:   6950 tokens processed,   4530800 attention scores
+with cache   :    119 tokens processed,     58640 attention scores
+logits match when the prompt is split: True
+cache of one block, keys: (1, 4, 12, 16)

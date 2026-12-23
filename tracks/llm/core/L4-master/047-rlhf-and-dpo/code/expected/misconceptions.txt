@@ -1,0 +1,6 @@
+1. the reference is the model being trained, not a frozen copy
+  step   0: loss 0.693
+  step  50: loss 0.693
+  step 100: loss 0.693
+2. chosen and rejected swapped
+  P(polite) after training: 0.0

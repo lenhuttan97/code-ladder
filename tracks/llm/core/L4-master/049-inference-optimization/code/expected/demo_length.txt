@@ -1,0 +1,8 @@
+context  scores for ONE new token
+    100  808
+    400  3208
+   1600  12808
+context  KV cache of one conversation
+   1000  0.49 GiB
+   8000  3.91 GiB
+ 128000  62.50 GiB
