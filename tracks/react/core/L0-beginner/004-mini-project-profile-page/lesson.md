@@ -82,7 +82,7 @@ Chỉ có hai chỗ khác nhau: phần giới thiệu và phần dự án. Vậy
     </div>
   </section>
 
-  <h2 id="du-an">Dự án</h2>
+  <h2 id="projects">Dự án</h2>
   <div class="projects">
     <article class="card">
       <h3>Đổi nhiệt độ</h3>
@@ -94,13 +94,13 @@ Chỉ có hai chỗ khác nhau: phần giới thiệu và phần dự án. Vậy
     </article>
   </div>
 
-  <h2 id="lien-he">Liên hệ</h2>
+  <h2 id="contact">Liên hệ</h2>
   <form class="contact">
     <label for="email">Email của bạn</label>
     <input id="email" name="email" type="email" autocomplete="email" required>
 
-    <label for="loi-nhan">Lời nhắn</label>
-    <textarea id="loi-nhan" name="loi-nhan" rows="4" required></textarea>
+    <label for="message">Lời nhắn</label>
+    <textarea id="message" name="message" rows="4" required></textarea>
 
     <button>Gửi</button>
   </form>

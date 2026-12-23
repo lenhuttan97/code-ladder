@@ -92,7 +92,7 @@ Trang có một thanh đầu trang và bốn thẻ món. Tôi muốn: điện th
   <strong>Quán Nắng</strong>
   <nav class="links">
     <a href="#menu">Menu</a>
-    <a href="#dat-ban">Đặt bàn</a>
+    <a href="#booking">Đặt bàn</a>
   </nav>
 </header>
 

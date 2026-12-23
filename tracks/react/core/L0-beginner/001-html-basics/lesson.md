@@ -95,7 +95,7 @@ Trước khi viết thẻ, tôi viết ra trang có gì: tên quán, menu dẫn 
     <h1>Quán Nắng</h1>
     <nav>
       <a href="#menu">Menu</a>
-      <a href="#dat-ban">Đặt bàn</a>
+      <a href="#booking">Đặt bàn</a>
     </nav>
   </header>
 
@@ -103,19 +103,19 @@ Trước khi viết thẻ, tôi viết ra trang có gì: tên quán, menu dẫn 
     <p>Quán nước nhỏ ở góc phố, mở cửa từ <strong>8 giờ</strong> đến 22 giờ.</p>
 
     <h2 id="menu">Menu</h2>
-    <img src="tra.svg" alt="Cốc trà nóng bốc khói" width="120" height="120">
+    <img src="tea.svg" alt="Cốc trà nóng bốc khói" width="120" height="120">
     <ul>
       <li>Trà: 30.000 đ</li>
       <li>Cà phê: 25.000 đ</li>
     </ul>
 
-    <h2 id="dat-ban">Đặt bàn</h2>
+    <h2 id="booking">Đặt bàn</h2>
     <form>
-      <label for="ten">Tên của bạn</label>
-      <input id="ten" name="ten" required>
+      <label for="name">Tên của bạn</label>
+      <input id="name" name="name" required>
 
-      <label for="so-nguoi">Số người</label>
-      <input id="so-nguoi" name="so-nguoi" type="number" min="1" value="2">
+      <label for="guests">Số người</label>
+      <input id="guests" name="guests" type="number" min="1" value="2">
 
       <button>Đặt bàn</button>
     </form>
@@ -181,27 +181,27 @@ Kết quả: "8 giờ đến 22 giờ." đậm cả, và đoạn "Nghỉ thứ H
 
 ```html
 <label>Tên của bạn</label>
-<input id="ten">
+<input id="name">
 ```
 
-Nhìn vẫn đúng, nhưng bấm vào nhãn không có gì xảy ra, và máy đọc màn hình không biết ô này để làm gì. Cách sửa: `<label for="ten">`.
+Nhìn vẫn đúng, nhưng bấm vào nhãn không có gì xảy ra, và máy đọc màn hình không biết ô này để làm gì. Cách sửa: `<label for="name">`.
 
 ## 3. Thiếu `name`
 
 ```html
 <form>
-  <label for="ten">Tên</label>
-  <input id="ten" value="Lan">
-  <label for="mon">Món</label>
-  <input id="mon" name="mon" value="Trà">
+  <label for="customer">Tên</label>
+  <input id="customer" value="Lan">
+  <label for="item">Món</label>
+  <input id="item" name="item" value="Trà">
 </form>
 ```
 
-Khi gửi, dữ liệu chỉ có `mon=Trà`; tên khách biến mất mà không báo gì. Vì sao: ô không có `name` thì không được gửi. `id` không thay được cho `name`.
+Khi gửi, dữ liệu chỉ có `item=Trà`; tên khách biến mất mà không báo gì. Vì sao: ô không có `name` thì không được gửi. `id` không thay được cho `name`.
 
 ## 4. Ảnh không hiện
 
-Chỉ thấy câu `alt` thay cho ảnh. Vì sao: đường dẫn trong `src` sai. `src="tra.svg"` nghĩa là file nằm **cùng thư mục** với trang; `TRA.svg` và `tra.svg` là hai file khác nhau trên nhiều máy chủ.
+Chỉ thấy câu `alt` thay cho ảnh. Vì sao: đường dẫn trong `src` sai. `src="tea.svg"` nghĩa là file nằm **cùng thư mục** với trang; `TEA.svg` và `tea.svg` là hai file khác nhau trên nhiều máy chủ.
 
 # Tóm tắt
 

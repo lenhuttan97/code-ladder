@@ -54,7 +54,7 @@ Nối vào trang bằng một dòng trong `<head>`:
 |---|---|---|
 | `p` | mọi thẻ `<p>` | `<p>` |
 | `.price` | mọi phần tử có class `price` | `<p class="price">` |
-| `#tra` | phần tử có id `tra` | `<p id="tra">` |
+| `#tea` | phần tử có id `tea` | `<p id="tea">` |
 
 Dùng **class** cho hầu hết mọi thứ: một class đặt được lên nhiều phần tử, một phần tử mang được nhiều class (`class="btn btn-primary"`). Dấu chấm chỉ viết trong CSS, không viết trong HTML.
 
@@ -149,7 +149,7 @@ h1 {
 ## Ví dụ mẫu, tiếp: ai thắng? `cascade.html`
 
 ```css
-#tra { color: green; }
+#tea { color: green; }
 .price { color: blue; }
 p { color: red; }
 
@@ -160,7 +160,7 @@ ul { color: teal; border: 1px solid teal; }
 ```
 
 ```html
-<p id="tra" class="price">Trà</p>
+<p id="tea" class="price">Trà</p>
 <p class="price">Cà phê</p>
 <p>Nước cam</p>
 <p class="note">Hết đá</p>
@@ -235,7 +235,7 @@ Mất **cả hai**: không xanh, cũng không đậm. Vì sao: thiếu `;` nên 
 
 ## 3. Sửa CSS mà quy tắc khác vẫn thắng
 
-Bạn viết `.price { color: blue; }` ở cuối file mà chữ vẫn xanh lá. Vì sao: có một quy tắc `#tra` cụ thể hơn. Cách sửa: tìm quy tắc thắng trong Styles, đổi nó thành class. Đừng chữa bằng `!important`: lần sau bạn lại cần một `!important` khác.
+Bạn viết `.price { color: blue; }` ở cuối file mà chữ vẫn xanh lá. Vì sao: có một quy tắc `#tea` cụ thể hơn. Cách sửa: tìm quy tắc thắng trong Styles, đổi nó thành class. Đừng chữa bằng `!important`: lần sau bạn lại cần một `!important` khác.
 
 ## 4. Sửa file mà trang không đổi
 

@@ -9,7 +9,7 @@
 7. **Đoán kết quả.** Form có `<input id="a" value="1">` và `<input name="b" value="2">`. Dữ liệu gửi đi gồm gì?
 8. **Tìm lỗi.** `<label>Email</label><input id="email" name="email">`. Bấm vào chữ "Email" thì sao? Sửa.
 9. **Tìm lỗi.** Từ giữa trang trở xuống, mọi chữ đều in đậm. Bạn tìm gì trong HTML?
-10. `<a href="#lien-he">` bấm vào không đi đâu cả. Nguyên nhân có thể là gì?
+10. `<a href="#contact">` bấm vào không đi đâu cả. Nguyên nhân có thể là gì?
 
 <details>
 <summary>Đáp án gợi ý</summary>
@@ -23,6 +23,6 @@
 7. Chỉ `b=2`. Sai thường gặp: cả hai; ô thiếu `name` không được gửi.
 8. Không có gì xảy ra. Sửa: `<label for="email">`.
 9. Một thẻ `<strong>` hoặc `<b>` chưa đóng, ở ngay chỗ bắt đầu đậm.
-10. Trên trang không có phần tử nào mang `id="lien-he"`, hoặc id viết khác.
+10. Trên trang không có phần tử nào mang `id="contact"`, hoặc id viết khác.
 
 </details>

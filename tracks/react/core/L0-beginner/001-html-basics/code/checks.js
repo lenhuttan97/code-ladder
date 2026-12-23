@@ -6,9 +6,9 @@ check("demo.html", 800, (page, win, equal) => {
   equal("h2", texts(page, "h2"), ["Menu", "Đặt bàn"]);
   equal("links reach an element", [...page.querySelectorAll("nav a")].map((a) => page.querySelector(a.getAttribute("href")) !== null), [true, true]);
   equal("image loaded", page.querySelector("img").naturalWidth > 0, true);
-  equal("labels", [...page.querySelectorAll("label")].map((label) => label.control.name), ["ten", "so-nguoi"]);
+  equal("labels", [...page.querySelectorAll("label")].map((label) => label.control.name), ["name", "guests"]);
   equal("empty name is rejected", page.querySelector("form").checkValidity(), false);
-  page.querySelector("#ten").value = "Lan";
+  page.querySelector("#name").value = "Lan";
   equal("filled form is accepted", page.querySelector("form").checkValidity(), true);
 });
 
@@ -28,7 +28,7 @@ check("broken_label.html", 800, (page, win, equal) => {
 });
 
 check("broken_no_name.html", 800, (page, win, equal) => {
-  equal("submitted data", [...new win.FormData(page.querySelector("form"))], [["mon", "Trà"]]);
+  equal("submitted data", [...new win.FormData(page.querySelector("form"))], [["item", "Trà"]]);
 });
 
 check("broken_unclosed.html", 800, (page, win, equal) => {

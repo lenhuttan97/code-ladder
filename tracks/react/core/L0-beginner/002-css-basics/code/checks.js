@@ -14,8 +14,8 @@ check("box_model.html", 800, (page, win, equal) => {
 });
 
 check("cascade.html", 800, (page, win, equal) => {
-  equal("id beats class", color(page, win, "#tra"), "rgb(0, 128, 0)");
-  equal("class beats tag", color(page, win, ".price:not(#tra)"), "rgb(0, 0, 255)");
+  equal("id beats class", color(page, win, "#tea"), "rgb(0, 128, 0)");
+  equal("class beats tag", color(page, win, ".price:not(#tea)"), "rgb(0, 0, 255)");
   equal("tag", color(page, win, "p:not([class])"), "rgb(255, 0, 0)");
   equal("later rule wins", color(page, win, ".note"), "rgb(128, 0, 128)");
   equal("color is inherited", color(page, win, "li"), "rgb(0, 128, 128)");
