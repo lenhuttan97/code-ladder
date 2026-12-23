@@ -1,0 +1,2 @@
+regex: 7/8 right, $0
+  missed: 'đơn đê hát một nghìn không trăm bốn hai' -> None

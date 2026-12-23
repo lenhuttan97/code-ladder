@@ -1,0 +1,4 @@
+1. model asks check_stock('vở'), program returns 0
+2. model asks check_stock('vở'), program returns 0
+3. model asks check_stock('vở'), program returns 0
+stopped: too many steps

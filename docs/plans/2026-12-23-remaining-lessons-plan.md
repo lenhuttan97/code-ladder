@@ -17,7 +17,7 @@
 |---|---|---|
 | sonnet-1 | L1 013–021, rồi L3 034–039 và 043 | 9/16 |
 | sonnet-2 | L2 022–033 | 3/12 |
-| sonnet-3 | L4 044–049, rồi L3 040–042, rồi L4 050–051 | 9/11 |
+| sonnet-3 | L4 044–049, rồi L3 040–042, rồi L4 050–051 | 11/11 |
 
 ## Đợt 2: các track khác
 
@@ -54,6 +54,7 @@ Số trong bảng là số bài còn thiếu. Người viết:
 - Phần mềm chưa có trên máy thì chạy trong Docker, không cài lên máy. Bài chạy trong một image thì `run.sh` có dòng `# image: <tên>`. Bài cần server (PostgreSQL, Redis, Kafka…) thì `run.sh` tự bật container tạm và tự dọn khi thoát. Không cố định tên container và cổng, vì ba người chạy song song.
 - Thư viện ghim phiên bản trong `requirements.txt`, `package.json` hoặc `pom.xml`.
 - Kết quả phụ thuộc máy hoặc ngẫu nhiên (thời gian, câu chữ của mô hình) không đưa vào `expected/`.
+- Ví dụ cần tên người thì dùng "Code Ladder" (Q yêu cầu 2026-12-23), áp dụng cho bài viết từ ngày đó; bài cũ giữ nguyên.
 - Bài chỉ do người viết để `status: draft`. opus-1 kiểm tra xong mới đổi thành `verified`.
 
 ### Riêng llm/core

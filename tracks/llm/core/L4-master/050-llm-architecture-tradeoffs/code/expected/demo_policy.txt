@@ -1,0 +1,6 @@
+keyword search: right section in the top 1: 80%
+keyword search: right section in the top 3: 90%
+keyword search: right section in the top 5: 100%
+policy: 12 sections, about 181 tokens
+this policy       100k questions/month: whole $7.31, whole+cache $7.31, RAG $5.95
+100 times longer  100k questions/month: whole $186.50, whole+cache $23.60, RAG $5.95

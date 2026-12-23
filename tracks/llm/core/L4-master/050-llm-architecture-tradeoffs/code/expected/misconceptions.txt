@@ -1,0 +1,8 @@
+1. testing retrieval with questions copied from the document
+  copied wording: 100%, customers' wording: 80%
+2. counting input tokens only
+  input only : $5.00
+  with output: $30.00
+3. a server is not free when it waits
+  $50 per million requests at 100% of a 30M/month capacity
+  $500 per million requests at 10% of a 30M/month capacity

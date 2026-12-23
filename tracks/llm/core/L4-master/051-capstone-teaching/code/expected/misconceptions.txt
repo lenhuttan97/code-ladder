@@ -1,0 +1,4 @@
+1. 'the model runs the function'
+  without the program's function the loop fails: KeyError 'check_stock'
+2. a plan can pass every check and still teach something false
+  problems found: []
