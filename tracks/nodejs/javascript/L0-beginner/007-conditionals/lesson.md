@@ -34,9 +34,9 @@ dùng các biểu thức đó làm điều kiện để chương trình quyết 
 nếu sai, nó xuống `else if` kế tiếp, cuối cùng là `else`.
 
 ```js
-if (diem >= 90) {
+if (score >= 90) {
   console.log("A");
-} else if (diem >= 80) {
+} else if (score >= 80) {
   console.log("B");
 } else {
   console.log("C");
@@ -53,12 +53,12 @@ các lệnh từ `case` đó cho đến khi gặp `break`. `default` chạy khi 
 nào khớp.
 
 ```js
-switch (loai) {
+switch (category) {
   case "B":
-    gia = 70;
+    price = 70;
     break;
   default:
-    gia = 50;
+    price = 50;
 }
 ```
 
@@ -73,7 +73,7 @@ cho `if/else` đơn giản. Toán tử ba ngôi lồng nhau đọc khó, nên ch
 
 ## 4. Truthy/falsy làm điều kiện
 
-`if (giaTri)`: nếu `giaTri` là falsy (`0`, `''`, `null`, `undefined`, `NaN`,
+`if (value)`: nếu `value` là falsy (`0`, `''`, `null`, `undefined`, `NaN`,
 `false`) thì khối lệnh không chạy; nếu truthy thì chạy. Dùng khi muốn kiểm tra
 "có giá trị hay không".
 
@@ -85,34 +85,34 @@ cả.
 ## Ví dụ mẫu (I Do): `conditionals.js`
 
 ```js
-let diem = 85;
-if (diem >= 90) {
+let score = 85;
+if (score >= 90) {
   console.log("A");
-} else if (diem >= 80) {
+} else if (score >= 80) {
   console.log("B");
-} else if (diem >= 70) {
+} else if (score >= 70) {
   console.log("C");
 } else {
   console.log("D");
 }
 
-let loai = "B";
-let gia;
-switch (loai) {
+let category = "B";
+let price;
+switch (category) {
   case "A":
-    gia = 100;
+    price = 100;
     break;
   case "B":
-    gia = 70;
+    price = 70;
     break;
   default:
-    gia = 50;
+    price = 50;
 }
-console.log(gia);
+console.log(price);
 
-let tuoi = 20;
-let ketQua = tuoi >= 18 ? "đủ tuổi" : "chưa đủ tuổi";
-console.log(ketQua);
+let age = 20;
+let result = age >= 18 ? "đủ tuổi" : "chưa đủ tuổi";
+console.log(result);
 
 let x = 0;
 let msg = x ? "truthy" : "falsy";
@@ -132,45 +132,45 @@ Vì sao viết thế này?
 
 - Điều kiện xếp từ cao xuống thấp. `85 >= 90` sai, `85 >= 80` đúng nên in "B";
   `85 >= 70` cũng đúng nhưng không được xét tới.
-- `switch` so sánh `loai` với `"B"` bằng `===`, gán `gia = 70`, `break` thoát.
-- Chỉ có hai khả năng và cần gán một giá trị, nên dùng `?:` cho gọn. `tuoi >= 18`
-  là `true`, nên `ketQua` là "đủ tuổi".
+- `switch` so sánh `category` với `"B"` bằng `===`, gán `price = 70`, `break` thoát.
+- Chỉ có hai khả năng và cần gán một giá trị, nên dùng `?:` cho gọn. `age >= 18`
+  là `true`, nên `result` là "đủ tuổi".
 - `x = 0` là falsy, nên `msg` là "falsy".
 
 ## Cùng làm (We Do): `we_do_conditionals.js`
 
-Yêu cầu: với `gio = 14`, gán cho `chao` chữ "buổi sáng" nếu trước 12 giờ, "buổi
-chiều" nếu từ 12 đến trước 18 giờ, còn lại là "buổi tối", rồi in `chao`. Kết quả
+Yêu cầu: với `hour = 14`, gán cho `greeting` chữ "buổi sáng" nếu trước 12 giờ, "buổi
+chiều" nếu từ 12 đến trước 18 giờ, còn lại là "buổi tối", rồi in `greeting`. Kết quả
 cần đạt: `buổi chiều`. Chép khung dưới đây, điền các chỗ `____`, rồi chạy
 `node we_do_conditionals.js`. Gợi ý: khi đã xuống tới nhánh thứ hai thì bạn biết
-chắc điều gì về `gio`?
+chắc điều gì về `hour`?
 
 ```js
-let gio = 14;
-let chao;
-if (gio < 12) {
-  chao = "buổi sáng";
+let hour = 14;
+let greeting;
+if (hour < 12) {
+  greeting = "buổi sáng";
 } ____ (____) {
-  chao = "buổi chiều";
+  greeting = "buổi chiều";
 } ____ {
-  chao = "buổi tối";
+  greeting = "buổi tối";
 }
-console.log(chao);
+console.log(greeting);
 ```
 
 Đáp án (`we_do_conditionals.js`):
 
 ```js
-let gio = 14;
-let chao;
-if (gio < 12) {
-  chao = "buổi sáng";
-} else if (gio < 18) {
-  chao = "buổi chiều";
+let hour = 14;
+let greeting;
+if (hour < 12) {
+  greeting = "buổi sáng";
+} else if (hour < 18) {
+  greeting = "buổi chiều";
 } else {
-  chao = "buổi tối";
+  greeting = "buổi tối";
 }
-console.log(chao);
+console.log(greeting);
 ```
 
 Kết quả:
@@ -179,22 +179,22 @@ Kết quả:
 buổi chiều
 ```
 
-Nhánh thứ hai không cần viết `gio >= 12 && gio < 18`: xuống tới đây nghĩa là
-`gio < 12` đã sai. Đổi `gio` thành `9` và `20` để thử hai nhánh còn lại.
+Nhánh thứ hai không cần viết `hour >= 12 && hour < 18`: xuống tới đây nghĩa là
+`hour < 12` đã sai. Đổi `hour` thành `9` và `20` để thử hai nhánh còn lại.
 
 ## Tự làm (You Do)
 
-1. **`you_do_1.js`** — với `hang = "tot"`, viết switch in "đạt tiêu chuẩn" nếu
-   `hang` là "tot" hoặc "cao", ngược lại "không đạt". Kết quả: `đạt tiêu chuẩn`.
+1. **`you_do_1.js`** — với `quality = "tot"`, viết switch in "đạt tiêu chuẩn" nếu
+   `quality` là "tot" hoặc "cao", ngược lại "không đạt". Kết quả: `đạt tiêu chuẩn`.
 
-2. **`you_do_2.js`** — với `tuoi = 16`, viết if/else in "đủ tuổi" nếu `tuoi >=
+2. **`you_do_2.js`** — với `age = 16`, viết if/else in "đủ tuổi" nếu `age >=
    18`, ngược lại "chưa đủ tuổi". Kết quả: `chưa đủ tuổi`.
 
-3. **`you_do_3.js`** — với `ten = ""`, dùng toán tử ba ngôi gán `thongBao` bằng `ten`
-   nếu có tên, ngược lại bằng `"khách"`, rồi in `thongBao`. Kết quả: `khách`.
+3. **`you_do_3.js`** — với `name = ""`, dùng toán tử ba ngôi gán `message` bằng `name`
+   nếu có tên, ngược lại bằng `"khách"`, rồi in `message`. Kết quả: `khách`.
 
-4. **`you_do_4.js`** — với `diem = 65`, viết if/else if/else in "C" nếu
-   `diem >= 70`, "D" nếu `diem >= 60`, ngược lại "F". Kết quả: `D`.
+4. **`you_do_4.js`** — với `score = 65`, viết if/else if/else in "C" nếu
+   `score >= 70`, "D" nếu `score >= 60`, ngược lại "F". Kết quả: `D`.
 
 Đáp án các bài này nằm trong `code/` và được `run.sh` kiểm tra.
 
@@ -208,13 +208,13 @@ và kiểm tra kết quả. Cả bốn đều không báo lỗi, chỉ chạy sa
 Sai (`broken_switch_no_break.js`):
 
 ```js
-let loai = "B";
-let gia = 0;
-switch (loai) {
-  case "B": gia = 70;
-  case "C": gia = 50;
+let category = "B";
+let price = 0;
+switch (category) {
+  case "B": price = 70;
+  case "C": price = 50;
 }
-console.log(gia);
+console.log(price);
 ```
 
 Kết quả thật:
@@ -224,7 +224,7 @@ Kết quả thật:
 ```
 
 Vì sao: không có `break`, JavaScript chạy tiếp case tiếp theo (fall-through),
-nên `gia` thành `70` rồi bị ghi đè thành `50`. Cách sửa: thêm `break` cuối mỗi
+nên `price` thành `70` rồi bị ghi đè thành `50`. Cách sửa: thêm `break` cuối mỗi
 `case`.
 
 ## 2. Nghĩ `switch` khớp cả khi khác kiểu
@@ -253,9 +253,9 @@ sửa: `switch (Number(x))`, hoặc viết `case "5":`.
 Sai (`broken_order.js`):
 
 ```js
-let diem = 95;
-if (diem >= 60) { console.log("D"); }
-else if (diem >= 90) { console.log("A"); }
+let score = 95;
+if (score >= 60) { console.log("D"); }
+else if (score >= 90) { console.log("A"); }
 ```
 
 Kết quả thật:
@@ -264,10 +264,10 @@ Kết quả thật:
 D
 ```
 
-Vì sao: các điều kiện được kiểm tra từ trên xuống. Với `diem = 95`, `diem >= 60`
-đã đúng nên in "D", nhánh `diem >= 90` không bao giờ chạy.
+Vì sao: các điều kiện được kiểm tra từ trên xuống. Với `score = 95`, `score >= 60`
+đã đúng nên in "D", nhánh `score >= 90` không bao giờ chạy.
 JavaScript lấy điều kiện đúng đầu tiên, không tìm điều kiện khớp nhất. Cách sửa:
-đặt `diem >= 90` trước `diem >= 60`.
+đặt `score >= 90` trước `score >= 60`.
 
 ## 4. Gán thay vì so sánh: `if (x = 5)`
 

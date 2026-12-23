@@ -36,9 +36,9 @@ Mỗi cột có một tên và một kiểu. Ở bậc L0 ta dùng ba kiểu:
 
 | Kiểu | Chứa gì | Ví dụ cột |
 |---|---|---|
-| `INTEGER` | số nguyên | `tuoi`, `so_tin_chi`, giá tiền tính bằng đồng |
-| `REAL` | số thập phân | `diem`, `can_nang_kg` |
-| `TEXT` | chữ | `ten`, `so_dien_thoai` |
+| `INTEGER` | số nguyên | `age`, `credits`, giá tiền tính bằng đồng |
+| `REAL` | số thập phân | `grade`, `weight_kg` |
+| `TEXT` | chữ | `name`, `phone` |
 
 Tiền nên dùng `INTEGER`. `REAL` chỉ lưu gần đúng nên cộng nhiều lần có thể bị lệch.
 
@@ -70,38 +70,38 @@ Các file dưới đây nằm trong `code/`; chạy từng file bằng
 ## Ví dụ mẫu (I Do): `demo.sql`
 
 ```sql
-CREATE TABLE sinh_vien (
-    ma INTEGER PRIMARY KEY,
-    ten TEXT NOT NULL,
-    diem REAL
+CREATE TABLE students (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    grade REAL
 );
-INSERT INTO sinh_vien VALUES (1, 'Nguyễn Văn A', 8.5);
-INSERT INTO sinh_vien VALUES (2, 'Trần Thị B', NULL);
-SELECT * FROM sinh_vien;
+INSERT INTO students VALUES (1, 'Nguyễn Văn A', 8.5);
+INSERT INTO students VALUES (2, 'Trần Thị B', NULL);
+SELECT * FROM students;
 ```
 
 Kết quả:
 
 ```text
--- SELECT * FROM sinh_vien
+-- SELECT * FROM students
 1 | Nguyễn Văn A | 8.5
 2 | Trần Thị B | NULL
 ```
 
 Vì sao viết thế này?
 
-- `ma` là khóa chính vì hai sinh viên có thể trùng họ tên.
-- `ten` có `NOT NULL`: một sinh viên không tên thì không dùng được.
-- `diem` là `REAL` vì có điểm lẻ như 8.5. Cột này không có `NOT NULL`, vì sinh viên
+- `id` là khóa chính vì hai sinh viên có thể trùng họ tên.
+- `name` có `NOT NULL`: một sinh viên không tên thì không dùng được.
+- `grade` là `REAL` vì có điểm lẻ như 8.5. Cột này không có `NOT NULL`, vì sinh viên
   mới nhập học chưa có điểm. Trần Thị B đang ở trường hợp đó.
 
 ## Cùng làm (We Do): `we_do.sql`
 
-Yêu cầu: bảng `mon_an` của một quán ăn. Món nào cũng phải có tên và giá; số sao
+Yêu cầu: bảng `dishes` của một quán ăn. Món nào cũng phải có tên và giá; số sao
 trung bình thì món mới chưa có. Kết quả cần đạt:
 
 ```text
--- SELECT * FROM mon_an
+-- SELECT * FROM dishes
 1 | Phở bò | 45000 | 4.5
 2 | Bún chả | 40000 | NULL
 ```
@@ -110,29 +110,29 @@ Chép khung dưới đây, điền các chỗ `____`, rồi chạy. Gợi ý: v�
 Giá trị trông như thế nào? Thiếu nó thì hàng còn dùng được không?
 
 ```sql
-CREATE TABLE mon_an (
-    ma INTEGER ____,
-    ten TEXT ____,
-    gia ____ ____,
-    sao ____
+CREATE TABLE dishes (
+    id INTEGER ____,
+    name TEXT ____,
+    price ____ ____,
+    rating ____
 );
-INSERT INTO mon_an VALUES (1, 'Phở bò', 45000, 4.5);
-INSERT INTO mon_an VALUES (2, 'Bún chả', 40000, ____);
-SELECT * FROM mon_an;
+INSERT INTO dishes VALUES (1, 'Phở bò', 45000, 4.5);
+INSERT INTO dishes VALUES (2, 'Bún chả', 40000, ____);
+SELECT * FROM dishes;
 ```
 
 Đáp án (`we_do.sql`):
 
 ```sql
-CREATE TABLE mon_an (
-    ma INTEGER PRIMARY KEY,
-    ten TEXT NOT NULL,
-    gia INTEGER NOT NULL,
-    sao REAL
+CREATE TABLE dishes (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    price INTEGER NOT NULL,
+    rating REAL
 );
-INSERT INTO mon_an VALUES (1, 'Phở bò', 45000, 4.5);
-INSERT INTO mon_an VALUES (2, 'Bún chả', 40000, NULL);
-SELECT * FROM mon_an;
+INSERT INTO dishes VALUES (1, 'Phở bò', 45000, 4.5);
+INSERT INTO dishes VALUES (2, 'Bún chả', 40000, NULL);
+SELECT * FROM dishes;
 ```
 
 Nếu bạn điền `0` cho số sao của bún chả, khách sẽ tưởng món này bị chê thậm tệ.
@@ -142,12 +142,12 @@ Nếu bạn điền `0` cho số sao của bún chả, khách sẽ tưởng món
 
 Đáp án nằm trong `code/` và được `run.sh` kiểm tra.
 
-1. `you_do_1.sql`: bảng `mon_hoc` (`ma`, `ten`, `so_tin_chi`), môn nào cũng phải có
+1. `you_do_1.sql`: bảng `courses` (`id`, `name`, `credits`), môn nào cũng phải có
    tên. Thêm 2 môn, đọc toàn bộ.
-2. `you_do_2.sql`: bảng `san_pham` (`ma`, `ten`, `gia`, `can_nang_kg`), tên và giá
+2. `you_do_2.sql`: bảng `products` (`id`, `name`, `price`, `weight_kg`), tên và giá
    là bắt buộc. Thêm 2 sản phẩm, đọc toàn bộ.
-3. `you_do_3.sql`: bảng `ghi_chu` (`ma`, `noi_dung`). Thêm 2 ghi chú mà không tự
-   đánh số `ma`, đọc lại xem `ma` là bao nhiêu.
+3. `you_do_3.sql`: bảng `notes` (`id`, `content`). Thêm 2 ghi chú mà không tự
+   đánh số `id`, đọc lại xem `id` là bao nhiêu.
 
 # Lỗi hay gặp
 
@@ -156,21 +156,21 @@ Nếu bạn điền `0` cho số sao của bún chả, khách sẽ tưởng món
 Sai (`broken_notnull.sql`):
 
 ```sql
-CREATE TABLE sinh_vien (
-    ma INTEGER PRIMARY KEY,
-    ten TEXT NOT NULL,
-    diem REAL
+CREATE TABLE students (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    grade REAL
 );
-INSERT INTO sinh_vien VALUES (1, NULL, 8.5);
+INSERT INTO students VALUES (1, NULL, 8.5);
 ```
 
 Lỗi thật:
 
 ```text
--- ERROR: NOT NULL constraint failed: sinh_vien.ten
+-- ERROR: NOT NULL constraint failed: students.name
 ```
 
-Vì sao: `ten` có `NOT NULL`. Phần sau dấu hai chấm cho biết bảng và cột bị lỗi. Cách
+Vì sao: `name` có `NOT NULL`. Phần sau dấu hai chấm cho biết bảng và cột bị lỗi. Cách
 sửa: đưa tên vào, ví dụ `'Nguyễn Văn A'`.
 
 ## 2. Trùng khóa chính
@@ -178,18 +178,18 @@ sửa: đưa tên vào, ví dụ `'Nguyễn Văn A'`.
 Sai (`broken_dup_pk.sql`):
 
 ```sql
-CREATE TABLE sinh_vien (
-    ma INTEGER PRIMARY KEY,
-    ten TEXT NOT NULL
+CREATE TABLE students (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL
 );
-INSERT INTO sinh_vien VALUES (1, 'Nguyễn Văn A');
-INSERT INTO sinh_vien VALUES (1, 'Trần Thị B');
+INSERT INTO students VALUES (1, 'Nguyễn Văn A');
+INSERT INTO students VALUES (1, 'Trần Thị B');
 ```
 
 Lỗi thật:
 
 ```text
--- ERROR: UNIQUE constraint failed: sinh_vien.ma
+-- ERROR: UNIQUE constraint failed: students.id
 ```
 
 Vì sao: mã `1` đã có. Thông báo ghi `UNIQUE` (không trùng) vì khóa chính luôn phải
@@ -200,36 +200,36 @@ không trùng. Cách sửa: dùng mã khác, hoặc đưa `NULL` để SQLite t�
 Sai (`broken_duplicate_col.sql`):
 
 ```sql
-CREATE TABLE sinh_vien (
-    ma INTEGER,
-    ten TEXT,
-    ma INTEGER
+CREATE TABLE students (
+    id INTEGER,
+    name TEXT,
+    id INTEGER
 );
 ```
 
 Lỗi thật:
 
 ```text
--- ERROR: duplicate column name: ma
+-- ERROR: duplicate column name: id
 ```
 
-Vì sao: gọi `ma` thì không biết là cột nào. Cách sửa: xóa cột thừa hoặc đổi tên.
+Vì sao: gọi `id` thì không biết là cột nào. Cách sửa: xóa cột thừa hoặc đổi tên.
 
 ## 4. Tin rằng SQLite chặn giá trị sai kiểu
 
 Đoán sai (`misconception_typing.sql`): cột `INTEGER` thì không cất được chữ.
 
 ```sql
-CREATE TABLE diem_thi (so INTEGER);
-INSERT INTO diem_thi VALUES ('9');
-INSERT INTO diem_thi VALUES ('chín');
-SELECT so, typeof(so) FROM diem_thi;
+CREATE TABLE exam_scores (score INTEGER);
+INSERT INTO exam_scores VALUES ('9');
+INSERT INTO exam_scores VALUES ('chín');
+SELECT score, typeof(score) FROM exam_scores;
 ```
 
 Kết quả thật, `typeof` cho biết kiểu của từng giá trị:
 
 ```text
--- SELECT so, typeof(so) FROM diem_thi
+-- SELECT score, typeof(score) FROM exam_scores
 9 | integer
 chín | text
 ```

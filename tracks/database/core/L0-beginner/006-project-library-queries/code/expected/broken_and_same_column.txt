@@ -1,1 +1,1 @@
--- SELECT ma, tieu_de FROM sach WHERE loai = 'Tin học' AND loai = 'Khoa học'
+-- SELECT id, title FROM books WHERE category = 'Tin học' AND category = 'Khoa học'

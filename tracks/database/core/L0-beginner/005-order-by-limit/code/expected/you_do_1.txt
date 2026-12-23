@@ -1,4 +1,4 @@
--- SELECT ma, tieu_de, gia FROM sach ORDER BY gia LIMIT 5
+-- SELECT id, title, price FROM books ORDER BY price LIMIT 5
 8 | NULL | 50000
 4 | Dế Mèn phiêu lưu ký | 60000
 6 | Văn học thế giới | 70000

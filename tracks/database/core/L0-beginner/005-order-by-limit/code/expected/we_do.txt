@@ -1,5 +1,5 @@
--- SELECT ma, tieu_de, gia FROM sach WHERE loai = 'Tin học' ORDER BY gia LIMIT 1
+-- SELECT id, title, price FROM books WHERE category = 'Tin học' ORDER BY price LIMIT 1
 2 | Cơ sở dữ liệu | 95000
--- SELECT ma, tieu_de, gia FROM sach ORDER BY gia LIMIT 2 OFFSET 2
+-- SELECT id, title, price FROM books ORDER BY price LIMIT 2 OFFSET 2
 6 | Văn học thế giới | 70000
 3 | Tôi thấy hoa vàng trên cỏ xanh | 85000

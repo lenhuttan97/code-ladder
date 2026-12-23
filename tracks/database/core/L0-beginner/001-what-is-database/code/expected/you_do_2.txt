@@ -1,4 +1,4 @@
--- SELECT * FROM khach_hang
+-- SELECT * FROM customers
 1 | Nguyễn Văn A | 25
 2 | Trần Thị B | 30
 3 | Lê Văn C | 22

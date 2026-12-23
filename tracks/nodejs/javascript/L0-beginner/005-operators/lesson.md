@@ -45,8 +45,8 @@ Toán tử `+` với chuỗi (nối chuỗi) là bài 004; ở bài này chỉ d
 
 ## 2. Gán và gán kết hợp
 
-`=` gán giá trị cho biến. `diem += 5` là viết tắt của `diem = diem + 5`;
-tương tự `diem -= 3` là `diem = diem - 3`, dùng để cập nhật biến.
+`=` gán giá trị cho biến. `score += 5` là viết tắt của `score = score + 5`;
+tương tự `score -= 3` là `score = score - 3`, dùng để cập nhật biến.
 
 ## 3. Tăng giảm một đơn vị
 
@@ -82,10 +82,10 @@ console.log(7 % 2);   // 1
 console.log(2 % 7);   // 2
 console.log(a ** b);  // 1000
 
-let diem = 50;
-diem += 5;
-diem -= 3;
-console.log(diem);    // 52
+let score = 50;
+score += 5;
+score -= 3;
+console.log(score);    // 52
 
 let x = 1;
 x++;
@@ -122,39 +122,39 @@ Infinity
 Vì sao viết thế này?
 
 - `1 / 0` cho `Infinity`, không báo lỗi.
-- `diem += 5` rồi `diem -= 3` cập nhật biến từng bước; `diem` cuối là `52`.
+- `score += 5` rồi `score -= 3` cập nhật biến từng bước; `score` cuối là `52`.
 - `x++` viết sau: `x` thành `2`; `y++` in giá trị cũ `1`, rồi `y` mới `2`.
 - `2 + 3 * 4` là `14` vì nhân trước cộng; `(2 + 3) * 4` là `20` vì ngoặc
   trước hết.
 
 ## Cùng làm (We Do): `we_do_operators.js`
 
-Yêu cầu: với `canh = 4` (cạnh hình vuông), tính `dienTich` và in ra. Tăng
-`canh` lên 1 bằng toán tử ở mục 3, tính lại `dienTich`, rồi in `dienTich` và
-`canh`. Kết quả cần đạt: `16`, `25`, `5`. Chép khung dưới đây, điền các chỗ
+Yêu cầu: với `side = 4` (cạnh hình vuông), tính `area` và in ra. Tăng
+`side` lên 1 bằng toán tử ở mục 3, tính lại `area`, rồi in `area` và
+`side`. Kết quả cần đạt: `16`, `25`, `5`. Chép khung dưới đây, điền các chỗ
 `____`, rồi chạy `node we_do_operators.js`. Gợi ý: diện tích hình vuông là cạnh
-nhân cạnh; `canh` đổi thì `dienTich` có tự đổi theo không?
+nhân cạnh; `side` đổi thì `area` có tự đổi theo không?
 
 ```js
-let canh = 4;
-let dienTich = ____;
-console.log(dienTich);
+let side = 4;
+let area = ____;
+console.log(area);
 ____;
-dienTich = ____;
-console.log(dienTich);
-console.log(canh);
+area = ____;
+console.log(area);
+console.log(side);
 ```
 
 Đáp án (`we_do_operators.js`):
 
 ```js
-let canh = 4;
-let dienTich = canh * canh;
-console.log(dienTich);
-canh++;
-dienTich = canh * canh;
-console.log(dienTich);
-console.log(canh);
+let side = 4;
+let area = side * side;
+console.log(area);
+side++;
+area = side * side;
+console.log(area);
+console.log(side);
 ```
 
 Kết quả:
@@ -165,7 +165,7 @@ Kết quả:
 5
 ```
 
-`dienTich` không tự đổi khi `canh` đổi. Nó giữ `16` cho tới khi bạn gán lại.
+`area` không tự đổi khi `side` đổi. Nó giữ `16` cho tới khi bạn gán lại.
 
 ## Tự làm (You Do)
 
@@ -208,8 +208,8 @@ nguyên `5`. Cách dùng đúng: `let n = 5; n++;`.
 Sai (`broken_increment_const.js`):
 
 ```js
-const diem = 100;
-diem++;
+const score = 100;
+score++;
 ```
 
 Lỗi thật:
@@ -218,7 +218,7 @@ Lỗi thật:
 TypeError: Assignment to constant variable.
 ```
 
-Vì sao: `const` không cho gán lại, còn `diem++` là `diem = diem + 1`.
+Vì sao: `const` không cho gán lại, còn `score++` là `score = score + 1`.
 Nếu giá trị không đổi, dùng `const` không `++`; cần thay đổi thì dùng `let`.
 
 ## 3. Quên giá trị trả về của `x++`
@@ -262,7 +262,7 @@ Vì sao: `*` được tính trước `-` (độ ưu tiên cao hơn), nên `2 * 3
 
 - Số học: `+ - * / % **`; chia `/` có thể ra số thập phân, `%` lấy dư, `**` lũy thừa;
   `1 / 0` cho `Infinity`, không báo lỗi.
-- Gán: `=`, `+=`, `-=` (viết tắt của `diem = diem + 5`).
+- Gán: `=`, `+=`, `-=` (viết tắt của `score = score + 5`).
 - Tăng giảm: `x++` trả về giá trị cũ rồi tăng; `++x` tăng trước rồi trả về.
 - Độ ưu tiên: `**`, rồi `* / %`, rồi `+ -`; dùng `( )` khi muốn thay đổi thứ tự.
 - `++` cần biến `let`; `const` thì không tăng được.

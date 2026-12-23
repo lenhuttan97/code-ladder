@@ -1,31 +1,31 @@
-let diem = 85;
-if (diem >= 90) {
+let score = 85;
+if (score >= 90) {
   console.log("A");
-} else if (diem >= 80) {
+} else if (score >= 80) {
   console.log("B");
-} else if (diem >= 70) {
+} else if (score >= 70) {
   console.log("C");
 } else {
   console.log("D");
 }
 
-let loai = "B";
-let gia;
-switch (loai) {
+let category = "B";
+let price;
+switch (category) {
   case "A":
-    gia = 100;
+    price = 100;
     break;
   case "B":
-    gia = 70;
+    price = 70;
     break;
   default:
-    gia = 50;
+    price = 50;
 }
-console.log(gia);
+console.log(price);
 
-let tuoi = 20;
-let ketQua = tuoi >= 18 ? "đủ tuổi" : "chưa đủ tuổi";
-console.log(ketQua);
+let age = 20;
+let result = age >= 18 ? "đủ tuổi" : "chưa đủ tuổi";
+console.log(result);
 
 let x = 0;
 let msg = x ? "truthy" : "falsy";

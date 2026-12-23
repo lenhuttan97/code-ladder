@@ -1,9 +1,9 @@
-CREATE TABLE mon_an (
-    ma INTEGER PRIMARY KEY,
-    ten TEXT NOT NULL,
-    gia INTEGER NOT NULL,
-    sao REAL
+CREATE TABLE dishes (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    price INTEGER NOT NULL,
+    rating REAL
 );
-INSERT INTO mon_an VALUES (1, 'Phở bò', 45000, 4.5);
-INSERT INTO mon_an VALUES (2, 'Bún chả', 40000, NULL);
-SELECT * FROM mon_an;
+INSERT INTO dishes VALUES (1, 'Phở bò', 45000, 4.5);
+INSERT INTO dishes VALUES (2, 'Bún chả', 40000, NULL);
+SELECT * FROM dishes;

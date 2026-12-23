@@ -1,2 +1,2 @@
--- SELECT * FROM sach WHERE tac_gia = 'Tô Hoài'
+-- SELECT * FROM books WHERE author = 'Tô Hoài'
 4 | Dế Mèn phiêu lưu ký | Tô Hoài | 60000 | Văn học | NULL

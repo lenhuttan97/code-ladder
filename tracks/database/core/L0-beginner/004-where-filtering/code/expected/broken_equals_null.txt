@@ -1,1 +1,1 @@
--- SELECT ma, tieu_de FROM sach WHERE nam_xuat_ban = NULL
+-- SELECT id, title FROM books WHERE published_year = NULL

@@ -1,4 +1,4 @@
-function vietHoa(chuoi) {
-  return chuoi.toUpperCase();
+function toUpper(text) {
+  return text.toUpperCase();
 }
-console.log(vietHoa("toi"));
+console.log(toUpper("toi"));

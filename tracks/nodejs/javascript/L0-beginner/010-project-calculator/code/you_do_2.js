@@ -19,10 +19,10 @@ if (aStr === undefined || op === undefined || bStr === undefined) {
 } else if (Number.isNaN(a) || Number.isNaN(b)) {
   console.log("Lỗi: đối số không phải số");
 } else {
-  const ketQua = calc(a, op, b);
-  if (typeof ketQua === "string") {
-    console.log(ketQua);
+  const result = calc(a, op, b);
+  if (typeof result === "string") {
+    console.log(result);
   } else {
-    console.log(aStr + " " + op + " " + bStr + " = " + ketQua);
+    console.log(aStr + " " + op + " " + bStr + " = " + result);
   }
 }

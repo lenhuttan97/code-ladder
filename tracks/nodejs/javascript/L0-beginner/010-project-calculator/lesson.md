@@ -119,11 +119,11 @@ if (aStr === undefined || op === undefined || bStr === undefined) {
   if (Number.isNaN(a) || Number.isNaN(b)) {
     console.log("Lỗi: đối số không phải số");
   } else {
-    const ketQua = calc(a, op, b);
-    if (typeof ketQua === "string") {
-      console.log(ketQua);
+    const result = calc(a, op, b);
+    if (typeof result === "string") {
+      console.log(result);
     } else {
-      console.log(formatResult(ketQua));
+      console.log(formatResult(result));
     }
   }
 }
@@ -152,7 +152,7 @@ Vì sao viết thế này?
   nào đã chuyển.
 - Kiểm tra `undefined` trên `aStr`, trước khi gọi `parse`. Sau khi chuyển thì
   `undefined` đã thành `NaN`, không phân biệt được "thiếu" với "gõ sai".
-- `calc` trả về số khi tính được, chuỗi khi có lỗi. `typeof ketQua === "string"`
+- `calc` trả về số khi tính được, chuỗi khi có lỗi. `typeof result === "string"`
   (bài 003) cho biết là trường hợp nào. Bài 027 có cách báo lỗi gọn hơn.
 - `'*'` phải có dấu nháy, lý do ở mục "Lỗi hay gặp" số 4.
 
@@ -174,22 +174,22 @@ Chép khung dưới đây, điền các chỗ `____`, rồi chạy cả ba lện
 nằm ở vị trí 2 thì số lượng nằm ở đâu? Vị trí không có gì cho giá trị nào?
 
 ```js
-function thanhTien(gia, soLuong) {
-  ____ gia * soLuong;
+function totalPrice(price, quantity) {
+  ____ price * quantity;
 }
 
-const giaStr = process.argv[2];
-const soLuongStr = process.argv[____];
+const priceStr = process.argv[2];
+const quantityStr = process.argv[____];
 
-if (giaStr === ____ || soLuongStr === ____) {
+if (priceStr === ____ || quantityStr === ____) {
   console.log("Lỗi: cần giá và số lượng");
 } else {
-  const gia = ____(giaStr);
-  const soLuong = ____(soLuongStr);
-  if (Number.isNaN(gia) || Number.isNaN(soLuong)) {
+  const price = ____(priceStr);
+  const quantity = ____(quantityStr);
+  if (Number.isNaN(price) || Number.isNaN(quantity)) {
     console.log("Lỗi: đối số không phải số");
   } else {
-    console.log("Thành tiền: " + thanhTien(gia, soLuong) + " đồng");
+    console.log("Thành tiền: " + totalPrice(price, quantity) + " đồng");
   }
 }
 ```
@@ -197,22 +197,22 @@ if (giaStr === ____ || soLuongStr === ____) {
 Đáp án (`we_do_bill.js`):
 
 ```js
-function thanhTien(gia, soLuong) {
-  return gia * soLuong;
+function totalPrice(price, quantity) {
+  return price * quantity;
 }
 
-const giaStr = process.argv[2];
-const soLuongStr = process.argv[3];
+const priceStr = process.argv[2];
+const quantityStr = process.argv[3];
 
-if (giaStr === undefined || soLuongStr === undefined) {
+if (priceStr === undefined || quantityStr === undefined) {
   console.log("Lỗi: cần giá và số lượng");
 } else {
-  const gia = Number(giaStr);
-  const soLuong = Number(soLuongStr);
-  if (Number.isNaN(gia) || Number.isNaN(soLuong)) {
+  const price = Number(priceStr);
+  const quantity = Number(quantityStr);
+  if (Number.isNaN(price) || Number.isNaN(quantity)) {
     console.log("Lỗi: đối số không phải số");
   } else {
-    console.log("Thành tiền: " + thanhTien(gia, soLuong) + " đồng");
+    console.log("Thành tiền: " + totalPrice(price, quantity) + " đồng");
   }
 }
 ```
@@ -230,7 +230,7 @@ Có thể chép `calc.js` ra file mới rồi sửa.
    `6 + 3 = 9`.
 3. **`you_do_3.js`** — thêm phép lấy dư `%`, có kiểm tra chia cho 0. Chạy
    `node you_do_3.js 10 % 3` → `Kết quả: 1`.
-4. **`you_do_4.js`** — viết hàm `laSo(x)` trả về `true` khi `x` không phải `NaN`,
+4. **`you_do_4.js`** — viết hàm `isNumber(x)` trả về `true` khi `x` không phải `NaN`,
    dùng nó thay cho `Number.isNaN(...)` ở phần kiểm tra. Chạy
    `node you_do_4.js 6 + 3` → `Kết quả: 9`, `node you_do_4.js 6 + ba` →
    `Lỗi: đối số không phải số`.
@@ -245,11 +245,11 @@ chỉ giữ phép toán đang học cho ngắn.
 Sai (`broken_div0.js`):
 
 ```js
-function chia(a, b) {
+function divide(a, b) {
   return a / b;
 }
 
-console.log("10 / 0 =", chia(10, 0));
+console.log("10 / 0 =", divide(10, 0));
 ```
 
 Kết quả thật:

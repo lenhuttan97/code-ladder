@@ -1,5 +1,5 @@
--- SELECT ma, tieu_de FROM sach WHERE tieu_de = 'python'
--- SELECT ma, tieu_de FROM sach WHERE tieu_de LIKE 'python'
--- SELECT ma, tieu_de FROM sach WHERE tieu_de LIKE '%python%'
+-- SELECT id, title FROM books WHERE title = 'python'
+-- SELECT id, title FROM books WHERE title LIKE 'python'
+-- SELECT id, title FROM books WHERE title LIKE '%python%'
 1 | Lập trình Python
 7 | Python nâng cao

@@ -1,4 +1,4 @@
--- SELECT ma, ten FROM san_pham
+-- SELECT id, name FROM products
 1 | Máy tính
 2 | Chuột
 3 | Ghế

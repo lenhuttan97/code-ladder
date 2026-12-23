@@ -3,7 +3,7 @@
 1. Toán tử gán `=` và gán kết hợp `+=` khác nhau thế nào? Viết ví dụ ngắn với
    `+=`.
 2. `10 / 3` in ra gì? `10 % 3` in ra gì? Giải thích ngắn từng giá trị.
-3. `let diem = 50; diem += 5; diem -= 3;` sau ba dòng này, `diem` bằng bao
+3. `let score = 50; score += 5; score -= 3;` sau ba dòng này, `score` bằng bao
    nhiêu?
 4. `let x = 1; x++; console.log(x);` in ra gì? Nếu đổi `x++;` thành
    `console.log(x++);` thì cả chương trình in ra những gì?
@@ -16,8 +16,8 @@
 6. `let i = 0; i++; console.log(++i);` in ra gì? Giải thích tại sao.
 7. **Tìm lỗi.**
    ```js
-   const diem = 100;
-   diem++;
+   const score = 100;
+   score++;
    ```
    Node.js báo gì? Vì sao? Sửa thế nào?
 8. **Tìm lỗi.**
@@ -44,11 +44,11 @@
 <details>
 <summary>Đáp án gợi ý</summary>
 
-1. `=` gán giá trị cho biến. `diem += 5` là viết tắt của `diem = diem + 5`,
+1. `=` gán giá trị cho biến. `score += 5` là viết tắt của `score = score + 5`,
    vừa cộng vừa gán lại. Ví dụ: `let p = 100; p += 10;` → `p` là `110`.
    Đáp án sai thường gặp: nghĩ `+=` so sánh hai giá trị.
 2. `10 / 3` → `3.3333333333333335` (không chia hết nên ra số thập phân); `10 % 3` → `1` (dư khi chia 10 cho 3).
-3. `diem` bằng `52` (50 + 5 = 55, 55 - 3 = 52).
+3. `score` bằng `52` (50 + 5 = 55, 55 - 3 = 52).
 4. `x++` tăng `x` thành `2`, sau đó in `2`. Nếu dùng `console.log(x++);`:
    dòng đó in giá trị cũ `1`, dòng cuối in `2`.
 5. In hai dòng:
@@ -60,8 +60,8 @@
    `20` vì ngoặc trước.)
 6. In `2`. `i++` làm `i` thành `1`, rồi `++i` làm `i` thành `2` và trả về `2`.
 7. `TypeError: Assignment to constant variable.`, vì `const` không cho gán lại
-   và `diem++` thực chất gán `diem = diem + 1`. Sửa: đổi `const` thành `let`
-   (nếu cần đổi giá trị), hoặc gỡ dòng `diem++`.
+   và `score++` thực chất gán `score = score + 1`. Sửa: đổi `const` thành `let`
+   (nếu cần đổi giá trị), hoặc gỡ dòng `score++`.
 8. `SyntaxError: Invalid left-hand side expression in postfix operation`, vì
    `++` chỉ dùng trên biến đã khai báo, không dùng trực tiếp trên số `5`. Sửa:
    `let n = 5; n++;`.

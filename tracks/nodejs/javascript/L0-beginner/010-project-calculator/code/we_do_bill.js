@@ -1,18 +1,18 @@
-function thanhTien(gia, soLuong) {
-  return gia * soLuong;
+function totalPrice(price, quantity) {
+  return price * quantity;
 }
 
-const giaStr = process.argv[2];
-const soLuongStr = process.argv[3];
+const priceStr = process.argv[2];
+const quantityStr = process.argv[3];
 
-if (giaStr === undefined || soLuongStr === undefined) {
+if (priceStr === undefined || quantityStr === undefined) {
   console.log("Lỗi: cần giá và số lượng");
 } else {
-  const gia = Number(giaStr);
-  const soLuong = Number(soLuongStr);
-  if (Number.isNaN(gia) || Number.isNaN(soLuong)) {
+  const price = Number(priceStr);
+  const quantity = Number(quantityStr);
+  if (Number.isNaN(price) || Number.isNaN(quantity)) {
     console.log("Lỗi: đối số không phải số");
   } else {
-    console.log("Thành tiền: " + thanhTien(gia, soLuong) + " đồng");
+    console.log("Thành tiền: " + totalPrice(price, quantity) + " đồng");
   }
 }

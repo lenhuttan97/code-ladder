@@ -1,4 +1,4 @@
--- SELECT ma, tieu_de, gia FROM sach WHERE loai = 'Văn học' ORDER BY gia DESC
+-- SELECT id, title, price FROM books WHERE category = 'Văn học' ORDER BY price DESC
 3 | Tôi thấy hoa vàng trên cỏ xanh | 85000
 6 | Văn học thế giới | 70000
 4 | Dế Mèn phiêu lưu ký | 60000

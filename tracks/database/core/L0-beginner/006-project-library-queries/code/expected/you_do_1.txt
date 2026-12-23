@@ -1,2 +1,2 @@
--- SELECT ma, tieu_de, gia FROM sach WHERE tac_gia = 'Lê Văn C' AND gia < 100000
+-- SELECT id, title, price FROM books WHERE author = 'Lê Văn C' AND price < 100000
 8 | NULL | 50000

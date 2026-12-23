@@ -1,5 +1,5 @@
-CREATE TABLE sinh_vien (
-    ma INTEGER,
-    ten TEXT,
-    ma INTEGER
+CREATE TABLE students (
+    id INTEGER,
+    name TEXT,
+    id INTEGER
 );

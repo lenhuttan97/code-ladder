@@ -11,10 +11,10 @@ console.log(7 % 2);   // 1
 console.log(2 % 7);   // 2
 console.log(a ** b);  // 1000
 
-let diem = 50;
-diem += 5;
-diem -= 3;
-console.log(diem);    // 52
+let score = 50;
+score += 5;
+score -= 3;
+console.log(score);    // 52
 
 let x = 1;
 x++;

@@ -1,4 +1,4 @@
-CREATE TABLE diem_thi (so INTEGER);
-INSERT INTO diem_thi VALUES ('9');
-INSERT INTO diem_thi VALUES ('chín');
-SELECT so, typeof(so) FROM diem_thi;
+CREATE TABLE exam_scores (score INTEGER);
+INSERT INTO exam_scores VALUES ('9');
+INSERT INTO exam_scores VALUES ('chín');
+SELECT score, typeof(score) FROM exam_scores;

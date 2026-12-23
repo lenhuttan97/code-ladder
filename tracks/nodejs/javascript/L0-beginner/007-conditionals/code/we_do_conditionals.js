@@ -1,10 +1,10 @@
-let gio = 14;
-let chao;
-if (gio < 12) {
-  chao = "buổi sáng";
-} else if (gio < 18) {
-  chao = "buổi chiều";
+let hour = 14;
+let greeting;
+if (hour < 12) {
+  greeting = "buổi sáng";
+} else if (hour < 18) {
+  greeting = "buổi chiều";
 } else {
-  chao = "buổi tối";
+  greeting = "buổi tối";
 }
-console.log(chao);
+console.log(greeting);

@@ -1,4 +1,4 @@
--- SELECT ten, gia / 1000 AS gia_nghin_dong FROM san_pham
+-- SELECT name, price / 1000 AS price_thousand FROM products
 Máy tính | 15000
 Chuột | 250
 Ghế | 900

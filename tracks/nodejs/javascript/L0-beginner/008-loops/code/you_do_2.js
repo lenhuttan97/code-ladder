@@ -1,1 +1,1 @@
-for (let chu of "xyz") { console.log(chu); }
+for (let letter of "xyz") { console.log(letter); }

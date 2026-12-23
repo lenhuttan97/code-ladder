@@ -12,7 +12,7 @@
 8. **Đoán output.** `node calc.js` (không truyền đối số) in ra gì?
 9. **Tìm lỗi.** Chạy `node calc.js 6 * 3` (không đặt dấu nháy quanh `*`) trong một
    thư mục có 2 tập tin `a.txt`, `b.txt` sẽ in ra gì? Giải thích tại sao.
-10. **Tìm lỗi.** Một bạn quên gọi `parse`, viết `const ketQua = calc(aStr, op, bStr);`.
+10. **Tìm lỗi.** Một bạn quên gọi `parse`, viết `const result = calc(aStr, op, bStr);`.
     Chạy `node calc.js 6 + 3` in ra gì? Vì sao?
 
 <details>

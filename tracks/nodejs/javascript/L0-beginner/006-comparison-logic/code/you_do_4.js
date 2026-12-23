@@ -1,3 +1,3 @@
-const diemThuong = 0;
-console.log(diemThuong ?? 5);
-console.log(diemThuong || 5);
+const bonusPoints = 0;
+console.log(bonusPoints ?? 5);
+console.log(bonusPoints || 5);

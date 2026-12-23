@@ -28,15 +28,15 @@ Sau bài này, người học làm được:
 
 Ở bài 008 bạn đã học vòng lặp. Vòng lặp lặp lại code tại một chỗ; **hàm** (function) gói một đoạn code lại, đặt tên, để gọi ở nhiều chỗ khác nhau. Sửa một lần trong hàm là mọi chỗ gọi đều đổi theo.
 
-**Tham số** là tên trong khai báo hàm (`ten` trong `function chao(ten)`); **đối số** là giá trị truyền khi gọi (`"Lan"` trong `chao("Lan")`).
+**Tham số** là tên trong khai báo hàm (`name` trong `function greet(name)`); **đối số** là giá trị truyền khi gọi (`"Lan"` trong `greet("Lan")`).
 
 ## 1. Khai báo và gọi hàm
 
-`function tenHam(cacThamSo) { ... }` khai báo hàm. Để dùng, gọi `tenHam(cacDoiSo)`. Mọi hàm chỉ chạy khi được gọi.
+`function functionName(params) { ... }` khai báo hàm. Để dùng, gọi `functionName(args)`. Mọi hàm chỉ chạy khi được gọi.
 
 ```js
-function chao(ten) {
-  console.log("Xin chào, " + ten);
+function greet(name) {
+  console.log("Xin chào, " + name);
 }
 ```
 
@@ -45,28 +45,28 @@ function chao(ten) {
 Hàm nhận tham số, xử lý, rồi dùng `return` để trả về kết quả. Không có `return` thì trả về `undefined`. `return` khác `console.log`: `return` đưa giá trị cho chỗ gọi dùng tiếp, `console.log` chỉ in ra màn hình.
 
 ```js
-function cong(a, b) {
+function add(a, b) {
   return a + b;
 }
 ```
 
 ## 3. Tham số mặc định
 
-Có thể gán giá trị mặc định cho tham số: `function tenHam(a = giaTriMacDinh)`. Khi gọi không truyền đối số, giá trị mặc định được dùng.
+Có thể gán giá trị mặc định cho tham số: `function functionName(a = defaultValue)`. Khi gọi không truyền đối số, giá trị mặc định được dùng.
 
 ```js
-function chaoMacDinh(ten = "bạn") {
-  console.log("Xin chào, " + ten);
+function greetDefault(name = "bạn") {
+  console.log("Xin chào, " + name);
 }
 ```
 
 ## 4. Hàm mũi tên (arrow function)
 
-Viết ngắn gọn hơn: `(thamSo) => bieuThuc`. Không có ngoặc nhọn `{ }` thì giá trị của biểu thức được trả về luôn; có `{ }` thì phải tự viết `return`.
+Viết ngắn gọn hơn: `(param) => expression`. Không có ngoặc nhọn `{ }` thì giá trị của biểu thức được trả về luôn; có `{ }` thì phải tự viết `return`.
 
 ```js
-const nhan = (a, b) => a * b;
-const chia = (a, b) => { return a / b; };
+const multiply = (a, b) => a * b;
+const divide = (a, b) => { return a / b; };
 ```
 
 # Ví dụ
@@ -77,34 +77,34 @@ cả.
 ## Ví dụ mẫu (I Do): `functions.js`
 
 ```js
-function chao(ten) {
-  console.log("Xin chào, " + ten);
+function greet(name) {
+  console.log("Xin chào, " + name);
 }
-chao("Lan");
+greet("Lan");
 
-function cong(a, b) {
+function add(a, b) {
   return a + b;
 }
-console.log(cong(2, 3));
+console.log(add(2, 3));
 
-function chuoiDai(s) {
+function textLength(s) {
   return s.length;
 }
-console.log(chuoiDai("tôi yêu javascript"));
+console.log(textLength("tôi yêu javascript"));
 
-function chaoMacDinh(ten = "bạn") {
-  console.log("Xin chào, " + ten);
+function greetDefault(name = "bạn") {
+  console.log("Xin chào, " + name);
 }
-chaoMacDinh();
-chaoMacDinh("Lan");
+greetDefault();
+greetDefault("Lan");
 
-const nhan = (a, b) => a * b;
-console.log(nhan(3, 4));
+const multiply = (a, b) => a * b;
+console.log(multiply(3, 4));
 
-const hoa = (cau) => cau.toUpperCase();
-console.log(hoa("toi"));
+const shout = (sentence) => sentence.toUpperCase();
+console.log(shout("toi"));
 
-console.log(cong);
+console.log(add);
 ```
 
 Kết quả:
@@ -117,45 +117,45 @@ Xin chào, bạn
 Xin chào, Lan
 12
 TOI
-[Function: cong]
+[Function: add]
 ```
 
 Vì sao viết thế này?
 
-- `chao("Lan")` gọi hàm `chao` với đối số `"Lan"`, in "Xin chào, Lan".
-- `cong(2, 3)` trả về `5`; `chuoiDai("tôi yêu javascript")` trả về `18`, tính cả hai dấu cách.
-- `chaoMacDinh()` dùng giá trị mặc định `"bạn"`; `chaoMacDinh("Lan")` dùng `"Lan"`.
-- `nhan(3, 4)` trả về `12`; `hoa("toi")` dùng `toUpperCase()` trả về `"TOI"`.
-- `console.log(cong)` không có `()` nên hàm không chạy; màn hình in ra chính cái hàm.
+- `greet("Lan")` gọi hàm `greet` với đối số `"Lan"`, in "Xin chào, Lan".
+- `add(2, 3)` trả về `5`; `textLength("tôi yêu javascript")` trả về `18`, tính cả hai dấu cách.
+- `greetDefault()` dùng giá trị mặc định `"bạn"`; `greetDefault("Lan")` dùng `"Lan"`.
+- `multiply(3, 4)` trả về `12`; `shout("toi")` dùng `toUpperCase()` trả về `"TOI"`.
+- `console.log(add)` không có `()` nên hàm không chạy; màn hình in ra chính cái hàm.
 
 ## Cùng làm (We Do): `we_do_functions.js`
 
-Yêu cầu: viết hàm `dienTichChuNhat(rong, dai)` trả về diện tích, rồi gọi
-với `rong = 4`, `dai = 6` và in kết quả. Viết thêm bản hàm mũi tên `chuVi` trả
+Yêu cầu: viết hàm `rectangleArea(width, length)` trả về diện tích, rồi gọi
+với `width = 4`, `length = 6` và in kết quả. Viết thêm bản hàm mũi tên `perimeter` trả
 về chu vi. Kết quả cần đạt: `24`, `20`. Chép khung dưới đây, điền các chỗ
 `____`, rồi chạy `node we_do_functions.js`. Gợi ý: nếu màn hình in `undefined`
 thì hàm đang thiếu từ khóa nào?
 
 ```js
-function dienTichChuNhat(rong, dai) {
-  ____ rong * dai;
+function rectangleArea(width, length) {
+  ____ width * length;
 }
-console.log(dienTichChuNhat(____, ____));
+console.log(rectangleArea(____, ____));
 
-const chuVi = (rong, dai) ____ (rong + dai) * 2;
-console.log(chuVi(4, 6));
+const perimeter = (width, length) ____ (width + length) * 2;
+console.log(perimeter(4, 6));
 ```
 
 Đáp án (`we_do_functions.js`):
 
 ```js
-function dienTichChuNhat(rong, dai) {
-  return rong * dai;
+function rectangleArea(width, length) {
+  return width * length;
 }
-console.log(dienTichChuNhat(4, 6));
+console.log(rectangleArea(4, 6));
 
-const chuVi = (rong, dai) => (rong + dai) * 2;
-console.log(chuVi(4, 6));
+const perimeter = (width, length) => (width + length) * 2;
+console.log(perimeter(4, 6));
 ```
 
 Kết quả:
@@ -165,21 +165,21 @@ Kết quả:
 20
 ```
 
-`chuVi` không có `{ }` nên không cần `return`. Thử thêm `{ }` quanh biểu thức mà
+`perimeter` không có `{ }` nên không cần `return`. Thử thêm `{ }` quanh biểu thức mà
 không thêm `return`: kết quả thành `undefined`.
 
 ## Tự làm (You Do)
 
-1. **`you_do_1.js`** — viết hàm `chia(a, b)` trả về `a / b`, gọi với `10, 2`,
+1. **`you_do_1.js`** — viết hàm `divide(a, b)` trả về `a / b`, gọi với `10, 2`,
    in kết quả. Kết quả: `5`.
 
-2. **`you_do_2.js`** — viết hàm `vietHoa(chuoi)` trả về chuỗi viết hoa bằng
+2. **`you_do_2.js`** — viết hàm `toUpper(text)` trả về chuỗi viết hoa bằng
    `toUpperCase()`, gọi với `"toi"` và in. Kết quả: `TOI`.
 
-3. **`you_do_3.js`** — viết hàm mũi tên `luong = () => 100`, gọi và in. Kết
+3. **`you_do_3.js`** — viết hàm mũi tên `salary = () => 100`, gọi và in. Kết
    quả: `100`.
 
-4. **`you_do_4.js`** — viết hàm `chaoKhach` có tham số `ten`, mặc định là
+4. **`you_do_4.js`** — viết hàm `greetGuest` có tham số `name`, mặc định là
    `"khách"`, in lời chào. Gọi một lần không truyền gì, một lần truyền `"Lan"`. Kết quả: `Xin chào, khách`
    và `Xin chào, Lan`.
 
@@ -195,32 +195,32 @@ và kiểm tra kết quả.
 Sai (`broken_arrow_tdz.js`):
 
 ```js
-console.log(chao("Lan"));
-function chao(ten) {
-  return "Chào " + ten;
+console.log(greet("Lan"));
+function greet(name) {
+  return "Chào " + name;
 }
 
-console.log(tinh(2, 3));
-const tinh = (a, b) => a + b;
+console.log(sum(2, 3));
+const sum = (a, b) => a + b;
 ```
 
 Lỗi thật (dòng đầu vẫn in được `Chào Lan`):
 
 ```text
-ReferenceError: Cannot access 'tinh' before initialization
+ReferenceError: Cannot access 'sum' before initialization
 ```
 
-Vì sao: JavaScript chuẩn bị sẵn các hàm khai báo bằng `function` trước khi chạy file, nên gọi `chao` ở phía trên vẫn được. `tinh` là một biến `const`, theo đúng luật ở bài 002: chưa chạy tới dòng khai báo thì chưa dùng được. Cách sửa: khai báo hàm trước, gọi sau.
+Vì sao: JavaScript chuẩn bị sẵn các hàm khai báo bằng `function` trước khi chạy file, nên gọi `greet` ở phía trên vẫn được. `sum` là một biến `const`, theo đúng luật ở bài 002: chưa chạy tới dòng khai báo thì chưa dùng được. Cách sửa: khai báo hàm trước, gọi sau.
 
 ## 2. Hàm không có return
 
 Sai (`broken_no_return.js`):
 
 ```js
-function nhan(a, b) {
+function multiply(a, b) {
   a * b;
 }
-console.log(nhan(3, 4));
+console.log(multiply(3, 4));
 ```
 
 Kết quả thật:
@@ -236,23 +236,23 @@ Vì sao: hàm không có `return`, trả về `undefined`. Phép nhân vẫn đ�
 Sai (`broken_forgot_parens.js`):
 
 ```js
-function cong(a, b) {
+function add(a, b) {
   return a + b;
 }
-console.log(cong);
+console.log(add);
 ```
 
 Kết quả thật:
 
 ```text
-[Function: cong]
+[Function: add]
 ```
 
-Vì sao: `cong` không có `()` chỉ là tên của hàm, hàm chưa chạy. Cách sửa: `console.log(cong(2, 3));`, in `5`.
+Vì sao: `add` không có `()` chỉ là tên của hàm, hàm chưa chạy. Cách sửa: `console.log(add(2, 3));`, in `5`.
 
 # Tóm tắt
 
-- `function ten(cacThamSo) { ... }` khai báo hàm, gọi bằng `ten(cacDoiSo)`; tham số là tên lúc khai báo, đối số là giá trị lúc gọi.
+- `function name(params) { ... }` khai báo hàm, gọi bằng `name(args)`; tham số là tên lúc khai báo, đối số là giá trị lúc gọi.
 - `return` trả về kết quả; không có `return` trả về `undefined`.
 - Tham số mặc định được dùng khi gọi không truyền đối số.
 - Hàm mũi tên `(a, b) => a * b` viết ngắn gọn; dùng `{ }` thì phải tự viết `return`; phải khai báo trước khi gọi.

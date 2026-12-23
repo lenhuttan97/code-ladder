@@ -1,6 +1,6 @@
-CREATE TABLE sinh_vien (
-    ma INTEGER PRIMARY KEY,
-    ten TEXT NOT NULL,
-    diem REAL
+CREATE TABLE students (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    grade REAL
 );
-INSERT INTO sinh_vien VALUES (1, NULL, 8.5);
+INSERT INTO students VALUES (1, NULL, 8.5);

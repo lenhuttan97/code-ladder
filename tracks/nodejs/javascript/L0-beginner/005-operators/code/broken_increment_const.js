@@ -1,2 +1,2 @@
-const diem = 100;
-diem++;
+const score = 100;
+score++;

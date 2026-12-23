@@ -1,4 +1,4 @@
--- SELECT ten gia FROM san_pham
+-- SELECT name price FROM products
 Máy tính
 Chuột
 Ghế

@@ -1,9 +1,9 @@
-CREATE TABLE don_hang (
+CREATE TABLE orders (
     id INTEGER,
-    khach_hang TEXT,
-    mon TEXT,
-    tong_tien INTEGER
+    customer TEXT,
+    item TEXT,
+    total INTEGER
 );
-INSERT INTO don_hang VALUES (1, 'Lan', 'Trà sữa', 35000);
-INSERT INTO don_hang VALUES (2, 'Minh', 'Cà phê', 25000);
-SELECT * FROM don_hang;
+INSERT INTO orders VALUES (1, 'Lan', 'Trà sữa', 35000);
+INSERT INTO orders VALUES (2, 'Minh', 'Cà phê', 25000);
+SELECT * FROM orders;

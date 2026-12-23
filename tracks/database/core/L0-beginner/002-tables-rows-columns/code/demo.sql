@@ -1,8 +1,8 @@
-CREATE TABLE sinh_vien (
-    ma INTEGER PRIMARY KEY,
-    ten TEXT NOT NULL,
-    diem REAL
+CREATE TABLE students (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    grade REAL
 );
-INSERT INTO sinh_vien VALUES (1, 'Nguyễn Văn A', 8.5);
-INSERT INTO sinh_vien VALUES (2, 'Trần Thị B', NULL);
-SELECT * FROM sinh_vien;
+INSERT INTO students VALUES (1, 'Nguyễn Văn A', 8.5);
+INSERT INTO students VALUES (2, 'Trần Thị B', NULL);
+SELECT * FROM students;

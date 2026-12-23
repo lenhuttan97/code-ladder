@@ -1,2 +1,2 @@
-const luong = () => 100;
-console.log(luong());
+const salary = () => 100;
+console.log(salary());

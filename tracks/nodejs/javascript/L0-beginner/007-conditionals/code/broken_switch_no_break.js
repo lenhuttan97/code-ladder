@@ -1,7 +1,7 @@
-let loai = "B";
-let gia = 0;
-switch (loai) {
-  case "B": gia = 70;
-  case "C": gia = 50;
+let category = "B";
+let price = 0;
+switch (category) {
+  case "B": price = 70;
+  case "C": price = 50;
 }
-console.log(gia);
+console.log(price);

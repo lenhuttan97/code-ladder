@@ -1,8 +1,8 @@
--- SELECT ma, tieu_de, gia FROM sach WHERE loai = 'Tin học' AND gia <= 120000
+-- SELECT id, title, price FROM books WHERE category = 'Tin học' AND price <= 120000
 1 | Lập trình Python | 120000
 2 | Cơ sở dữ liệu | 95000
--- SELECT ma, tieu_de FROM sach WHERE tieu_de LIKE '%học%'
+-- SELECT id, title FROM books WHERE title LIKE '%học%'
 5 | Hóa học cơ bản
 6 | Văn học thế giới
--- SELECT ma, tac_gia FROM sach WHERE tieu_de IS NULL
+-- SELECT id, author FROM books WHERE title IS NULL
 8 | Lê Văn C

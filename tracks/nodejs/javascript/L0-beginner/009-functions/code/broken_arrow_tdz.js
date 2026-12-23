@@ -1,7 +1,7 @@
-console.log(chao("Lan"));
-function chao(ten) {
-  return "Chào " + ten;
+console.log(greet("Lan"));
+function greet(name) {
+  return "Chào " + name;
 }
 
-console.log(tinh(2, 3));
-const tinh = (a, b) => a + b;
+console.log(sum(2, 3));
+const sum = (a, b) => a + b;

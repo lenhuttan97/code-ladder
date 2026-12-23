@@ -1,8 +1,8 @@
--- SELECT ma, tieu_de, gia FROM sach WHERE loai = 'Tin học'
+-- SELECT id, title, price FROM books WHERE category = 'Tin học'
 1 | Lập trình Python | 120000
 2 | Cơ sở dữ liệu | 95000
 7 | Python nâng cao | 150000
--- SELECT ma, tieu_de, gia FROM sach ORDER BY gia DESC LIMIT 3
+-- SELECT id, title, price FROM books ORDER BY price DESC LIMIT 3
 7 | Python nâng cao | 150000
 1 | Lập trình Python | 120000
 5 | Hóa học cơ bản | 110000

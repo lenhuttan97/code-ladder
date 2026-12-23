@@ -29,7 +29,7 @@ check you_do_3.js
 check you_do_4.js
 
 check_fail broken_arrow_tdz.js "Chào Lan"
-check_fail broken_arrow_tdz.js "ReferenceError: Cannot access 'tinh' before initialization"
+check_fail broken_arrow_tdz.js "ReferenceError: Cannot access 'sum' before initialization"
 check broken_no_return.js
 check broken_forgot_parens.js
 

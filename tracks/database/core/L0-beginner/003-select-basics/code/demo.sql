@@ -1,15 +1,15 @@
-CREATE TABLE san_pham (
-    ma INTEGER PRIMARY KEY,
-    ten TEXT,
-    gia INTEGER,
-    loai TEXT
+CREATE TABLE products (
+    id INTEGER PRIMARY KEY,
+    name TEXT,
+    price INTEGER,
+    category TEXT
 );
-INSERT INTO san_pham VALUES (1, 'Máy tính', 15000000, 'Điện tử');
-INSERT INTO san_pham VALUES (2, 'Chuột', 250000, 'Điện tử');
-INSERT INTO san_pham VALUES (3, 'Ghế', 900000, 'Nội thất');
-SELECT * FROM san_pham;
-SELECT ten, gia FROM san_pham;
-SELECT loai FROM san_pham;
-SELECT DISTINCT loai FROM san_pham;
-SELECT ten, gia - 50000 AS gia_giam FROM san_pham;
-SELECT ten, gia FROM san_pham;
+INSERT INTO products VALUES (1, 'Máy tính', 15000000, 'Điện tử');
+INSERT INTO products VALUES (2, 'Chuột', 250000, 'Điện tử');
+INSERT INTO products VALUES (3, 'Ghế', 900000, 'Nội thất');
+SELECT * FROM products;
+SELECT name, price FROM products;
+SELECT category FROM products;
+SELECT DISTINCT category FROM products;
+SELECT name, price - 50000 AS sale_price FROM products;
+SELECT name, price FROM products;

@@ -23,7 +23,7 @@ check we_do
 check you_do_1
 check you_do_2
 check you_do_3
-check_fail broken_no_column '-- ERROR: no such column: gia_ban'
+check_fail broken_no_column '-- ERROR: no such column: selling_price'
 check_fail broken_syntax '-- ERROR: near "SELCET": syntax error'
 check broken_missing_comma
 

@@ -1,8 +1,8 @@
-CREATE TABLE mon_hoc (
-    ma INTEGER,
-    ten TEXT,
-    so_tin_chi INTEGER
+CREATE TABLE courses (
+    id INTEGER,
+    name TEXT,
+    credits INTEGER
 );
-INSERT INTO mon_hoc VALUES (101, 'Lập trình Python', 3);
-INSERT INTO mon_hoc VALUES (102, 'Cơ sở dữ liệu', 4);
-SELECT * FROM mon_hoc;
+INSERT INTO courses VALUES (101, 'Lập trình Python', 3);
+INSERT INTO courses VALUES (102, 'Cơ sở dữ liệu', 4);
+SELECT * FROM courses;

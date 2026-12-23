@@ -24,8 +24,8 @@
    Màn hình in ra gì?
 10. **Tìm lỗi.** Khách đặt âm lượng `0` (tắt tiếng) nhưng loa vẫn kêu ở mức 50.
     ```js
-    const amLuong = 0;
-    console.log(amLuong || 50);
+    const volume = 0;
+    console.log(volume || 50);
     ```
     Lỗi ở đâu? Sửa thế nào?
 
@@ -67,6 +67,6 @@
    chuỗi rỗng không phải `null`/`undefined`.) Đáp án sai: nghĩ dòng hai là
    `'x'`.
 10. `0` là falsy nên `||` lấy `50`, bỏ mất lựa chọn thật của khách. Sửa:
-    `amLuong ?? 50`, in `0`.
+    `volume ?? 50`, in `0`.
 
 </details>

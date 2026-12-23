@@ -1,4 +1,4 @@
-let diem = 65;
-if (diem >= 70) { console.log("C"); }
-else if (diem >= 60) { console.log("D"); }
+let score = 65;
+if (score >= 70) { console.log("C"); }
+else if (score >= 60) { console.log("D"); }
 else { console.log("F"); }

@@ -1,9 +1,9 @@
-CREATE TABLE khach_hang (
+CREATE TABLE customers (
     id INTEGER,
-    ten TEXT,
-    tuoi INTEGER
+    name TEXT,
+    age INTEGER
 );
-INSERT INTO khach_hang VALUES (1, 'Nguyễn Văn A', 25);
-INSERT INTO khach_hang VALUES (2, 'Trần Thị B', 30);
-INSERT INTO khach_hang VALUES (3, 'Lê Văn C', 22);
-SELECT * FROM khach_hang;
+INSERT INTO customers VALUES (1, 'Nguyễn Văn A', 25);
+INSERT INTO customers VALUES (2, 'Trần Thị B', 30);
+INSERT INTO customers VALUES (3, 'Lê Văn C', 22);
+SELECT * FROM customers;

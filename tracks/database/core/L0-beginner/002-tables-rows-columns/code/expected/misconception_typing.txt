@@ -1,3 +1,3 @@
--- SELECT so, typeof(so) FROM diem_thi
+-- SELECT score, typeof(score) FROM exam_scores
 9 | integer
 chín | text

@@ -1,4 +1,4 @@
--- SELECT ma, tieu_de, gia FROM sach ORDER BY gia
+-- SELECT id, title, price FROM books ORDER BY price
 8 | NULL | 50000
 4 | Dế Mèn phiêu lưu ký | 60000
 6 | Văn học thế giới | 70000
@@ -7,15 +7,15 @@
 5 | Hóa học cơ bản | 110000
 1 | Lập trình Python | 120000
 7 | Python nâng cao | 150000
--- SELECT ma, tieu_de, gia FROM sach ORDER BY gia DESC LIMIT 3
+-- SELECT id, title, price FROM books ORDER BY price DESC LIMIT 3
 7 | Python nâng cao | 150000
 1 | Lập trình Python | 120000
 5 | Hóa học cơ bản | 110000
--- SELECT ma, tieu_de, gia FROM sach ORDER BY gia DESC LIMIT 3 OFFSET 3
+-- SELECT id, title, price FROM books ORDER BY price DESC LIMIT 3 OFFSET 3
 2 | Cơ sở dữ liệu | 95000
 3 | Tôi thấy hoa vàng trên cỏ xanh | 85000
 6 | Văn học thế giới | 70000
--- SELECT ma, loai, gia FROM sach ORDER BY loai, gia DESC
+-- SELECT id, category, price FROM books ORDER BY category, price DESC
 5 | Khoa học | 110000
 8 | Khoa học | 50000
 7 | Tin học | 150000

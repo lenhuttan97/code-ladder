@@ -1,4 +1,4 @@
--- SELECT ma, tieu_de, nam_xuat_ban FROM sach WHERE nam_xuat_ban >= 2015 AND nam_xuat_ban <= 2020
+-- SELECT id, title, published_year FROM books WHERE published_year >= 2015 AND published_year <= 2020
 2 | Cơ sở dữ liệu | 2020
 5 | Hóa học cơ bản | 2019
 6 | Văn học thế giới | 2015

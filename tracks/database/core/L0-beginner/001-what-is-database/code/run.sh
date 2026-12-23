@@ -23,9 +23,9 @@ check we_do
 check you_do_1
 check you_do_2
 check you_do_3
-check_fail broken_khong_ton_tai '-- ERROR: no such table: khong_ton_tai'
-check_fail broken_trung_ten '-- ERROR: table sach already exists'
-check_fail broken_sai_cot '-- ERROR: table sach has 3 columns but 2 values were supplied'
+check_fail broken_missing_table '-- ERROR: no such table: missing_table'
+check_fail broken_duplicate_table '-- ERROR: table books already exists'
+check_fail broken_missing_value '-- ERROR: table books has 3 columns but 2 values were supplied'
 
 out="$(python3 open_db_file.py)"
 echo "$out"

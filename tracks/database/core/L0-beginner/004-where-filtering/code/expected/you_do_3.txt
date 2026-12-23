@@ -1,4 +1,4 @@
--- SELECT ma, tieu_de, loai FROM sach WHERE loai <> 'Tin học' AND tieu_de IS NOT NULL
+-- SELECT id, title, category FROM books WHERE category <> 'Tin học' AND title IS NOT NULL
 3 | Tôi thấy hoa vàng trên cỏ xanh | Văn học
 4 | Dế Mèn phiêu lưu ký | Văn học
 5 | Hóa học cơ bản | Khoa học

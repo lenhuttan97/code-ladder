@@ -34,7 +34,7 @@ khách chỉ hỏi "sách tin học dưới 100 nghìn". `WHERE` trả lời lo�
 `WHERE` đứng sau `FROM`. SQLite xét điều kiện cho từng hàng và chỉ giữ hàng nào đúng.
 
 - Bằng là `=` (một dấu), khác là `<>`.
-- Chữ nằm trong nháy đơn: `loai = 'Tin học'`. Số thì không: `gia > 100000`.
+- Chữ nằm trong nháy đơn: `category = 'Tin học'`. Số thì không: `price > 100000`.
 
 ## 2. `AND`, `OR`
 
@@ -46,8 +46,8 @@ nói rõ ý mình.
 
 ## 3. `IN` và `LIKE`
 
-- `loai IN ('Tin học', 'Khoa học')` là cách viết gọn của hai phép `=` nối bằng `OR`.
-- `tieu_de LIKE '%python%'` tìm theo mẫu. Dấu `%` thay cho đoạn chữ bất kỳ, kể cả
+- `category IN ('Tin học', 'Khoa học')` là cách viết gọn của hai phép `=` nối bằng `OR`.
+- `title LIKE '%python%'` tìm theo mẫu. Dấu `%` thay cho đoạn chữ bất kỳ, kể cả
   không có chữ nào. `'Python%'` là bắt đầu bằng Python, `'%Python'` là kết thúc bằng
   Python.
 
@@ -65,22 +65,22 @@ chắn đúng, nên `= NULL` không bao giờ giữ hàng nào. Muốn tìm hàn
 Dữ liệu của một hiệu sách, dùng cho cả bài này và hai bài sau:
 
 ```sql
-CREATE TABLE sach (
-    ma INTEGER PRIMARY KEY,
-    tieu_de TEXT,
-    tac_gia TEXT,
-    gia INTEGER,
-    loai TEXT,
-    nam_xuat_ban INTEGER
+CREATE TABLE books (
+    id INTEGER PRIMARY KEY,
+    title TEXT,
+    author TEXT,
+    price INTEGER,
+    category TEXT,
+    published_year INTEGER
 );
-INSERT INTO sach VALUES (1, 'Lập trình Python', 'Nguyễn Văn A', 120000, 'Tin học', 2021);
-INSERT INTO sach VALUES (2, 'Cơ sở dữ liệu', 'Trần Thị B', 95000, 'Tin học', 2020);
-INSERT INTO sach VALUES (3, 'Tôi thấy hoa vàng trên cỏ xanh', 'Nguyễn Nhật Ánh', 85000, 'Văn học', 2010);
-INSERT INTO sach VALUES (4, 'Dế Mèn phiêu lưu ký', 'Tô Hoài', 60000, 'Văn học', NULL);
-INSERT INTO sach VALUES (5, 'Hóa học cơ bản', 'Lê Văn C', 110000, 'Khoa học', 2019);
-INSERT INTO sach VALUES (6, 'Văn học thế giới', 'Nguyễn Văn A', 70000, 'Văn học', 2015);
-INSERT INTO sach VALUES (7, 'Python nâng cao', 'Nguyễn Văn A', 150000, 'Tin học', 2022);
-INSERT INTO sach VALUES (8, NULL, 'Lê Văn C', 50000, 'Khoa học', 2018);
+INSERT INTO books VALUES (1, 'Lập trình Python', 'Nguyễn Văn A', 120000, 'Tin học', 2021);
+INSERT INTO books VALUES (2, 'Cơ sở dữ liệu', 'Trần Thị B', 95000, 'Tin học', 2020);
+INSERT INTO books VALUES (3, 'Tôi thấy hoa vàng trên cỏ xanh', 'Nguyễn Nhật Ánh', 85000, 'Văn học', 2010);
+INSERT INTO books VALUES (4, 'Dế Mèn phiêu lưu ký', 'Tô Hoài', 60000, 'Văn học', NULL);
+INSERT INTO books VALUES (5, 'Hóa học cơ bản', 'Lê Văn C', 110000, 'Khoa học', 2019);
+INSERT INTO books VALUES (6, 'Văn học thế giới', 'Nguyễn Văn A', 70000, 'Văn học', 2015);
+INSERT INTO books VALUES (7, 'Python nâng cao', 'Nguyễn Văn A', 150000, 'Tin học', 2022);
+INSERT INTO books VALUES (8, NULL, 'Lê Văn C', 50000, 'Khoa học', 2018);
 ```
 
 Cuốn số 4 chưa rõ năm xuất bản, cuốn số 8 chưa có tên.
@@ -88,7 +88,7 @@ Cuốn số 4 chưa rõ năm xuất bản, cuốn số 8 chưa có tên.
 Câu hỏi 1: cuốn nào trên 100 nghìn?
 
 ```sql
-SELECT ma, tieu_de, gia FROM sach WHERE gia > 100000;
+SELECT id, title, price FROM books WHERE price > 100000;
 ```
 
 ```text
@@ -101,7 +101,7 @@ Câu hỏi 2: sách Văn học dưới 80 nghìn? Có hai yêu cầu và phải 
 `AND`.
 
 ```sql
-SELECT ma, tieu_de, gia FROM sach WHERE loai = 'Văn học' AND gia < 80000;
+SELECT id, title, price FROM books WHERE category = 'Văn học' AND price < 80000;
 ```
 
 ```text
@@ -113,7 +113,7 @@ Câu hỏi 3: sách của Nguyễn Văn A, và cả sách Khoa học? Câu tiế
 nhưng một cuốn chỉ cần thuộc một trong hai nhóm là được lấy, nên phải dùng `OR`.
 
 ```sql
-SELECT ma, tieu_de, tac_gia, loai FROM sach WHERE tac_gia = 'Nguyễn Văn A' OR loai = 'Khoa học';
+SELECT id, title, author, category FROM books WHERE author = 'Nguyễn Văn A' OR category = 'Khoa học';
 ```
 
 ```text
@@ -128,7 +128,7 @@ Câu hỏi 4: sách Tin học hoặc Khoa học? Hai giá trị của cùng mộ
 `OR`.
 
 ```sql
-SELECT ma, tieu_de, loai FROM sach WHERE loai IN ('Tin học', 'Khoa học');
+SELECT id, title, category FROM books WHERE category IN ('Tin học', 'Khoa học');
 ```
 
 ```text
@@ -142,7 +142,7 @@ SELECT ma, tieu_de, loai FROM sach WHERE loai IN ('Tin học', 'Khoa học');
 Câu hỏi 5: cuốn nào có chữ "python" trong tên?
 
 ```sql
-SELECT ma, tieu_de FROM sach WHERE tieu_de LIKE '%python%';
+SELECT id, title FROM books WHERE title LIKE '%python%';
 ```
 
 ```text
@@ -155,7 +155,7 @@ Dữ liệu ghi `Python` viết hoa mà vẫn tìm ra, lý do ở mục "Lỗi h
 Câu hỏi 6: cuốn nào chưa có năm xuất bản?
 
 ```sql
-SELECT ma, tieu_de FROM sach WHERE nam_xuat_ban IS NULL;
+SELECT id, title FROM books WHERE published_year IS NULL;
 ```
 
 ```text
@@ -168,13 +168,13 @@ Ba câu hỏi trên cùng dữ liệu: (1) sách Tin học giá không quá 120 
 chữ "học" trong tên; (3) cuốn nào chưa có tên, của tác giả nào. Kết quả cần đạt:
 
 ```text
--- SELECT ma, tieu_de, gia FROM sach WHERE loai = 'Tin học' AND gia <= 120000
+-- SELECT id, title, price FROM books WHERE category = 'Tin học' AND price <= 120000
 1 | Lập trình Python | 120000
 2 | Cơ sở dữ liệu | 95000
--- SELECT ma, tieu_de FROM sach WHERE tieu_de LIKE '%học%'
+-- SELECT id, title FROM books WHERE title LIKE '%học%'
 5 | Hóa học cơ bản
 6 | Văn học thế giới
--- SELECT ma, tac_gia FROM sach WHERE tieu_de IS NULL
+-- SELECT id, author FROM books WHERE title IS NULL
 8 | Lê Văn C
 ```
 
@@ -183,17 +183,17 @@ các câu `SELECT` rồi viết câu của bạn vào cuối file. Điền các 
 cuốn đúng 120 nghìn không?
 
 ```sql
-SELECT ma, tieu_de, gia FROM sach WHERE loai = ____ ____ gia ____ 120000;
-SELECT ma, tieu_de FROM sach WHERE tieu_de ____ ____;
-SELECT ma, tac_gia FROM sach WHERE tieu_de ____;
+SELECT id, title, price FROM books WHERE category = ____ ____ price ____ 120000;
+SELECT id, title FROM books WHERE title ____ ____;
+SELECT id, author FROM books WHERE title ____;
 ```
 
 Đáp án (cuối file `we_do.sql`):
 
 ```sql
-SELECT ma, tieu_de, gia FROM sach WHERE loai = 'Tin học' AND gia <= 120000;
-SELECT ma, tieu_de FROM sach WHERE tieu_de LIKE '%học%';
-SELECT ma, tac_gia FROM sach WHERE tieu_de IS NULL;
+SELECT id, title, price FROM books WHERE category = 'Tin học' AND price <= 120000;
+SELECT id, title FROM books WHERE title LIKE '%học%';
+SELECT id, author FROM books WHERE title IS NULL;
 ```
 
 Câu 1 thiếu cuốn "Lập trình Python" nghĩa là bạn dùng `<`.
@@ -203,11 +203,11 @@ Câu 1 thiếu cuốn "Lập trình Python" nghĩa là bạn dùng `<`.
 Đáp án nằm trong `code/` và được `run.sh` kiểm tra.
 
 1. `you_do_1.sql`: mọi cột của sách do Tô Hoài viết.
-2. `you_do_2.sql`: `ma`, `tieu_de`, `nam_xuat_ban` của sách xuất bản từ 2015 đến
+2. `you_do_2.sql`: `id`, `title`, `published_year` của sách xuất bản từ 2015 đến
    2020, tính cả hai năm đó. Kết quả: 4 cuốn, mã 2, 5, 6, 8.
-3. `you_do_3.sql`: `ma`, `tieu_de`, `loai` của sách không phải Tin học và đã có tên.
+3. `you_do_3.sql`: `id`, `title`, `category` của sách không phải Tin học và đã có tên.
    Kết quả: 4 cuốn, mã 3, 4, 5, 6.
-4. `you_do_4.sql`: `ma`, `tieu_de` của sách có tên bắt đầu bằng "Python". Kết quả: 1
+4. `you_do_4.sql`: `id`, `title` của sách có tên bắt đầu bằng "Python". Kết quả: 1
    cuốn, mã 7.
 
 # Lỗi hay gặp
@@ -220,30 +220,30 @@ khác điều bạn cần.
 Sai (`broken_equals_null.sql`):
 
 ```sql
-SELECT ma, tieu_de FROM sach WHERE nam_xuat_ban = NULL;
+SELECT id, title FROM books WHERE published_year = NULL;
 ```
 
 Kết quả thật: chỉ có dòng câu lệnh, không có hàng nào.
 
 ```text
--- SELECT ma, tieu_de FROM sach WHERE nam_xuat_ban = NULL
+-- SELECT id, title FROM books WHERE published_year = NULL
 ```
 
 Vì sao: so với `NULL` luôn cho "chưa biết", nên không hàng nào được giữ. Cách sửa:
-`WHERE nam_xuat_ban IS NULL`.
+`WHERE published_year IS NULL`.
 
 ## 2. Trộn `AND` với `OR` mà không có ngoặc
 
 Sai (`broken_and_or.sql`), định tìm sách Tin học hoặc Văn học, dưới 80 nghìn:
 
 ```sql
-SELECT ma, tieu_de, loai, gia FROM sach WHERE loai = 'Tin học' OR loai = 'Văn học' AND gia < 80000;
+SELECT id, title, category, price FROM books WHERE category = 'Tin học' OR category = 'Văn học' AND price < 80000;
 ```
 
 Kết quả thật, có cả sách 150 nghìn:
 
 ```text
--- SELECT ma, tieu_de, loai, gia FROM sach WHERE loai = 'Tin học' OR loai = 'Văn học' AND gia < 80000
+-- SELECT id, title, category, price FROM books WHERE category = 'Tin học' OR category = 'Văn học' AND price < 80000
 1 | Lập trình Python | Tin học | 120000
 2 | Cơ sở dữ liệu | Tin học | 95000
 4 | Dế Mèn phiêu lưu ký | Văn học | 60000
@@ -255,11 +255,11 @@ Vì sao: `AND` xét trước, nên câu trên nghĩa là "mọi sách Tin học,
 dưới 80 nghìn". Cách sửa (`fixed_and_or.sql`): đặt ngoặc quanh phần `OR`.
 
 ```sql
-SELECT ma, tieu_de, loai, gia FROM sach WHERE (loai = 'Tin học' OR loai = 'Văn học') AND gia < 80000;
+SELECT id, title, category, price FROM books WHERE (category = 'Tin học' OR category = 'Văn học') AND price < 80000;
 ```
 
 ```text
--- SELECT ma, tieu_de, loai, gia FROM sach WHERE (loai = 'Tin học' OR loai = 'Văn học') AND gia < 80000
+-- SELECT id, title, category, price FROM books WHERE (category = 'Tin học' OR category = 'Văn học') AND price < 80000
 4 | Dế Mèn phiêu lưu ký | Văn học | 60000
 6 | Văn học thế giới | Văn học | 70000
 ```
@@ -269,17 +269,17 @@ SELECT ma, tieu_de, loai, gia FROM sach WHERE (loai = 'Tin học' OR loai = 'Vă
 Sai (câu thứ nhất và thứ hai trong `misconception_like.sql`):
 
 ```sql
-SELECT ma, tieu_de FROM sach WHERE tieu_de = 'python';
-SELECT ma, tieu_de FROM sach WHERE tieu_de LIKE 'python';
-SELECT ma, tieu_de FROM sach WHERE tieu_de LIKE '%python%';
+SELECT id, title FROM books WHERE title = 'python';
+SELECT id, title FROM books WHERE title LIKE 'python';
+SELECT id, title FROM books WHERE title LIKE '%python%';
 ```
 
 Kết quả thật:
 
 ```text
--- SELECT ma, tieu_de FROM sach WHERE tieu_de = 'python'
--- SELECT ma, tieu_de FROM sach WHERE tieu_de LIKE 'python'
--- SELECT ma, tieu_de FROM sach WHERE tieu_de LIKE '%python%'
+-- SELECT id, title FROM books WHERE title = 'python'
+-- SELECT id, title FROM books WHERE title LIKE 'python'
+-- SELECT id, title FROM books WHERE title LIKE '%python%'
 1 | Lập trình Python
 7 | Python nâng cao
 ```

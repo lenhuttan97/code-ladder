@@ -1,1 +1,1 @@
--- SELECT ma, tieu_de, gia FROM sach WHERE gia > '100000đ'
+-- SELECT id, title, price FROM books WHERE price > '100000đ'

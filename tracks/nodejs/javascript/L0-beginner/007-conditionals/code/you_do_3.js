@@ -1,3 +1,3 @@
-let ten = "";
-let thongBao = ten ? ten : "khách";
-console.log(thongBao);
+let name = "";
+let message = name ? name : "khách";
+console.log(message);

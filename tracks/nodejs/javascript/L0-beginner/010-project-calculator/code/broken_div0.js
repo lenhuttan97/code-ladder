@@ -1,5 +1,5 @@
-function chia(a, b) {
+function divide(a, b) {
   return a / b;
 }
 
-console.log("10 / 0 =", chia(10, 0));
+console.log("10 / 0 =", divide(10, 0));

@@ -39,14 +39,14 @@ là có câu trả lời.
 trúc rõ ràng. Loại phổ biến nhất là CSDL **quan hệ**: dữ liệu nằm trong các
 **bảng**, mỗi bảng chứa một loại đối tượng như sách, khách hàng hay đơn hàng.
 
-Bảng `sach`:
+Bảng `books`:
 
-| id | tieu_de | gia |
+| id | title | price |
 |---|---|---|
 | 1 | Lập trình Python | 120000 |
 | 2 | Cơ sở dữ liệu | 95000 |
 
-- **Cột** (column) là một tính chất: `id`, `tieu_de`, `gia`. Bảng này có 3 cột.
+- **Cột** (column) là một tính chất: `id`, `title`, `price`. Bảng này có 3 cột.
 - **Hàng** (row), còn gọi là bản ghi, là một đối tượng cụ thể: một cuốn sách.
   Bảng này có 2 hàng; dòng tên cột không tính là hàng.
 - **Ô** là chỗ một hàng gặp một cột, chứa một giá trị, ví dụ `95000`.
@@ -79,20 +79,20 @@ Các file dưới đây nằm trong `code/`; `bash code/run.sh` chạy và kiể
 ## Ví dụ mẫu (I Do): `demo.sql`
 
 ```sql
-CREATE TABLE sach (
+CREATE TABLE books (
     id INTEGER,
-    tieu_de TEXT,
-    gia INTEGER
+    title TEXT,
+    price INTEGER
 );
-INSERT INTO sach VALUES (1, 'Lập trình Python', 120000);
-INSERT INTO sach VALUES (2, 'Cơ sở dữ liệu', 95000);
-SELECT * FROM sach;
+INSERT INTO books VALUES (1, 'Lập trình Python', 120000);
+INSERT INTO books VALUES (2, 'Cơ sở dữ liệu', 95000);
+SELECT * FROM books;
 ```
 
 Kết quả:
 
 ```text
--- SELECT * FROM sach
+-- SELECT * FROM books
 1 | Lập trình Python | 120000
 2 | Cơ sở dữ liệu | 95000
 ```
@@ -112,7 +112,7 @@ Vì sao viết thế này?
 ## Mở một file `.db` thật: `open_db_file.py`
 
 `run_sql.py` cất dữ liệu trong bộ nhớ, chạy xong là mất. Chương trình dưới đây ghi
-vào file `thuvien.db`, đóng lại, rồi mở lần nữa để xem dữ liệu còn không.
+vào file `library.db`, đóng lại, rồi mở lần nữa để xem dữ liệu còn không.
 
 ```python
 import os
@@ -120,16 +120,16 @@ import sqlite3
 import tempfile
 
 with tempfile.TemporaryDirectory() as folder:
-    path = os.path.join(folder, "thuvien.db")
+    path = os.path.join(folder, "library.db")
 
     conn = sqlite3.connect(path)
-    conn.execute("CREATE TABLE sach (id INTEGER, tieu_de TEXT, gia INTEGER)")
-    conn.execute("INSERT INTO sach VALUES (1, 'Lập trình Python', 120000)")
+    conn.execute("CREATE TABLE books (id INTEGER, title TEXT, price INTEGER)")
+    conn.execute("INSERT INTO books VALUES (1, 'Lập trình Python', 120000)")
     conn.commit()
     conn.close()
 
     conn = sqlite3.connect(path)
-    for row in conn.execute("SELECT * FROM sach"):
+    for row in conn.execute("SELECT * FROM books"):
         print(row)
     conn.close()
 ```
@@ -149,7 +149,7 @@ server nào phải bật. Ví dụ đặt file trong thư mục tạm để khô
 Yêu cầu: lập một danh bạ có hai người. Kết quả cần đạt:
 
 ```text
--- SELECT * FROM danh_ba
+-- SELECT * FROM contacts
 1 | Lan | 0901234567
 2 | Minh | 0912345678
 ```
@@ -159,27 +159,27 @@ Chép khung dưới đây vào một file mới, điền các chỗ `____`, rồ
 nó là số hay là chữ?
 
 ```sql
-CREATE TABLE danh_ba (
+CREATE TABLE contacts (
     id INTEGER,
-    ten ____,
-    so_dien_thoai ____
+    name ____,
+    phone ____
 );
-INSERT INTO danh_ba VALUES (1, 'Lan', '0901234567');
-INSERT INTO danh_ba VALUES (____, ____, ____);
+INSERT INTO contacts VALUES (1, 'Lan', '0901234567');
+INSERT INTO contacts VALUES (____, ____, ____);
 SELECT ____ FROM ____;
 ```
 
 Đáp án (`we_do.sql`):
 
 ```sql
-CREATE TABLE danh_ba (
+CREATE TABLE contacts (
     id INTEGER,
-    ten TEXT,
-    so_dien_thoai TEXT
+    name TEXT,
+    phone TEXT
 );
-INSERT INTO danh_ba VALUES (1, 'Lan', '0901234567');
-INSERT INTO danh_ba VALUES (2, 'Minh', '0912345678');
-SELECT * FROM danh_ba;
+INSERT INTO contacts VALUES (1, 'Lan', '0901234567');
+INSERT INTO contacts VALUES (2, 'Minh', '0912345678');
+SELECT * FROM contacts;
 ```
 
 Số điện thoại phải là `TEXT`. Nếu cất như số, số 0 ở đầu sẽ biến mất.
@@ -188,27 +188,27 @@ Số điện thoại phải là `TEXT`. Nếu cất như số, số 0 ở đầu
 
 Đáp án nằm trong `code/` và được `run.sh` kiểm tra.
 
-1. `you_do_1.sql`: tạo bảng `mon_hoc` (`ma`, `ten`, `so_tin_chi`), thêm 2 môn học,
+1. `you_do_1.sql`: tạo bảng `courses` (`id`, `name`, `credits`), thêm 2 môn học,
    đọc toàn bộ.
-2. `you_do_2.sql`: tạo bảng `khach_hang` (`id`, `ten`, `tuoi`), thêm 3 người, đọc
+2. `you_do_2.sql`: tạo bảng `customers` (`id`, `name`, `age`), thêm 3 người, đọc
    toàn bộ. Trước khi chạy, đoán xem có mấy hàng, mấy cột.
-3. `you_do_3.sql`: tự chọn cột cho bảng `don_hang` của quán trà sữa (ai mua, mua
+3. `you_do_3.sql`: tự chọn cột cho bảng `orders` của quán trà sữa (ai mua, mua
    món gì, bao nhiêu tiền), thêm 2 đơn, đọc toàn bộ.
 
 # Lỗi hay gặp
 
 ## 1. Hỏi một bảng chưa có
 
-Sai (`broken_khong_ton_tai.sql`):
+Sai (`broken_missing_table.sql`):
 
 ```sql
-SELECT * FROM khong_ton_tai;
+SELECT * FROM missing_table;
 ```
 
 Lỗi thật:
 
 ```text
--- ERROR: no such table: khong_ton_tai
+-- ERROR: no such table: missing_table
 ```
 
 Vì sao: chưa có bảng nào tên như vậy, do chưa tạo hoặc gõ sai tên. Cách sửa: so lại
@@ -216,25 +216,25 @@ tên bảng với lệnh `CREATE TABLE`.
 
 ## 2. Tạo hai bảng trùng tên
 
-Sai (`broken_trung_ten.sql`):
+Sai (`broken_duplicate_table.sql`):
 
 ```sql
-CREATE TABLE sach (
+CREATE TABLE books (
     id INTEGER,
-    tieu_de TEXT,
-    gia INTEGER
+    title TEXT,
+    price INTEGER
 );
-CREATE TABLE sach (
+CREATE TABLE books (
     id INTEGER,
-    tieu_de TEXT,
-    gia INTEGER
+    title TEXT,
+    price INTEGER
 );
 ```
 
 Lỗi thật:
 
 ```text
--- ERROR: table sach already exists
+-- ERROR: table books already exists
 ```
 
 Vì sao: trong một CSDL, mỗi bảng phải có tên riêng. Cách sửa: bỏ lệnh thứ hai, hoặc
@@ -242,21 +242,21 @@ Vì sao: trong một CSDL, mỗi bảng phải có tên riêng. Cách sửa: b�
 
 ## 3. Thiếu giá trị khi thêm hàng
 
-Sai (`broken_sai_cot.sql`):
+Sai (`broken_missing_value.sql`):
 
 ```sql
-CREATE TABLE sach (
+CREATE TABLE books (
     id INTEGER,
-    tieu_de TEXT,
-    gia INTEGER
+    title TEXT,
+    price INTEGER
 );
-INSERT INTO sach VALUES (1, 'Lập trình Python');
+INSERT INTO books VALUES (1, 'Lập trình Python');
 ```
 
 Lỗi thật:
 
 ```text
--- ERROR: table sach has 3 columns but 2 values were supplied
+-- ERROR: table books has 3 columns but 2 values were supplied
 ```
 
 Vì sao: bảng có 3 cột mà lệnh chỉ đưa 2 giá trị. SQLite không tự đoán cột nào bị

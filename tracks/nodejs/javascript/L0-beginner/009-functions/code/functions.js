@@ -1,28 +1,28 @@
-function chao(ten) {
-  console.log("Xin chào, " + ten);
+function greet(name) {
+  console.log("Xin chào, " + name);
 }
-chao("Lan");
+greet("Lan");
 
-function cong(a, b) {
+function add(a, b) {
   return a + b;
 }
-console.log(cong(2, 3));
+console.log(add(2, 3));
 
-function chuoiDai(s) {
+function textLength(s) {
   return s.length;
 }
-console.log(chuoiDai("tôi yêu javascript"));
+console.log(textLength("tôi yêu javascript"));
 
-function chaoMacDinh(ten = "bạn") {
-  console.log("Xin chào, " + ten);
+function greetDefault(name = "bạn") {
+  console.log("Xin chào, " + name);
 }
-chaoMacDinh();
-chaoMacDinh("Lan");
+greetDefault();
+greetDefault("Lan");
 
-const nhan = (a, b) => a * b;
-console.log(nhan(3, 4));
+const multiply = (a, b) => a * b;
+console.log(multiply(3, 4));
 
-const hoa = (cau) => cau.toUpperCase();
-console.log(hoa("toi"));
+const shout = (sentence) => sentence.toUpperCase();
+console.log(shout("toi"));
 
-console.log(cong);
+console.log(add);

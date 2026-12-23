@@ -31,10 +31,10 @@ bán hàng chỉ hiện mười món mỗi trang. Hai việc đó cần sắp x�
 
 ## 1. `ORDER BY`
 
-`ORDER BY gia` xếp theo giá từ thấp đến cao (tăng dần, `ASC`, là mặc định).
-`ORDER BY gia DESC` xếp từ cao xuống thấp.
+`ORDER BY price` xếp theo giá từ thấp đến cao (tăng dần, `ASC`, là mặc định).
+`ORDER BY price DESC` xếp từ cao xuống thấp.
 
-Có thể xếp theo nhiều cột: `ORDER BY loai, gia DESC` xếp theo loại trước; trong cùng
+Có thể xếp theo nhiều cột: `ORDER BY category, price DESC` xếp theo loại trước; trong cùng
 một loại thì cuốn đắt đứng trên. `DESC` chỉ áp cho cột ngay trước nó.
 
 Không có `ORDER BY` thì CSDL được trả hàng theo thứ tự bất kỳ. Hôm nay thấy đúng
@@ -65,14 +65,14 @@ CSDL cũng lọc trước, sắp xếp sau, rồi mới cắt lấy vài hàng.
 
 # Ví dụ
 
-Dùng lại bảng `sach` 8 cuốn của bài 004.
+Dùng lại bảng `books` 8 cuốn của bài 004.
 
 ## Ví dụ mẫu (I Do): `demo.sql`
 
 Câu hỏi 1: xếp sách từ rẻ đến đắt.
 
 ```sql
-SELECT ma, tieu_de, gia FROM sach ORDER BY gia;
+SELECT id, title, price FROM books ORDER BY price;
 ```
 
 ```text
@@ -89,7 +89,7 @@ SELECT ma, tieu_de, gia FROM sach ORDER BY gia;
 Câu hỏi 2: ba cuốn đắt nhất? "Đắt nhất" là giảm dần, "ba cuốn" là `LIMIT 3`.
 
 ```sql
-SELECT ma, tieu_de, gia FROM sach ORDER BY gia DESC LIMIT 3;
+SELECT id, title, price FROM books ORDER BY price DESC LIMIT 3;
 ```
 
 ```text
@@ -102,7 +102,7 @@ Câu hỏi 3: trang tiếp theo của danh sách đó? Giữ nguyên cách sắp
 đã xem.
 
 ```sql
-SELECT ma, tieu_de, gia FROM sach ORDER BY gia DESC LIMIT 3 OFFSET 3;
+SELECT id, title, price FROM books ORDER BY price DESC LIMIT 3 OFFSET 3;
 ```
 
 ```text
@@ -114,7 +114,7 @@ SELECT ma, tieu_de, gia FROM sach ORDER BY gia DESC LIMIT 3 OFFSET 3;
 Câu hỏi 4: xếp theo loại, trong mỗi loại cuốn đắt đứng trước?
 
 ```sql
-SELECT ma, loai, gia FROM sach ORDER BY loai, gia DESC;
+SELECT id, category, price FROM books ORDER BY category, price DESC;
 ```
 
 ```text
@@ -134,9 +134,9 @@ Hai câu hỏi: (1) cuốn Tin học rẻ nhất; (2) xếp từ rẻ đến đ�
 xem trang 2. Kết quả cần đạt:
 
 ```text
--- SELECT ma, tieu_de, gia FROM sach WHERE loai = 'Tin học' ORDER BY gia LIMIT 1
+-- SELECT id, title, price FROM books WHERE category = 'Tin học' ORDER BY price LIMIT 1
 2 | Cơ sở dữ liệu | 95000
--- SELECT ma, tieu_de, gia FROM sach ORDER BY gia LIMIT 2 OFFSET 2
+-- SELECT id, title, price FROM books ORDER BY price LIMIT 2 OFFSET 2
 6 | Văn học thế giới | 70000
 3 | Tôi thấy hoa vàng trên cỏ xanh | 85000
 ```
@@ -146,25 +146,25 @@ các câu `SELECT` rồi viết câu của bạn vào cuối file. Điền các 
 trang 1?
 
 ```sql
-SELECT ma, tieu_de, gia FROM sach ____ loai = 'Tin học' ORDER BY ____ LIMIT ____;
-SELECT ma, tieu_de, gia FROM sach ORDER BY gia LIMIT ____ OFFSET ____;
+SELECT id, title, price FROM books ____ category = 'Tin học' ORDER BY ____ LIMIT ____;
+SELECT id, title, price FROM books ORDER BY price LIMIT ____ OFFSET ____;
 ```
 
 Đáp án (cuối file `we_do.sql`):
 
 ```sql
-SELECT ma, tieu_de, gia FROM sach WHERE loai = 'Tin học' ORDER BY gia LIMIT 1;
-SELECT ma, tieu_de, gia FROM sach ORDER BY gia LIMIT 2 OFFSET 2;
+SELECT id, title, price FROM books WHERE category = 'Tin học' ORDER BY price LIMIT 1;
+SELECT id, title, price FROM books ORDER BY price LIMIT 2 OFFSET 2;
 ```
 
 ## Tự làm (You Do)
 
 Đáp án nằm trong `code/` và được `run.sh` kiểm tra.
 
-1. `you_do_1.sql`: `ma`, `tieu_de`, `gia` của 5 cuốn rẻ nhất.
-2. `you_do_2.sql`: `ma`, `tieu_de`, `gia` của sách Văn học, đắt trước rẻ sau. Kết
+1. `you_do_1.sql`: `id`, `title`, `price` của 5 cuốn rẻ nhất.
+2. `you_do_2.sql`: `id`, `title`, `price` của sách Văn học, đắt trước rẻ sau. Kết
    quả: mã 3, 6, 4.
-3. `you_do_3.sql`: `ma`, `tac_gia`, `gia` xếp theo tên tác giả; cùng tác giả thì cuốn
+3. `you_do_3.sql`: `id`, `author`, `price` xếp theo tên tác giả; cùng tác giả thì cuốn
    rẻ đứng trước.
 
 Ở bài 3, "Trần Thị B" đứng trước "Tô Hoài", khác từ điển tiếng Việt. SQLite so từng
@@ -177,13 +177,13 @@ ký tự theo mã số của nó, và chữ có dấu có mã lớn hơn mọi c
 Sai (`broken_order_null.sql`), định tìm 3 cuốn cũ nhất:
 
 ```sql
-SELECT ma, tieu_de, nam_xuat_ban FROM sach ORDER BY nam_xuat_ban LIMIT 3;
+SELECT id, title, published_year FROM books ORDER BY published_year LIMIT 3;
 ```
 
 Kết quả thật:
 
 ```text
--- SELECT ma, tieu_de, nam_xuat_ban FROM sach ORDER BY nam_xuat_ban LIMIT 3
+-- SELECT id, title, published_year FROM books ORDER BY published_year LIMIT 3
 4 | Dế Mèn phiêu lưu ký | NULL
 3 | Tôi thấy hoa vàng trên cỏ xanh | 2010
 6 | Văn học thế giới | 2015
@@ -194,24 +194,24 @@ vậy; PostgreSQL thì ngược lại, xếp cuối. Cách sửa (`fixed_order_n
 chưa có năm ra.
 
 ```sql
-SELECT ma, tieu_de, nam_xuat_ban FROM sach WHERE nam_xuat_ban IS NOT NULL ORDER BY nam_xuat_ban LIMIT 3;
+SELECT id, title, published_year FROM books WHERE published_year IS NOT NULL ORDER BY published_year LIMIT 3;
 ```
 
 ```text
--- SELECT ma, tieu_de, nam_xuat_ban FROM sach WHERE nam_xuat_ban IS NOT NULL ORDER BY nam_xuat_ban LIMIT 3
+-- SELECT id, title, published_year FROM books WHERE published_year IS NOT NULL ORDER BY published_year LIMIT 3
 3 | Tôi thấy hoa vàng trên cỏ xanh | 2010
 6 | Văn học thế giới | 2015
 8 | NULL | 2018
 ```
 
-Nếu vẫn muốn giữ hàng đó nhưng cho xuống cuối, viết `ORDER BY nam_xuat_ban NULLS LAST`.
+Nếu vẫn muốn giữ hàng đó nhưng cho xuống cuối, viết `ORDER BY published_year NULLS LAST`.
 
 ## 2. Viết `LIMIT` trước `ORDER BY`
 
 Sai (`broken_clause_order.sql`):
 
 ```sql
-SELECT ma, tieu_de, gia FROM sach LIMIT 3 ORDER BY gia;
+SELECT id, title, price FROM books LIMIT 3 ORDER BY price;
 ```
 
 Lỗi thật:
@@ -220,20 +220,20 @@ Lỗi thật:
 -- ERROR: near "ORDER": syntax error
 ```
 
-Vì sao: `LIMIT` phải đứng sau `ORDER BY`. Cách sửa: `ORDER BY gia LIMIT 3`.
+Vì sao: `LIMIT` phải đứng sau `ORDER BY`. Cách sửa: `ORDER BY price LIMIT 3`.
 
 ## 3. Nhầm `OFFSET` là vị trí bắt đầu
 
 Sai (`misconception_offset.sql`), định lấy từ cuốn rẻ thứ 3:
 
 ```sql
-SELECT ma, tieu_de, gia FROM sach ORDER BY gia LIMIT 2 OFFSET 3;
+SELECT id, title, price FROM books ORDER BY price LIMIT 2 OFFSET 3;
 ```
 
 Kết quả thật, bắt đầu từ cuốn rẻ thứ 4:
 
 ```text
--- SELECT ma, tieu_de, gia FROM sach ORDER BY gia LIMIT 2 OFFSET 3
+-- SELECT id, title, price FROM books ORDER BY price LIMIT 2 OFFSET 3
 3 | Tôi thấy hoa vàng trên cỏ xanh | 85000
 2 | Cơ sở dữ liệu | 95000
 ```
@@ -243,7 +243,7 @@ Cách sửa: `LIMIT 2 OFFSET 2`.
 
 # Tóm tắt
 
-- `ORDER BY cot` xếp tăng dần, thêm `DESC` để giảm dần; xếp được theo nhiều cột.
+- `ORDER BY column` xếp tăng dần, thêm `DESC` để giảm dần; xếp được theo nhiều cột.
 - `LIMIT n` lấy nhiều nhất n hàng; muốn "top N" phải có `ORDER BY`.
 - `OFFSET n` bỏ qua n hàng đầu, dùng để chia trang.
 - Trong SQLite, `NULL` đứng đầu khi xếp tăng dần.

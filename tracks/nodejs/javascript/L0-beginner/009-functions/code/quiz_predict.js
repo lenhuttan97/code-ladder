@@ -1,14 +1,14 @@
-function cong(a, b) {
+function add(a, b) {
   return a + b;
 }
-console.log(cong(2, 3));
-console.log(cong);
-function chaoMacDinh(ten = "bạn") {
-  console.log("Xin chào, " + ten);
+console.log(add(2, 3));
+console.log(add);
+function greetDefault(name = "bạn") {
+  console.log("Xin chào, " + name);
 }
-chaoMacDinh();
-const nhan = (a, b) => { return a * b; };
-console.log(nhan(3, 4));
+greetDefault();
+const multiply = (a, b) => { return a * b; };
+console.log(multiply(3, 4));
 function nhan2(a, b) {
   a * b;
 }

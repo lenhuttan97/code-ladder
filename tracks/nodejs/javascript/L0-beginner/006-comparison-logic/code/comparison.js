@@ -1,17 +1,17 @@
-const tuoi = 19;
-const maNhap = '5';
-console.log('Đủ 18 tuổi:', tuoi >= 18);
-console.log('Mã nhập === 5:', maNhap === 5);
-console.log('Đổi sang số rồi so:', Number(maNhap) === 5);
+const age = 19;
+const inputCode = '5';
+console.log('Đủ 18 tuổi:', age >= 18);
+console.log('Mã nhập === 5:', inputCode === 5);
+console.log('Đổi sang số rồi so:', Number(inputCode) === 5);
 
-const coThe = false;
-const laSinhNhat = true;
-console.log('Giảm giá:', coThe || laSinhNhat);
-console.log('Quà tặng:', coThe && laSinhNhat);
-console.log('Mời làm thẻ:', !coThe);
+const hasCard = false;
+const isBirthday = true;
+console.log('Giảm giá:', hasCard || isBirthday);
+console.log('Quà tặng:', hasCard && isBirthday);
+console.log('Mời làm thẻ:', !hasCard);
 
-const ghiChu = '';
-const soDuong = 0;
-console.log('Ghi chú:', ghiChu || 'không có');
-console.log('Đường (dùng ||):', soDuong || 2);
-console.log('Đường (dùng ??):', soDuong ?? 2);
+const note = '';
+const sugarSpoons = 0;
+console.log('Ghi chú:', note || 'không có');
+console.log('Đường (dùng ||):', sugarSpoons || 2);
+console.log('Đường (dùng ??):', sugarSpoons ?? 2);

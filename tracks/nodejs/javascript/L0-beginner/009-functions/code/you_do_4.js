@@ -1,5 +1,5 @@
-function chaoKhach(ten = "khách") {
-  console.log("Xin chào, " + ten);
+function greetGuest(name = "khách") {
+  console.log("Xin chào, " + name);
 }
-chaoKhach();
-chaoKhach("Lan");
+greetGuest();
+greetGuest("Lan");

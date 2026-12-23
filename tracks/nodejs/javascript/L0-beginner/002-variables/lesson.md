@@ -169,8 +169,8 @@ Vì sao: mỗi tên chỉ được khai báo một lần trong cùng một khố
 Sai (`broken_const_reassign.js`):
 
 ```js
-const diem = 100;
-diem = 101;
+const score = 100;
+score = 101;
 ```
 
 Lỗi thật:
@@ -179,7 +179,7 @@ Lỗi thật:
 TypeError: Assignment to constant variable.
 ```
 
-Vì sao: `const` không cho gán lại giá trị sau khi đã khai báo, còn `diem = 101` thực chất là gán lại. Cách sửa: dùng `let` nếu cần thay đổi giá trị.
+Vì sao: `const` không cho gán lại giá trị sau khi đã khai báo, còn `score = 101` thực chất là gán lại. Cách sửa: dùng `let` nếu cần thay đổi giá trị.
 
 ## 3. Dùng biến trước khi khai báo
 

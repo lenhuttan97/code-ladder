@@ -30,15 +30,15 @@ dữ liệu ra, và lệnh để đọc là `SELECT`. Một câu `SELECT` gọi 
 
 ## 1. Chọn cột
 
-- `SELECT * FROM san_pham;` lấy mọi cột, mọi hàng.
-- `SELECT ten, gia FROM san_pham;` chỉ lấy hai cột, theo đúng thứ tự bạn viết.
+- `SELECT * FROM products;` lấy mọi cột, mọi hàng.
+- `SELECT name, price FROM products;` chỉ lấy hai cột, theo đúng thứ tự bạn viết.
 
 `*` tiện khi muốn xem nhanh. Trong chương trình thật, hãy ghi rõ tên cột: đỡ phải
 chuyển dữ liệu thừa, và người đọc biết bạn cần gì.
 
 ## 2. Bỏ giá trị lặp: `DISTINCT`
 
-`SELECT DISTINCT loai FROM san_pham;` trả về mỗi loại một lần, dù có bao nhiêu sản
+`SELECT DISTINCT category FROM products;` trả về mỗi loại một lần, dù có bao nhiêu sản
 phẩm cùng loại. Hợp với câu hỏi "có những loại nào?".
 
 ## 3. Tính toán và đặt tên: `AS`
@@ -55,21 +55,21 @@ Trong `SELECT` có thể viết phép tính `+ - * /` trên cột. SQLite tính 
 Dữ liệu đầu file:
 
 ```sql
-CREATE TABLE san_pham (
-    ma INTEGER PRIMARY KEY,
-    ten TEXT,
-    gia INTEGER,
-    loai TEXT
+CREATE TABLE products (
+    id INTEGER PRIMARY KEY,
+    name TEXT,
+    price INTEGER,
+    category TEXT
 );
-INSERT INTO san_pham VALUES (1, 'Máy tính', 15000000, 'Điện tử');
-INSERT INTO san_pham VALUES (2, 'Chuột', 250000, 'Điện tử');
-INSERT INTO san_pham VALUES (3, 'Ghế', 900000, 'Nội thất');
+INSERT INTO products VALUES (1, 'Máy tính', 15000000, 'Điện tử');
+INSERT INTO products VALUES (2, 'Chuột', 250000, 'Điện tử');
+INSERT INTO products VALUES (3, 'Ghế', 900000, 'Nội thất');
 ```
 
 Câu hỏi 1: trong bảng có gì?
 
 ```sql
-SELECT * FROM san_pham;
+SELECT * FROM products;
 ```
 
 ```text
@@ -81,7 +81,7 @@ SELECT * FROM san_pham;
 Câu hỏi 2: cần làm bảng giá cho khách, chỉ có tên và giá.
 
 ```sql
-SELECT ten, gia FROM san_pham;
+SELECT name, price FROM products;
 ```
 
 ```text
@@ -90,10 +90,10 @@ Chuột | 250000
 Ghế | 900000
 ```
 
-Câu hỏi 3: cửa hàng có những loại hàng nào? Thử lấy cột `loai` trước:
+Câu hỏi 3: cửa hàng có những loại hàng nào? Thử lấy cột `category` trước:
 
 ```sql
-SELECT loai FROM san_pham;
+SELECT category FROM products;
 ```
 
 ```text
@@ -105,7 +105,7 @@ Nội thất
 `Điện tử` bị lặp vì mỗi hàng cho một dòng. Thêm `DISTINCT`:
 
 ```sql
-SELECT DISTINCT loai FROM san_pham;
+SELECT DISTINCT category FROM products;
 ```
 
 ```text
@@ -116,7 +116,7 @@ Nội thất
 Câu hỏi 4: nếu giảm 50.000 đồng mỗi món thì giá là bao nhiêu?
 
 ```sql
-SELECT ten, gia - 50000 AS gia_giam FROM san_pham;
+SELECT name, price - 50000 AS sale_price FROM products;
 ```
 
 ```text
@@ -128,7 +128,7 @@ Ghế | 850000
 Đọc lại bảng để kiểm tra giá gốc:
 
 ```sql
-SELECT ten, gia FROM san_pham;
+SELECT name, price FROM products;
 ```
 
 ```text
@@ -137,32 +137,32 @@ Chuột | 250000
 Ghế | 900000
 ```
 
-Giá gốc còn nguyên. `gia_giam` chỉ có trong kết quả của câu truy vấn. `run_sql.py`
-không in tên cột; công cụ khác sẽ hiện `gia_giam` ở đầu cột.
+Giá gốc còn nguyên. `sale_price` chỉ có trong kết quả của câu truy vấn. `run_sql.py`
+không in tên cột; công cụ khác sẽ hiện `sale_price` ở đầu cột.
 
 ## Cùng làm (We Do): `we_do.sql`
 
 Dữ liệu của một quán trà sữa:
 
 ```sql
-CREATE TABLE don_hang (
-    ma INTEGER PRIMARY KEY,
-    khach_hang TEXT,
-    so_luong INTEGER,
-    don_gia INTEGER
+CREATE TABLE orders (
+    id INTEGER PRIMARY KEY,
+    customer TEXT,
+    quantity INTEGER,
+    unit_price INTEGER
 );
-INSERT INTO don_hang VALUES (1, 'Lan', 2, 35000);
-INSERT INTO don_hang VALUES (2, 'Minh', 1, 25000);
-INSERT INTO don_hang VALUES (3, 'Lan', 3, 30000);
+INSERT INTO orders VALUES (1, 'Lan', 2, 35000);
+INSERT INTO orders VALUES (2, 'Minh', 1, 25000);
+INSERT INTO orders VALUES (3, 'Lan', 3, 30000);
 ```
 
 Trả lời hai câu: có những khách nào, và mỗi đơn hết bao nhiêu tiền. Kết quả cần đạt:
 
 ```text
--- SELECT DISTINCT khach_hang FROM don_hang
+-- SELECT DISTINCT customer FROM orders
 Lan
 Minh
--- SELECT ma, so_luong * don_gia AS thanh_tien FROM don_hang
+-- SELECT id, quantity * unit_price AS total FROM orders
 1 | 70000
 2 | 25000
 3 | 90000
@@ -172,45 +172,45 @@ Chép phần dữ liệu, thêm khung dưới đây, điền các chỗ `____`, 
 hai đơn mà chỉ được hiện một lần; tiền một đơn tính từ hai cột nào?
 
 ```sql
-SELECT ____ khach_hang FROM don_hang;
-SELECT ma, ____ * ____ ____ thanh_tien FROM don_hang;
+SELECT ____ customer FROM orders;
+SELECT id, ____ * ____ ____ total FROM orders;
 ```
 
 Đáp án (cuối file `we_do.sql`):
 
 ```sql
-SELECT DISTINCT khach_hang FROM don_hang;
-SELECT ma, so_luong * don_gia AS thanh_tien FROM don_hang;
+SELECT DISTINCT customer FROM orders;
+SELECT id, quantity * unit_price AS total FROM orders;
 ```
 
 ## Tự làm (You Do)
 
 Đáp án nằm trong `code/` và được `run.sh` kiểm tra.
 
-1. `you_do_1.sql`: từ bảng `san_pham`, lấy `ma` và `ten`.
-2. `you_do_2.sql`: từ bảng `don_hang`, lấy khách hàng và số lượng.
-3. `you_do_3.sql`: từ bảng `san_pham`, lấy tên và giá tính bằng nghìn đồng, đặt tên
-   cột là `gia_nghin_dong`. Máy tính phải ra `15000`.
+1. `you_do_1.sql`: từ bảng `products`, lấy `id` và `name`.
+2. `you_do_2.sql`: từ bảng `orders`, lấy khách hàng và số lượng.
+3. `you_do_3.sql`: từ bảng `products`, lấy tên và giá tính bằng nghìn đồng, đặt tên
+   cột là `price_thousand`. Máy tính phải ra `15000`.
 
 # Lỗi hay gặp
 
-Ba file dưới đây dùng cùng dữ liệu `san_pham` ở trên.
+Ba file dưới đây dùng cùng dữ liệu `products` ở trên.
 
 ## 1. Gõ tên cột không có
 
 Sai (`broken_no_column.sql`):
 
 ```sql
-SELECT gia_ban FROM san_pham;
+SELECT selling_price FROM products;
 ```
 
 Lỗi thật:
 
 ```text
--- ERROR: no such column: gia_ban
+-- ERROR: no such column: selling_price
 ```
 
-Vì sao: bảng có `gia`, không có `gia_ban`. Cách sửa: xem lại tên cột trong
+Vì sao: bảng có `price`, không có `selling_price`. Cách sửa: xem lại tên cột trong
 `CREATE TABLE`.
 
 ## 2. Gõ sai từ khóa
@@ -218,7 +218,7 @@ Vì sao: bảng có `gia`, không có `gia_ban`. Cách sửa: xem lại tên c�
 Sai (`broken_syntax.sql`):
 
 ```sql
-SELCET * FROM san_pham;
+SELCET * FROM products;
 ```
 
 Lỗi thật:
@@ -235,25 +235,25 @@ hãy nhìn vào đó và chữ ngay trước đó. Cách sửa: `SELECT`.
 Sai (`broken_missing_comma.sql`), định lấy tên và giá:
 
 ```sql
-SELECT ten gia FROM san_pham;
+SELECT name price FROM products;
 ```
 
 Kết quả thật, không có lỗi nào:
 
 ```text
--- SELECT ten gia FROM san_pham
+-- SELECT name price FROM products
 Máy tính
 Chuột
 Ghế
 ```
 
-Vì sao: SQL cho phép bỏ chữ `AS`, nên `ten gia` được hiểu là "lấy `ten` và đặt tên nó
-là `gia`". Cách sửa: `SELECT ten, gia`. Thấy kết quả thiếu cột thì kiểm tra dấu phẩy
+Vì sao: SQL cho phép bỏ chữ `AS`, nên `name price` được hiểu là "lấy `name` và đặt tên nó
+là `price`". Cách sửa: `SELECT name, price`. Thấy kết quả thiếu cột thì kiểm tra dấu phẩy
 trước.
 
 # Tóm tắt
 
-- `SELECT *` lấy mọi cột; `SELECT cot1, cot2` lấy đúng các cột đã ghi.
+- `SELECT *` lấy mọi cột; `SELECT column1, column2` lấy đúng các cột đã ghi.
 - `DISTINCT` bỏ giá trị lặp.
 - Tính được ngay trong `SELECT`, đặt tên kết quả bằng `AS`.
 - `SELECT` chỉ đọc, không sửa bảng.

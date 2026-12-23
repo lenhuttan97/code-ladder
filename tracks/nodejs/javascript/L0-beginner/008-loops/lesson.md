@@ -64,8 +64,8 @@ hạn). Khi gặp, bấm `Ctrl + C` trong terminal để tắt.
 **Mảng** (array) là một danh sách giá trị viết trong `[ ]`, ví dụ
 `["táo", "xoài"]`. Bài 011 học kỹ; ở đây bạn chỉ cần đi qua từng phần tử.
 
-- `for (const qua of ["táo", "xoài"])` lặp qua "táo", rồi "xoài".
-- `for (const chu of "ab")` lặp qua "a", rồi "b".
+- `for (const fruit of ["táo", "xoài"])` lặp qua "táo", rồi "xoài".
+- `for (const letter of "ab")` lặp qua "a", rồi "b".
 
 ## 4. `break` và `continue`
 
@@ -120,12 +120,12 @@ Phần 3, `for...of`:
 
 ```js
 const fruits = ["táo", "xoài"];
-for (const qua of fruits) {
-  console.log("quả:", qua);
+for (const fruit of fruits) {
+  console.log("quả:", fruit);
 }
 
-for (const chu of "ab") {
-  console.log("chữ:", chu);
+for (const letter of "ab") {
+  console.log("chữ:", letter);
 }
 ```
 
@@ -137,7 +137,7 @@ chữ: b
 ```
 
 Ta cần từng phần tử, không cần vị trí của nó, nên `for...of` gọn hơn `for`. Mỗi
-lượt có một biến `qua` mới nên dùng `const` được.
+lượt có một biến `fruit` mới nên dùng `const` được.
 
 Phần 4, `break` và `continue`:
 
@@ -169,29 +169,29 @@ continue: 3
 
 ## Cùng làm (We Do): `we_do_loops.js`
 
-Yêu cầu: tính tổng các số từ 1 đến `so` với `so = 5`, rồi in tổng một lần. Kết
+Yêu cầu: tính tổng các số từ 1 đến `limit` với `limit = 5`, rồi in tổng một lần. Kết
 quả cần đạt: `15`. Chép khung dưới đây, điền các chỗ `____`, rồi chạy
 `node we_do_loops.js`. Gợi ý: trước khi cộng số nào, tổng là bao nhiêu? Số 5 có
 được cộng không?
 
 ```js
-const so = 5;
-let tong = ____;
-for (let i = 1; i ____ so; i++) {
-  tong ____ i;
+const limit = 5;
+let sum = ____;
+for (let i = 1; i ____ limit; i++) {
+  sum ____ i;
 }
-console.log(tong);
+console.log(sum);
 ```
 
 Đáp án (`we_do_loops.js`):
 
 ```js
-const so = 5;
-let tong = 0;
-for (let i = 1; i <= so; i++) {
-  tong += i;
+const limit = 5;
+let sum = 0;
+for (let i = 1; i <= limit; i++) {
+  sum += i;
 }
-console.log(tong);
+console.log(sum);
 ```
 
 Kết quả:
@@ -201,7 +201,7 @@ Kết quả:
 ```
 
 Ra `10` nghĩa là bạn dừng ở 4 (dùng `<`). Muốn nhìn từng bước, thêm
-`console.log(i, tong);` vào trong vòng lặp.
+`console.log(i, sum);` vào trong vòng lặp.
 
 ## Tự làm (You Do)
 

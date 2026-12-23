@@ -41,7 +41,7 @@
 1. `for` dùng khi biết trước số lần lặp (có khởi tạo, điều kiện, bước) — lặp
    một số lần cố định. `while` dùng khi chỉ biết điều kiện dừng, số lần lặp
    không biết trước. Dùng `for` cho lặp một số lần cố định, `while` cho lặp theo điều kiện.
-2. `for (const chu of "ab") { console.log(chu); }`, in `a` rồi `b`.
+2. `for (const letter of "ab") { console.log(letter); }`, in `a` rồi `b`.
 3. `break` thoát hoàn toàn vòng lặp; `continue` bỏ qua phần còn lại của lần
    lặp hiện tại, nhảy đến lần tiếp theo. Đáp án sai thường gặp: nghĩ hai lệnh
    giống nhau.
@@ -75,9 +75,9 @@
    ```
    (`continue` khi i bằng 2 bỏ qua lần đó, không in 2.)
 10. ```js
-    let tong = 0;
-    for (let i = 2; i <= 10; i += 2) { tong += i; }
-    console.log(tong);
+    let sum = 0;
+    for (let i = 2; i <= 10; i += 2) { sum += i; }
+    console.log(sum);
     ```
     Tổng là `30`. Đáp án sai thường gặp: `20`, do viết `i < 10`.
 

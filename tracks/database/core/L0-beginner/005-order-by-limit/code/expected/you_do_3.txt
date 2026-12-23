@@ -1,4 +1,4 @@
--- SELECT ma, tac_gia, gia FROM sach ORDER BY tac_gia, gia
+-- SELECT id, author, price FROM books ORDER BY author, price
 8 | Lê Văn C | 50000
 5 | Lê Văn C | 110000
 3 | Nguyễn Nhật Ánh | 85000

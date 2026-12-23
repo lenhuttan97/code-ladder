@@ -1,7 +1,7 @@
-function dienTichChuNhat(rong, dai) {
-  return rong * dai;
+function rectangleArea(width, length) {
+  return width * length;
 }
-console.log(dienTichChuNhat(4, 6));
+console.log(rectangleArea(4, 6));
 
-const chuVi = (rong, dai) => (rong + dai) * 2;
-console.log(chuVi(4, 6));
+const perimeter = (width, length) => (width + length) * 2;
+console.log(perimeter(4, 6));

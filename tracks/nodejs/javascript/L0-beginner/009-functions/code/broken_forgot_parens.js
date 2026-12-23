@@ -1,4 +1,4 @@
-function cong(a, b) {
+function add(a, b) {
   return a + b;
 }
-console.log(cong);
+console.log(add);

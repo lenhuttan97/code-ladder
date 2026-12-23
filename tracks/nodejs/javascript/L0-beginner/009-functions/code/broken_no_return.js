@@ -1,4 +1,4 @@
-function nhan(a, b) {
+function multiply(a, b) {
   a * b;
 }
-console.log(nhan(3, 4));
+console.log(multiply(3, 4));

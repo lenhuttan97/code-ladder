@@ -68,7 +68,7 @@ cả chuỗi `'0'`.
 
 Với `||`, kết quả không nhất thiết là `true`/`false`. `a || b` trả về `a` nếu `a`
 truthy, ngược lại trả về `b`. Người ta hay dùng nó để đặt giá trị thay thế:
-`ten || 'khách'`.
+`name || 'khách'`.
 
 Cách đó có bẫy: `0` và `''` cũng falsy nên bị thay mất, dù có khi chúng là dữ
 liệu thật. `a ?? b` chỉ lấy `b` khi `a` là `null` hoặc `undefined`.
@@ -89,11 +89,11 @@ bên dưới.
 Phần 1, so sánh:
 
 ```js
-const tuoi = 19;
-const maNhap = '5';
-console.log('Đủ 18 tuổi:', tuoi >= 18);
-console.log('Mã nhập === 5:', maNhap === 5);
-console.log('Đổi sang số rồi so:', Number(maNhap) === 5);
+const age = 19;
+const inputCode = '5';
+console.log('Đủ 18 tuổi:', age >= 18);
+console.log('Mã nhập === 5:', inputCode === 5);
+console.log('Đổi sang số rồi so:', Number(inputCode) === 5);
 ```
 
 ```text
@@ -102,18 +102,18 @@ Mã nhập === 5: false
 Đổi sang số rồi so: true
 ```
 
-`maNhap` là chuỗi vì người dùng gõ vào. Thay vì dùng `==` để JavaScript tự
+`inputCode` là chuỗi vì người dùng gõ vào. Thay vì dùng `==` để JavaScript tự
 chuyển, ta tự gọi `Number()` rồi so bằng `===`; người đọc thấy rõ chỗ chuyển
 kiểu.
 
 Phần 2, ghép điều kiện:
 
 ```js
-const coThe = false;
-const laSinhNhat = true;
-console.log('Giảm giá:', coThe || laSinhNhat);
-console.log('Quà tặng:', coThe && laSinhNhat);
-console.log('Mời làm thẻ:', !coThe);
+const hasCard = false;
+const isBirthday = true;
+console.log('Giảm giá:', hasCard || isBirthday);
+console.log('Quà tặng:', hasCard && isBirthday);
+console.log('Mời làm thẻ:', !hasCard);
 ```
 
 ```text
@@ -127,11 +127,11 @@ Giảm giá chỉ cần một lý do nên dùng `||`. Quà tặng cần đủ c�
 Phần 3, giá trị thay thế:
 
 ```js
-const ghiChu = '';
-const soDuong = 0;
-console.log('Ghi chú:', ghiChu || 'không có');
-console.log('Đường (dùng ||):', soDuong || 2);
-console.log('Đường (dùng ??):', soDuong ?? 2);
+const note = '';
+const sugarSpoons = 0;
+console.log('Ghi chú:', note || 'không có');
+console.log('Đường (dùng ||):', sugarSpoons || 2);
+console.log('Đường (dùng ??):', sugarSpoons ?? 2);
 ```
 
 ```text
@@ -147,27 +147,27 @@ chọn 0 thìa đường là lựa chọn thật: `||` đổi thành 2 thìa là
 ## Cùng làm (We Do): `we_do_comparison.js`
 
 Yêu cầu: một phim dành cho người từ 18 tuổi, và khách phải có vé. Với
-`tuoi = 19`, `coVe = true`, tính `duocVao` rồi in ra; sau đó in xem khách có bị
+`age = 19`, `hasTicket = true`, tính `canEnter` rồi in ra; sau đó in xem khách có bị
 từ chối không. Kết quả cần đạt: `true`, `false`. Chép khung dưới đây, điền các
 chỗ `____`, rồi chạy `node we_do_comparison.js`. Gợi ý: người đúng 18 tuổi có
 được vào không? Thiếu một trong hai điều kiện thì sao?
 
 ```js
-const tuoi = 19;
-const coVe = true;
-const duocVao = tuoi ____ 18 ____ coVe;
-console.log(duocVao);
+const age = 19;
+const hasTicket = true;
+const canEnter = age ____ 18 ____ hasTicket;
+console.log(canEnter);
 console.log(____duocVao);
 ```
 
 Đáp án (`we_do_comparison.js`):
 
 ```js
-const tuoi = 19;
-const coVe = true;
-const duocVao = tuoi >= 18 && coVe;
-console.log(duocVao);
-console.log(!duocVao);
+const age = 19;
+const hasTicket = true;
+const canEnter = age >= 18 && hasTicket;
+console.log(canEnter);
+console.log(!canEnter);
 ```
 
 Kết quả:
@@ -177,7 +177,7 @@ true
 false
 ```
 
-Đổi `tuoi` thành `18`, rồi `17`, chạy lại từng lần. Nếu bạn điền `>` thay cho
+Đổi `age` thành `18`, rồi `17`, chạy lại từng lần. Nếu bạn điền `>` thay cho
 `>=`, chỉ giá trị `18` mới làm lộ lỗi.
 
 ## Tự làm (You Do)
@@ -185,7 +185,7 @@ false
 1. **`you_do_1.js`** — in `10 > 5` và `10 < 5`. Kết quả: `true`, `false`.
 2. **`you_do_2.js`** — in `'5' === 5` và `5 === 5`. Kết quả: `false`, `true`.
 3. **`you_do_3.js`** — in `Boolean('')` và `Boolean('0')`. Kết quả: `false`, `true`.
-4. **`you_do_4.js`** — học sinh được `diemThuong = 0`, giá trị thay thế là `5`.
+4. **`you_do_4.js`** — học sinh được `bonusPoints = 0`, giá trị thay thế là `5`.
    In kết quả khi dùng `??`, rồi khi dùng `||`. Kết quả: `0`, `5`. Dòng nào giữ
    đúng điểm của học sinh?
 

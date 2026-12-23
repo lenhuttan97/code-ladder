@@ -1,4 +1,4 @@
-function chia(a, b) {
+function divide(a, b) {
   return a / b;
 }
-console.log(chia(10, 2));
+console.log(divide(10, 2));

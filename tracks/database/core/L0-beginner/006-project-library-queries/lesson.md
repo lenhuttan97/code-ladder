@@ -48,7 +48,7 @@ Với mỗi câu, trả lời lần lượt:
 | 3 | Có cần thứ tự không? Chữ "nhất", "trước", "mới" là dấu hiệu | `ORDER BY` |
 | 4 | Cần bao nhiêu hàng? | `LIMIT` |
 
-Bước nào trả lời "không cần" thì bỏ phần đó. `FROM` luôn là `sach` vì chỉ có một
+Bước nào trả lời "không cần" thì bỏ phần đó. `FROM` luôn là `books` vì chỉ có một
 bảng.
 
 ## 3. Kiểm tra kết quả
@@ -64,22 +64,22 @@ dữ liệu nhỏ như vậy.
 Dữ liệu (giống bài 004 và 005):
 
 ```sql
-CREATE TABLE sach (
-    ma INTEGER PRIMARY KEY,
-    tieu_de TEXT,
-    tac_gia TEXT,
-    gia INTEGER,
-    loai TEXT,
-    nam_xuat_ban INTEGER
+CREATE TABLE books (
+    id INTEGER PRIMARY KEY,
+    title TEXT,
+    author TEXT,
+    price INTEGER,
+    category TEXT,
+    published_year INTEGER
 );
-INSERT INTO sach VALUES (1, 'Lập trình Python', 'Nguyễn Văn A', 120000, 'Tin học', 2021);
-INSERT INTO sach VALUES (2, 'Cơ sở dữ liệu', 'Trần Thị B', 95000, 'Tin học', 2020);
-INSERT INTO sach VALUES (3, 'Tôi thấy hoa vàng trên cỏ xanh', 'Nguyễn Nhật Ánh', 85000, 'Văn học', 2010);
-INSERT INTO sach VALUES (4, 'Dế Mèn phiêu lưu ký', 'Tô Hoài', 60000, 'Văn học', NULL);
-INSERT INTO sach VALUES (5, 'Hóa học cơ bản', 'Lê Văn C', 110000, 'Khoa học', 2019);
-INSERT INTO sach VALUES (6, 'Văn học thế giới', 'Nguyễn Văn A', 70000, 'Văn học', 2015);
-INSERT INTO sach VALUES (7, 'Python nâng cao', 'Nguyễn Văn A', 150000, 'Tin học', 2022);
-INSERT INTO sach VALUES (8, NULL, 'Lê Văn C', 50000, 'Khoa học', 2018);
+INSERT INTO books VALUES (1, 'Lập trình Python', 'Nguyễn Văn A', 120000, 'Tin học', 2021);
+INSERT INTO books VALUES (2, 'Cơ sở dữ liệu', 'Trần Thị B', 95000, 'Tin học', 2020);
+INSERT INTO books VALUES (3, 'Tôi thấy hoa vàng trên cỏ xanh', 'Nguyễn Nhật Ánh', 85000, 'Văn học', 2010);
+INSERT INTO books VALUES (4, 'Dế Mèn phiêu lưu ký', 'Tô Hoài', 60000, 'Văn học', NULL);
+INSERT INTO books VALUES (5, 'Hóa học cơ bản', 'Lê Văn C', 110000, 'Khoa học', 2019);
+INSERT INTO books VALUES (6, 'Văn học thế giới', 'Nguyễn Văn A', 70000, 'Văn học', 2015);
+INSERT INTO books VALUES (7, 'Python nâng cao', 'Nguyễn Văn A', 150000, 'Tin học', 2022);
+INSERT INTO books VALUES (8, NULL, 'Lê Văn C', 50000, 'Khoa học', 2018);
 ```
 
 **Câu 1: sách loại Tin học có những cuốn nào?**
@@ -89,7 +89,7 @@ INSERT INTO sach VALUES (8, NULL, 'Lê Văn C', 50000, 'Khoa học', 2018);
 - Thứ tự, số lượng: không nhắc tới.
 
 ```sql
-SELECT ma, tieu_de, gia FROM sach WHERE loai = 'Tin học';
+SELECT id, title, price FROM books WHERE category = 'Tin học';
 ```
 
 ```text
@@ -108,7 +108,7 @@ SELECT ma, tieu_de, gia FROM sach WHERE loai = 'Tin học';
 - Số lượng: 3.
 
 ```sql
-SELECT ma, tieu_de, gia FROM sach ORDER BY gia DESC LIMIT 3;
+SELECT id, title, price FROM books ORDER BY price DESC LIMIT 3;
 ```
 
 ```text
@@ -124,15 +124,15 @@ SELECT ma, tieu_de, gia FROM sach ORDER BY gia DESC LIMIT 3;
 Đến lượt câu 3, 4, 5. Kết quả cần đạt:
 
 ```text
--- SELECT ma, tac_gia FROM sach WHERE nam_xuat_ban IS NULL
+-- SELECT id, author FROM books WHERE published_year IS NULL
 4 | Tô Hoài
--- SELECT ma, tieu_de FROM sach WHERE tac_gia = 'Nguyễn Văn A' OR loai = 'Khoa học'
+-- SELECT id, title FROM books WHERE author = 'Nguyễn Văn A' OR category = 'Khoa học'
 1 | Lập trình Python
 5 | Hóa học cơ bản
 6 | Văn học thế giới
 7 | Python nâng cao
 8 | NULL
--- SELECT ma, tieu_de, gia FROM sach WHERE gia >= 70000 AND gia <= 100000 ORDER BY gia
+-- SELECT id, title, price FROM books WHERE price >= 70000 AND price <= 100000 ORDER BY price
 6 | Văn học thế giới | 70000
 3 | Tôi thấy hoa vàng trên cỏ xanh | 85000
 2 | Cơ sở dữ liệu | 95000
@@ -143,17 +143,17 @@ Gợi ý: câu 4 có chữ "và", nhưng một cuốn có cần thỏa cả hai 
 tính đúng 70 nghìn không?
 
 ```sql
-SELECT ma, ____ FROM sach WHERE ____;
-SELECT ma, tieu_de FROM sach WHERE ____ ____ ____;
-SELECT ma, tieu_de, gia FROM sach WHERE ____ AND ____ ____;
+SELECT id, ____ FROM books WHERE ____;
+SELECT id, title FROM books WHERE ____ ____ ____;
+SELECT id, title, price FROM books WHERE ____ AND ____ ____;
 ```
 
 Đáp án (cuối file `we_do.sql`):
 
 ```sql
-SELECT ma, tac_gia FROM sach WHERE nam_xuat_ban IS NULL;
-SELECT ma, tieu_de FROM sach WHERE tac_gia = 'Nguyễn Văn A' OR loai = 'Khoa học';
-SELECT ma, tieu_de, gia FROM sach WHERE gia >= 70000 AND gia <= 100000 ORDER BY gia;
+SELECT id, author FROM books WHERE published_year IS NULL;
+SELECT id, title FROM books WHERE author = 'Nguyễn Văn A' OR category = 'Khoa học';
+SELECT id, title, price FROM books WHERE price >= 70000 AND price <= 100000 ORDER BY price;
 ```
 
 Câu 4 có 5 cuốn: ba cuốn của Nguyễn Văn A (1, 6, 7) và hai cuốn Khoa học (5, 8). Cuốn
@@ -164,12 +164,12 @@ Câu 4 có 5 cuốn: ba cuốn của Nguyễn Văn A (1, 6, 7) và hai cuốn Kh
 Chủ hiệu hỏi thêm bốn câu. Lần này không có khung. Đáp án nằm trong `code/` và được
 `run.sh` kiểm tra.
 
-1. `you_do_1.sql`: sách của Lê Văn C dưới 100 nghìn (`ma`, `tieu_de`, `gia`). Kết
+1. `you_do_1.sql`: sách của Lê Văn C dưới 100 nghìn (`id`, `title`, `price`). Kết
    quả: mã 8.
-2. `you_do_2.sql`: hai cuốn mới xuất bản nhất (`ma`, `tieu_de`, `nam_xuat_ban`). Kết
+2. `you_do_2.sql`: hai cuốn mới xuất bản nhất (`id`, `title`, `published_year`). Kết
    quả: mã 7, 1.
-3. `you_do_3.sql`: sách có chữ "học" trong tên nhưng không thuộc loại Khoa học (`ma`,
-   `tieu_de`). Kết quả: mã 6.
+3. `you_do_3.sql`: sách có chữ "học" trong tên nhưng không thuộc loại Khoa học (`id`,
+   `title`). Kết quả: mã 6.
 4. `you_do_4.sql`: những tác giả nào có sách dưới 90 nghìn? Mỗi người một lần, xếp
    theo tên. Kết quả: 4 người.
 
@@ -182,54 +182,54 @@ Ba truy vấn dưới đây đều chạy không báo lỗi. Chỉ bước đố
 Sai (`broken_and_same_column.sql`), định lấy sách Tin học và sách Khoa học:
 
 ```sql
-SELECT ma, tieu_de FROM sach WHERE loai = 'Tin học' AND loai = 'Khoa học';
+SELECT id, title FROM books WHERE category = 'Tin học' AND category = 'Khoa học';
 ```
 
 Kết quả thật, không có hàng nào:
 
 ```text
--- SELECT ma, tieu_de FROM sach WHERE loai = 'Tin học' AND loai = 'Khoa học'
+-- SELECT id, title FROM books WHERE category = 'Tin học' AND category = 'Khoa học'
 ```
 
 Vì sao: `AND` đòi một cuốn sách vừa là Tin học vừa là Khoa học. Mỗi cuốn chỉ ghi một
-loại. Cách sửa: `loai IN ('Tin học', 'Khoa học')`.
+loại. Cách sửa: `category IN ('Tin học', 'Khoa học')`.
 
 ## 2. Lấy "top 3" mà quên sắp xếp
 
 Sai (`broken_limit_only.sql`), định lấy ba cuốn đắt nhất:
 
 ```sql
-SELECT ma, tieu_de, gia FROM sach LIMIT 3;
+SELECT id, title, price FROM books LIMIT 3;
 ```
 
 Kết quả thật:
 
 ```text
--- SELECT ma, tieu_de, gia FROM sach LIMIT 3
+-- SELECT id, title, price FROM books LIMIT 3
 1 | Lập trình Python | 120000
 2 | Cơ sở dữ liệu | 95000
 3 | Tôi thấy hoa vàng trên cỏ xanh | 85000
 ```
 
 Vì sao: không có `ORDER BY` thì `LIMIT` lấy 3 hàng gặp trước. Cuốn 150 nghìn không có
-mặt. Cách sửa: thêm `ORDER BY gia DESC` trước `LIMIT`.
+mặt. Cách sửa: thêm `ORDER BY price DESC` trước `LIMIT`.
 
 ## 3. So số với chữ
 
 Sai (`broken_number_as_text.sql`), định tìm sách trên 100 nghìn:
 
 ```sql
-SELECT ma, tieu_de, gia FROM sach WHERE gia > '100000đ';
+SELECT id, title, price FROM books WHERE price > '100000đ';
 ```
 
 Kết quả thật, không có hàng nào:
 
 ```text
--- SELECT ma, tieu_de, gia FROM sach WHERE gia > '100000đ'
+-- SELECT id, title, price FROM books WHERE price > '100000đ'
 ```
 
 Vì sao: `'100000đ'` là chữ và không chuyển thành số được. SQLite xếp mọi số nhỏ hơn
-mọi chữ nên không giá nào "lớn hơn" nó. Cách sửa: viết số trần, `gia > 100000`.
+mọi chữ nên không giá nào "lớn hơn" nó. Cách sửa: viết số trần, `price > 100000`.
 
 # Tóm tắt
 

@@ -23,9 +23,9 @@ check we_do
 check you_do_1
 check you_do_2
 check you_do_3
-check_fail broken_notnull '-- ERROR: NOT NULL constraint failed: sinh_vien.ten'
-check_fail broken_dup_pk '-- ERROR: UNIQUE constraint failed: sinh_vien.ma'
-check_fail broken_duplicate_col '-- ERROR: duplicate column name: ma'
+check_fail broken_notnull '-- ERROR: NOT NULL constraint failed: students.name'
+check_fail broken_dup_pk '-- ERROR: UNIQUE constraint failed: students.id'
+check_fail broken_duplicate_col '-- ERROR: duplicate column name: id'
 check misconception_typing
 
 echo "PASS"
