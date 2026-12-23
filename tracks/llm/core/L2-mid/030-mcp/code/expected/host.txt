@@ -1,0 +1,3 @@
+Đáp: Đơn A100 đang được giao.
+công cụ gửi cho mô hình: ['get_order_status', 'shipping_fee']
+kết quả gửi lại: shipping

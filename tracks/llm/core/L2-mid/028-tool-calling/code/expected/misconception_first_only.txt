@@ -1,0 +1,2 @@
+đã trả kết quả: toolu_1
+thiếu kết quả:  ['toolu_2']

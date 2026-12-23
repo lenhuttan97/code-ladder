@@ -1,0 +1,7 @@
+bước 1: list_orders({}) -> ["A100", "A101", "A102"]
+bước 2: get_order({'order_id': 'A100'}) -> {"status": "shipping", "total": 250000}
+bước 2: get_order({'order_id': 'A101'}) -> {"status": "delivered", "total": 90000}
+bước 2: get_order({'order_id': 'A102'}) -> {"status": "shipping", "total": 410000}
+trạng thái: done
+đáp: Hai đơn đang giao (A100, A102), tổng 660.000 đồng.
+token đầu vào mỗi lượt (ước lượng): [123, 184, 357]

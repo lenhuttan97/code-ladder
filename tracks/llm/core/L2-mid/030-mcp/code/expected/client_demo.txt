@@ -1,0 +1,7 @@
+giao thức: 2026-07-28
+server: shop 1.0.0
+công cụ: get_order_status {'order_id': {'type': 'string'}} bắt buộc: ['order_id']
+công cụ: shipping_fee {'total': {'type': 'integer'}, 'inner_city': {'default': True, 'type': 'boolean'}} bắt buộc: ['total']
+A100: shipping False
+Z9: Error executing tool get_order_status: Không có đơn Z9. True
+resource: Đổi trong 15 ngày, trả trong 30 ngày.

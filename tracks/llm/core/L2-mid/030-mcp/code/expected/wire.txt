@@ -1,0 +1,19 @@
+{
+  "content": [
+    {
+      "text": "delivered",
+      "type": "text"
+    }
+  ],
+  "isError": false,
+  "resultType": "complete",
+  "structuredContent": {
+    "result": "delivered"
+  },
+  "_meta": {
+    "io.modelcontextprotocol/serverInfo": {
+      "name": "shop",
+      "version": "1.0.0"
+    }
+  }
+}

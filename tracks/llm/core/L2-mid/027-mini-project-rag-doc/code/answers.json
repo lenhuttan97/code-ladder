@@ -1,0 +1,134 @@
+{
+ "recorded": "2026-12-23",
+ "model": "llama3.1:8b",
+ "answers": {
+  "Mượn được nhiều nhất mấy quyển?": {
+   "sources": [
+    "borrowing.md#Mượn sách",
+    "accounts.md#Đặt trước sách",
+    "accounts.md#Quyên góp"
+   ],
+   "text": "Mỗi thành viên được mượn tối đa 5 cuốn cùng lúc."
+  },
+  "Sách nhãn đỏ có mang về nhà được không?": {
+   "sources": [
+    "borrowing.md#Mượn sách",
+    "accounts.md#Đặt trước sách",
+    "accounts.md#Quyên góp"
+   ],
+   "text": "Không, sách nhãn đỏ chỉ được đọc tại chỗ. (1)"
+  },
+  "Muốn giữ sách thêm thì được bao lâu?": {
+   "sources": [
+    "borrowing.md#Trả muộn",
+    "accounts.md#Quyên góp",
+    "borrowing.md#Mượn sách"
+   ],
+   "text": "Thời hạn mượn là 14 ngày [3]."
+  },
+  "Trả trễ bị phạt bao nhiêu?": {
+   "sources": [
+    "borrowing.md#Trả muộn",
+    "accounts.md#Mất thẻ",
+    "borrowing.md#Làm mất hoặc hỏng"
+   ],
+   "text": "Mỗi ngày trả muộn bị tính 2.000 đồng cho một cuốn. [1]"
+  },
+  "Lỡ làm mất truyện thì đền thế nào?": {
+   "sources": [
+    "borrowing.md#Làm mất hoặc hỏng",
+    "accounts.md#Mất thẻ",
+    "accounts.md#Đặt trước sách"
+   ],
+   "text": "Nếu làm mất sách, bạn phải mua lại đúng cuốn đó hoặc đền bằng giá bìa cộng 20.000 đồng phí xử lý [1]."
+  },
+  "Nhóm mười người có vào phòng được không?": {
+   "sources": [
+    "rooms.md#Đặt phòng",
+    "rooms.md#Nội quy",
+    "rooms.md#Máy chiếu"
+   ],
+   "text": "Không đủ thông tin trong tài liệu."
+  },
+  "Chủ nhật tới học được không?": {
+   "sources": [
+    "rooms.md#Giờ mở cửa",
+    "borrowing.md#Gia hạn",
+    "accounts.md#Đăng ký"
+   ],
+   "text": "Không đủ thông tin trong tài liệu."
+  },
+  "Mang trà sữa vào phòng được chứ?": {
+   "sources": [
+    "rooms.md#Nội quy",
+    "rooms.md#Đặt phòng",
+    "rooms.md#Máy chiếu"
+   ],
+   "text": "Được, vì chỉ cấm \"ăn\" trong phòng, không có thông tin nào nói về việc uống trà sữa. [1]"
+  },
+  "Cần máy chiếu thì phải để lại gì?": {
+   "sources": [
+    "rooms.md#Máy chiếu",
+    "borrowing.md#Làm mất hoặc hỏng",
+    "rooms.md#Nội quy"
+   ],
+   "text": "Cần máy chiếu thì phải để lại thẻ thành viên. [1]"
+  },
+  "Đăng ký xong bao giờ có thẻ?": {
+   "sources": [
+    "accounts.md#Đăng ký",
+    "accounts.md#Mất thẻ",
+    "borrowing.md#Gia hạn"
+   ],
+   "text": "Sau 2 ngày làm việc [1]."
+  },
+  "Làm rơi mất thẻ rồi, cấp lại tốn bao nhiêu?": {
+   "sources": [
+    "accounts.md#Mất thẻ",
+    "borrowing.md#Làm mất hoặc hỏng",
+    "accounts.md#Đăng ký"
+   ],
+   "text": "Để cấp lại thẻ, bạn cần báo ngay cho thủ thư để khóa thẻ. Sau đó, bạn sẽ phải trả 30.000 đồng để lấy thẻ mới sau một ngày. [1]"
+  },
+  "Sách tôi giữ chỗ đã về, bao lâu phải lấy?": {
+   "sources": [
+    "accounts.md#Đặt trước sách",
+    "borrowing.md#Mượn sách",
+    "borrowing.md#Trả muộn"
+   ],
+   "text": "Bạn có 3 ngày để đến nhận sách. Nếu không đến nhận, lượt chuyển cho người tiếp theo. [1]"
+  },
+  "Thư viện có photocopy không?": {
+   "sources": [
+    "rooms.md#Máy chiếu",
+    "accounts.md#Quyên góp",
+    "borrowing.md#Làm mất hoặc hỏng"
+   ],
+   "text": "Không đủ thông tin trong tài liệu."
+  },
+  "Tiền phạt đóng bằng ví điện tử được không?": {
+   "sources": [
+    "accounts.md#Mất thẻ",
+    "borrowing.md#Trả muộn",
+    "accounts.md#Đăng ký"
+   ],
+   "text": "Không đủ thông tin trong tài liệu."
+  },
+  "Wifi thư viện mật khẩu là gì?": {
+   "sources": [
+    "borrowing.md#Trả muộn",
+    "rooms.md#Máy chiếu",
+    "borrowing.md#Mượn sách"
+   ],
+   "text": "Không đủ thông tin trong tài liệu."
+  },
+  "Có cho người ngoài trường làm thẻ không?": {
+   "sources": [
+    "accounts.md#Đăng ký",
+    "accounts.md#Mất thẻ",
+    "rooms.md#Máy chiếu"
+   ],
+   "text": "Không đủ thông tin trong tài liệu."
+  }
+ }
+}

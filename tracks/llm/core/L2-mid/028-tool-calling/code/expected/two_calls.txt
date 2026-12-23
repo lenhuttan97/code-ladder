@@ -1,0 +1,4 @@
+Đáp: Đơn A101 đã giao. Gửi một đơn 90.000 đồng đi tỉnh tốn 35.000 đồng phí.
+Một message user chứa:
+   toolu_1 {"order_id": "A101", "status": "delivered", "total": 90000}
+   toolu_2 {"fee": 35000}

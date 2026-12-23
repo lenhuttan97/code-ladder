@@ -1,0 +1,1 @@
+KeyError: 'query: Thư viện có điều hòa không?'

@@ -1,0 +1,17 @@
+bad_citation: Mượn được nhiều nhất mấy quyển?
+    Mỗi thành viên được mượn tối đa 5 cuốn cùng lúc.
+bad_citation: Sách nhãn đỏ có mang về nhà được không?
+    Không, sách nhãn đỏ chỉ được đọc tại chỗ. (1)
+wrong_answer: Muốn giữ sách thêm thì được bao lâu?
+    Thời hạn mượn là 14 ngày [3].
+false_refusal: Nhóm mười người có vào phòng được không?
+    Không đủ thông tin trong tài liệu.
+false_refusal: Chủ nhật tới học được không?
+    Không đủ thông tin trong tài liệu.
+wrong_answer: Mang trà sữa vào phòng được chứ?
+    Được, vì chỉ cấm "ăn" trong phòng, không có thông tin nào nói về việc uống trà sữa. [1]
+mô hình llama3.1:8b, ghi ngày 2026-12-23
+  correct: 10/16
+  bad_citation: 2/16
+  wrong_answer: 2/16
+  false_refusal: 2/16

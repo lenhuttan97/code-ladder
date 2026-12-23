@@ -1,0 +1,3 @@
+Đơn A100 sao rồi? -> ('order', 'Đơn A100 đang giao.')
+Mai có mưa không? -> ('other', 'Mình chỉ trả lời về đơn hàng.')
+số lượt gọi: 4

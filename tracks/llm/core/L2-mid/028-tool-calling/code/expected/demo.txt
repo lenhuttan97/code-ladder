@@ -1,0 +1,7 @@
+Đáp: Đơn A100 đang được giao, tổng 250.000 đồng.
+Lượt 1 gửi công cụ: ['get_order', 'shipping_fee']
+Lượt 2 gửi các message:
+  user      Đơn A100 của tôi tới đâu rồi?
+  assistant text: Để tôi tra đơn.
+  assistant tool_use: {'order_id': 'A100'}
+  user      tool_result: {"order_id": "A100", "status": "shipping", "total": 250000}

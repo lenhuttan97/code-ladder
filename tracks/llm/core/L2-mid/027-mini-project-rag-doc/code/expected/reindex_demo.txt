@@ -1,0 +1,4 @@
+lần đầu (nạp, xóa): (12, 0)
+chạy lại: (0, 0)
+sửa một mục: (1, 0)
+xóa mục cuối: (0, 1)

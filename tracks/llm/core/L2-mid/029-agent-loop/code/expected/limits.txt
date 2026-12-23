@@ -1,0 +1,4 @@
+hỏi mãi một đơn: repeated_call, 3 lượt gọi mô hình, 2 lần chạy công cụ
+   kết quả đầu: LookupError: Không có đơn Z9.
+hỏi lan man: max_steps, 5 lượt gọi mô hình, 5 lần chạy công cụ
+   kết quả đầu: LookupError: Không có đơn X0.

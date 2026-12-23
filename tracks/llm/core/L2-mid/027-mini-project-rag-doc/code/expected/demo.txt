@@ -1,0 +1,6 @@
+Hỏi: Trả trễ bị phạt bao nhiêu?
+Đáp: Mỗi cuốn trả muộn bị tính 2.000 đồng một ngày [1].
+Nguồn: ['borrowing.md#Trả muộn']
+Hỏi: Wifi thư viện mật khẩu là gì?
+Đáp: Không đủ thông tin trong tài liệu.
+Nguồn: []

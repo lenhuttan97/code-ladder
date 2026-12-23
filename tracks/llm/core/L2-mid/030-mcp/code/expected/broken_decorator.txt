@@ -1,0 +1,1 @@
+TypeError: The @tool decorator was used incorrectly. Did you forget to call it? Use @tool() instead of @tool

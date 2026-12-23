@@ -1,0 +1,4 @@
+k=1: tìm đúng nguồn 11/12
+k=3: tìm đúng nguồn 11/12
+   trượt: Muốn giữ sách thêm thì được bao lâu?
+k=5: tìm đúng nguồn 12/12

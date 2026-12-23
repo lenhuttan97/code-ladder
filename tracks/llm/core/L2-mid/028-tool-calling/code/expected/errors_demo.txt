@@ -1,0 +1,5 @@
+1 ok  {"order_id": "A101", "status": "delivered", "total": 90000}
+2 LỖI Không tìm thấy đơn B200.
+3 LỖI Tham số của get_order không đúng schema.
+4 LỖI area phải là một trong ['inner_city', 'province'].
+5 LỖI Không có công cụ delete_order.

@@ -1,0 +1,4 @@
+dòng 1 trên stdout: starting server
+JSONDecodeError: Expecting value
+dòng 2 trên stdout: {"jsonrpc":"2.0","id":1,"result":{"content":[{"tex ...
+trên stderr: ['handling ping']
