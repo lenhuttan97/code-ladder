@@ -1,0 +1,10 @@
+Vì sao hỏi AI một câu, nó lại trả lời chung chung?
+Mình nhắn: lập kế hoạch học Python, một ngôn ngữ lập trình. AI đưa ra mười hai tuần, mỗi ngày ba giờ. Mà mình chỉ rảnh ba mươi phút.
+AI chỉ biết những chữ bạn gửi. Chỗ nào bỏ trống, nó điền điều phổ biến nhất. Ở đây nó phải đoán trình độ, thời gian, và mục đích của mình.
+Giống như bạn giao việc cho một người rất giỏi, vừa vào làm sáng nay. Họ làm được, nhưng chưa biết gì về bạn. Bạn sẽ dặn gì?
+Nhiều người thêm câu: bạn là chuyên gia hàng đầu. Câu đó đổi giọng văn và góc nhìn, nhưng thông tin còn thiếu thì vẫn thiếu.
+Chuyên gia mà vẫn phải đoán!
+Bạn cần thêm ba phần. Mục tiêu: làm việc gì. Bối cảnh: cho ai, vì sao, có thông tin gì. Đầu ra: dài bao nhiêu, trình bày thế nào.
+Viết lại nhé: mình học lớp mười, chưa biết lập trình, mỗi ngày rảnh ba mươi phút. Sau một tháng muốn tự viết trò đoán số. Trình bày thành bảng bốn dòng.
+Mẹo nhỏ trước khi gửi: đưa cho một người không biết chuyện đọc thử. Họ phải hỏi lại điều gì, thì AI cũng đang thiếu đúng điều đó.
+Vậy AI trả lời chung chung vì nó đang phải đoán. Hãy cho nó mục tiêu, bối cảnh, và đầu ra. Bản đầy đủ ở mô tả và bình luận nhé!
