@@ -26,10 +26,10 @@
    Màn hình in ra gì?
 8. **Đoán output.**
    ```js
-   function nhan2(a, b) {
+   function multiply(a, b) {
      a * b;
    }
-   console.log(nhan2(3, 4));
+   console.log(multiply(3, 4));
    ```
    Màn hình in ra gì? Sửa thế nào?
 9. **Đoán output.**

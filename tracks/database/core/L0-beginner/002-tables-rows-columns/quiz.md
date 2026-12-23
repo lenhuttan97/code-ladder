@@ -1,6 +1,6 @@
 # Quiz: Bảng, hàng, cột
 
-1. Chọn kiểu cho các cột sau và nêu lý do: `ho_ten`, `nam_sinh`, `chieu_cao_m`,
+1. Chọn kiểu cho các cột sau và nêu lý do: `full_name`, `birth_year`, `height_m`,
    `phone`.
 2. Vì sao giá tiền tính bằng đồng nên dùng `INTEGER` thay vì `REAL`?
 3. Cột `grade` của hai sinh viên là `0` và `NULL`. Hai giá trị này nói lên điều gì?
@@ -14,7 +14,7 @@
    INSERT INTO trees VALUES (2, 'Phượng', NULL);
    SELECT * FROM trees;
    ```
-7. **Tìm lỗi.** SQLite báo `NOT NULL constraint failed: khach.email`. Lỗi ở bảng
+7. **Tìm lỗi.** SQLite báo `NOT NULL constraint failed: customers.email`. Lỗi ở bảng
    nào, cột nào, và bạn sửa thế nào?
 8. **Tìm lỗi.**
    ```sql
@@ -32,14 +32,14 @@
 <details>
 <summary>Đáp án gợi ý</summary>
 
-1. `ho_ten` `TEXT`; `nam_sinh` `INTEGER`; `chieu_cao_m` `REAL` (có phần lẻ như 1.65);
+1. `full_name` `TEXT`; `birth_year` `INTEGER`; `height_m` `REAL` (có phần lẻ như 1.65);
    `phone` `TEXT` (giữ số 0 đầu).
 2. Tiền đồng không có phần lẻ, và `REAL` chỉ lưu gần đúng nên cộng nhiều có thể lệch.
 3. `0` là đã có điểm và điểm bằng 0; `NULL` là chưa có điểm.
 4. Để chỉ đúng một hàng. Tên có thể trùng nhau.
 5. `3`. Đáp án sai thường gặp: vẫn là `NULL`, hoặc báo lỗi.
 6. `1 | Bàng | 6.5` rồi `2 | Phượng | NULL`.
-7. Bảng `khach`, cột `email`. Đưa giá trị cho `email`; nếu email thật sự không bắt
+7. Bảng `customers`, cột `email`. Đưa giá trị cho `email`; nếu email thật sự không bắt
    buộc thì bỏ `NOT NULL` khi thiết kế bảng.
 8. `UNIQUE constraint failed: vehicles.plate`, vì biển số là khóa chính và đã có.
 9. B. Đáp án sai thường gặp: A. Muốn bị chặn thì tạo bảng với `STRICT`.
