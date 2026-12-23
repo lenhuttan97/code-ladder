@@ -33,7 +33,7 @@ catalog_version: 1
 - camera: drift
 - voiceover: "Giả sử AI viết: có một bài báo tiếng Anh, công bố năm hai nghìn không trăm mười tám. Mô hình trong bài đạt hai mươi tám phẩy bốn điểm khi dịch Anh Pháp."
 - slots: {"board.layout": "chat", "board.items": [{"t": "Bài báo \"Attention Is All You Need\", công bố năm 2018. Mô hình đạt 28.4 điểm ở bài dịch Anh–Pháp.", "who": "ai", "at": "AI viết"}], "board.kicker": "TÌNH HUỐNG", "board.note": "28.4 điểm BLEU: thang chấm bản dịch máy"}
-- beats: "AI viết" → hiện Bài báo "Attention Is All You 
+- beats: "AI viết" → Bài báo "Attention Is All You Need", công bố năm 2018. Mô hình đạt 28.4 điểm ở bài dịch Anh–Pháp.
 
 ## Scene 4 — Câu hỏi một
 
@@ -44,7 +44,7 @@ catalog_version: 1
 - camera: drift
 - voiceover: "Câu hỏi đầu tiên: nguồn có thật không? Mình tìm đúng tên bài trong ngoặc kép. Có thật, nằm trên một kho bài báo khoa học. Tới đây nhiều người yên tâm, rồi dừng lại luôn."
 - slots: {"board.layout": "big", "board.items": [{"t": "1", "s": "Nguồn có thật không?", "c": 2, "at": "nguồn có thật không"}], "board.kicker": "CÂU HỎI MỘT"}
-- beats: "nguồn có thật không" → hiện 1
+- beats: "nguồn có thật không" → 1
 
 ## Scene 5 — Câu hỏi hai
 
@@ -55,7 +55,7 @@ catalog_version: 1
 - camera: drift
 - voiceover: "Nhưng còn câu hỏi thứ hai: nguồn có nói đúng như vậy không? Mình mở bài ra, đọc phần tóm tắt, rồi so từng con số, từng cái tên."
 - slots: {"board.layout": "big", "board.items": [{"t": "2", "s": "Nguồn có nói đúng như vậy không?", "c": 6, "at": "nguồn có nói đúng như vậy không"}], "board.kicker": "CÂU HỎI HAI"}
-- beats: "nguồn có nói đúng như vậy không" → hiện 2
+- beats: "nguồn có nói đúng như vậy không" → 2
 
 ## Scene 6 — Kết quả so
 
@@ -66,7 +66,7 @@ catalog_version: 1
 - camera: drift
 - voiceover: "Bài gốc đăng năm hai nghìn không trăm mười bảy, AI ghi sai năm. Còn hai mươi tám phẩy bốn điểm là của bài dịch Anh Đức, không phải Anh Pháp."
 - slots: {"board.layout": "rows", "board.items": [{"t": "Năm: AI ghi 2018, gốc là 2017", "icon": "cross", "c": "err", "at": "hai nghìn không trăm mười bảy"}, {"t": "28.4 điểm là của Anh–Đức", "s": "Anh–Pháp là 41.8 điểm", "icon": "cross", "c": "err", "at": "bài dịch Anh Đức"}], "board.kicker": "SO VỚI NGUỒN", "board.note": "Nguồn: arxiv.org/abs/1706.03762"}
-- beats: "hai nghìn không trăm mười bảy" → hiện Năm: AI ghi 2018, gốc là 2017; "bài dịch Anh Đức" → hiện 28.4 điểm là của Anh–Đức
+- beats: "hai nghìn không trăm mười bảy" → Năm: AI ghi 2018, gốc là 2017; "bài dịch Anh Đức" → 28.4 điểm là của Anh–Đức
 - sound: sfx__ui__error-buzz__v1 @ "ghi sai năm"
 
 ## Scene 7 — Phản ứng
@@ -98,7 +98,7 @@ catalog_version: 1
 - camera: drift
 - voiceover: "Tra xong, ghi một trong ba kết quả. Khớp thì dùng, và ghi nguồn gốc. Sai thì sửa theo nguồn. Không tìm thấy thì bỏ đi, hoặc ghi rõ là chưa kiểm chứng."
 - slots: {"board.layout": "rows", "board.items": [{"t": "Khớp", "s": "dùng, ghi nguồn gốc", "icon": "check", "c": "ok", "at": "Khớp"}, {"t": "Sai", "s": "sửa theo nguồn", "icon": "cross", "c": "err", "at": "Sai"}, {"t": "Không tìm thấy", "s": "bỏ, hoặc ghi là chưa kiểm chứng", "icon": "question", "c": "warn", "at": "Không tìm thấy"}], "board.title": "Ghi một trong ba kết quả"}
-- beats: "Khớp" → hiện Khớp; "Sai" → hiện Sai; "Không tìm thấy" → hiện Không tìm thấy
+- beats: "Khớp" → Khớp; "Sai" → Sai; "Không tìm thấy" → Không tìm thấy
 
 ## Scene 10 — Chốt
 
@@ -108,7 +108,7 @@ catalog_version: 1
 - layout: thẻ bài kế tiếp, tên bài tối đa 2 dòng
 - camera: drift
 - voiceover: "Vậy nguồn có thật vẫn chưa đủ. Phải mở ra xem nguồn có nói đúng như vậy không. Bản đầy đủ ở mô tả và bình luận nhé!"
-- slots: {"cta.next_lesson": "AI có trách nhiệm"}
+- slots: {"cta.next_lesson": "Kiểm tra câu trả lời AI"}
 
 ## Build list
 

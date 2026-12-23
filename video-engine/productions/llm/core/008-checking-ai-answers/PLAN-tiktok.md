@@ -24,24 +24,24 @@ States: `todo` · `doing` · `done` · `failed` · `waiting-Q` · `skipped`
 | 2 | Split into the required segments | L | done | 1 | 10 cảnh: hook, intro, board, react, analogy, cta | mỗi cảnh một ý; không có code, terminal, mistake |
 | 3 | Write the voice script `assets/voice-<fmt>.txt` | L | done | 1 | 242 âm tiết, ước tính 64 s | lời đọc nằm ở `voiceover` của storyboard; công cụ sinh `assets/voice-tiktok.txt`; đã rà theo `humanizer` |
 | 4 ⛔ | Q approves the script | Q | done | 1 | xem "Q decisions" |  |
-| 5 | Scaffold the project | W | todo | 0 | | chờ lead sửa xong `scaffold` |
+| 5 | Scaffold the project | W | done | 1 | `tiktok/` đã scaffold | chờ lead sửa xong `scaffold` |
 | 6 | Pick a scene per segment, fill slots | L | done | 1 | mỗi dòng lời một cảnh, slot điền đủ | từ neo `at` đã soát: có nguyên văn, đúng thứ tự |
 | 7 | Asset list: library or `NEW:` with source + licence | L | done | 1 | 1 minh hoạ tự vẽ, SFX có sẵn trong kho |  |
 | 8 | Layout (9:16 safe-area guideline / 16:9 `.is-wide`) | L | done | 1 | mỗi cảnh có dòng `layout` |  |
 | 9 | Camera, transitions, SFX (no music) | L | done | 1 | mỗi cảnh có `camera`, `transition_in`; có bảng âm thanh | không nhạc nền |
 | 10 | `check_storyboard` | W | done | 1 | `check_storyboard`: thoát mã 0, 0 lỗi, 0 cảnh báo | |
 | 11 ⛔ | Q approves the storyboard | Q | done | 1 | xem "Q decisions" |  |
-| 12 | Voice (TTS "Hải Đăng") | W | todo | 0 | | |
-| 13 | Word timings (`transcribe`, keep old `transcript.json`) | W | todo | 0 | | |
-| 14 | Build scenes, fill variables, captions | W | todo | 0 | | |
-| 15 | `retime` (cut silences) | W | todo | 0 | | |
-| 16 | `xfade` (crossfade every cut, once) | W | todo | 0 | | |
-| 17 | `check` + snapshots at every cut, lead looks | W→L | todo | 0 | | |
-| 18 | Render raw | W | todo | 0 | | |
-| 19 | `frame_check` | W | todo | 0 | | |
-| 20 | `loudness master` → `[DAT]` | W | todo | 0 | | |
-| 21 | `.srt` (long video only; short: `skipped`) | W | todo | 0 | | |
-| 22 ⛔ | Lead checks independently, Q reviews | L→Q | todo | 0 | | |
+| 12 | Voice (TTS "Hải Đăng") | W | done | 1 | `video.sh build` 2026-12-23: giọng theo dòng, 64.6 s | |
+| 13 | Word timings (`transcribe`, keep old `transcript.json`) | W | done | 1 | `tiktok/assets/words.json` | |
+| 14 | Build scenes, fill variables, captions | W | done | 1 | `video.sh build` 2026-12-23: 10 cảnh | |
+| 15 | `retime` (cut silences) | W | done | 1 | gộp trong `build_project`; MP4 chỉ lặng ở cuối (62.08-64.62 s) | |
+| 16 | `xfade` (crossfade every cut, once) | W | done | 1 | `xfade` trong `video.sh build` 2026-12-23 | |
+| 17 | `check` + snapshots at every cut, lead looks | W→L | done | 1 | `check ok: True`; đã xem `out/review/llm-core-008-checking-ai-answers-tiktok/frames` | |
+| 18 | Render raw | W | done | 1 | h264,1080,1920,64.6 | |
+| 19 | `frame_check` | W | done | 1 | `OK: 65 khung, không lỗi` | |
+| 20 | `loudness master` → `[DAT]` | W | done | 1 | `[DAT] I=-14.0 LUFS, TP=-3.7 dBTP` | |
+| 21 | `.srt` (long video only; short: `skipped`) | W | skipped | 1 | video ngắn | |
+| 22 ⛔ | Lead checks independently, Q reviews | L→Q | waiting-Q | 1 | lead đo lại 2026-12-24: 64,6 s, frame_check OK (65 khung), I=-14.0 LUFS, TP=-3.7 dBTP, lặng chỉ ở cuối; đã xem khung | |
 
 ## Q decisions
 
