@@ -70,7 +70,8 @@
           var next = list[index + 1];
           var sentenceEnd = /[.!?…]$/.test(word.text.trim());
           var pause = next ? next.start - word.end >= 0.15 : false;
-          if (current.length === 5 || (current.length >= 3 && (sentenceEnd || pause))) {
+          var newScene = next ? next.start - word.end >= 0.6 : false;
+          if (newScene || current.length === 5 || (current.length >= 2 && sentenceEnd) || (current.length >= 3 && pause)) {
             groups.push(current);
             current = [];
           }
@@ -81,6 +82,7 @@
           var last = groups[groups.length - 1];
           if (last.length >= 3) break;
           var previous = groups[groups.length - 2];
+          if (last[0].start - previous[previous.length - 1].end >= 0.6) break;
           if (previous.length + last.length <= 5) {
             groups[groups.length - 2] = previous.concat(last);
             groups.pop();

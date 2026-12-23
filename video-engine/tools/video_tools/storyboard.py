@@ -25,6 +25,8 @@ class Scene:
     beats: list[str] = field(default_factory=list)
     sound: list[str] = field(default_factory=list)
     slots_invalid: bool = False
+    voiceover: str = ""
+    hold_s: float = 0.0
 
 
 @dataclass
@@ -127,6 +129,8 @@ def _parse_scene_body(number: int, title: str, body: str) -> Scene:
         beats=beats,
         sound=sound,
         slots_invalid=slots_invalid,
+        voiceover=fields.get("voiceover", ""),
+        hold_s=_parse_duration(fields.get("hold", "0")),
     )
 
 

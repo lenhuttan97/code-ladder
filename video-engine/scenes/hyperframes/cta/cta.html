@@ -120,6 +120,23 @@
       color: var(--muted, #93a6c2);
       white-space: nowrap;
     }
+    .is-wide .content-column {
+      left: 160px;
+      top: 110px;
+      width: 1600px;
+      height: 760px;
+      padding-right: 0;
+    }
+    .is-wide #cta-headline {
+      max-width: none;
+      font-size: 168px;
+    }
+    .is-wide #cta-next-card {
+      margin-top: 64px;
+    }
+    .is-wide #cta-next-lesson {
+      font-size: 136px;
+    }
   </style>
   <div
     id="root"
@@ -158,6 +175,10 @@
   <script>
     (function () {
       window.__timelines = window.__timelines || {};
+      // 16:9 projects mark the scene clip so the .is-wide rules above take over the 9:16 layout.
+      var wideHost = document.querySelector('[data-composition-id="cta"]');
+      var wide = !!wideHost && Number(wideHost.getAttribute("data-width")) > Number(wideHost.getAttribute("data-height"));
+      if (wide) document.getElementById("cta-clip").classList.add("is-wide");
       var hyperframes = window.__hyperframes;
       var vars =
         hyperframes && typeof hyperframes.getVariables === "function"

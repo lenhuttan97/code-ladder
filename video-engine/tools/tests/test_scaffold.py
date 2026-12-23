@@ -29,15 +29,15 @@ class TestScaffold(unittest.TestCase):
         repo = _make_repo_with_lesson(self.tmp, "java/core", "000-what-is-java")
         out = scaffold("java/core", "000-what-is-java", "tiktok", repo)
         self.assertEqual(out, repo / "video-engine" / "productions" / "java" / "core" / "000-what-is-java")
-        text = (out / "STORYBOARD.md").read_text(encoding="utf-8")
+        text = (out / "STORYBOARD-tiktok.md").read_text(encoding="utf-8")
         self.assertIn("tracks/java/core/L0-basics/000-what-is-java/lesson.md", text)
 
     def test_scaffold_creates_layout(self):
         repo = _make_repo_with_lesson(self.tmp, "java", "001-hello-world")
         out = scaffold("java", "001-hello-world", "tiktok", repo)
         self.assertEqual(out, repo / "video-engine" / "productions" / "java" / "001-hello-world")
-        self.assertTrue((out / "STORYBOARD.md").exists())
-        text = (out / "STORYBOARD.md").read_text(encoding="utf-8")
+        self.assertTrue((out / "STORYBOARD-tiktok.md").exists())
+        text = (out / "STORYBOARD-tiktok.md").read_text(encoding="utf-8")
         self.assertIn("tracks/java/L0-basics/001-hello-world/lesson.md", text)
         fmt = out / "tiktok"
         self.assertTrue(fmt.is_dir())
@@ -58,6 +58,15 @@ class TestScaffold(unittest.TestCase):
         scaffold("java", "001-hello-world", "tiktok", repo)
         with self.assertRaises(ScaffoldError):
             scaffold("java", "001-hello-world", "tiktok", repo)
+
+    def test_scaffold_second_format_keeps_the_first(self):
+        repo = _make_repo_with_lesson(self.tmp, "java", "001-hello-world")
+        out = scaffold("java", "001-hello-world", "tiktok", repo)
+        (out / "STORYBOARD-youtube.md").write_text("da viet", encoding="utf-8")
+        scaffold("java", "001-hello-world", "youtube", repo)
+        self.assertTrue((out / "tiktok" / "index.html").exists())
+        self.assertTrue((out / "youtube" / "index.html").exists())
+        self.assertEqual((out / "STORYBOARD-youtube.md").read_text(encoding="utf-8"), "da viet")
 
     def test_scaffold_unknown_lesson(self):
         repo = _make_repo_with_lesson(self.tmp, "java", "001-hello-world")
@@ -97,8 +106,8 @@ class TestScaffold(unittest.TestCase):
         (lesson / "lesson.md").write_text("---\nlevel: L0\n---\n# Bai hoc\n", encoding="utf-8")
         out = scaffold("java/core", "000-what-is-java", "tiktok", repo)
         self.assertEqual(out, repo / "video-engine" / "productions" / "java" / "core" / "000-what-is-java")
-        self.assertTrue((out / "STORYBOARD.md").exists())
-        text = (out / "STORYBOARD.md").read_text(encoding="utf-8")
+        self.assertTrue((out / "STORYBOARD-tiktok.md").exists())
+        text = (out / "STORYBOARD-tiktok.md").read_text(encoding="utf-8")
         self.assertIn("tracks/java/core/L0-basics/000-what-is-java/lesson.md", text)
 
     def test_scaffold_cli_creates_project(self):
@@ -113,7 +122,7 @@ class TestScaffold(unittest.TestCase):
             capture_output=True, text=True,
         )
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertTrue((out_dir / "STORYBOARD.md").exists())
+        self.assertTrue((out_dir / "STORYBOARD-tiktok.md").exists())
         self.assertTrue((out_dir / "tiktok" / "index.html").exists())
         self.assertIn(f"da scaffold: {out_dir}", result.stdout)
 
