@@ -249,7 +249,7 @@ class AuthTest(TestCase):
 4. **Kiểm tra tên người dùng: `if user.username == "admin"`.** Dùng quyền và nhóm; người thay đổi, quyền thì không.
 5. **Liên kết `<a href="/logout/">`.** Django chỉ nhận đăng xuất bằng `POST` từ bản 5.0. Dùng một form nhỏ.
 6. **Quên `LOGIN_URL`.** Người lạ bị đưa tới `/accounts/login/`, địa chỉ mặc định, và nhận 404. Đặt `LOGIN_URL = "login"` trong cấu hình.
-7. **`SECRET_KEY` để trong mã nguồn trên máy chủ thật.** Ai có khóa này giả được phiên đăng nhập. Đọc từ biến môi trường.
+7. **`SECRET_KEY` để trong mã nguồn trên máy chủ thật.** Ai có khóa này giả được dữ liệu mà Django ký, như liên kết đặt lại mật khẩu hoặc phiên lưu trong cookie. Đọc từ biến môi trường.
 
 # Tóm tắt
 

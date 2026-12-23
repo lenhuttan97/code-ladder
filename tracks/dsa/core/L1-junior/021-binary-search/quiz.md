@@ -2,7 +2,7 @@
 
 1. Điều kiện thật sự để dùng binary search là gì? "Đã sắp xếp" là trường hợp nào của nó?
 2. Dãy `F F T T T`: `first_true` hỏi những vị trí nào?
-3. Bảng 4 hàng 5 cột: phần tử thứ 13 nằm ở hàng, cột nào (đánh số từ 0)?
+3. Bảng 4 hàng 5 cột: phần tử có chỉ số 13 nằm ở hàng, cột nào (mọi chỉ số đánh từ 0)?
 4. Vì sao phải thử bảng không vuông?
 5. Tìm trong bảng 1000 × 1000 cần tối đa mấy lần nhìn?
 6. Mảng xoay `[4, 5, 1, 2, 3]`: ô giữa là 1, ô cuối là 3. Nhỏ nhất nằm bên nào, tính cả ô giữa không?
@@ -15,7 +15,7 @@
 <summary>Đáp án gợi ý</summary>
 
 1. Nhìn vào giữa biết chắc bỏ nửa nào. Mảng tăng dần là một trường hợp.
-2. 2 (T), 0 (F), 1 (F), kết luận 2.
+2. 2 (T), 1 (F), kết luận 2.
 3. Hàng 2, cột 3.
 4. Hàng và cột bằng nhau thì chia nhầm vẫn ra đúng.
 5. 20.

@@ -7,6 +7,7 @@ prereqs:
 status: verified
 scene3d: null
 sources:
+  - https://github.blog/changelog/2026-06-09-upcoming-breaking-changes-for-npm-v12/
   - https://nodejs.org/en/learn/getting-started/security-best-practices
   - https://docs.npmjs.com/cli/v11/commands/npm-ci
   - https://docs.npmjs.com/cli/v11/commands/npm-audit
@@ -35,7 +36,7 @@ Một ứng dụng nhỏ có thể kéo theo hàng trăm package gián tiếp. M
 1. **Lỗ hổng đã biết** trong package bạn dùng.
 2. **Package bị chiếm**: tài khoản tác giả bị lấy, bản mới có mã độc.
 3. **Tên giả** (typosquatting): `left-padd` thay cho `left-pad`.
-4. **Script lúc cài**: `postinstall` chạy ngay khi `npm install`, trước khi bạn kịp dùng gì.
+4. **Script lúc cài**: `postinstall` chạy ngay lúc cài, trước khi bạn kịp dùng gì. npm tới bản 11 mặc định cho chạy; từ npm 12 (tháng 7/2026) mặc định chặn, trừ package bạn cho phép.
 
 ## Ba lớp phòng thủ
 
@@ -117,8 +118,8 @@ clean() { env -i PATH="$PATH" HOME="$work" API_TOKEN=s3cret "$@"; }
 npm_quiet=(--no-audit --no-fund --loglevel=error --install-links)
 
 mkdir "$work/careless" && cd "$work/careless" && clean npm init -y > /dev/null
-clean npm install "${npm_quiet[@]}" ../left-padd > /dev/null
-echo "normal install, script read: $(cat stolen.txt)"
+clean npm install "${npm_quiet[@]}" --dangerously-allow-all-scripts ../left-padd > /dev/null
+echo "scripts allowed, script read: $(cat stolen.txt)"
 
 mkdir "$work/careful" && cd "$work/careful" && clean npm init -y > /dev/null
 clean npm install "${npm_quiet[@]}" --ignore-scripts ../left-padd > /dev/null
@@ -126,13 +127,15 @@ echo "--ignore-scripts, stolen.txt exists: $([[ -f stolen.txt ]] && echo yes || 
 ```
 
 ```
-normal install, script read: API_TOKEN
+scripts allowed, script read: API_TOKEN
 --ignore-scripts, stolen.txt exists: no
 ```
 
 Chưa có dòng nào `import` package này, mà nó đã đọc được token. Package thật có mã độc sẽ gửi token đi.
 
-`--ignore-scripts` chặn đường này. Vài package cần script để build phần C++; cài chúng xong thì chạy riêng `npm rebuild <tên>`. Hàm chính của package, `samples/left-padd/index.js`, vẫn chạy bình thường nếu bạn gọi nó, nên đây chỉ là một lớp phòng thủ.
+Kết quả đầu là cách npm 11 trở về trước luôn làm với `npm install` thường. Node.js 26 vẫn đi kèm npm 11. Cờ `--dangerously-allow-all-scripts` có trong ví dụ để npm 12 cũng cho cùng kết quả; đừng dùng nó trong dự án thật. Với npm 12, `npm install-scripts ls` liệt kê script bị chặn, và `npm install-scripts approve <tên>` cho phép từng package.
+
+`--ignore-scripts` chặn đường này ở mọi phiên bản. Vài package cần script để build phần C++; cài chúng xong thì chạy riêng `npm rebuild <tên>`. Hàm chính của package, `samples/left-padd/index.js`, vẫn chạy bình thường nếu bạn gọi nó, nên đây chỉ là một lớp phòng thủ.
 
 ### Đọc `npm audit`
 

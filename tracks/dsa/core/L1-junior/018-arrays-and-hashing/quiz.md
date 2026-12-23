@@ -13,7 +13,8 @@
 7. Đoạn Python `if index_by_value.get(target - n):` sai ở đâu?
 8. "Bảng băm tra cứu O(1)" đúng trong trường hợp nào, sai trong trường hợp nào?
 
-## Đáp án
+<details>
+<summary>Đáp án gợi ý</summary>
 
 1. Đề hỏi một phần tử đã xuất hiện chưa, xuất hiện mấy lần, hoặc phần còn thiếu
    (`target - x`) có trong mảng không.
@@ -29,3 +30,5 @@
    `if j is not None`.
 8. Đúng ở trường hợp trung bình, khi hàm băm phân tán đều. Trường hợp xấu nhất
    nhiều khóa va chạm vào cùng một ô, tra cứu chậm hơn nhiều.
+
+</details>

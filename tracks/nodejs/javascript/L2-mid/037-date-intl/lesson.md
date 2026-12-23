@@ -42,7 +42,7 @@ Mỗi nơi viết ngày, số, tiền một kiểu. `Intl` có sẵn trong JavaS
 ## `Temporal`
 
 `Date` có nhiều cái bẫy, xem phần Lỗi hay gặp. `Temporal` là API mới tách rõ từng khái niệm: `Temporal.Instant` cho thời điểm, `Temporal.PlainDate` cho ngày trên lịch, `Temporal.ZonedDateTime` cho thời điểm kèm múi giờ. Theo roadmap của track, nó bật sẵn từ Node.js 26. Code trong bài chạy trên Node.js 22 nên dùng
-`Date`; đoạn `Temporal` dưới đây **chưa được chạy** ở đây.
+`Date`; đoạn `Temporal` dưới đây không nằm trong `run.sh`; nó đã được chạy riêng trên Node.js 26.15.
 
 ```js
 // Node.js 26 or newer

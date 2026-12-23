@@ -21,7 +21,11 @@
 
 ## Đợt 2: các track khác
 
-Phân người khi tới từng bậc. Số trong bảng là số bài còn thiếu.
+Số trong bảng là số bài còn thiếu. Người viết:
+
+- sonnet-1: fastapi, django, postgresql, mysql, react/core, nextjs.
+- sonnet-2: queue/core, redis, rabbitmq, kafka, react-native/core, expo.
+- sonnet-3: java/core, nodejs/core, spring, spring-boot, express, nestjs.
 
 | Track | L1 | L2 | L3 | L4 | Đã nhận |
 |---|---|---|---|---|---|
@@ -66,17 +70,17 @@ Q yêu cầu ngày 2026-12-23: rà L0 trước, rồi tới các bài khác đã
 | Phần | Số bài | Chạy lại | Đọc | Đã sửa |
 |---|---|---|---|---|
 | L0, 9 track | 77 | xong | xong | định danh tiếng Anh ở `database/core`, `nodejs/javascript`, `react/core`; test chập chờn ở `react/core#003`; `llm/core#002` thêm việc Claude API bỏ temperature |
-| database/core L1–L4 | 32 | xong | chưa | |
-| dsa/core L1–L4 | 52 | xong | chưa | |
-| git/core L1–L4 | 29 | xong | chưa | |
-| java/core L1–L3 (tới 043), L4 | 39 | xong | chưa | `run.sh` của L3 rớt khi JVM in "Picked up JAVA_TOOL_OPTIONS"; 043 chạy trong image Maven |
-| nodejs/core L1–L4 | 29 | xong | chưa | |
-| nodejs/javascript L1–L4 | 40 | xong | chưa | |
-| python/core L1–L4 | 58 | xong | chưa | |
-| python/django L2 | 11 | xong | chưa | |
-| python/fastapi L2 | 10 | xong | chưa | |
-| queue/core L1, L3 | 10 | xong | chưa | |
-| database/mysql, postgresql L1 | 10 | xong | chưa | |
+| database/core L1–L4 | 32 | xong | xong | |
+| dsa/core L1–L4 | 52 | xong | đọc quiz, soát câu theo phiên bản trong lesson | đáp án quiz 021 câu 2, đề câu 3; quiz 018 ẩn đáp án |
+| git/core L1–L4 | 29 | xong | đọc quiz, soát câu theo phiên bản trong lesson | |
+| java/core L1–L3 (tới 043), L4 | 39 | xong | đọc quiz, soát câu theo phiên bản trong lesson | `run.sh` của L3 rớt khi JVM in "Picked up JAVA_TOOL_OPTIONS"; 043 chạy trong image Maven |
+| nodejs/core L1–L4 | 29 | xong | đọc quiz, soát câu theo phiên bản trong lesson | 026: npm 12 chặn script lúc cài theo mặc định |
+| nodejs/javascript L1–L4 | 40 | xong | đọc quiz, soát câu theo phiên bản trong lesson | 037: đoạn `Temporal` đã chạy trên Node.js 26 |
+| python/core L1–L4 | 58 | xong | đọc quiz, soát câu theo phiên bản trong lesson | |
+| python/django L2 | 11 | xong | xong | 011: câu về `SECRET_KEY` |
+| python/fastapi L2 | 10 | xong | xong | |
+| queue/core L1, L3 | 10 | xong | xong | |
+| database/mysql, postgresql L1 | 10 | xong | xong | postgresql 002: câu SQL trong quiz câu 6 |
 
 Bảy bài `python/core` (038, 040, 041, 044, 046, 047, 048) cần image `ladder-pycore`; FastAPI và Django cần `ladder-pyweb`.
 `java/core` 044–051 mới có `code/`, chưa có `lesson.md` và `quiz.md`.

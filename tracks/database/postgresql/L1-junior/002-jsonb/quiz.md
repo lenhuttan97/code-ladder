@@ -5,7 +5,7 @@
 3. `@>` hỏi điều gì? Viết điều kiện "có nhãn `sale`" cho `{"tags": ["new", "sale"]}`.
 4. Khóa không tồn tại thì `->>` trả về gì?
 5. Index GIN giúp điều kiện nào: `attrs @> '{"a": 1}'` hay `attrs ->> 'a' = '1'`?
-6. **Đoán kết quả.** `SELECT '{"a": 1, "b": 2}'::jsonb || '{"b": 3}' - 'a';` (`-` ưu tiên hơn `||`).
+6. **Đoán kết quả.** `SELECT '{"a": 1, "b": 2}'::jsonb || '{"b": 3}'::jsonb - 'a';` (`-` ưu tiên hơn `||`).
 7. **Tìm lỗi.** Lọc `attrs ->> 'price' < '90'` lại lấy ra cả hàng giá 100. Vì sao?
 8. **Tìm lỗi.** Cập nhật `attrs || '{"address": {"city": "Huế"}}'` làm mất mã bưu chính.
 9. Cột thường hay `jsonb`: (a) email người dùng; (b) phản hồi nguyên bản của cổng thanh toán; (c) khóa của danh mục?

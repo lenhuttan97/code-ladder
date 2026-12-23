@@ -13,7 +13,7 @@ Trả lời mà không mở lại bài.
 
 <details><summary>Đáp án gợi ý</summary>
 
-1. Có: script `preinstall`, `postinstall`.
+1. Với npm 11 trở về trước thì có: script `preinstall`, `postinstall`. Từ npm 12, chúng bị chặn cho tới khi bạn cho phép.
 2. 2.1.5 và 2.9.0.
 3. `install` sửa lockfile; `ci` báo lỗi và dừng.
 4. Ưu tiên thấp hơn, vẫn nâng cấp khi thuận tiện. Kiểm tra xem CI có xử lý dữ liệu lạ bằng nó không.
