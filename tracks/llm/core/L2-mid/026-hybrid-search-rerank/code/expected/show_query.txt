@@ -1,0 +1,5 @@
+Hỏi: Đi xe đến thì gửi ở đâu?
+Đúng: Bãi đỗ xe máy ở tầng hầm, miễn phí cho khách mua hàng.
+bm25    vị trí 1, đứng đầu: Bãi đỗ xe máy ở tầng hầm, miễn phí cho khách mua hàng.
+vector  vị trí 5, đứng đầu: Phí giao hàng đi tỉnh khác là 35.000 đồng.
+rrf     vị trí 2, đứng đầu: Phí giao hàng đi tỉnh khác là 35.000 đồng.

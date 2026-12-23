@@ -1,0 +1,11 @@
+Hỏi: Củ sạc được bảo hành bao lâu?
+Đáp: Phụ kiện như cáp và củ sạc được bảo hành 6 tháng [1].
+Nguồn: ['Bảo hành > Thời gian']
+Hỏi: Số điện thoại tổng đài là bao nhiêu?
+Đáp: Không đủ thông tin trong tài liệu.
+Nguồn: []
+--- prompt của câu đầu (đoạn đầu tiên) ---
+<documents>
+<document id="1" source="Bảo hành > Thời gian">
+Thiết bị điện tử được 12 tháng. Phụ kiện như cáp và củ sạc được 6 tháng. Pin rời được 3 tháng. Thời gian tính từ ngày giao thành công.
+

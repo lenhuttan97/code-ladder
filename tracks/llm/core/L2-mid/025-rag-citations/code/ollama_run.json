@@ -1,0 +1,42 @@
+{
+ "recorded": "2026-12-23",
+ "model": "llama3.1:8b",
+ "answers": {
+  "plain": {
+   "Muốn đổi sang cỡ khác thì có bao nhiêu ngày?": "Theo tài liệu được đưa, thời hạn đổi trả sản phẩm là 15 ngày kể từ lúc nhận hàng. Vì vậy, bạn có thể đổi sang cỡ khác trong vòng 15 ngày kể từ lúc nhận hàng.",
+   "Tôi muốn trả lại hàng, hạn là khi nào?": "Theo tài liệu được đưa, thời hạn để trả lại hàng là 30 ngày kể từ lúc nhận hàng.",
+   "Trả bằng ví điện tử thì bao lâu có tiền?": "Theo tài liệu được đưa, tiền được chuyển về đúng phương thức bạn đã dùng để thanh toán, ví điện tử nhận trong 24 giờ.",
+   "Đổi ý gửi hàng về thì ai trả tiền ship?": "Theo tài liệu được đưa, nếu khách hàng đổi ý gửi hàng về, thì phí gửi về là 25.000 đồng, trừ vào số tiền hoàn.",
+   "Trong thành phố mua bao nhiêu thì khỏi trả phí giao?": "Theo tài liệu được đưa, bạn có thể không phải trả phí giao nếu đơn hàng của bạn từ 300.000 đồng.",
+   "Ship về tỉnh mất mấy hôm?": "Theo tài liệu được đưa, thời gian dự kiến để giao hàng về tỉnh là 3 đến 5 ngày.",
+   "Thùng hàng bị bẹp thì làm gì?": "Theo tài liệu được đưa, nếu thùng hàng bị móp hoặc rách, bạn cần quay video lúc mở và báo lại trong vòng 48 giờ.",
+   "Củ sạc được bảo hành bao lâu?": "Củ sạc được bảo hành 6 tháng.",
+   "Sửa lâu quá thì tôi được gì?": "Theo tài liệu được đưa, nếu sửa chữa quá 30 ngày, bạn sẽ được đổi máy mới cùng loại.",
+   "Trong lúc chờ sửa có máy để xài không?": "Có, khách hàng có thể mượn máy trong lúc chờ sửa chữa nếu họ có thẻ thành viên hạng vàng. Họ cần đặt cọc 500.000 đồng và sẽ nhận lại đủ khi trả máy nguyên vẹn.",
+   "Cửa hàng có trả góp không lãi suất không?": "Xin lỗi, nhưng thông tin về trả góp không lãi suất không được đề cập trong các tài liệu được cung cấp.",
+   "Số điện thoại tổng đài là bao nhiêu?": "Xin lỗi, nhưng thông tin về số điện thoại tổng đài không được tìm thấy trong các tài liệu đã được đưa ra.",
+   "Có giao hàng ra nước ngoài không?": "Không có thông tin về giao hàng ra nước ngoài trong các tài liệu được đưa ra.",
+   "Mua số lượng lớn được chiết khấu bao nhiêu phần trăm?": "Xin lỗi, nhưng tôi không thấy thông tin về chiết khấu cho số lượng lớn trong các tài liệu được cung cấp.",
+   "Bảo hành màn hình bị điểm chết thế nào?": "Câu trả lời: Không được bảo hành. Hao mòn bình thường như trầy vỏ không tính là lỗi.",
+   "Cửa hàng ở Đà Nẵng nằm ở đường nào?": "Xin lỗi, nhưng thông tin về địa chỉ cửa hàng ở Đà Nẵng không được tìm thấy trong các tài liệu được cung cấp."
+  },
+  "grounded": {
+   "Muốn đổi sang cỡ khác thì có bao nhiêu ngày?": "Không đủ thông tin trong tài liệu.",
+   "Tôi muốn trả lại hàng, hạn là khi nào?": "30 ngày kể từ lúc nhận [1].",
+   "Trả bằng ví điện tử thì bao lâu có tiền?": "Trong 24 giờ [1].",
+   "Đổi ý gửi hàng về thì ai trả tiền ship?": "Nếu bạn đổi ý thì phí gửi về là 25.000 đồng, trừ vào số tiền hoàn. [1]",
+   "Trong thành phố mua bao nhiêu thì khỏi trả phí giao?": "Không đủ thông tin trong tài liệu.",
+   "Ship về tỉnh mất mấy hôm?": "Thời gian dự kiến là 3 đến 5 ngày. [1]",
+   "Thùng hàng bị bẹp thì làm gì?": "Không đủ thông tin trong tài liệu.",
+   "Củ sạc được bảo hành bao lâu?": "6 tháng [1].",
+   "Sửa lâu quá thì tôi được gì?": "Nếu quá 30 ngày chưa sửa xong, bạn được đổi máy mới cùng loại. [1]",
+   "Trong lúc chờ sửa có máy để xài không?": "Nếu bạn có thẻ thành viên hạng vàng, bạn có thể mượn máy trong lúc chờ sửa. Bạn cần đặt cọc 500.000 đồng và nhận lại đủ khi trả máy nguyên vẹn. [3]",
+   "Cửa hàng có trả góp không lãi suất không?": "Không đủ thông tin trong tài liệu.",
+   "Số điện thoại tổng đài là bao nhiêu?": "Không đủ thông tin trong tài liệu.",
+   "Có giao hàng ra nước ngoài không?": "Không đủ thông tin trong tài liệu.",
+   "Mua số lượng lớn được chiết khấu bao nhiêu phần trăm?": "Không đủ thông tin trong tài liệu.",
+   "Bảo hành màn hình bị điểm chết thế nào?": "Không đủ thông tin trong tài liệu.",
+   "Cửa hàng ở Đà Nẵng nằm ở đường nào?": "Không đủ thông tin trong tài liệu."
+  }
+ }
+}

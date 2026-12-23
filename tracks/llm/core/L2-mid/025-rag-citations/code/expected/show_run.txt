@@ -1,0 +1,6 @@
+Hỏi: Bảo hành màn hình bị điểm chết thế nào?
+  plain   : Câu trả lời: Không được bảo hành. Hao mòn bình thường như trầy vỏ không tính là lỗi.
+  grounded: Không đủ thông tin trong tài liệu.
+Hỏi: Thùng hàng bị bẹp thì làm gì?
+  plain   : Theo tài liệu được đưa, nếu thùng hàng bị móp hoặc rách, bạn cần quay video lúc mở và báo lại trong vòng 48 giờ.
+  grounded: Không đủ thông tin trong tài liệu.

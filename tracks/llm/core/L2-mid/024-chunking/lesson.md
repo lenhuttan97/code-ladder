@@ -91,7 +91,7 @@ Nhìn đoạn thật trước khi đo:
 ```python
 from chunking import by_chars, by_sections, documents
 
-text = documents()["doi-tra.md"]
+text = documents()["returns.md"]
 for chunk in by_chars(text, 100)[1:4]:
     print(repr(chunk))
 print("---")
@@ -266,13 +266,13 @@ def with_sentence_overlap(chunks):
 ```python
 from chunking import by_chars, documents
 
-chunks = by_chars(documents()["giao-hang.md"], size=200, overlap=200)
+chunks = by_chars(documents()["shipping.md"], size=200, overlap=200)
 ```
 
 ```
 Traceback (most recent call last):
   File "broken_overlap.py", line 3, in <module>
-    chunks = by_chars(documents()["giao-hang.md"], size=200, overlap=200)
+    chunks = by_chars(documents()["shipping.md"], size=200, overlap=200)
   File "chunking.py", line 14, in by_chars
     return [text[start : start + size] for start in range(0, len(text) - overlap, step)]
                                                     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -293,7 +293,7 @@ question = "Trong lúc chờ sửa có máy để xài không?"
 fragment = "được mượn máy trong lúc chờ"
 for strategy in ["theo mục", "mục, bỏ tiêu đề"]:
     ranked = ranked_chunks(question, chunks_for(strategy))
-    print(f"{strategy}: vị trí {position(ranked, 'bao-hanh.md', fragment)}")
+    print(f"{strategy}: vị trí {position(ranked, 'warranty.md', fragment)}")
 ```
 
 ```

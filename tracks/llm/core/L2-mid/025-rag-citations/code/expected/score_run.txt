@@ -1,0 +1,7 @@
+mô hình llama3.1:8b, ghi ngày 2026-12-23
+[plain]
+  có đáp án trong tài liệu: đúng 10/10, từ chối nhầm 0, có trích số 0
+  không có đáp án: từ chối đúng câu mẫu 0/6
+[grounded]
+  có đáp án trong tài liệu: đúng 7/10, từ chối nhầm 3, có trích số 7
+  không có đáp án: từ chối đúng câu mẫu 6/6
