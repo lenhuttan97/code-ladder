@@ -127,6 +127,13 @@ as a full SDD run, tracked in `video-engine/productions/<group>/<track>/<nnn>-<s
 
 - Step by step, with commands: `docs/video-workflow.md`.
 - Style and required segments: `docs/video-style.md`. L0 lessons get `beginner` videos (everyday analogies, no code); L1–L4 get `tech` videos (deeper each level; abstract ideas shown with animated diagrams; real code, X-vs-Y and Java/Python/Node.js comparisons).
+- **Length of a long video** (Q, 2026-12-23): aim for 10–15 minutes; 8 minutes is the
+  minimum. A lesson with much content may run longer, with no upper limit. When a lesson is
+  short, add worked examples, "try it" questions with answers, comparisons or common
+  mistakes from `lesson.md` and `quiz.md`; if that is not enough, extend the lesson first.
+- **Never pad.** A video must not drag or bore the viewer: each scene brings a new idea,
+  example or question. Cut a scene that only repeats an earlier one, even when the video
+  gets shorter. Below 8 minutes, add content, never filler. Details: `docs/video-style.md`, "Độ dài".
 - The machine has no discrete GPU: TTS, subtitles and rendering run on CPU.
 - HyperFrames is the compositor: keeps timeline, voice, background music, SFX, captions, transitions between scenes. Remotion, ManimCE, Three.js, VHS are clip generators: render a scene to a clip (with alpha channel when needed), HyperFrames places the clip into the scene as a video layer. Engine chosen per scene type, not per track (default `hyperframes`; `formula` = ManimCE, `scene-3d` = Three.js), see `video-engine/schema/scene-catalog.json`.
 - Three.js scenes must render from a given time `t` (seekable), never from a free-running `requestAnimationFrame` loop.

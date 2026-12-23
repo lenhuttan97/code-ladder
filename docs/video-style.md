@@ -22,12 +22,16 @@ video gần nhất).
 
 ### Độ dài
 
-- Video dài (YouTube): **5–15 phút, không được ngắn hơn 5 phút.** Gọn như ByteByteGo,
-  không dài như freeCodeCamp. 15 phút là mức trung bình, không phải giới hạn
-  cứng: vượt một chút vẫn được nếu nội dung cần. Chỉ tách thành hai bài khi
-  video dài hẳn ra, mỗi phần đứng riêng được. Ngắn hơn 5 phút thì bổ sung ví
-  dụ, so sánh hoặc lỗi hay gặp, hoặc gộp với bài kế bên.
-  Nội dung dưới 5 phút chỉ làm video ngắn.
+- Video dài (YouTube): **nhắm 10–15 phút, tối thiểu 8 phút** (Q, 2026-12-23). Bài nhiều
+  nội dung thì dài bao nhiêu cũng được; tách thành hai bài khi mỗi phần đứng riêng được.
+- Bài ít nội dung thì thêm ví dụ làm từng bước, câu "thử ngay" kèm đáp án, so sánh, lỗi
+  hay gặp, lấy từ `lesson.md` và `quiz.md`. Vẫn thiếu thì bổ sung bài học trước.
+- **Không lê thê.** Kiểm từng cảnh trước khi duyệt kịch bản:
+  - Bỏ cảnh này đi, người xem có mất một ý, ví dụ hoặc câu hỏi mới không? Không mất thì cắt.
+  - Không nói lại ý cũ bằng câu khác. Ôn lại thì phải bắt người xem tự trả lời.
+  - Đổi kiểu cảnh và cách kể: không quá 3 cảnh liền nhau cùng một bố cục.
+  - Mỗi 60–110 s có một khoảnh khắc đổi nhịp: `react`, câu đố, hoặc kết quả bất ngờ.
+  - Mỗi phần mở bằng một câu hỏi hoặc tình huống mà phần đó trả lời.
 - TikTok hay video dọc: **hơn 1 phút, tối đa 5 phút.** Là bản tóm tắt của cả
   bài: lướt qua các ý chính, mỗi ý vài câu, gọn như minutephysics; câu mồi
   trong 3 giây đầu.
@@ -49,7 +53,7 @@ Loại video đi theo `level` của bài, không chọn riêng:
 | Mở đầu | một chuyện đời thường ("Tại sao Google tìm nhanh vậy?") | một lỗi hoặc một câu hỏi kỹ thuật ("Vì sao câu SELECT này chậm?") |
 | Cách giải thích | so sánh với đời thường; thuật ngữ nào cũng phải giải nghĩa ngay | khái niệm trừu tượng giải thích bằng sơ đồ và chuyển động; phần cụ thể bằng code thật và kết quả chạy thật |
 | Code trên màn hình | không có, hoặc tối đa một dòng để minh hoạ | bắt buộc, lấy từ `code/` |
-| Độ dài | 5–15 phút (trung bình) | 5–15 phút (trung bình) |
+| Độ dài | 10–15 phút, tối thiểu 8 | 10–15 phút, tối thiểu 8 |
 
 Cùng một chủ đề có thể xuất hiện ở cả hai mức. Ví dụ, chủ đề index trong
 database:

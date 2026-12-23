@@ -9,7 +9,8 @@ video. Quy tắc nằm ở `AGENTS.md`, mục "Reuse and index".
 |---|---|---|
 | Viết, dựng, kiểm bài học | `tools/lesson-rest/` (`mk.py`, `snap.sh`, `check.sh`, `lint.sh`, `accept.sh`) | `tools/lesson-rest/README.md` |
 | Khung code, Docker image cho bài học | `tools/lesson-rest/templates/`, `tools/lesson-rest/img/` | `tools/lesson-rest/README.md` |
-| Tạo, dựng, kiểm video | `video-engine/tools/video_tools/` (`scaffold`, `check_storyboard`, `build_project`, `retime`, `xfade`, `frame_check`, `loudness`, `srt`, `library`) | `AGENTS.md`, "Installed tools" |
+| Tạo, dựng, kiểm video | `video-engine/tools/video_tools/` (`scaffold`, `fill_storyboard`, `check_storyboard`, `build_project`, `retime`, `xfade`, `frame_check`, `loudness`, `srt`, `library`) | `AGENTS.md`, "Installed tools" |
+| Dựng và render một video bằng hai lệnh; hướng dẫn cho worker và người kiểm | `video-engine/tools/video.sh` (`build`, `render`), `WORKER.md`, `REVIEWER.md` | `video-engine/tools/WORKER.md` |
 | Giọng đọc | `video-engine/voice/tts.py` | `video-engine/voice/README.md` |
 | Cắt, ghép footage | `.claude/skills/ffmpeg-skill/` | `AGENTS.md`, "Footage tools" |
 | Vẽ mascot | `video-engine/brand/build_mascot.py` | `video-engine/brand/README.md` |
@@ -33,6 +34,8 @@ Bộ cũ `tools/lesson-l2/`, `tools/lesson-l3/`, `tools/lesson-l4/` giữ để 
 | Bài | Định dạng | File | Trạng thái |
 |---|---|---|---|
 | llm/core 001 | ngắn | `llm/L0-beginner/llm-core-001-what-is-generative-ai-tiktok.mp4` | chờ Q duyệt |
+| llm/core 002 | ngắn | `llm/L0-beginner/llm-core-002-how-llm-works-tiktok.mp4` | chờ Q duyệt |
+| llm/core 003 | ngắn | `llm/L0-beginner/llm-core-003-llm-limits-tiktok.mp4` | chờ Q duyệt |
 | llm/core 007 | ngắn | `llm/L0-beginner/llm-core-007-writing-prompts-tiktok.mp4` | chờ Q duyệt |
 | java/core 019 | ngắn | `demo/java-core-019-hashmap-tiktok.mp4` | mẫu |
 | java/core 019 | dài | `demo/java-core-019-hashmap-youtube-sample.mp4` | mẫu, có `.srt` |

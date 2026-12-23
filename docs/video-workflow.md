@@ -1,6 +1,6 @@
 # Quy trình làm một video
 
-Áp dụng cho một bài học. Mỗi bài cho ra hai video: video dài, đăng YouTube (5–15 phút, 15 là mức trung bình, không ngắn hơn 5 phút, 1920×1080) và video ngắn, khổ dọc, đăng TikTok / Shorts (hơn 1 phút, tối đa 5 phút, 1080×1920, câu mồi trong 3 giây đầu; chốt bằng "bản đầy đủ trong mô tả và bình luận", không nhắc YouTube). Tên định dạng trong lệnh và thư mục vẫn là `youtube` / `tiktok`. Hai video làm theo cùng các bước dưới đây; có thể làm chỉ một định dạng (xem mục (h) bên dưới).
+Áp dụng cho một bài học. Mỗi bài cho ra hai video: video dài, đăng YouTube (nhắm 10–15 phút, tối thiểu 8 phút, 1920×1080) và video ngắn, khổ dọc, đăng TikTok / Shorts (hơn 1 phút, tối đa 5 phút, 1080×1920, câu mồi trong 3 giây đầu; chốt bằng "bản đầy đủ trong mô tả và bình luận", không nhắc YouTube). Tên định dạng trong lệnh và thư mục vẫn là `youtube` / `tiktok`. Hai video làm theo cùng các bước dưới đây; có thể làm chỉ một định dạng (xem mục (h) bên dưới).
 
 Phong cách (độ dài, tiêu đề, cấu trúc, hình ảnh): `docs/video-style.md`.
 

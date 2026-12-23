@@ -32,7 +32,7 @@ subagent. At ⛔ set `waiting-Q`.
 |---|---|---|---|
 | 1 | Read `lesson.md`. Pick format (short / long) and kind: `beginner` for L0, `tech` for L1+ (`docs/video-style.md` "Hai loại video"). Write ONE sentence: "this video solves …". A short video solves exactly one problem. | lesson front matter is `status: verified`; the sentence is in the plan Notes | lesson not verified: stop, tell Q |
 | 2 | Split into the required segments of the format: `docs/video-style.md` "Cấu trúc một video ngắn" / "Cấu trúc một video dài" and "Phần bắt buộc trong video tech/beginner". Short video: hook (0–3 s) → context → 2–3 main ideas in pictures (diagram / analogy / compare / stat) → twist (`mistake` + `react`) → answer + CTA; at most 1–2 `code` scenes of ≤ 8 lines, no `terminal`. Long video: the full structure of "Cấu trúc một video dài". | every required segment is present; one idea per segment | fix the list |
-| 3 | Write `<production>/assets/voice-<fmt>.txt`: **one line per scene**, in scene order, spoken Vietnamese, short sentences. | read aloud (≈ 150 words/min): short 60–120 s (up to 180 s is fine, 5 min max), long 5–15 min (`docs/video-style.md` "Độ dài"); rules below all hold | rewrite the long lines |
+| 3 | Write `<production>/assets/voice-<fmt>.txt`: **one line per scene**, in scene order, spoken Vietnamese, short sentences. | read aloud (≈ 150 words/min): short 60–120 s (up to 180 s is fine, 5 min max), long 10–15 min, at least 8, longer when the content needs it, never padded (`docs/video-style.md` "Độ dài"); rules below all hold | rewrite the long lines |
 | 4 ⛔ | Send Q the script, the scene list and the estimated length. | Q approves (log it in "Q decisions") | go back to Step 2 or 3 as Q says |
 
 ## Script rules (check each before Step 4)

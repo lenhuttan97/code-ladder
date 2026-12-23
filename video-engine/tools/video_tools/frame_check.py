@@ -17,6 +17,9 @@ Dong chu phu duoc loai khoi ca hai kiem tra (still va coverage).
 from __future__ import annotations
 
 import argparse
+import multiprocessing
+import os
+import statistics
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -73,8 +76,22 @@ def histogram_mode(gray: bytes, width: int, height: int) -> int:
     return best
 
 
-def measure(gray: bytes, width: int, height: int, bg: int, fmt: str = "tiktok") -> FrameStats:
-    """Doc mot khung xam co nen da biet (bg).
+def row_backgrounds(gray: bytes, width: int, height: int) -> list[int]:
+    """Nen cua tung hang pixel, do o hai mep khung (ngoai cot noi dung).
+
+    Mode cua ca khung khong dung duoc: the lon dong mau chiem nhieu pixel nhat se bi coi la nen.
+    """
+    near, far = max(1, width // 135), max(2, width // 14)
+    backgrounds = []
+    for y in range(height):
+        row = gray[y * width:(y + 1) * width]
+        backgrounds.append(int(statistics.median(row[near:far] + row[width - far:width - near])))
+    return backgrounds
+
+
+def measure(gray: bytes, width: int, height: int, bg: int, fmt: str = "tiktok",
+            row_bg: list[int] | None = None) -> FrameStats:
+    """Doc mot khung xam co nen da biet (bg; row_bg: nen rieng tung hang cho coverage).
 
     - blank: True khi >= 99% pixel trong +/-6 cua bg.
     - coverage: cell coverage (6x10 tiktok / 10x6 youtube). Mot cell duoc dem
@@ -116,10 +133,11 @@ def measure(gray: bytes, width: int, height: int, bg: int, fmt: str = "tiktok") 
             cell_diff = 0
             for y in range(cy0, cy1):
                 base = y * width
+                line_bg = row_bg[y] if row_bg else bg
                 for x in range(cx0, cx1):
                     if _in_zones(y, x, zones):
                         cell_pixels += 1
-                        if abs(gray[base + x] - bg) > _CHANGED_DIFF:
+                        if abs(gray[base + x] - line_bg) > _CHANGED_DIFF:
                             cell_diff += 1
             if cell_pixels > 0 and (cell_diff / cell_pixels) >= _CELL_COVERED_FRAC:
                 covered += 1
@@ -160,13 +178,36 @@ def frame_changed(a: bytes, b: bytes, width: int, height: int, fmt: str = "tikto
     return (changed / checked) >= threshold
 
 
+_job: tuple = ()  # (frames, width, height, fmt), shared with forked workers without copying the frames
+
+
+def _inspect_frame(index: int) -> tuple[FrameStats, bool]:
+    """So do cua mot khung, va khung co khac khung truoc khong."""
+    frames, width, height, fmt = _job
+    gray = frames[index][1]
+    stats = measure(gray, width, height, histogram_mode(gray, width, height), fmt=fmt,
+                    row_bg=row_backgrounds(gray, width, height))
+    changed = index == 0 or frame_changed(frames[index - 1][1], gray, width, height, fmt=fmt)
+    return stats, changed
+
+
+def _inspect_all(frames, width: int, height: int, fmt: str, workers: int) -> list[tuple[FrameStats, bool]]:
+    global _job
+    _job = (frames, width, height, fmt)
+    if workers <= 1:
+        return [_inspect_frame(i) for i in range(len(frames))]
+    with multiprocessing.get_context("fork").Pool(workers) as pool:
+        return pool.map(_inspect_frame, range(len(frames)), chunksize=4)
+
+
 def analyze_frames(
-    frames: list[tuple[int, bytes]], width: int, height: int, max_still_s: int, every: int = 1, fmt: str = "tiktok"
+    frames: list[tuple[int, bytes]], width: int, height: int, max_still_s: int, every: int = 1, fmt: str = "tiktok",
+    workers: int = 1,
 ) -> list[str]:
     """Chay quy trac loi tren danh sach (second, bytes); tra ve danh sach thong bao loi."""
     messages: list[str] = []
 
-    prev_gray = None
+    inspected = _inspect_all(frames, width, height, fmt, workers)
     still_start = None  # giay cua mau giong dau tien trong doan im hien tai
     low_cov_start = None  # giay bat dau doan coverage thap
 
@@ -184,9 +225,7 @@ def analyze_frames(
             )
         low_cov_start = None
 
-    for index, (second, gray) in enumerate(frames):
-        bg = histogram_mode(gray, width, height)
-        stats = measure(gray, width, height, bg, fmt=fmt)
+    for index, ((second, _), (stats, changed)) in enumerate(zip(frames, inspected)):
 
         # Bat khung trang (bat ky khung nao cung bao loi).
         if stats.blank:
@@ -200,13 +239,11 @@ def analyze_frames(
             close_low_cov(second)
 
         # Chay im: cac mau kep nhau khong thay doi (tru dong chu).
-        if prev_gray is not None and not frame_changed(prev_gray, gray, width, height, fmt=fmt):
+        if not changed:
             if still_start is None:
                 still_start = frames[index - 1][0]
         else:
             close_still(second)
-
-        prev_gray = gray
 
     end = frames[-1][0] + every if frames else 0
     close_still(end)
@@ -278,7 +315,8 @@ def main(argv: list[str] | None = None) -> int:
         print("không trích xuất được khung nào", file=sys.stderr)
         return 2
 
-    messages = analyze_frames(frames, width, height, max_still_s, args.every, fmt=args.format)
+    messages = analyze_frames(frames, width, height, max_still_s, args.every, fmt=args.format,
+                              workers=max(1, (os.cpu_count() or 2) // 3))
     for msg in messages:
         print(msg)
 

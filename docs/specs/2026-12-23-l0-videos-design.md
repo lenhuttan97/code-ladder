@@ -26,13 +26,16 @@ Người xem thử đầu tiên là Q.
 ## Phạm vi mỗi bài
 
 - Một **video ngắn** (9:16, 60–180 s, giải trọn một vấn đề) và một **video dài**
-  (16:9, từ 5 phút, dạy đủ mục tiêu của bài).
+  (16:9, nhắm 10–15 phút, tối thiểu 8, dạy đủ mục tiêu của bài, không lê thê; Q đổi từ
+  5 phút ngày 2026-12-23).
 - Loại `beginner`: không có cảnh `code`, `terminal`, `mistake`. Trên màn hình tối
   đa một dòng code để minh hoạ. Phần thực hành code ở lại trong `lesson.md`.
 - Mỗi khái niệm có một so sánh đời thường. Thuật ngữ tiếng Anh được giải nghĩa
   ngay trong câu có nó. Mỗi video dài có một cảnh "trong thực tế" và một cảnh
   "thử ngay" (câu hỏi kèm vài giây để người xem tự trả lời).
-- Nội dung chỉ lấy từ `lesson.md`. Không thêm số liệu hay khẳng định mới.
+- Nội dung chỉ lấy từ `lesson.md` và `quiz.md` của bài. Không thêm số liệu hay khẳng định
+  mới. Video dài đủ thời lượng nhờ thêm ví dụ, bài làm cùng, câu hỏi ôn và lỗi hay gặp,
+  không kéo dài câu. Thiếu chất liệu thì bổ sung `lesson.md` (có nguồn) trước.
 
 ## Quy trình và quyền duyệt
 
@@ -65,7 +68,7 @@ của Q. `lesson.md` chuyển `recorded` khi cả hai bản render đã qua ki�
 ## Tiêu chí chấp nhận
 
 - Mục "Tiêu chí đạt của một video" trong spec 2026-12-19.
-- Video dài từ 5 phút trở lên; video ngắn 60–180 s và không nhắc YouTube.
+- Video dài nhắm 10–15 phút, tối thiểu 8 phút, không có cảnh lặp ý; video ngắn 60–180 s và không nhắc YouTube.
 - Người mới xem xong làm được phần "Mục tiêu" của bài mà không cần đọc lesson.
 - Mọi con số, tên riêng, ngày tháng trong lời đọc có trong `lesson.md`.
 

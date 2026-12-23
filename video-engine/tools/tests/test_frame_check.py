@@ -105,6 +105,31 @@ class TestFrameCheck(unittest.TestCase):
             b[1450 * W + x] = 100
         self.assertFalse(frame_changed(a, bytes(b), W, H, fmt="tiktok"))
 
+    def test_large_flat_card_is_content_not_background(self):
+        # the card colour is the most frequent one in the frame, yet the frame is full
+        buf = bytearray(b"".join(bytes([20 + 20 * y // H]) * W for y in range(H)))
+        for y in range(240, 1380):
+            buf[y * W + 120:y * W + 960] = bytes([65]) * 840
+        card = bytes(buf)
+        self.assertEqual(histogram_mode(card, W, H), 65)
+        self.assertLess(measure(card, W, H, 65).coverage, 0.6)  # the frame mode alone misses the card
+        frames = [(s, card) for s in range(6)]
+        msgs = analyze_frames(frames, W, H, max_still_s=3)
+        self.assertFalse(any("coverage" in m for m in msgs), msgs)
+
+    def test_parallel_result_equals_serial_result(self):
+        blank, card = gray_buffer(BG), non_bg_box(60, 120, 240, 960, 1380)
+        frames = [(s, card if s % 5 == 0 else blank) for s in range(8)]
+        serial = analyze_frames(frames, W, H, max_still_s=3, workers=1)
+        self.assertEqual(analyze_frames(frames, W, H, max_still_s=3, workers=2), serial)
+        self.assertTrue(serial)
+
+    def test_vertical_gradient_alone_is_not_content(self):
+        gradient = b"".join(bytes([20 + 60 * y // H]) * W for y in range(H))
+        frames = [(s, gradient) for s in range(6)]
+        msgs = analyze_frames(frames, W, H, max_still_s=3)
+        self.assertTrue(any("coverage" in m for m in msgs), msgs)
+
     def test_top_third_content_fails_coverage(self):
         # noi dung chi o mot phan tren (mo thay ~1/3 khung) -> coverage duoi 0.60
         buf = bytearray(bytes([BG]) * TOTAL)
