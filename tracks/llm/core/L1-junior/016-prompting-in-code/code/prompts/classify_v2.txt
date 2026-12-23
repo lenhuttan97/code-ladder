@@ -1,0 +1,18 @@
+Bạn phân loại tin nhắn khách gửi tới cửa hàng $shop.
+Chỉ trả lời đúng một nhãn: $labels.
+Nhân viên dùng nhãn để chuyển tin tới đúng người, nên không giải thích thêm.
+
+<examples>
+<example>
+<message>Đơn của mình chưa tới</message>
+<label>shipping</label>
+</example>
+<example>
+<message>Mình muốn trả lại áo vì chật</message>
+<label>return</label>
+</example>
+<example>
+<message>Bên mình mở cửa mấy giờ?</message>
+<label>other</label>
+</example>
+</examples>

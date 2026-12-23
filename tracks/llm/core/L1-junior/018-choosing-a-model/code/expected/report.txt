@@ -1,0 +1,9 @@
+Đo ngày 2026-12-23, CPU 16 luồng, không GPU, 12 câu
+
+llama3.1:8b: đúng 9/12, trung vị 1.64 giây
+  sai: 'Sao đơn đứng ở kho ba ngày rồi?' -> 'other' (đúng: shipping)
+  sai: 'Cho mình đổi địa chỉ nhận hàng' -> 'other' (đúng: shipping)
+  sai: 'Mua hai tuần rồi còn trả được không?' -> 'other' (đúng: return)
+
+bonsai-2:9b: đúng 11/12, trung vị 2.69 giây
+  sai: 'Cho mình đổi địa chỉ nhận hàng' -> 'other' (đúng: shipping)

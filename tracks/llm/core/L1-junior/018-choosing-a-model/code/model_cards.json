@@ -1,0 +1,11 @@
+{
+  "source": "ollama show <model>, xem ngày 2026-12-23",
+  "models": {
+    "llama3.1:8b": {"parameters": "8.0B", "context": 131072, "quantization": "Q4_K_M",
+                    "license": "Llama 3.1 Community License", "capabilities": ["completion", "tools"]},
+    "bonsai-2:9b": {"parameters": "9.0B", "context": 262144, "quantization": "Q2_0",
+                    "license": "Apache 2.0", "capabilities": ["completion", "vision", "tools", "thinking"]},
+    "qwen2.5-coder:1.5b-base": {"parameters": "1.5B", "context": 32768, "quantization": "Q4_K_M",
+                                "license": "Apache 2.0", "capabilities": ["completion", "insert"]}
+  }
+}

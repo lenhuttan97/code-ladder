@@ -1,0 +1,5 @@
+Sai: ('priority',) Input should be less than or equal to 5
+Kết quả: category='shipping' priority=5 order_id='DH-1042' (2 request)
+Sai: ('priority',) Input should be less than or equal to 5
+Sai: ('priority',) Input should be less than or equal to 5
+Kết quả: None (2 request)

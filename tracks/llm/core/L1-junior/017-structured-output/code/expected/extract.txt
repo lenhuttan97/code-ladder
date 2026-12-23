@@ -1,0 +1,4 @@
+category='shipping' priority=4 order_id='DH-1042'
+Ưu tiên cao: True
+{"type": "integer", "title": "Priority", "description": "{maximum: 5, minimum: 1}"}
+bắt buộc: ['category', 'priority', 'order_id'] | additionalProperties: False

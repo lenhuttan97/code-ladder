@@ -15,7 +15,7 @@
 
 | Người viết | Bài | Đã nhận |
 |---|---|---|
-| sonnet-1 | L1 013–021, rồi L3 034–039 và 043 | 3/16 |
+| sonnet-1 | L1 013–021, rồi L3 034–039 và 043 | 6/16 |
 | sonnet-2 | L2 022–033 | 3/12 |
 | sonnet-3 | L4 044–049, rồi L3 040–042, rồi L4 050–051 | 3/11 |
 
@@ -57,3 +57,26 @@ Phân người khi tới từng bậc. Số trong bảng là số bài còn thi�
 - Máy không có khóa API và không gọi API trả phí. Code dùng SDK `anthropic` thật; khi chạy `run.sh`, `base_url` trỏ vào server giả `fake_claude.py` nằm trong `code/`. Bài phải nói rõ output nào đến từ server giả và cách chạy với khóa thật.
 - Không trình bày output của server giả như câu trả lời hay chất lượng thật của mô hình. Số liệu so sánh chất lượng phải đến từ mô hình chạy cục bộ thật (Ollama), hoặc từ nguồn có trích dẫn.
 - Nguồn NonCommercial (AI Fluency, `rlhfbook.com`) chỉ để kiểm chứng.
+
+## Rà soát các bài đã có trước ngày 2026-12-23
+
+Q yêu cầu ngày 2026-12-23: rà L0 trước, rồi tới các bài khác đã có. Người rà: opus-1.
+"Chạy lại" là mọi `run.sh` in `PASS`. "Đọc" là đọc `lesson.md` và `quiz.md`.
+
+| Phần | Số bài | Chạy lại | Đọc | Đã sửa |
+|---|---|---|---|---|
+| L0, 9 track | 77 | xong | xong | định danh tiếng Anh ở `database/core`, `nodejs/javascript`, `react/core`; test chập chờn ở `react/core#003`; `llm/core#002` thêm việc Claude API bỏ temperature |
+| database/core L1–L4 | 32 | xong | chưa | |
+| dsa/core L1–L4 | 52 | xong | chưa | |
+| git/core L1–L4 | 29 | xong | chưa | |
+| java/core L1–L3 (tới 043), L4 | 39 | xong | chưa | `run.sh` của L3 rớt khi JVM in "Picked up JAVA_TOOL_OPTIONS"; 043 chạy trong image Maven |
+| nodejs/core L1–L4 | 29 | xong | chưa | |
+| nodejs/javascript L1–L4 | 40 | xong | chưa | |
+| python/core L1–L4 | 58 | xong | chưa | |
+| python/django L2 | 11 | xong | chưa | |
+| python/fastapi L2 | 10 | xong | chưa | |
+| queue/core L1, L3 | 10 | xong | chưa | |
+| database/mysql, postgresql L1 | 10 | xong | chưa | |
+
+Bảy bài `python/core` (038, 040, 041, 044, 046, 047, 048) cần image `ladder-pycore`; FastAPI và Django cần `ladder-pyweb`.
+`java/core` 044–051 mới có `code/`, chưa có `lesson.md` và `quiz.md`.

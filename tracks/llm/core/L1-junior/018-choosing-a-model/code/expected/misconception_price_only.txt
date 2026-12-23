@@ -1,0 +1,2 @@
+Chỉ nhìn giá: claude-haiku-5-5
+Giả sử một mô hình rẻ sai 20% của 1000 lượt, mỗi lượt sai sửa tay 3 phút: 10 giờ

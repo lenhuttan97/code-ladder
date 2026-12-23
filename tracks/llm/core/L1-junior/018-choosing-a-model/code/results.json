@@ -1,0 +1,163 @@
+{
+ "measured_on": "2026-12-23",
+ "machine": "CPU 16 luồng, không GPU",
+ "cases": 12,
+ "models": {
+  "llama3.1:8b": {
+   "correct": 9,
+   "median_seconds": 1.64,
+   "rows": [
+    {
+     "text": "Đơn của mình chưa tới",
+     "expected": "shipping",
+     "answer": "shipping",
+     "seconds": 1.1
+    },
+    {
+     "text": "Shipper gọi mà mình không nghe được, giao lại giúp nhé",
+     "expected": "shipping",
+     "answer": "shipping",
+     "seconds": 1.42
+    },
+    {
+     "text": "Sao đơn đứng ở kho ba ngày rồi?",
+     "expected": "shipping",
+     "answer": "other",
+     "seconds": 1.44
+    },
+    {
+     "text": "Cho mình đổi địa chỉ nhận hàng",
+     "expected": "shipping",
+     "answer": "other",
+     "seconds": 1.36
+    },
+    {
+     "text": "Áo bị chật, mình muốn đổi size",
+     "expected": "return",
+     "answer": "return",
+     "seconds": 1.71
+    },
+    {
+     "text": "Hàng bị vỡ, hoàn tiền cho mình",
+     "expected": "return",
+     "answer": "return",
+     "seconds": 1.91
+    },
+    {
+     "text": "Giày giao nhầm màu, gửi trả thế nào?",
+     "expected": "return",
+     "answer": "return",
+     "seconds": 1.57
+    },
+    {
+     "text": "Mua hai tuần rồi còn trả được không?",
+     "expected": "return",
+     "answer": "other",
+     "seconds": 1.81
+    },
+    {
+     "text": "Cửa hàng mở cửa mấy giờ?",
+     "expected": "other",
+     "answer": "other",
+     "seconds": 2.29
+    },
+    {
+     "text": "Bên bạn có tuyển cộng tác viên không?",
+     "expected": "other",
+     "answer": "other",
+     "seconds": 2.65
+    },
+    {
+     "text": "Cảm ơn shop, hàng đẹp lắm",
+     "expected": "other",
+     "answer": "other",
+     "seconds": 2.54
+    },
+    {
+     "text": "Có mã giảm giá tháng này không?",
+     "expected": "other",
+     "answer": "other",
+     "seconds": 1.36
+    }
+   ]
+  },
+  "bonsai-2:9b": {
+   "correct": 11,
+   "median_seconds": 2.69,
+   "rows": [
+    {
+     "text": "Đơn của mình chưa tới",
+     "expected": "shipping",
+     "answer": "shipping",
+     "seconds": 2.66
+    },
+    {
+     "text": "Shipper gọi mà mình không nghe được, giao lại giúp nhé",
+     "expected": "shipping",
+     "answer": "shipping",
+     "seconds": 2.68
+    },
+    {
+     "text": "Sao đơn đứng ở kho ba ngày rồi?",
+     "expected": "shipping",
+     "answer": "shipping",
+     "seconds": 2.44
+    },
+    {
+     "text": "Cho mình đổi địa chỉ nhận hàng",
+     "expected": "shipping",
+     "answer": "other",
+     "seconds": 3.06
+    },
+    {
+     "text": "Áo bị chật, mình muốn đổi size",
+     "expected": "return",
+     "answer": "return",
+     "seconds": 3.86
+    },
+    {
+     "text": "Hàng bị vỡ, hoàn tiền cho mình",
+     "expected": "return",
+     "answer": "return",
+     "seconds": 2.7
+    },
+    {
+     "text": "Giày giao nhầm màu, gửi trả thế nào?",
+     "expected": "return",
+     "answer": "return",
+     "seconds": 2.52
+    },
+    {
+     "text": "Mua hai tuần rồi còn trả được không?",
+     "expected": "return",
+     "answer": "return",
+     "seconds": 2.46
+    },
+    {
+     "text": "Cửa hàng mở cửa mấy giờ?",
+     "expected": "other",
+     "answer": "other",
+     "seconds": 3.5
+    },
+    {
+     "text": "Bên bạn có tuyển cộng tác viên không?",
+     "expected": "other",
+     "answer": "other",
+     "seconds": 4.08
+    },
+    {
+     "text": "Cảm ơn shop, hàng đẹp lắm",
+     "expected": "other",
+     "answer": "other",
+     "seconds": 2.74
+    },
+    {
+     "text": "Có mã giảm giá tháng này không?",
+     "expected": "other",
+     "answer": "other",
+     "seconds": 2.56
+    }
+   ]
+  }
+ }
+}

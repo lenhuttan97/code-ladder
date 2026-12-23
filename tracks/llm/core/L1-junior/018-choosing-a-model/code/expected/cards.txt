@@ -1,0 +1,4 @@
+mô hình                  tham số  context lượng tử giấy phép
+llama3.1:8b              8.0B      131072 Q4_K_M   Llama 3.1 Community License
+bonsai-2:9b              9.0B      262144 Q2_0     Apache 2.0
+qwen2.5-coder:1.5b-base  1.5B       32768 Q4_K_M   Apache 2.0

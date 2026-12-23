@@ -1,0 +1,4 @@
+return
+other (câu trả lời sai định dạng)
+phiên bản prompt: 05a17f9a
+<message>Giày bị rộng, đổi được không?</message>
