@@ -4,8 +4,8 @@ Date: 2026-12-19 · Level: light · Status: approved (Q, 2026-12-20: quy trình 
 
 ## Mục tiêu
 
-Chốt quy trình đã làm ra ba video mẫu (`out/gallery.mp4`,
-`out/java-core-019-hashmap-tiktok.mp4`, `out/java-core-019-hashmap-youtube-sample.mp4`)
+Chốt quy trình đã làm ra ba video mẫu (`out/demo/gallery.mp4`,
+`out/demo/java-core-019-hashmap-tiktok.mp4`, `out/demo/java-core-019-hashmap-youtube-sample.mp4`)
 thành ba skill. Video sau chỉ cần làm theo skill, không phải dò lại spec, plan
 và lịch sử hội thoại.
 
@@ -87,7 +87,7 @@ Luật cập nhật:
 5. **Không nhảy cóc**: không render (Step 18) trước khi Step 17 xong; không chạy
    `xfade` (16) trước `retime` (15); chạy `xfade` đúng 1 lần (lần 2 bị từ chối).
 6. **HOÀN THÀNH** một video khi: Step 22 xong và Q duyệt; có file
-   `video-engine/out/<group>-<track>-<nnn>-<slug>-<fmt>.mp4` (video dài có thêm
+   `video-engine/out/<group>/L<n>-<level>/<group>-<track>-<nnn>-<slug>-<fmt>.mp4` (video dài có thêm
    `.srt` cùng tên); `lesson.md` chuyển trạng thái `recorded`. Đăng video là
    việc của Q (ngoài quy trình này).
 
@@ -112,7 +112,7 @@ Luật cập nhật:
 | 15 | video-build | Cắt khoảng lặng | W | `uv run python -m video_tools.retime <project> [--words <json>] --tail 0.8 --last-tail <đủ để dòng cuối hiện ≥ 2 s>` | `silencedetect -45dB d=1` không còn khoảng im ngoài chỗ cố ý; `check` không báo `line_unread` | tăng `--last-tail` / `--tail` |
 | 16 | video-build | Hoà cảnh | W | `uv run python -m video_tools.xfade <project>` (chỉ 1 lần) | in "N diem cat hoa canh" với N = số cảnh − 1 (trừ intro) | khôi phục `index.html` trước Step 16 rồi chạy lại |
 | 17 | video-build | Kiểm dự án + ảnh khung | W→L | `check --json`; `snapshot --at <mỗi điểm cắt, giữa mỗi cảnh>`; lead xem ảnh | `ok: true`; không cảnh báo `dead_stretch`, `text_box_overflow` (`outside_safe_zone` chỉ ghi chú, không chặn); lead xem ảnh không thấy chồng chữ, khung trống | về Step 14 (cảnh lỗi) hoặc 8 (bố cục) |
-| 18 | video-build | Render | W | `npx hyperframes render -o video-engine/out/<raw>.mp4` | ffprobe: đúng kích thước (1080×1920 / 1920×1080) và thời lượng = root | báo lỗi nguyên văn |
+| 18 | video-build | Render | W | `npx hyperframes render -o video-engine/out/<group>/L<n>-<level>/<raw>.mp4` | ffprobe: đúng kích thước (1080×1920 / 1920×1080) và thời lượng = root | báo lỗi nguyên văn |
 | 19 | video-build | Kiểm khung hình | W | `uv run python -m video_tools.frame_check <raw> --format <fmt>` | in `OK` | về Step 17 |
 | 20 | video-build | Chuẩn hoá âm lượng | W | `uv run python -m video_tools.loudness master <raw> <final>`; xoá raw | in `[DAT]` (I −14 ±1 LUFS, TP ≤ −1,5 dBTP) | báo lead (lỗi công cụ, không tự chỉnh tay) |
 | 21 | video-build | Phụ đề ngoài (video dài) | W | `uv run python -m video_tools.srt <project>/assets/words-retimed.json <final>.srt`; video dài không có host captions | số cue > 0; cue cuối kết thúc trước hết video | video ngắn: bỏ qua step này |

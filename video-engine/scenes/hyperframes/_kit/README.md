@@ -169,7 +169,7 @@ node video-engine/scenes/hyperframes/_kit/syntax.test.mjs
 `../gallery/` is a working 1080×1920 project that copies these files and uses
 them in every scene template (intro long and short, title, hook, diagram, analogy,
 summary, cta, code, mistake, compare, stat, terminal, react). Render:
-`npx hyperframes render -o ../../../out/gallery.mp4`.
+`npx hyperframes render -o ../../../out/demo/gallery.mp4`.
 Check it with:
 
 ```bash

@@ -44,7 +44,8 @@ video-engine/library/                      cumulative asset library and index
 video-engine/schema/                       storyboard schema and scene catalog
 video-engine/templates/                    storyboard and scene-spec templates
 video-engine/tools/                        video check tools
-video-engine/out/                          rendered output (gitignored)
+video-engine/out/<group>/L<n>-<level>/      rendered output (gitignored): <group>-<track>-<nnn>-<slug>-<fmt>.mp4, .srt
+video-engine/out/demo/                     sample renders that are not a lesson's final video
 tools/                                     helper scripts
 templates/                                 file templates
 docs/specs/                                specs (design docs)

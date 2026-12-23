@@ -41,7 +41,7 @@ States: `todo` · `doing` · `done` · `failed` · `waiting-Q` · `skipped`
 | 19 | `frame_check` | W | done | 1 | `OK: 69 khung, không lỗi` |  |
 | 20 | `loudness master` → `[DAT]` | W | done | 1 | `[DAT] I=-14.00 LUFS, TP=-3.90 dBTP` |  |
 | 21 | `.srt` (long video only; short: `skipped`) | W | skipped | 0 |  | video ngắn: phụ đề nằm trong hình |
-| 22 ⛔ | Lead checks independently, Q reviews | L→Q | waiting-Q | 1 | đo lại: -14.0 LUFS, -3.9 dBTP; tiếng đầu ở 0,30 s; lặng dài hơn 1 s chỉ có 2,5 s cuối; có âm ở cả 9 điểm cắt | `video-engine/out/llm-core-007-writing-prompts-tiktok.mp4` |
+| 22 ⛔ | Lead checks independently, Q reviews | L→Q | waiting-Q | 1 | đo lại: -14.0 LUFS, -3.9 dBTP; tiếng đầu ở 0,30 s; lặng dài hơn 1 s chỉ có 2,5 s cuối; có âm ở cả 9 điểm cắt | `video-engine/out/llm/L0-beginner/llm-core-007-writing-prompts-tiktok.mp4` |
 
 ## Q decisions
 

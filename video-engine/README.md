@@ -13,4 +13,4 @@ Package video tự chứa của code-ladder: mọi file video nằm ở đây; `
 | `voice/` | VieNeu-TTS và model cache; model không vào git. | Agent làm video |
 | `tools/` | Script kiểm tra của package video. | Agent làm framework |
 | `templates/` | Mẫu storyboard và scene-spec. | Agent làm framework |
-| `out/` | Bản render và báo cáo dài; không vào git. | Agent render |
+| `out/` | Bản render theo `<group>/L<n>-<level>/`, bản mẫu trong `demo/`; không vào git. | Agent render |

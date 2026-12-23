@@ -17,9 +17,15 @@ REPO=$(git rev-parse --show-toplevel)
 HF="node $REPO/.claude/skills/hyperframes/scripts/plugin-cli.mjs"   # = npx hyperframes
 PROD=$REPO/video-engine/productions/<group>/<track>/<nnn>-<slug>
 P=$PROD/<fmt>                                    # the HyperFrames project
-OUT=$REPO/video-engine/out/<group>-<track>-<nnn>-<slug>-<fmt>   # final name, no extension
+OUTDIR=$REPO/video-engine/out/<group>/L<n>-<level>   # same level folder name as in tracks/, e.g. out/llm/L0-beginner
+OUT=$OUTDIR/<group>-<track>-<nnn>-<slug>-<fmt>       # final name, no extension
+mkdir -p $OUTDIR
 cd $REPO/video-engine/tools                      # uv commands run here
 ```
+
+Never write a render directly in `video-engine/out/`. Sample renders (scene
+gallery, trial cuts) go to `video-engine/out/demo/`. When you work in a
+worktree, copy the final files to the same subfolder of the main checkout.
 
 ## Fast path: Steps 12–16 from the storyboard
 

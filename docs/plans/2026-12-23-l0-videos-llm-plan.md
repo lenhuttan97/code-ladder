@@ -24,8 +24,8 @@ Một video xong khi Step 12–21 đạt và lead đã kiểm độc lập (ph�
 2. Merge vào `master` ở checkout chính:
    `git -C /home/tan-le/Documents/code-ladder merge --no-edit feat/l0-videos`.
    Agent khác cũng commit trên `master`: nếu merge báo lỗi thì dừng, không ép.
-3. Chép MP4 và SRT sang `video-engine/out/` của checkout chính (file media không
-   vào git). Không push.
+3. Chép MP4 và SRT sang `video-engine/out/llm/L0-beginner/` của checkout chính
+   (file media không vào git). Không push.
 
 ## Quy ước storyboard của đợt này
 
