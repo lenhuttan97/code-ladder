@@ -372,7 +372,8 @@
         top = 56 + titleLines * titleSize * 1.04 + 34;
       }
       document.getElementById("board-note").textContent = note;
-      var bottom = note ? H - 58 : H;
+      var noteLines = Math.ceil((note.length * 16.8) / W); // 28 px mono: 16.8 px a letter
+      var bottom = note ? H - 24 - noteLines * 34 : H;
 
       var tl = gsap.timeline({ paused: true });
       var atOf = function (item) { return Math.max(0, Number(item.at) || 0); };
@@ -479,11 +480,14 @@
         },
         chat: function () {
           var maxW = wide ? 1090 : 640;
-          var face = wide ? 210 : 180;
+          var pad = 30;
+          var gap = items.length > 3 ? 24 : 46;
+          var baseGap = gap;
+          // A bubble is at least 0.72 of a face high, so four faces must shrink before the letters do.
+          var share = (bottom - top - gap * (items.length - 1)) / items.length;
+          var face = Math.min(wide ? 210 : 180, (share / 0.72) * 0.92);
           var moods = ["talk", "thinking", "happy"];
           var mineCount = 0;
-          var pad = 30;
-          var gap = 46;
           var size = wide ? 76 : 80;
           var measure = function (text, s) {
             var oneLine = text.length * s * 0.545;
@@ -506,7 +510,7 @@
           total = items.reduce(function (sum, item) { return sum + measure(String(item.t), size).h + gap; }, -gap);
           var spare = Math.max(0, bottom - top - total);
           gap += Math.min(70, spare / (items.length + 1));
-          var y = top + Math.max(0, bottom - top - total - (gap - 46) * (items.length - 1)) / 2;
+          var y = top + Math.max(0, bottom - top - total - (gap - baseGap) * (items.length - 1)) / 2;
           items.forEach(function (item, i) {
             var mine = item.who === "you";
             var m = measure(String(item.t), size);

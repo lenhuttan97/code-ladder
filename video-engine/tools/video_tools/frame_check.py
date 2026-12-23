@@ -3,11 +3,11 @@ và các đoạn đứng yên (still run). Chỉ dùng stdlib.
 
 Vùng an toàn TikTok 9:16 (1080×1920, theo docs/video-style.md):
   y 288–1248, x 120–888; dưới y 840 thì x tối đa 780.
-Vùng an toàn YouTube 16:9 (1920×1080): toàn khung trừ phần dưới 18% là dải phụ đề.
+Vùng nội dung YouTube 16:9 (1920×1080): x 160–1760, y 90–885; dưới đó là dải phụ đề.
 
 Quy tắc báo lỗi (spec §1):
 - hoặc khung 0 trắng, hoặc bất kỳ khung nào trắng, hoặc
-- coverage < 0.60 trong một đoạn chạy dài hơn max_still_s giay.
+- coverage < nguong (9:16: 0.60, 16:9: 0.40) trong một đoạn chạy dài hơn max_still_s giay.
 Con "trang" xac dinh theo mau nen khung (mode cua histogram), khong hard-coded den.
 Con "chay im" xac dinh boi ty le pixel co |a-b| > 24 >= 0.0005 (0.05%); doan im la
 cac mau kep nhau khong thay doi, chieu dai dem tu giay truoc mau giong dau tien.
@@ -38,7 +38,8 @@ _CELL_COVERED_FRAC = 0.02
 _CHANGED_DIFF = 24
 _CHANGED_FRACTION = 0.0005  # 0.05% pixel phai khac -> khung da thay doi
 _BLANK_FRAC = 0.99
-_COVERAGE_THRESHOLD = 0.60
+# 16:9 scenes set text beside a picture, with more open ground than a full 9:16 column.
+_COVERAGE_THRESHOLD = {"tiktok": 0.60, "youtube": 0.40}
 
 
 def _safe_zone(width: int, height: int, fmt: str = "tiktok"):
@@ -51,7 +52,7 @@ def _safe_zone(width: int, height: int, fmt: str = "tiktok"):
         return [(240, 1380, 120, 960)]
     if (width, height) == (1920, 1080):
         bottom = int(height * 0.82)  # loai duoi 18%
-        return [(0, bottom, 0, width)]
+        return [(90, bottom, 160, 1760)]  # khung noi dung .is-wide, khong tinh le
     # Khac: toan khung.
     return [(0, height, 0, width)]
 
@@ -208,6 +209,7 @@ def analyze_frames(
     messages: list[str] = []
 
     inspected = _inspect_all(frames, width, height, fmt, workers)
+    threshold = _COVERAGE_THRESHOLD.get(fmt, 0.60)
     still_start = None  # giay cua mau giong dau tien trong doan im hien tai
     low_cov_start = None  # giay bat dau doan coverage thap
 
@@ -221,7 +223,7 @@ def analyze_frames(
         nonlocal low_cov_start
         if low_cov_start is not None and (end_second - low_cov_start) > max_still_s:
             messages.append(
-                f"[{low_cov_start}s–{end_second}s] coverage duoi 0.60 qua {max_still_s}s"
+                f"[{low_cov_start}s–{end_second}s] coverage duoi {threshold:.2f} qua {max_still_s}s"
             )
         low_cov_start = None
 
@@ -232,7 +234,7 @@ def analyze_frames(
             messages.append(f"[{second}s] khung trang")
 
         # Coverage thap: chay den khi gap khung co coverage cao.
-        if stats.coverage < _COVERAGE_THRESHOLD:
+        if stats.coverage < threshold:
             if low_cov_start is None:
                 low_cov_start = second
         else:

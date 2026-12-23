@@ -124,6 +124,21 @@ class TestFrameCheck(unittest.TestCase):
         self.assertEqual(analyze_frames(frames, W, H, max_still_s=3, workers=2), serial)
         self.assertTrue(serial)
 
+    def test_wide_text_beside_picture_passes_but_title_alone_fails(self):
+        def wide(*boxes):
+            buf = bytearray(bytes([20]) * (1920 * 1080))
+            for x0, y0, x1, y1 in boxes:
+                for y in range(y0, y1):
+                    buf[y * 1920 + x0:y * 1920 + x1] = bytes([200]) * (x1 - x0)
+            return [(s, bytes(buf)) for s in range(7)]
+
+        title = (160, 380, 900, 640)
+        picture = (1000, 150, 1700, 850)
+        split = analyze_frames(wide(title, picture), 1920, 1080, max_still_s=4, fmt="youtube")
+        self.assertFalse(any("coverage" in m for m in split), split)
+        alone = analyze_frames(wide(title), 1920, 1080, max_still_s=4, fmt="youtube")
+        self.assertTrue(any("coverage" in m for m in alone), alone)
+
     def test_vertical_gradient_alone_is_not_content(self):
         gradient = b"".join(bytes([20 + 60 * y // H]) * W for y in range(H))
         frames = [(s, gradient) for s in range(6)]
