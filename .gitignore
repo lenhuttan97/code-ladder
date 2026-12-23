@@ -40,3 +40,7 @@ video-engine/library/archive/
 # generated clip renders and local worktrees
 video-engine/clips/manim/media/
 .claude/worktrees/
+
+# downloaded by tools/lesson-l3/fetch.sh
+tools/lesson-l3/*
+!tools/lesson-l3/fetch.sh

@@ -39,7 +39,7 @@ Track chạy được bằng công cụ có sẵn thì làm trước.
 
 - Khối code và output trong `lesson.md` được sinh từ file trong `code/` và từ kết quả chạy thật.
 - `run.sh` so output với `code/expected/` rồi chạy test. Số đo thời gian không đưa vào `expected/` vì mỗi máy mỗi khác.
-- Công cụ build nằm ngoài git, ở `.worktrees/.tools-l4/` (bản riêng, không dùng chung với L2).
+- Công cụ build ở `tools/lesson-l4/` (bản riêng, không dùng chung với L2).
 
 ## Việc cần làm khi gộp nhánh
 
