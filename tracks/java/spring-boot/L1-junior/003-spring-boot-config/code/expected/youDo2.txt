@@ -1,0 +1,2 @@
+page.size=20
+rejected: page.size must be between 1 and 100, got 500

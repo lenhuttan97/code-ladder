@@ -1,0 +1,3 @@
+GET /search?q=sql -> 200 ["Học SQL"]
+GET /search?q=h&limit=1 -> 200 ["Học SQL"]
+GET /search?q=h&limit=-5 -> 200 ["Học SQL"]

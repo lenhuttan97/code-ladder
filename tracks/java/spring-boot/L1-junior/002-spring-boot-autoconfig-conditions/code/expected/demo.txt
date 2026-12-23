@@ -1,0 +1,4 @@
+DispatcherServletAutoConfiguration: khớp = true
+GreetingAutoConfiguration: khớp = true
+SmsAutoConfiguration: khớp = false
+  không khớp: @ConditionalOnClass did not find required class 'com.example.sms.SmsClient'

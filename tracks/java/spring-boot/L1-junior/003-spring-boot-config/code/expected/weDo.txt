@@ -1,0 +1,1 @@
+MailProperties[host=smtp.example.com, retry=Retry[attempts=3, delay=PT0.5S]]

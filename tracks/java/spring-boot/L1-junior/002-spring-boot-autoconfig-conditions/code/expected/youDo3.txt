@@ -1,0 +1,2 @@
+có điều kiện khớp: true
+có điều kiện không khớp: true

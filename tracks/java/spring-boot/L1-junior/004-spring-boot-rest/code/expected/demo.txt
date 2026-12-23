@@ -1,0 +1,8 @@
+GET /books -> 200 [{"id":1,"title":"Học SQL","author":"Khách B","added":"2026-01-01"}]
+GET /books?author=Code%20Ladder -> 200 []
+GET /books/1 -> 200 {"id":1,"title":"Học SQL","author":"Khách B","added":"2026-01-01"}
+GET /books/99 -> 404 
+POST /books -> 201 Location: /books/2 {"id":2,"title":"Học Git","author":"Code Ladder","added":"2026-01-01"}
+POST /books -> 400
+DELETE /books/1 -> 204 
+GET /books/1 -> 404 

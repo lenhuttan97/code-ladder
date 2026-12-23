@@ -1,0 +1,2 @@
+shop.banner=true -> có Banner: true
+shop.banner=false -> có Banner: false

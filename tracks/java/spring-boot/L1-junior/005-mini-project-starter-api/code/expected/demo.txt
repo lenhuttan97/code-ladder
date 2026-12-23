@@ -1,0 +1,8 @@
+GET /books -> 200 [{"id":1,"title":"Học SQL","borrower":null},{"id":2,"title":"Học Git","borrower":null}]
+POST /loans -> 201 {"result":"LENT"}
+POST /loans -> 409 {"result":"ALREADY_LENT"}
+POST /loans -> 201 {"result":"LENT"}
+POST /books -> 201 {"id":3,"title":"Học Docker","borrower":null}
+POST /loans -> 409 {"result":"LIMIT_REACHED"}
+DELETE /loans/1 -> 204 
+GET /books -> 200 [{"id":1,"title":"Học SQL","borrower":null},{"id":2,"title":"Học Git","borrower":"Code Ladder"},{"id":3,"title":"Học Docker","borrower":null}]

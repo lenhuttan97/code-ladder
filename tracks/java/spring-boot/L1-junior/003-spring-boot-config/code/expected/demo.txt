@@ -1,0 +1,3 @@
+ShopProperties[name=Cửa hàng Code Ladder, pageSize=20, timeout=PT2S, channels=[email, sms]]
+ShopProperties[name=Cửa hàng Code Ladder, pageSize=50, timeout=PT2S, channels=[email, sms]]
+ShopProperties[name=Cửa hàng Code Ladder, pageSize=5, timeout=PT2S, channels=[email, sms]]

@@ -1,0 +1,4 @@
+dispatcherServlet: true
+jacksonJsonMapper: true
+tomcatServletWebServerFactory: true
+GET /hello -> 200 xin chào

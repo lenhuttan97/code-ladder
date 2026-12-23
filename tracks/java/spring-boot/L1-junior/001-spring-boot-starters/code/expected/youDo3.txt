@@ -1,0 +1,2 @@
+GET /health -> 200 {"status":"ok"}
+GET /missing -> 404

@@ -1,0 +1,1 @@
+IllegalStateException: Ambiguous mapping. Cannot map 'bookController' method  brokenMapping.BookController#newest() to {GET [/books]}: There is already 'bookController' bean method brokenMapping.BookController#all() mapped.

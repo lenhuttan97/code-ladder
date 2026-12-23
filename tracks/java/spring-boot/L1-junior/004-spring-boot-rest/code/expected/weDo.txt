@@ -1,0 +1,2 @@
+GET /stock/pen -> 200 12
+GET /stock/book -> 404 

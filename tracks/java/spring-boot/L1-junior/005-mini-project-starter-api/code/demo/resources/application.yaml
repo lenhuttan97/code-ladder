@@ -1,0 +1,13 @@
+server:
+  port: 0
+library:
+  loan-limit: 2
+---
+spring:
+  config:
+    activate:
+      on-profile: demo-data
+library:
+  seed:
+    - Học SQL
+    - Học Git

@@ -1,0 +1,2 @@
+PUT /profile -> 200 {"name":"Code Ladder","email":null}
+GET /profile -> 200 {"name":"Code Ladder","email":null}

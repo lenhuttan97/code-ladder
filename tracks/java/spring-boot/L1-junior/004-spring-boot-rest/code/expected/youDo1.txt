@@ -1,0 +1,4 @@
+GET /sum?a=2&b=3 -> 200 {"a":2,"b":3,"total":5}
+GET /sum?a=2 -> 200 {"a":2,"b":0,"total":2}
+GET /sum -> 400
+GET /sum?a=hai -> 400

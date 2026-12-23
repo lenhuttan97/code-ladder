@@ -1,0 +1,5 @@
+mail:
+  host: smtp.example.com
+  retry:
+    attempts: 3
+    delay: 500ms

@@ -1,0 +1,14 @@
+shop:
+  name: Cửa hàng Code Ladder
+  page-size: 20
+  timeout: 2s
+  channels:
+    - email
+    - sms
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+shop:
+  page-size: 50
