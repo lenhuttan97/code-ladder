@@ -95,4 +95,6 @@ Three failures of one step → Sonnet subagent.
 
 Broken outputs (wrong order, hand-tuned gain): rename to `.bad`, ask Q before deleting.
 
-Done = Step 22 approved; files `$OUT.mp4` (+ `$OUT.srt` for long).
+Done = Step 22 approved; files `$OUT.mp4` (+ `$OUT.srt` for long); the video
+has a row in `INDEX.md`, "Video đã render" (add it after Step 20, update its
+status after Step 22).

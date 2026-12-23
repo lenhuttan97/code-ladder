@@ -1,0 +1,39 @@
+# Mục lục dùng lại
+
+Đọc file này trước khi viết script, tải ảnh hoặc âm thanh, vẽ cảnh hay dựng
+video. Quy tắc nằm ở `AGENTS.md`, mục "Reuse and index".
+
+## Tool chính
+
+| Việc | Tool | Chi tiết |
+|---|---|---|
+| Viết, dựng, kiểm bài học | `tools/lesson-rest/` (`mk.py`, `snap.sh`, `check.sh`, `lint.sh`, `accept.sh`) | `tools/lesson-rest/README.md` |
+| Khung code, Docker image cho bài học | `tools/lesson-rest/templates/`, `tools/lesson-rest/img/` | `tools/lesson-rest/README.md` |
+| Tạo, dựng, kiểm video | `video-engine/tools/video_tools/` (`scaffold`, `check_storyboard`, `build_project`, `retime`, `xfade`, `frame_check`, `loudness`, `srt`, `library`) | `AGENTS.md`, "Installed tools" |
+| Giọng đọc | `video-engine/voice/tts.py` | `video-engine/voice/README.md` |
+| Cắt, ghép footage | `.claude/skills/ffmpeg-skill/` | `AGENTS.md`, "Footage tools" |
+| Vẽ mascot | `video-engine/brand/build_mascot.py` | `video-engine/brand/README.md` |
+
+Bộ cũ `tools/lesson-l2/`, `tools/lesson-l3/`, `tools/lesson-l4/` giữ để tham khảo và sửa bài
+đã viết bằng chúng. Cần tính năng nào của bộ cũ thì đưa vào `tools/lesson-rest/`.
+
+## Ảnh, âm thanh, cảnh
+
+| Loại | Mục lục | Ghi chú |
+|---|---|---|
+| SFX, nhạc nền, icon, minh họa, ảnh, clip | `video-engine/library/index.json` | có nguồn và giấy phép; file media chỉ nằm trên máy |
+| Mascot, avatar, font, âm intro và outro | `video-engine/brand/README.md` | nhân vật trên hình luôn là mascot |
+| Cảnh video dùng lại | `video-engine/schema/scene-catalog.json` | code ở `video-engine/scenes/` |
+| Clip công thức, clip 3D | `video-engine/clips/README.md` | ManimCE, Three.js |
+
+## Video đã render
+
+Đường dẫn tính từ `video-engine/out/` (không vào git).
+
+| Bài | Định dạng | File | Trạng thái |
+|---|---|---|---|
+| llm/core 001 | ngắn | `llm/L0-beginner/llm-core-001-what-is-generative-ai-tiktok.mp4` | chờ Q duyệt |
+| llm/core 007 | ngắn | `llm/L0-beginner/llm-core-007-writing-prompts-tiktok.mp4` | chờ Q duyệt |
+| java/core 019 | ngắn | `demo/java-core-019-hashmap-tiktok.mp4` | mẫu |
+| java/core 019 | dài | `demo/java-core-019-hashmap-youtube-sample.mp4` | mẫu, có `.srt` |
+| mọi cảnh | 9:16 | `demo/gallery.mp4` | mẫu |

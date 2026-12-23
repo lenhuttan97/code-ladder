@@ -46,7 +46,8 @@ video-engine/templates/                    storyboard and scene-spec templates
 video-engine/tools/                        video check tools
 video-engine/out/<group>/L<n>-<level>/      rendered output (gitignored): <group>-<track>-<nnn>-<slug>-<fmt>.mp4, .srt
 video-engine/out/demo/                     sample renders that are not a lesson's final video
-tools/                                     helper scripts
+INDEX.md                                   index of main tools, media and rendered videos
+tools/                                     lesson tools (main set: lesson-rest/)
 templates/                                 file templates
 docs/specs/                                specs (design docs)
 docs/plans/                                implementation plans
@@ -78,6 +79,27 @@ comes before `react/core`; `database`, `queue` and `git` are language-independen
 through LeetCode problems. Python is the main language; where Java or Node.js
 differs, the lesson adds a "Khác ở Java và Node.js" section with short
 snippets. Link each problem and paraphrase it; never copy LeetCode statement text.
+
+## Reuse and index
+
+`INDEX.md` lists the main tools, media and rendered videos of this project.
+
+1. **Look first.** Read `INDEX.md` before you write a script, fetch or draw an
+   image, record a sound, make a scene or build a video. Use what is there.
+2. **Extend the main tool.** When it almost fits, add the missing part to it
+   (with a test when it has tests). Do not start a parallel tool or a copy per
+   level, track or worktree. Create a new tool only when no listed tool covers
+   the job.
+3. **Keep it in the repository.** A script used more than once goes to `tools/`
+   (lessons) or `video-engine/tools/` (video), never only in `.worktrees/`,
+   `/tmp` or a scratch folder. Resolve paths from the repo root, not from an
+   absolute path.
+4. **Record it in the same commit.** A new or changed main tool or a rendered
+   video: `INDEX.md`. An image, icon, illustration, photo, clip, SFX or music:
+   `video-engine/library/index.json` with source URL and license, then
+   `video_tools.library check`. A scene: `video-engine/schema/scene-catalog.json`.
+   Remove the entry when the item is removed.
+5. **Not indexed means not done.** The lead checks this before accepting work.
 
 ## Lesson rules
 

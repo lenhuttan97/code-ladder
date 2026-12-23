@@ -1,6 +1,8 @@
 # tools
 
-Scripts used to write the lessons. Run them from the repo root.
+Scripts used to write the lessons. Run them from the repo root. `lesson-rest/`
+is the main set: extend it, do not add another set. Index of all tools and
+media: `INDEX.md` at the repo root.
 
 | Folder | Use |
 |---|---|

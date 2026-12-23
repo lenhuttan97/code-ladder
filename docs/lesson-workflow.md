@@ -6,7 +6,8 @@ How every lesson in `tracks/` is researched, written and accepted, by the lead
 
 ## 1. Research before writing
 
-Each lesson has to match reality and be as current as possible.
+Each lesson has to match reality and be as current as possible. Read `INDEX.md`
+first for the lesson tools and templates to reuse.
 
 1. Check the book notes first: `~/Documents/myBooks/notes/README.md`. Reuse
    chapters already covered; do not reread them.
