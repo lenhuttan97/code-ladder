@@ -1,0 +1,11 @@
+step  train  validation
+   0    4.1    4.1
+ 100    0.7    1.9
+ 200    0.6    2.3
+ 300    0.6    2.5
+ 400    0.6    2.5
+ 500    0.6    2.6
+ 600    0.6    2.6
+correct above 90%: True
+new sentences below 5%: True
+distinct sentences below 80: True

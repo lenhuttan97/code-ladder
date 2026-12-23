@@ -1,0 +1,4 @@
+loaded step: 50
+full checkpoint gives the same weights: True
+without the optimizer state, same weights: False
+without the batches state, same weights: False

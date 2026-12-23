@@ -1,0 +1,7 @@
+characters: 784, vocabulary: 68
+train: 705, validation: 79
+loss of an untrained model is near ln(68) = 4.22: True
+step  100: train 1.1  validation 2.5
+step  200: train 0.2  validation 3.5
+step  400: train 0.1  validation 4.5
+step  800: train 0.1  validation 4.5

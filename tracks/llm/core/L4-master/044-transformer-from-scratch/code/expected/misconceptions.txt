@@ -1,0 +1,15 @@
+1. mask after softmax
+  wrong row sums: [0.24, 0.79, 1.0]
+  right row sums: [1.0, 1.0, 1.0]
+2. softmax over the wrong dimension
+  row sums: [1.45, 0.88, 0.67]
+3. no division by sqrt(d_k)
+  std of dot products: 23
+  std after scaling  : 1
+  largest weight, raw   : 1.0
+  largest weight, scaled: 0.49
+4. view after transpose
+  RuntimeError: view size is not compatible with input tensor's size and stride
+  reshape: (1, 5, 32)
+5. checking causality by adding a constant
+  LayerNorm hides the change: True

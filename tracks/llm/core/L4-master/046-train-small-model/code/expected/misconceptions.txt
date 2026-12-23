@@ -1,0 +1,7 @@
+1. reading a loss without a reference
+  blind guessing: 3.9, best possible: 1.0
+2. judging samples by correctness only
+  one sentence 500 times: correct 100%, distinct 1
+3. feeding more tokens than the model has positions
+  IndexError: index out of range in self
+  keep the last tokens: (1, 21, 50)

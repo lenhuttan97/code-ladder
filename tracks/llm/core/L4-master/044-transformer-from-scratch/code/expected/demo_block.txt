@@ -1,0 +1,8 @@
+input : (2, 5, 32)
+output: (2, 5, 32)
+parameters: 12704
+token 1: unchanged
+token 2: unchanged
+token 3: unchanged
+token 4: changed
+token 5: changed

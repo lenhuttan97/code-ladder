@@ -1,0 +1,7 @@
+sentences: 1088 (train 870, held out 218)
+vocabulary: 50 words
+  trưa cô tưới hoa ở nhà .
+  trưa bố nấu canh ở nhà .
+  tối cô quét lá ở hiên .
+loss of guessing blindly: 3.91
+lowest possible loss on random correct sentences: 1.00

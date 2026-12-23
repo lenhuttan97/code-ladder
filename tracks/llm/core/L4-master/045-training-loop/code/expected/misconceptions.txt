@@ -1,0 +1,13 @@
+1. no zero_grad
+  after backward 1: grad = 3
+  after backward 2: grad = 6
+  after backward 3: grad = 9
+2. softmax before cross_entropy
+  correct call: 0.000
+  softmax twice: 0.551
+3. evaluating in train mode
+  train(): [0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 2.0, 2.0]
+  eval() : [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+4. adding up loss tensors
+  total still tracks gradients: True
+  with .item(): 12.0

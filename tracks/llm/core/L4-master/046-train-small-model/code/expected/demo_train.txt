@@ -1,0 +1,23 @@
+step  train  validation
+   0    4.1    4.1  #########################################
+  25    1.2    1.2  ############
+  50    1.0    1.1  ###########
+  75    1.0    1.0  ##########
+ 100    1.0    1.0  ##########
+ 125    1.0    1.0  ##########
+ 150    1.0    1.0  ##########
+ 175    1.0    1.0  ##########
+ 200    1.0    1.0  ##########
+ 225    1.0    1.0  ##########
+ 250    1.0    1.0  ##########
+ 275    1.0    1.0  ##########
+ 300    1.0    1.0  ##########
+samples:
+  sáng chú đọc sách ở vườn .
+  tối em đọc sách ở vườn .
+  sáng bố tưới hoa ở nhà .
+  trưa cô quét sân ở bếp .
+  trưa cô quét lá ở hiên .
+temperature 0.2: correct above 90%: True, new sentences above 10%: True, distinct above 300: False
+temperature 1.0: correct above 90%: True, new sentences above 10%: True, distinct above 300: True
+temperature 3.0: correct above 90%: False, new sentences above 10%: False, distinct above 300: True

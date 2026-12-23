@@ -1,0 +1,4 @@
+step 1: w=1.00 loss=81.00 grad=-54.00 by hand=-54.00
+step 2: w=3.70 loss=0.81 grad=-5.40 by hand=-5.40
+step 3: w=3.97 loss=0.01 grad=-0.54 by hand=-0.54
+after 3 steps: w=4.00 (the answer is 4)
