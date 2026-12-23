@@ -41,7 +41,7 @@ States: `todo` · `doing` · `done` · `failed` · `waiting-Q` · `skipped`
 | 19 | `frame_check` | W | done | 1 | `OK: 68 khung, không lỗi` | |
 | 20 | `loudness master` → `[DAT]` | W | done | 1 | `[DAT] I=-14.00 LUFS, TP=-2.80 dBTP` | |
 | 21 | `.srt` (long video only; short: `skipped`) | W | skipped | 0 | | video ngắn |
-| 22 ⛔ | Lead checks independently, Q reviews | L→Q | waiting-Q | 1 | whoosh có ở 8/8 điểm cắt; ảnh khung đạt | `video-engine/out/llm/L0-beginner/llm-core-001-what-is-generative-ai-tiktok.mp4` |
+| 22 ⛔ | Lead checks independently, Q reviews | L→Q | waiting-Q | 1 | lead đo lại 2026-12-23: 68,4 s, frame_check OK, I=-14.0 LUFS, TP=-2.8 dBTP, lặng chỉ ở cuối; đã xem khung | CTA "BẢN ĐẦY ĐỦ" |
 
 ## Q decisions
 

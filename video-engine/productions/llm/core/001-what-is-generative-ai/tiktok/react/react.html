@@ -135,12 +135,15 @@
 
       var cap = document.getElementById("react-caption");
       var parts = pick("react-caption", "Ủa, sao lại ra *3*?").split("*");
+      // One line box: the 16:9 caption is a grid, which would put each part on its own row.
+      var line = document.createElement("span");
+      cap.appendChild(line);
       parts.forEach(function (text, idx) {
         if (!text) return;
         var node = document.createElement("span");
         if (idx % 2) node.className = "accent";
         node.textContent = text;
-        cap.appendChild(node);
+        line.appendChild(node);
       });
 
       var mascot = document.getElementById("react-mascot");
