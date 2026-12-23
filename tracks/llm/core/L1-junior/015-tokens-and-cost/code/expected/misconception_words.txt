@@ -1,0 +1,2 @@
+Coi mỗi từ là một token: 65
+Đếm bằng tokenizer llama3.1: 82 (nhiều hơn 26%)

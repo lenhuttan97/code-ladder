@@ -1,0 +1,4 @@
+Token là mẩu chữ mà mô hình đọc và viết.
+stop_reason: end_turn
+input_tokens: 24
+output_tokens: 17

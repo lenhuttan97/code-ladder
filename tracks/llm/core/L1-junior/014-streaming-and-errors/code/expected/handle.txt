@@ -1,0 +1,4 @@
+Đang quá giới hạn tốc độ, thử lại sau.
+Chờ quá lâu.
+API đang lỗi, thử lại sau.
+Không nối được tới API.

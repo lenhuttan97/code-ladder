@@ -1,0 +1,3 @@
+Được rồi. sau 3 lần gửi
+Bỏ cuộc sau 2 lần gửi: 429 rate_limit_error
+400 không thử lại, 1 lần gửi, request_id: req_fake_1

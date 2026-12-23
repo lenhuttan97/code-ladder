@@ -1,0 +1,81 @@
+{
+ "measured_on": "2026-12-23",
+ "models": {
+  "llama3.1:8b": [
+   {
+    "vi": "Xin chào, hôm nay bạn thế nào?",
+    "en": "Hello, how are you today?",
+    "vi_tokens": 11,
+    "en_tokens": 7
+   },
+   {
+    "vi": "Tôi muốn đặt một bàn cho bốn người vào tối thứ Bảy.",
+    "en": "I want to book a table for four on Saturday evening.",
+    "vi_tokens": 14,
+    "en_tokens": 12
+   },
+   {
+    "vi": "Đơn hàng của tôi bị giao trễ ba ngày.",
+    "en": "My order arrived three days late.",
+    "vi_tokens": 12,
+    "en_tokens": 7
+   },
+   {
+    "vi": "Hãy tóm tắt báo cáo này thành năm gạch đầu dòng.",
+    "en": "Summarize this report in five bullet points.",
+    "vi_tokens": 15,
+    "en_tokens": 10
+   },
+   {
+    "vi": "Mô hình ngôn ngữ dự đoán token kế tiếp dựa trên ngữ cảnh.",
+    "en": "A language model predicts the next token from its context.",
+    "vi_tokens": 15,
+    "en_tokens": 11
+   },
+   {
+    "vi": "Vui lòng không chia sẻ mật khẩu của bạn với bất kỳ ai.",
+    "en": "Please do not share your password with anyone.",
+    "vi_tokens": 15,
+    "en_tokens": 9
+   }
+  ],
+  "qwen2.5-coder:1.5b-base": [
+   {
+    "vi": "Xin chào, hôm nay bạn thế nào?",
+    "en": "Hello, how are you today?",
+    "vi_tokens": 11,
+    "en_tokens": 7
+   },
+   {
+    "vi": "Tôi muốn đặt một bàn cho bốn người vào tối thứ Bảy.",
+    "en": "I want to book a table for four on Saturday evening.",
+    "vi_tokens": 15,
+    "en_tokens": 12
+   },
+   {
+    "vi": "Đơn hàng của tôi bị giao trễ ba ngày.",
+    "en": "My order arrived three days late.",
+    "vi_tokens": 13,
+    "en_tokens": 7
+   },
+   {
+    "vi": "Hãy tóm tắt báo cáo này thành năm gạch đầu dòng.",
+    "en": "Summarize this report in five bullet points.",
+    "vi_tokens": 16,
+    "en_tokens": 10
+   },
+   {
+    "vi": "Mô hình ngôn ngữ dự đoán token kế tiếp dựa trên ngữ cảnh.",
+    "en": "A language model predicts the next token from its context.",
+    "vi_tokens": 16,
+    "en_tokens": 11
+   },
+   {
+    "vi": "Vui lòng không chia sẻ mật khẩu của bạn với bất kỳ ai.",
+    "en": "Please do not share your password with anyone.",
+    "vi_tokens": 16,
+    "en_tokens": 9
+   }
+  ]
+ }
+}

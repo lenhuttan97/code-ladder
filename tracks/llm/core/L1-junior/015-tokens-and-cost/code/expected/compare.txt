@@ -1,0 +1,11 @@
+Đo ngày 2026-12-23
+
+llama3.1:8b
+  vi: 82 token, 65 từ, 1.26 token/từ
+  en: 56 token, 47 từ, 1.19 token/từ
+  tiếng Việt / tiếng Anh: 1.46
+
+qwen2.5-coder:1.5b-base
+  vi: 87 token, 65 từ, 1.34 token/từ
+  en: 56 token, 47 từ, 1.19 token/từ
+  tiếng Việt / tiếng Anh: 1.55

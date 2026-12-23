@@ -1,0 +1,3 @@
+count_tokens trước khi gửi (server giả ước lượng): 21
+usage sau khi gửi: 1200 vào, 350 ra
+Chi phí: 0.0059 USD

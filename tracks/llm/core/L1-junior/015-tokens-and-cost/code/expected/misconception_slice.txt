@@ -1,0 +1,3 @@
+user: Hôm nay trời nóng nhỉ.
+assistant: Nóng thật.
+user: Gợi ý cho mình một món tráng miệng.

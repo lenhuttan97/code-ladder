@@ -1,0 +1,3 @@
+ngân sách 1000: giữ 9 tin, 224 token, mở đầu: 'Câu hỏi 1.'
+ngân sách  150: giữ 5 tin, 113 token, mở đầu: 'Câu hỏi 3.'
+ngân sách   10: giữ 1 tin, 2 token, mở đầu: 'Câu hỏi 5.'

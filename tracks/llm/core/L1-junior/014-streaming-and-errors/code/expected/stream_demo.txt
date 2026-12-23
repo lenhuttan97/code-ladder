@@ -1,0 +1,9 @@
+mẩu 1: 'Ánh sáng'
+mẩu 2: ' xanh bị'
+mẩu 3: ' không k'
+mẩu 4: 'hí tán x'
+mẩu 5: 'ạ nhiều '
+mẩu 6: 'hơn.'
+stop_reason: end_turn
+output_tokens: 18
+stream trong request: True
