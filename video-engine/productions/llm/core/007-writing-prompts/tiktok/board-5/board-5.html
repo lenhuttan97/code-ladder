@@ -302,10 +302,10 @@
         var n = parseInt(hex.slice(1), 16);
         return "rgba(" + (n >> 16) + ", " + ((n >> 8) & 255) + ", " + (n & 255) + ", " + alpha + ")";
       };
-      var IDLE_LINE = "rgba(147, 166, 194, 0.22)";
+      var IDLE_LINE = "rgba(147, 166, 194, 0.4)";
       var CARD = "#17283f";
-      var WAITING = "#1a2d47"; // a box whose word has not been spoken yet
-      var DIM = 0.24; // its content shows faintly, so the frame is never empty and the viewer sees what is coming
+      var WAITING = "#26405f"; // a box whose word has not been spoken yet
+      var DIM = 0.42; // its content shows faintly, so the frame is never empty and the viewer sees what is coming
 
       // Sizes come from character counts, not from measured boxes: web fonts may still be loading here.
       var fit = function (text, w, h, max, min, em) {

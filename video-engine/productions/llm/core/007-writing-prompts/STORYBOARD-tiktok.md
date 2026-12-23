@@ -33,7 +33,7 @@ catalog_version: 1
 - camera: drift
 - voiceover: "Mình nhắn: lập kế hoạch học Python, một ngôn ngữ lập trình. AI đưa ra mười hai tuần, mỗi ngày ba giờ. Mà mình chỉ rảnh ba mươi phút."
 - slots: {"board.layout": "chat", "board.items": [{"t": "Lập kế hoạch học Python.", "who": "you", "at": "lập kế hoạch"}, {"t": "Kế hoạch 12 tuần, mỗi ngày 3 giờ, có cả học máy.", "who": "ai", "mark": "err", "at": "mười hai tuần"}], "board.kicker": "TÌNH HUỐNG"}
-- beats: "lập kế hoạch" → hiện Lập kế hoạch học Python.; "mười hai tuần" → hiện Kế hoạch 12 tuần, mỗi ngày 3 g
+- beats: "lập kế hoạch" → Lập kế hoạch học Python.; "mười hai tuần" → Kế hoạch 12 tuần, mỗi ngày 3 giờ, có cả học máy.
 - sound: sfx__ui__error-buzz__v1 @ "ba mươi phút"
 
 ## Scene 4 — AI đã đoán
@@ -45,7 +45,7 @@ catalog_version: 1
 - camera: drift
 - voiceover: "AI chỉ biết những chữ bạn gửi. Chỗ nào bỏ trống, nó điền điều phổ biến nhất. Ở đây nó phải đoán trình độ, thời gian, và mục đích của mình."
 - slots: {"board.layout": "cards", "board.items": [{"t": "Trình độ", "icon": "book", "s": "đã biết lập trình chưa?", "at": "trình độ"}, {"t": "Thời gian", "icon": "clock", "s": "mỗi ngày rảnh bao lâu?", "at": "thời gian"}, {"t": "Mục đích", "icon": "target", "s": "học để làm gì?", "at": "mục đích"}], "board.kicker": "VÌ SAO", "board.title": "AI đã phải đoán gì?"}
-- beats: "trình độ" → hiện Trình độ; "thời gian" → hiện Thời gian; "mục đích" → hiện Mục đích
+- beats: "trình độ" → Trình độ; "thời gian" → Thời gian; "mục đích" → Mục đích
 
 ## Scene 5 — Người mới vào làm
 
@@ -66,7 +66,7 @@ catalog_version: 1
 - camera: drift
 - voiceover: "Nhiều người thêm câu: bạn là chuyên gia hàng đầu. Câu đó đổi giọng văn và góc nhìn, nhưng thông tin còn thiếu thì vẫn thiếu."
 - slots: {"board.layout": "chat", "board.items": [{"t": "Bạn là chuyên gia hàng đầu. Lập kế hoạch học Python.", "who": "you", "at": "bạn là chuyên gia"}, {"t": "Giọng nghe chuyên gia hơn. Trình độ, thời gian, mục đích: vẫn phải đoán.", "who": "ai", "mark": "err", "at": "đổi giọng văn"}], "board.kicker": "CÁI BẪY"}
-- beats: "bạn là chuyên gia" → hiện Bạn là chuyên gia hàng đầu. Lậ; "đổi giọng văn" → hiện Giọng nghe chuyên gia hơn. Trì
+- beats: "bạn là chuyên gia" → Bạn là chuyên gia hàng đầu. Lập kế hoạch học Python.; "đổi giọng văn" → Giọng nghe chuyên gia hơn. Trình độ, thời gian, mục đích: vẫn phải đoán.
 
 ## Scene 7 — Phản ứng
 
@@ -87,7 +87,7 @@ catalog_version: 1
 - camera: drift
 - voiceover: "Bạn cần thêm ba phần. Mục tiêu: làm việc gì. Bối cảnh: cho ai, vì sao, có thông tin gì. Đầu ra: dài bao nhiêu, trình bày thế nào."
 - slots: {"board.layout": "rows", "board.items": [{"t": "Mục tiêu", "s": "làm việc gì?", "icon": "target", "at": "Mục tiêu"}, {"t": "Bối cảnh", "s": "cho ai, vì sao, có thông tin gì?", "icon": "people", "at": "Bối cảnh"}, {"t": "Đầu ra", "s": "dài bao nhiêu, trình bày thế nào?", "icon": "file", "at": "Đầu ra"}], "board.title": "Ba phần của một prompt"}
-- beats: "Mục tiêu" → hiện Mục tiêu; "Bối cảnh" → hiện Bối cảnh; "Đầu ra" → hiện Đầu ra
+- beats: "Mục tiêu" → Mục tiêu; "Bối cảnh" → Bối cảnh; "Đầu ra" → Đầu ra
 
 ## Scene 9 — Viết lại
 
@@ -98,7 +98,7 @@ catalog_version: 1
 - camera: drift
 - voiceover: "Viết lại nhé: mình học lớp mười, chưa biết lập trình, mỗi ngày rảnh ba mươi phút. Sau một tháng muốn tự viết trò đoán số. Trình bày thành bảng bốn dòng."
 - slots: {"board.layout": "chat", "board.items": [{"t": "Lập kế hoạch học Python. Tôi học lớp 10, chưa biết lập trình, mỗi ngày rảnh 30 phút.", "who": "you", "at": "mình học lớp mười"}, {"t": "Sau một tháng muốn tự viết trò đoán số. Trình bày thành bảng 4 dòng, mỗi dòng một tuần.", "who": "you", "mark": "ok", "at": "Sau một tháng"}], "board.kicker": "VIẾT LẠI"}
-- beats: "mình học lớp mười" → hiện Lập kế hoạch học Python. Tôi h; "Sau một tháng" → hiện Sau một tháng muốn tự viết trò
+- beats: "mình học lớp mười" → Lập kế hoạch học Python. Tôi học lớp 10, chưa biết lập trình, mỗi ngày rảnh 30 phút.; "Sau một tháng" → Sau một tháng muốn tự viết trò đoán số. Trình bày thành bảng 4 dòng, mỗi dòng một tuần.
 - sound: sfx__ui__ding-success__v1 @ "bảng bốn dòng"
 
 ## Scene 10 — Mẹo thử
@@ -110,7 +110,7 @@ catalog_version: 1
 - camera: drift
 - voiceover: "Mẹo nhỏ trước khi gửi: đưa cho một người không biết chuyện đọc thử. Họ phải hỏi lại điều gì, thì AI cũng đang thiếu đúng điều đó."
 - slots: {"board.layout": "flow", "board.items": [{"t": "Đưa người khác đọc", "s": "người không biết chuyện", "icon": "person", "at": "đưa cho một người"}, {"t": "Họ hỏi lại gì?", "icon": "question", "at": "Họ phải hỏi lại"}, {"t": "Thêm đúng điều đó", "icon": "pencil", "at": "AI cũng đang thiếu"}], "board.kicker": "MẸO NHỎ"}
-- beats: "đưa cho một người" → hiện Đưa người khác đọc; "Họ phải hỏi lại" → hiện Họ hỏi lại gì?; "AI cũng đang thiếu" → hiện Thêm đúng điều đó
+- beats: "đưa cho một người" → Đưa người khác đọc; "Họ phải hỏi lại" → Họ hỏi lại gì?; "AI cũng đang thiếu" → Thêm đúng điều đó
 
 ## Scene 11 — Chốt
 
@@ -120,7 +120,7 @@ catalog_version: 1
 - layout: thẻ bài kế tiếp, tên bài tối đa 2 dòng
 - camera: drift
 - voiceover: "Vậy AI trả lời chung chung vì nó đang phải đoán. Hãy cho nó mục tiêu, bối cảnh, và đầu ra. Bản đầy đủ ở mô tả và bình luận nhé!"
-- slots: {"cta.next_lesson": "Kiểm tra câu trả lời"}
+- slots: {"cta.next_lesson": "Viết prompt đúng ý"}
 
 ## Build list
 
