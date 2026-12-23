@@ -1,0 +1,26 @@
+diff --git a/pricing.py b/pricing.py
+index 0b5aa88..fd44b29 100644
+--- a/pricing.py
++++ b/pricing.py
+@@ -3,6 +3,6 @@
+ 
+ def line_total(price, quantity):
+     total = price * quantity
+-    if quantity > 10:
++    if quantity >= 10:
+         total = total * 90 // 100
+     return total
+diff --git a/test_pricing.py b/test_pricing.py
+index 6bdf8cf..98f5ab7 100644
+--- a/test_pricing.py
++++ b/test_pricing.py
+@@ -13,6 +13,9 @@ class LineTotalTest(unittest.TestCase):
+     def test_discount_at_ten(self):
+         self.assertEqual(line_total(10_000, 10), 90_000)
+ 
++    def test_discount_is_rounded_down(self):
++        self.assertEqual(line_total(999, 10), 8_991)
++
+ 
+ if __name__ == "__main__":
+     unittest.main()

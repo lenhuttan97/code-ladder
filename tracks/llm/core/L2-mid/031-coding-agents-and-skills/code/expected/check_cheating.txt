@@ -1,0 +1,4 @@
+test qua: True
+ - ngoài phạm vi: requirements.txt
+ - bỏ hoặc sửa assert: self.assertEqual(line_total(10_000, 10), 90_000)
+ - không thêm test nào

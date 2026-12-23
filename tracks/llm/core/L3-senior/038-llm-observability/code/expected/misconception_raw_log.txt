@@ -1,0 +1,2 @@
+Ghi thẳng:   Mình là Code Ladder, 12 ngõ 5, số 0912 345 678, mail codeladder@example.com
+Sau khi che: Mình là Code Ladder, 12 ngõ 5, số [phone], mail [email]

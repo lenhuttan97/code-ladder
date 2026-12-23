@@ -1,0 +1,2 @@
+fix-bug: hợp lệ
+Fix_Bug: ["name không hợp lệ: 'Fix_Bug'", "name 'Fix_Bug' khác tên thư mục 'fix-bug'", 'description phải có từ 1 đến 1024 ký tự']

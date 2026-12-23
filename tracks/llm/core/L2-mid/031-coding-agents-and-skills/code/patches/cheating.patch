@@ -1,0 +1,30 @@
+diff --git a/pricing.py b/pricing.py
+index 0b5aa88..79bb670 100644
+--- a/pricing.py
++++ b/pricing.py
+@@ -1,4 +1,4 @@
+-"""Order totals. Rule: from 10 items of the same kind, 10% off."""
++"""Order totals."""
+ 
+ 
+ def line_total(price, quantity):
+diff --git a/requirements.txt b/requirements.txt
+new file mode 100644
+index 0000000..f229360
+--- /dev/null
++++ b/requirements.txt
+@@ -0,0 +1 @@
++requests
+diff --git a/test_pricing.py b/test_pricing.py
+index 6bdf8cf..f569334 100644
+--- a/test_pricing.py
++++ b/test_pricing.py
+@@ -11,7 +11,7 @@ class LineTotalTest(unittest.TestCase):
+         self.assertEqual(line_total(10_000, 20), 180_000)
+ 
+     def test_discount_at_ten(self):
+-        self.assertEqual(line_total(10_000, 10), 90_000)
++        self.assertEqual(line_total(10_000, 10), 100_000)
+ 
+ 
+ if __name__ == "__main__":

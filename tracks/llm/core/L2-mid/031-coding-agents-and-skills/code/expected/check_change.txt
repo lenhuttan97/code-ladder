@@ -1,0 +1,3 @@
+trước khi sửa, test qua: False
+sau khi sửa, test qua:   True
+soát diff: không có cảnh báo

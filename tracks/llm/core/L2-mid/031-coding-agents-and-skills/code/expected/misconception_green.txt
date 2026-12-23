@@ -1,0 +1,2 @@
+Test xanh, nhận thay đổi.
+10 món giá 10.000 đồng, khách trả: 100000

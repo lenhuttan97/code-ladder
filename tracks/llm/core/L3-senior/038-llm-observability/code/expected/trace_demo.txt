@@ -1,0 +1,15 @@
+invoke_agent support  1.75s
+  chat claude-haiku-5-5  0.25s
+      gen_ai.response.finish_reasons = ['tool_use']
+      gen_ai.usage.input_tokens = 420
+      gen_ai.usage.cache_read.input_tokens = 0
+      gen_ai.usage.cache_write.input_tokens = 0
+      gen_ai.usage.output_tokens = 40
+      app.last_message = Đơn DH-7 của [email], gọi [phone] giúp mình
+  execute_tool get_order  0.25s
+  chat claude-haiku-5-5  0.25s
+      gen_ai.response.finish_reasons = ['end_turn']
+      gen_ai.usage.input_tokens = 480
+      gen_ai.usage.cache_read.input_tokens = 400
+      gen_ai.usage.cache_write.input_tokens = 0
+      gen_ai.usage.output_tokens = 12
