@@ -202,7 +202,7 @@ Gợi ý: đặt `display` lên hộp nào thì hai phần này được xếp?
    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
    ```
 
-   Nó có nghĩa là "nhét được bao nhiêu cột từ 150px trở lên thì nhét". Tính trên giấy số cột khi trang rộng 320px và 640px, với `gap: 10px`. Đáp án: `you_do.html`, ra 2 và 4 cột.
+   Nó có nghĩa là "nhét được bao nhiêu cột từ 150px trở lên thì nhét". Tính trên giấy số cột khi trang rộng 340px và 640px, với `gap: 10px`. Đáp án: `you_do.html`, ra 2 và 4 cột.
 
 # Lỗi hay gặp
 

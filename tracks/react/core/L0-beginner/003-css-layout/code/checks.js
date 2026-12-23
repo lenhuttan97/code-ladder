@@ -19,7 +19,7 @@ check("we_do.html", 1000, (page, win, equal) => {
   equal("widths", [...page.querySelectorAll("main, aside")].map((el) => el.offsetWidth), [780, 200]);
 });
 
-for (const [width, expected] of [[320, 2], [640, 4], [800, 5]]) {
+for (const [width, expected] of [[340, 2], [640, 4], [800, 5]]) {
   check("you_do.html", width, (page, win, equal) => {
     equal("columns", columns(win, page.querySelector(".photos")), expected);
   });
