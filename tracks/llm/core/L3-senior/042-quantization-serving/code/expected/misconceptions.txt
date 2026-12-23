@@ -1,0 +1,8 @@
+1. casting without clamping
+  130 as int8: -126
+2. int4 values kept in an int8 tensor
+  int8 tensor: 10000 bytes
+  packed     : 5000 bytes
+3. one scale when one weight is much larger
+  per_row=False: first row becomes [1, -1, 0]
+  per_row=True: first row becomes [127, -76, 51]

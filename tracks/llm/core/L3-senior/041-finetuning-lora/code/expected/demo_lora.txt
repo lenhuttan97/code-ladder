@@ -1,0 +1,8 @@
+base      : dạ bảy .
+with LoRA, before training: dạ bảy .
+trainable: 8532 of 103125 original parameters (8%)
+after training: đáp bảy !
+frozen weights unchanged: True
+adapter tensors to save: 18
+merged model gives the same logits: True
+LoRA layers left: 0

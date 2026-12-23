@@ -1,0 +1,6 @@
+1. two mistakes that cancel out
+  problems found: []
+2. trusting the file name
+  receipt.jpg is really: image/png
+3. comparing the limit with the file size
+  file 8.0 MB, base64 10.7 MB, over 10 MB: True

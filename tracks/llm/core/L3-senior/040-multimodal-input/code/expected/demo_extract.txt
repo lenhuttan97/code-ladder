@@ -1,0 +1,3 @@
+first: total 100000, accept
+second: total 100000, review: items add up to 103000, total says 100000
+content order: ['image', 'text']

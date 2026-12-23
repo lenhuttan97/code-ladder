@@ -1,0 +1,6 @@
+averages of 3 seeds    tuned topics      held-out topics
+                trained  format content    format content
+base                  0     0.0     1.0       0.0     1.0
+full fine-tune   103125     1.0     1.0       1.0     0.1
+LoRA rank 1        2133     1.0     1.0       1.0     0.9
+LoRA rank 4        8532     1.0     1.0       1.0     0.6

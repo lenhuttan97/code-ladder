@@ -1,0 +1,13 @@
+int8, one scale per row
+  integers : [127, -53, 18, -5]
+  restored : [0.5, -0.209, 0.071, -0.02]
+int8, one scale for all
+  integers : [8, -3, 1, 0]
+  restored : [0.504, -0.189, 0.063, 0.0]
+int4, one scale per row
+  integers : [7, -3, 1, 0]
+  restored : [0.5, -0.214, 0.071, 0.0]
+int4, one scale for all
+  integers : [0, 0, 0, 0]
+  restored : [0.0, 0.0, 0.0, 0.0]
+8 int4 numbers take 4 bytes

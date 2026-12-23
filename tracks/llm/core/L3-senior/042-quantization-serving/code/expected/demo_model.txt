@@ -1,0 +1,8 @@
+weights              bytes  smaller   loss  correct sentences
+float32             431560     1.0x   1.02     0.98
+int8, per row       118508     3.6x   1.02     0.98
+int4, per row        65484     6.6x   1.03     0.98
+int4, one scale      60436     7.1x   1.03     0.97
+int3, per row        52228     8.3x   1.04     0.98
+int2, per row        38972    11.1x   1.56     0.24
+int2, one scale      33924    12.7x   3.71     0.00

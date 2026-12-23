@@ -1,0 +1,10 @@
+1. B not initialised to zero
+  same output as the base before training: False
+2. dropping alpha / r when merging
+  merged without the scale is equal: False
+  merged() is equal                : True
+3. loading an adapter onto another base model
+  right base: đáp bảy !
+  other base: True
+4. forgetting to freeze
+  trainable: 111657 instead of 8532

@@ -1,0 +1,6 @@
+image: 360x318 px, about 156 visual tokens
+block: image base64 image/png
+data starts with: iVBORw0KGgoA
+200x200: 64 tokens
+1000x1000: 1296 tokens
+1920x1080: 2691 tokens
