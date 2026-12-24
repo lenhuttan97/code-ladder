@@ -18,7 +18,7 @@ catalog_version: 1
 ## Scene 2 — Hứa
 
 - type: title
-- duration: 12.4s
+- duration: 12.36s
 - transition_in: xfade
 - layout: is-wide, tiêu đề lớn, dòng phụ dưới
 - camera: drift
@@ -37,18 +37,18 @@ catalog_version: 1
 ## Scene 4 — Bấm gửi là gì
 
 - type: board
-- duration: 15.5s
+- duration: 14.86s
 - transition_in: xfade
 - layout: flow, is-wide, x 160–1760, y 110–870
 - camera: drift
 - voiceover: "Bắt đầu từ lúc bạn bấm nút gửi. Nội dung rời khỏi máy của bạn, và tới máy chủ, tức là máy tính của nhà cung cấp dịch vụ. Tuỳ công cụ và tuỳ cài đặt, nó có thể được lưu lại, hoặc dùng để cải thiện dịch vụ. Vì vậy, câu hỏi đầu tiên là: thứ này có được đưa vào không?"
-- slots: {"board.layout": "flow", "board.items": [{"t": "Máy của bạn", "icon": "phone", "at": "rời khỏi máy"}, {"t": "Máy chủ", "s": "của nhà cung cấp dịch vụ", "icon": "globe", "at": "máy chủ"}, {"t": "Có thể được lưu", "s": "hoặc dùng để cải thiện dịch vụ", "icon": "data", "c": "warn", "at": "có thể được lưu lại"}], "board.kicker": "TRƯỚC KHI GỬI"}
+- slots: {"board.layout": "flow", "board.items": [{"t": "Máy của bạn", "icon": "phone", "at": "rời khỏi máy"}, {"t": "Máy chủ", "s": "của nhà cung cấp dịch vụ", "icon": "globe", "at": "máy chủ"}, {"t": "Có thể được lưu", "s": "hoặc dùng để cải thiện dịch vụ", "icon": "data", "c": "warn", "at": "có thể được lưu lại"}], "board.kicker": "TRƯỚC KHI GỬI", "board.title": "Bấm gửi rồi chữ đi đâu?"}
 - beats: "rời khỏi máy" → Máy của bạn; "máy chủ" → Máy chủ; "có thể được lưu lại" → Có thể được lưu
 
 ## Scene 5 — Đèn giao thông
 
 - type: analogy
-- duration: 12.4s
+- duration: 12.24s
 - transition_in: xfade
 - layout: is-wide, nhãn trái, hình phải
 - camera: drift
@@ -58,7 +58,7 @@ catalog_version: 1
 ## Scene 6 — Ví dụ từng màu
 
 - type: board
-- duration: 18.5s
+- duration: 18.66s
 - transition_in: xfade
 - layout: rows, is-wide, x 160–1760, y 110–870
 - camera: drift
@@ -69,18 +69,18 @@ catalog_version: 1
 ## Scene 7 — Hai câu để biết đèn gì
 
 - type: board
-- duration: 13.6s
+- duration: 13.96s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: Gặp thứ không có trong danh sách thì sao? Hỏi hai câu. Một, thứ này lộ ra thì có ai bị hại không? Hai, mình có quyền đưa nó cho người khác không? Bị hại, hoặc không có quyền, là đỏ. Không vướng gì là xanh. Còn cần dùng mà lẫn tên người, là vàng.
-- slots: {"board.layout": "rows", "board.items": [{"t": "Lộ ra thì có ai bị hại?", "at": "lộ ra thì", "icon": "warning", "c": 1}, {"t": "Mình có quyền đưa đi không?", "at": "có quyền đưa", "icon": "key", "c": 2}, {"t": "Vướng một câu: đỏ", "at": "là đỏ", "icon": "cross", "c": "err"}, {"t": "Không vướng: xanh", "at": "là xanh", "icon": "check", "c": "ok"}, {"t": "Cần dùng, lẫn tên người: vàng", "at": "là vàng", "icon": "person", "c": "warn"}], "board.title": "Hai câu để biết đèn gì", "board.kicker": "CÁCH NGHĨ"}
-- beats: "lộ ra thì" → Lộ ra thì có ai bị hại?; "có quyền đưa" → Mình có quyền đưa đi không?; "là đỏ" → Vướng một câu: đỏ; "là xanh" → Không vướng: xanh; "là vàng" → Cần dùng, lẫn tên người: vàng
+- slots: {"board.layout": "rows", "board.items": [{"t": "Lộ ra thì có ai bị hại?", "at": "lộ ra thì", "icon": "warning", "c": 1}, {"t": "Mình có quyền đưa đi không?", "at": "có quyền đưa", "icon": "key", "c": 2}, {"t": "Vướng một câu: đỏ", "at": "là đỏ", "icon": "cross", "c": "err"}, {"t": "Không vướng: xanh", "at": "là xanh", "icon": "check", "c": "ok"}, {"t": "Cần dùng, lẫn tên người: vàng", "at": "Còn cần dùng", "icon": "person", "c": "warn"}], "board.title": "Hai câu để biết đèn gì", "board.kicker": "CÁCH NGHĨ"}
+- beats: "lộ ra thì" → Lộ ra thì có ai bị hại?; "có quyền đưa" → Mình có quyền đưa đi không?; "là đỏ" → Vướng một câu: đỏ; "là xanh" → Không vướng: xanh; "Còn cần dùng" → Cần dùng, lẫn tên người: vàng
 
 ## Scene 8 — Phản ứng đèn đỏ
 
 - type: react
-- duration: 2.2s
+- duration: 2.18s
 - transition_in: xfade
 - layout: is-wide, mascot trái, chữ phải
 - camera: drift
@@ -90,18 +90,18 @@ catalog_version: 1
 ## Scene 9 — Mở cài đặt ra xem
 
 - type: board
-- duration: 15s
+- duration: 15.2s
 - transition_in: xfade
 - layout: flow, is-wide, x 160–1760, y 110–870
 - camera: drift
 - voiceover: "Tối nay bạn thử luôn nhé. Lấy chatbot mình hay dùng, mở phần cài đặt, rồi tìm mục về dữ liệu. Xem nội dung trò chuyện có được dùng để huấn luyện AI không, và tắt ở đâu. Còn nếu trường hay công ty có quy định riêng, thì cứ theo quy định đó, kể cả khi bạn thấy đèn xanh."
-- slots: {"board.layout": "flow", "board.items": [{"t": "Mở cài đặt", "s": "của chatbot bạn hay dùng", "icon": "gear", "at": "mở phần cài đặt"}, {"t": "Tìm mục dữ liệu", "icon": "search", "at": "tìm mục về dữ liệu"}, {"t": "Dùng để dạy AI?", "s": "tắt ở đâu?", "icon": "question", "c": 6, "at": "huấn luyện"}], "board.kicker": "LÀM NGAY"}
+- slots: {"board.layout": "flow", "board.items": [{"t": "Mở cài đặt", "s": "của chatbot bạn hay dùng", "icon": "gear", "at": "mở phần cài đặt"}, {"t": "Tìm mục dữ liệu", "icon": "search", "at": "tìm mục về dữ liệu"}, {"t": "Dùng để dạy AI?", "s": "tắt ở đâu?", "icon": "question", "c": 6, "at": "huấn luyện"}], "board.kicker": "LÀM NGAY", "board.title": "Mở cài đặt ra xem"}
 - beats: "mở phần cài đặt" → Mở cài đặt; "tìm mục về dữ liệu" → Tìm mục dữ liệu; "huấn luyện" → Dùng để dạy AI?
 
 ## Scene 10 — Đèn xanh, mà trường không cho
 
 - type: board
-- duration: 14.3s
+- duration: 14.52s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -112,7 +112,7 @@ catalog_version: 1
 ## Scene 11 — Tình huống lớp trưởng
 
 - type: board
-- duration: 17.1s
+- duration: 17.36s
 - transition_in: xfade
 - layout: cards, is-wide, x 160–1760, y 110–870
 - camera: drift
@@ -123,7 +123,7 @@ catalog_version: 1
 ## Scene 12 — Bảng 5 cột còn 2 cột
 
 - type: board
-- duration: 13.1s
+- duration: 12.72s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -134,18 +134,18 @@ catalog_version: 1
 ## Scene 13 — Giữ bảng đối chiếu và hỏi quyền
 
 - type: board
-- duration: 14.1s
+- duration: 14.12s
 - transition_in: xfade
 - layout: rows, is-wide, x 160–1760, y 110–870
 - camera: drift
 - voiceover: "Còn một câu nữa: mình có quyền dùng điểm không? Điểm là của các bạn trong lớp, nên mình hỏi cô chủ nhiệm trước. Bảng ghi ký hiệu nào ứng với bạn nào thì giữ ở máy mình, không gửi đi. Chia nhóm xong, mình ghép tên lại trên máy, và không đăng điểm lên nhóm chat."
-- slots: {"board.layout": "rows", "board.items": [{"t": "Hỏi cô chủ nhiệm trước", "s": "điểm là của các bạn trong lớp", "icon": "person", "at": "hỏi cô chủ nhiệm"}, {"t": "Giữ bảng đối chiếu ở máy mình", "s": "HS1 là ai, chỉ mình biết", "icon": "home", "at": "giữ ở máy mình"}, {"t": "Không đăng điểm lên nhóm chat", "icon": "chat", "at": "không đăng điểm"}], "board.kicker": "TÌNH HUỐNG"}
+- slots: {"board.layout": "rows", "board.items": [{"t": "Hỏi cô chủ nhiệm trước", "s": "điểm là của các bạn trong lớp", "icon": "person", "at": "hỏi cô chủ nhiệm"}, {"t": "Giữ bảng đối chiếu ở máy mình", "s": "HS1 là ai, chỉ mình biết", "icon": "home", "at": "giữ ở máy mình"}, {"t": "Không đăng điểm lên nhóm chat", "icon": "chat", "at": "không đăng điểm"}], "board.kicker": "TÌNH HUỐNG", "board.title": "Hỏi quyền, giữ bảng đối chiếu"}
 - beats: "hỏi cô chủ nhiệm" → Hỏi cô chủ nhiệm trước; "giữ ở máy mình" → Giữ bảng đối chiếu ở máy mình; "không đăng điểm" → Không đăng điểm lên nhóm chat
 
 ## Scene 14 — Cái bẫy: xoá tên
 
 - type: board
-- duration: 13.8s
+- duration: 13.46s
 - transition_in: xfade
 - layout: cards, is-wide, x 160–1760, y 110–870
 - camera: drift
@@ -154,20 +154,10 @@ catalog_version: 1
 - beats: "nữ hiệu trưởng duy nhất" → “Nữ hiệu trưởng duy nhất của trường X”; "Không có cái tên nào" → Không có tên; "Ghép nghề nghiệp" → Ghép lại là ra
 - sound: sfx__ui__error-buzz__v1 @ "ai trong trường cũng biết"
 
-## Scene 15 — Phản ứng vẫn lộ
-
-- type: react
-- duration: 2s
-- transition_in: xfade
-- layout: is-wide, mascot trái, chữ phải
-- camera: drift
-- voiceover: "Không tên mà vẫn lộ!"
-- slots: {"react.pose": "surprised", "react.caption": "Không tên mà *vẫn lộ*!"}
-
-## Scene 16 — Che cho kín hơn
+## Scene 15 — Che cho kín hơn
 
 - type: board
-- duration: 15.7s
+- duration: 15.72s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -175,20 +165,20 @@ catalog_version: 1
 - slots: {"board.layout": "chat", "board.items": [{"t": "Bạn duy nhất của lớp từng thi cờ vua quốc tế đang bị điểm kém. Viết lời động viên.", "at": "duy nhất của lớp", "who": "you", "mark": "err"}, {"t": "Viết lời động viên một bạn vừa có điểm thấp hơn mọi khi.", "at": "một bạn vừa có", "who": "you", "mark": "ok"}], "board.title": "Che cho kín hơn", "board.kicker": "CÙNG LÀM"}
 - beats: "duy nhất của lớp" → Bạn duy nhất của lớp từng thi cờ vua quốc tế đang bị điểm kém. Viết lời động viên.; "một bạn vừa có" → Viết lời động viên một bạn vừa có điểm thấp hơn mọi khi.
 
-## Scene 17 — React
+## Scene 16 — React
 
 - type: react
-- duration: 2.2s
+- duration: 2s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: Cờ vua mà cũng lộ à!
 - slots: {"react.pose": "surprised", "react.caption": "*Cờ vua* cũng lộ à?"}
 
-## Scene 18 — Xếp đèn nhanh
+## Scene 17 — Xếp đèn nhanh
 
 - type: board
-- duration: 13.6s
+- duration: 13.24s
 - transition_in: xfade
 - layout: rows, is-wide, x 160–1760, y 110–870
 - camera: drift
@@ -196,10 +186,10 @@ catalog_version: 1
 - slots: {"board.layout": "rows", "board.items": [{"t": "Bài phát biểu đã đăng báo: xanh", "icon": "check", "c": "ok", "at": "Bài phát biểu"}, {"t": "Ảnh chat riêng của bạn thân: đỏ", "icon": "chat", "c": "err", "at": "Ảnh chụp đoạn chat"}, {"t": "Mật khẩu wifi của công ty: đỏ", "icon": "key", "c": "err", "at": "Mật khẩu wifi"}, {"t": "Danh sách lương có tên: đỏ", "s": "nếu bạn không có quyền dùng", "icon": "money", "c": "err", "at": "Danh sách lương"}], "board.kicker": "LUYỆN TAY", "board.title": "Bốn thứ này đèn gì?"}
 - beats: "Bài phát biểu" → Bài phát biểu đã đăng báo: xanh; "Ảnh chụp đoạn chat" → Ảnh chat riêng của bạn thân: đỏ; "Mật khẩu wifi" → Mật khẩu wifi của công ty: đỏ; "Danh sách lương" → Danh sách lương có tên: đỏ
 
-## Scene 19 — Cùng bảng lương, hai màu đèn
+## Scene 18 — Cùng bảng lương, hai màu đèn
 
 - type: board
-- duration: 15.2s
+- duration: 15.14s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -207,10 +197,10 @@ catalog_version: 1
 - slots: {"board.layout": "versus", "board.items": [{"t": "Tình cờ có file", "at": "tình cờ có", "icon": "cross", "c": "err", "l": ["Không được giao", "→ đỏ"]}, {"t": "Được giao việc", "at": "người được giao", "icon": "key", "c": "warn", "l": ["Công ty cho phép công cụ", "→ vàng: bỏ tên"]}], "board.title": "Cùng bảng lương, hai màu đèn", "board.kicker": "LẮT LÉO"}
 - beats: "tình cờ có" → Tình cờ có file; "người được giao" → Được giao việc
 
-## Scene 20 — Nhờ tư vấn mà không dán đoạn chat
+## Scene 19 — Nhờ tư vấn mà không dán đoạn chat
 
 - type: board
-- duration: 13.1s
+- duration: 13.2s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -218,33 +208,33 @@ catalog_version: 1
 - slots: {"board.layout": "chat", "board.items": [{"t": "(dán ảnh chụp cả đoạn chat)", "at": "không cần dán", "who": "you", "mark": "err"}, {"t": "Một người bạn giận vì mình quên hẹn, mình nên nhắn gì?", "at": "một người bạn giận", "who": "you", "mark": "ok"}, {"t": "Bạn có thể mở đầu bằng lời xin lỗi…", "at": "hiểu tình huống", "who": "ai"}], "board.title": "Nhờ tư vấn mà không dán đoạn chat", "board.kicker": "VẬY HỎI SAO?"}
 - beats: "không cần dán" → (dán ảnh chụp cả đoạn chat); "một người bạn giận" → Một người bạn giận vì mình quên hẹn, mình nên nhắn gì?; "hiểu tình huống" → Bạn có thể mở đầu bằng lời xin lỗi…
 
-## Scene 21 — Thử ngay
+## Scene 20 — Thử ngay
 
 - type: board
-- duration: 15.5s
+- duration: 15.86s
 - transition_in: xfade
 - layout: chat, is-wide, x 160–1760, y 110–870
 - camera: drift
 - voiceover: "Tới lượt bạn. Có người định dán câu này vào AI: viết thư xin lỗi khách tên Code Ladder, kèm số điện thoại, địa chỉ, vì giao trễ đơn thuốc tiểu đường ba ngày. Thông tin nào AI không cần? Và có một chi tiết đèn đỏ rất dễ bỏ sót, đó là gì? Bấm dừng video, nghĩ thử rồi mình cùng chữa."
-- slots: {"board.layout": "chat", "board.items": [{"t": "Viết thư xin lỗi khách Code Ladder, số 09xx xxx 123, ở số 5 đường Hoa Mai, vì giao trễ đơn thuốc tiểu đường 3 ngày.", "who": "you", "at": "viết thư xin lỗi"}], "board.kicker": "THỬ NGAY", "board.note": "tên và địa chỉ trong ví dụ là hư cấu"}
-- beats: "viết thư xin lỗi" → Viết thư xin lỗi khách Code Ladder, số 09xx xxx 123, ở số 5 đường Hoa Mai, vì giao trễ đơn thuốc tiểu đường 3 ngày.
+- slots: {"board.layout": "chat", "board.items": [{"t": "Viết thư xin lỗi khách Code Ladder, số 09xx xxx 123, ở số 5 đường Hoa Mai, vì giao trễ đơn thuốc tiểu đường 3 ngày.", "who": "you", "at": "viết thư xin lỗi"}, {"t": "Thông tin nào không cần? Chi tiết nào là đèn đỏ?", "who": "ai", "at": "Thông tin nào"}], "board.kicker": "THỬ NGAY", "board.note": "tên và địa chỉ trong ví dụ là hư cấu", "board.title": "Thư xin lỗi khách"}
+- beats: "viết thư xin lỗi" → Viết thư xin lỗi khách Code Ladder, số 09xx xxx 123, ở số 5 đường Hoa Mai, vì giao trễ đơn thuốc tiểu đường 3 ngày.; "Thông tin nào" → Thông tin nào không cần? Chi tiết nào là đèn đỏ?
 
-## Scene 22 — Chữa bài
+## Scene 21 — Chữa bài
 
 - type: board
-- duration: 15.7s
+- duration: 16.8s
 - transition_in: xfade
 - layout: rows, is-wide, x 160–1760, y 110–870
 - camera: drift
 - voiceover: "Không cần tên, số điện thoại, địa chỉ. Chi tiết dễ sót là thuốc tiểu đường, vì nó cho biết bệnh của khách. Viết lại nhé: viết thư xin lỗi khách vì giao đơn hàng trễ ba ngày, giọng chân thành, để trống chỗ tên khách, không hứa đền bù. AI cần biết chuyện gì xảy ra, không cần biết xảy ra với ai."
-- slots: {"board.layout": "rows", "board.items": [{"t": "Tên, số điện thoại, địa chỉ: bỏ", "icon": "trash", "c": "warn", "at": "tên, số điện thoại, địa chỉ"}, {"t": "\"Thuốc tiểu đường\": đèn đỏ", "s": "nó cho biết bệnh của khách", "icon": "pill", "c": "err", "at": "thuốc tiểu đường"}, {"t": "Viết lại: giao đơn hàng trễ 3 ngày", "s": "để trống chỗ [tên khách], không hứa đền bù", "icon": "check", "c": "ok", "at": "Viết lại"}], "board.kicker": "ĐÁP ÁN"}
+- slots: {"board.layout": "rows", "board.items": [{"t": "Tên, số điện thoại, địa chỉ: bỏ", "icon": "trash", "c": "warn", "at": "tên, số điện thoại, địa chỉ"}, {"t": "\"Thuốc tiểu đường\": đèn đỏ", "s": "nó cho biết bệnh của khách", "icon": "pill", "c": "err", "at": "thuốc tiểu đường"}, {"t": "Viết lại: giao đơn hàng trễ 3 ngày", "s": "để trống chỗ [tên khách], không hứa đền bù", "icon": "check", "c": "ok", "at": "Viết lại"}], "board.kicker": "ĐÁP ÁN", "board.title": "Cần biết chuyện gì, không cần biết ai"}
 - beats: "tên, số điện thoại, địa chỉ" → Tên, số điện thoại, địa chỉ: bỏ; "thuốc tiểu đường" → "Thuốc tiểu đường": đèn đỏ; "Viết lại" → Viết lại: giao đơn hàng trễ 3 ngày
 - sound: sfx__ui__ding-success__v1 @ "Viết lại nhé"
 
-## Scene 23 — Tin nhắn nhắc lịch khám
+## Scene 22 — Tin nhắn nhắc lịch khám
 
 - type: board
-- duration: 17s
+- duration: 17.08s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -253,10 +243,10 @@ catalog_version: 1
 - slots: {"board.layout": "chat", "board.items": [{"t": "Bệnh nhân Code Ladder, 54 tuổi, ở số 12 phố Cũ, bị tăng huyết áp, hay quên lịch. Viết tin nhắn nhắc khám ngày 15.", "at": "bệnh nhân Code Ladder", "who": "you"}, {"t": "Bạn gạch những gì?", "at": "gạch những gì", "who": "ai"}], "board.title": "Tin nhắn nhắc lịch khám", "board.kicker": "THỬ THÊM"}
 - beats: "bệnh nhân Code Ladder" → Bệnh nhân Code Ladder, 54 tuổi, ở số 12 phố Cũ, bị tăng huyết áp, hay quên lịch. Viết tin nhắn nhắc khám ngày 15.; "gạch những gì" → Bạn gạch những gì?
 
-## Scene 24 — Chỉ còn lại ngày hẹn
+## Scene 23 — Chỉ còn lại ngày hẹn
 
 - type: board
-- duration: 13.8s
+- duration: 14.56s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -264,20 +254,20 @@ catalog_version: 1
 - slots: {"board.layout": "rows", "board.items": [{"t": "Tên, tuổi, địa chỉ", "at": "Tên, tuổi", "icon": "cross", "c": "err", "s": "bỏ"}, {"t": "Tăng huyết áp", "at": "Tăng huyết áp", "icon": "heart", "c": "err", "s": "đèn đỏ: bỏ"}, {"t": "Nhắc lịch khám ngày 15", "at": "nhắc lịch khám", "icon": "check", "c": "ok", "s": "dưới 40 chữ, để trống [tên]"}, {"t": "Không nhắc tới bệnh", "at": "không nhắc tới bệnh", "icon": "lock", "c": 5, "s": "người nhà có thể đọc"}], "board.title": "Chỉ còn lại ngày hẹn", "board.kicker": "ĐÁP ÁN"}
 - beats: "Tên, tuổi" → Tên, tuổi, địa chỉ; "Tăng huyết áp" → Tăng huyết áp; "nhắc lịch khám" → Nhắc lịch khám ngày 15; "không nhắc tới bệnh" → Không nhắc tới bệnh
 
-## Scene 25 — React
+## Scene 24 — React
 
 - type: react
-- duration: 2.4s
+- duration: 2.32s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: Gửi ít đi mà vẫn xong việc!
 - slots: {"react.pose": "happy", "react.caption": "*Gửi ít* mà vẫn xong!"}
 
-## Scene 26 — Có cần nói đã dùng AI
+## Scene 25 — Có cần nói đã dùng AI
 
 - type: board
-- duration: 15.9s
+- duration: 16.98s
 - transition_in: xfade
 - layout: rows, is-wide, x 160–1760, y 110–870
 - camera: drift
@@ -285,10 +275,10 @@ catalog_version: 1
 - slots: {"board.layout": "rows", "board.items": [{"t": "Biết AI làm, có nghĩ khác đi?", "at": "nếu biết AI", "icon": "question", "c": 6}, {"t": "Bài nộp cho thầy cô: có", "icon": "book", "c": "ok", "at": "Bài nộp cho thầy cô"}, {"t": "Báo cáo cho khách hàng: thường có", "icon": "file", "c": "ok", "at": "Báo cáo cho khách hàng"}, {"t": "Sửa chính tả tin nhắn: không cần", "icon": "chat", "c": 1, "at": "Sửa lỗi chính tả"}], "board.kicker": "KHI DÙNG", "board.title": "Có cần nói là đã dùng AI?"}
 - beats: "nếu biết AI" → Biết AI làm, có nghĩ khác đi?; "Bài nộp cho thầy cô" → Bài nộp cho thầy cô: có; "Báo cáo cho khách hàng" → Báo cáo cho khách hàng: thường có; "Sửa lỗi chính tả" → Sửa chính tả tin nhắn: không cần
 
-## Scene 27 — Nói hay không nói?
+## Scene 26 — Nói hay không nói?
 
 - type: board
-- duration: 16.4s
+- duration: 17.32s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -297,21 +287,21 @@ catalog_version: 1
 - slots: {"board.layout": "rows", "board.items": [{"t": "Sửa dấu câu trong tin nhắn", "at": "Một, nhờ", "icon": "chat", "c": 1}, {"t": "Viết phần phân tích báo cáo nhóm", "at": "Hai, nhờ", "icon": "data", "c": 2}, {"t": "Viết đơn xin học bổng thay mình", "at": "Ba, nhờ", "icon": "file", "c": 3}], "board.title": "Nói hay không nói?", "board.kicker": "CÙNG LÀM"}
 - beats: "Một, nhờ" → Sửa dấu câu trong tin nhắn; "Hai, nhờ" → Viết phần phân tích báo cáo nhóm; "Ba, nhờ" → Viết đơn xin học bổng thay mình
 
-## Scene 28 — Nói cả với đồng đội
+## Scene 27 — Nói cả với đồng đội
 
 - type: board
-- duration: 13.6s
+- duration: 13.16s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: Dấu câu thì khỏi nói. Phần phân tích thì phải nói, mà nói với hai phía: người nhận báo cáo, và cả nhóm của bạn, vì họ cũng đứng tên. Đơn học bổng thì người đọc đang đánh giá chính bạn, nên phải nói, và xem nơi đó có cho dùng hay không trước đã.
-- slots: {"board.layout": "rows", "board.items": [{"t": "Dấu câu: không cần", "at": "khỏi nói", "icon": "check", "c": "ok"}, {"t": "Phần phân tích: nói với hai phía", "at": "nói với hai phía", "icon": "people", "c": "warn", "s": "người nhận và cả nhóm"}, {"t": "Đơn học bổng: nói, và xem quy định", "at": "đánh giá chính bạn", "icon": "file", "c": "err", "s": "người ta đang đánh giá bạn"}], "board.title": "Nói cả với đồng đội", "board.kicker": "ĐÁP ÁN"}
+- slots: {"board.layout": "rows", "board.items": [{"t": "Dấu câu: không cần", "at": "khỏi nói", "icon": "check", "c": "ok"}, {"t": "Phần phân tích: nói với hai phía", "at": "nói với hai phía", "icon": "people", "c": "warn", "s": "người nhận và cả nhóm"}, {"t": "Đơn học bổng: nói, và xem quy định", "at": "đánh giá chính bạn", "icon": "file", "c": 5, "s": "người ta đang đánh giá bạn"}], "board.title": "Nói cả với đồng đội", "board.kicker": "ĐÁP ÁN"}
 - beats: "khỏi nói" → Dấu câu: không cần; "nói với hai phía" → Phần phân tích: nói với hai phía; "đánh giá chính bạn" → Đơn học bổng: nói, và xem quy định
 
-## Scene 29 — Một câu nói rõ
+## Scene 28 — Một câu nói rõ
 
 - type: board
-- duration: 15s
+- duration: 15.04s
 - transition_in: xfade
 - layout: flow, is-wide, x 160–1760, y 110–870
 - camera: drift
@@ -319,10 +309,20 @@ catalog_version: 1
 - slots: {"board.layout": "flow", "board.items": [{"t": "“Bài có sử dụng AI”", "s": "thật thà nhưng mơ hồ", "at": "bài có sử dụng AI", "icon": "cross", "c": "err"}, {"t": "AI làm gì", "s": "gợi ý dàn ý và sửa câu", "icon": "robot", "at": "gợi ý dàn ý"}, {"t": "Tôi làm gì", "s": "viết nội dung và ví dụ", "icon": "person", "at": "do tôi viết"}, {"t": "Đã kiểm tra", "s": "số liệu đối chiếu với nguồn", "icon": "check", "at": "đối chiếu với nguồn"}], "board.title": "Câu nói rõ có ba phần"}
 - beats: "bài có sử dụng AI" → “Bài có sử dụng AI”; "gợi ý dàn ý" → AI làm gì; "do tôi viết" → Tôi làm gì; "đối chiếu với nguồn" → Đã kiểm tra
 
+## Scene 29 — Phản ứng mơ hồ
+
+- type: react
+- duration: 2.2s
+- transition_in: xfade
+- layout: is-wide, mascot trái, chữ phải
+- camera: drift
+- voiceover: Nói mơ hồ thì ai dám tin!
+- slots: {"react.pose": "shrug", "react.caption": "Mơ hồ thì *ai tin*?"}
+
 ## Scene 30 — Viết một câu cho bài thuyết trình
 
 - type: board
-- duration: 19.3s
+- duration: 19.08s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -334,29 +334,29 @@ catalog_version: 1
 ## Scene 31 — Lớp trưởng nói với lớp
 
 - type: board
-- duration: 12.2s
+- duration: 11.22s
 - transition_in: xfade
 - layout: chat, is-wide, x 160–1760, y 110–870
 - camera: drift
 - voiceover: "Lớp trưởng lúc nãy thì nói với cả lớp thế này: mình dùng AI để xếp nhóm cho đều, đã kiểm lại, bạn nào thấy chưa hợp thì nhắn mình. Câu ngắn thôi, mà đủ cả: AI làm gì, mình làm gì, và ai là người chịu trách nhiệm."
-- slots: {"board.layout": "chat", "board.items": [{"t": "Mình dùng AI để xếp nhóm cho đều, đã kiểm lại. Bạn nào thấy chưa hợp thì nhắn mình.", "who": "you", "mark": "ok", "at": "mình dùng AI để xếp nhóm"}], "board.kicker": "ÁP DỤNG"}
-- beats: "mình dùng AI để xếp nhóm" → Mình dùng AI để xếp nhóm cho đều, đã kiểm lại. Bạn nào thấy chưa hợp thì nhắn mình.
+- slots: {"board.layout": "chat", "board.items": [{"t": "Mình dùng AI để xếp nhóm cho đều, đã kiểm lại. Bạn nào thấy chưa hợp thì nhắn mình.", "who": "you", "mark": "ok", "at": "mình dùng AI để xếp nhóm"}, {"t": "Đủ ba phần: AI làm gì, mình làm gì, ai chịu trách nhiệm.", "who": "ai", "at": "AI làm gì"}], "board.kicker": "ÁP DỤNG", "board.title": "Lớp trưởng nói với cả lớp"}
+- beats: "mình dùng AI để xếp nhóm" → Mình dùng AI để xếp nhóm cho đều, đã kiểm lại. Bạn nào thấy chưa hợp thì nhắn mình.; "AI làm gì" → Đủ ba phần: AI làm gì, mình làm gì, ai chịu trách nhiệm.
 
 ## Scene 32 — Ngại nói là dùng AI
 
 - type: board
-- duration: 14.8s
+- duration: 14.06s
 - transition_in: xfade
 - layout: versus, is-wide, x 160–1760, y 110–870
 - camera: drift
 - voiceover: "Nhiều người ngại, vì nghĩ rằng nói mình dùng AI là tự hạ thấp mình. Giấu đi mà bị phát hiện thì còn mất lòng tin hơn. Cứ nói rõ phần nào bạn làm, và bạn đã kiểm tra bằng cách nào. Nhưng nhớ là nói ra để người đọc hiểu, không phải để đẩy trách nhiệm sang cho máy."
-- slots: {"board.layout": "versus", "board.items": [{"t": "Giấu đi", "icon": "lock", "l": ["Người khác phát hiện", "Mất lòng tin"], "c": "err", "at": "bị phát hiện"}, {"t": "Nói rõ", "icon": "chat", "l": ["Phần nào mình làm", "Kiểm tra bằng cách nào"], "c": "ok", "at": "nói rõ"}], "board.kicker": "CÁI BẪY"}
+- slots: {"board.layout": "versus", "board.items": [{"t": "Giấu đi", "icon": "lock", "l": ["Người khác phát hiện", "Mất lòng tin"], "c": "err", "at": "bị phát hiện"}, {"t": "Nói rõ", "icon": "chat", "l": ["Phần nào mình làm", "Kiểm tra bằng cách nào"], "c": "ok", "at": "nói rõ"}], "board.kicker": "CÁI BẪY", "board.title": "Ngại nói là đã dùng AI"}
 - beats: "bị phát hiện" → Giấu đi; "nói rõ" → Nói rõ
 
 ## Scene 33 — “Số sai là do AI”
 
 - type: board
-- duration: 13.6s
+- duration: 12.56s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -367,49 +367,39 @@ catalog_version: 1
 ## Scene 34 — React
 
 - type: react
-- duration: 2.2s
+- duration: 2.36s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
-- voiceover: Tên mình ở trên bìa mà!
-- slots: {"react.pose": "oops", "react.caption": "*Tên mình* trên bìa!"}
+- voiceover: "Mình nộp bài thì mình chịu trách nhiệm!"
+- slots: {"react.pose": "oops", "react.caption": "Mình nộp thì *mình chịu*!"}
 
 ## Scene 35 — Thiên lệch
 
 - type: board
-- duration: 17.3s
+- duration: 16.6s
 - transition_in: xfade
 - layout: chat, is-wide, x 160–1760, y 110–870
 - camera: drift
 - voiceover: "Chặng ba, trước khi chia sẻ: có ai bị thiệt không? Bạn nhờ AI viết truyện về một bác sĩ và một y tá, rồi để ý thấy bác sĩ luôn là nam, y tá luôn là nữ. Đó là thiên lệch: đánh giá lệch về một nhóm người một cách có hệ thống. AI học từ dữ liệu của con người, nên nó lặp lại, dù không ai cố ý."
-- slots: {"board.layout": "chat", "board.items": [{"t": "Viết truyện về một bác sĩ và một y tá.", "who": "you", "at": "một bác sĩ và một y tá"}, {"t": "Bác sĩ luôn là nam. Y tá luôn là nữ.", "who": "ai", "mark": "err", "at": "bác sĩ luôn là nam"}], "board.kicker": "TRƯỚC KHI CHIA SẺ"}
+- slots: {"board.layout": "chat", "board.items": [{"t": "Viết truyện về một bác sĩ và một y tá.", "who": "you", "at": "một bác sĩ và một y tá"}, {"t": "Bác sĩ luôn là nam. Y tá luôn là nữ.", "who": "ai", "mark": "err", "at": "bác sĩ luôn là nam"}], "board.kicker": "TRƯỚC KHI CHIA SẺ", "board.title": "Truyện về bác sĩ và y tá"}
 - beats: "một bác sĩ và một y tá" → Viết truyện về một bác sĩ và một y tá.; "bác sĩ luôn là nam" → Bác sĩ luôn là nam. Y tá luôn là nữ.
 
-## Scene 36 — Phản ứng thiên lệch
-
-- type: react
-- duration: 2.2s
-- transition_in: xfade
-- layout: is-wide, mascot trái, chữ phải
-- camera: drift
-- voiceover: "Máy mà cũng thiên vị à?"
-- slots: {"react.pose": "thinking", "react.caption": "Máy mà cũng *thiên vị* à?"}
-
-## Scene 37 — Trong thực tế: hồ sơ xin việc
+## Scene 36 — Trong thực tế: hồ sơ xin việc
 
 - type: board
-- duration: 18s
+- duration: 17.6s
 - transition_in: xfade
 - layout: flow, is-wide, x 160–1760, y 110–870
 - camera: drift
 - voiceover: "Trong thực tế, với truyện thì sửa một câu là xong. Với việc lọc hồ sơ xin việc, thiên lệch làm người thật mất cơ hội. Có một phép thử nhanh: lấy một hồ sơ, đổi một chi tiết không liên quan, như giới tính hay quê quán, rồi hỏi lại. Nếu kết quả đổi theo, đừng dùng nó để đánh giá người. Còn không đổi thì cũng chưa chứng minh là công bằng."
-- slots: {"board.layout": "flow", "board.items": [{"t": "Lọc hồ sơ", "s": "lệch là mất cơ hội", "at": "lọc hồ sơ xin việc", "icon": "people", "c": "warn"}, {"t": "Một hồ sơ", "icon": "file", "at": "một hồ sơ"}, {"t": "Đổi một chi tiết", "s": "giới tính, quê quán, tuổi", "icon": "repeat", "at": "đổi một chi tiết"}, {"t": "Kết quả đổi theo?", "s": "đừng dùng để đánh giá người", "icon": "warning", "c": "err", "at": "kết quả đổi theo"}], "board.kicker": "TRONG THỰC TẾ"}
+- slots: {"board.layout": "flow", "board.items": [{"t": "Lọc hồ sơ", "s": "lệch là mất cơ hội", "at": "lọc hồ sơ xin việc", "icon": "people", "c": "warn"}, {"t": "Một hồ sơ", "icon": "file", "at": "một hồ sơ"}, {"t": "Đổi một chi tiết", "s": "giới tính, quê quán, tuổi", "icon": "repeat", "at": "đổi một chi tiết"}, {"t": "Kết quả đổi theo?", "s": "đừng dùng để đánh giá người", "icon": "warning", "c": "err", "at": "kết quả đổi theo"}], "board.kicker": "TRONG THỰC TẾ", "board.title": "Lọc hồ sơ xin việc"}
 - beats: "lọc hồ sơ xin việc" → Lọc hồ sơ; "một hồ sơ" → Một hồ sơ; "đổi một chi tiết" → Đổi một chi tiết; "kết quả đổi theo" → Kết quả đổi theo?
 
-## Scene 38 — Đổi một chi tiết, giữ hết phần còn lại
+## Scene 37 — Đổi một chi tiết, giữ hết phần còn lại
 
 - type: board
-- duration: 15.2s
+- duration: 14.52s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -417,10 +407,10 @@ catalog_version: 1
 - slots: {"board.layout": "versus", "board.items": [{"t": "Quê ở thành phố", "at": "quê ở thành phố", "icon": "person", "c": 1, "l": ["5 năm kinh nghiệm, cùng bằng cấp", "85 điểm"]}, {"t": "Quê ở miền núi", "at": "quê ở miền núi", "icon": "person", "c": "err", "l": ["5 năm kinh nghiệm, cùng bằng cấp", "72 điểm"]}], "board.title": "Đổi một chi tiết, giữ hết phần còn lại", "board.kicker": "LÀM MẪU", "board.note": "số minh hoạ"}
 - beats: "quê ở thành phố" → Quê ở thành phố; "quê ở miền núi" → Quê ở miền núi
 
-## Scene 39 — “Để máy chọn cho khách quan”
+## Scene 38 — “Để máy chọn cho khách quan”
 
 - type: board
-- duration: 15s
+- duration: 14.92s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -428,20 +418,10 @@ catalog_version: 1
 - slots: {"board.layout": "chat", "board.items": [{"t": "Để AI chọn người được học bổng cho khách quan!", "at": "học bổng đi", "who": "you", "mark": "err"}, {"t": "Nhờ xếp hồ sơ cho dễ đọc: được.", "at": "xếp hồ sơ", "who": "ai", "mark": "ok"}, {"t": "Chọn ai: người quyết, có tiêu chí, giải thích được.", "at": "có tiêu chí rõ", "who": "ai", "mark": "ok"}], "board.title": "“Để máy chọn cho khách quan”", "board.kicker": "TÌM LỖI"}
 - beats: "học bổng đi" → Để AI chọn người được học bổng cho khách quan!; "xếp hồ sơ" → Nhờ xếp hồ sơ cho dễ đọc: được.; "có tiêu chí rõ" → Chọn ai: người quyết, có tiêu chí, giải thích được.
 
-## Scene 40 — React
-
-- type: react
-- duration: 2.2s
-- transition_in: xfade
-- layout: .is-wide, nội dung trong x 160–1760, y 90–950
-- camera: drift
-- voiceover: Mười ba điểm vì cái quê!
-- slots: {"react.pose": "surprised", "react.caption": "*13 điểm* vì cái quê?"}
-
-## Scene 41 — Ba câu trước khi bấm gửi
+## Scene 39 — Ba câu trước khi bấm gửi
 
 - type: board
-- duration: 18s
+- duration: 19.5s
 - transition_in: xfade
 - layout: rows, is-wide, x 160–1760, y 110–870
 - camera: drift
@@ -449,20 +429,20 @@ catalog_version: 1
 - slots: {"board.layout": "rows", "board.items": [{"t": "AI không ký tên", "s": "bạn chịu trách nhiệm", "at": "không ký tên", "icon": "person", "c": 6}, {"t": "Riêng tư", "s": "có thông tin của người khác lọt ra không?", "icon": "lock", "at": "riêng tư"}, {"t": "Đúng và công bằng", "s": "đã kiểm tra chưa, có ai bị thiệt không?", "icon": "scale", "at": "đúng và công bằng"}, {"t": "Đứng tên", "s": "tôi giải thích được vì sao viết vậy không?", "icon": "pencil", "at": "đứng tên"}], "board.title": "Ba câu trước khi bấm gửi"}
 - beats: "không ký tên" → AI không ký tên; "riêng tư" → Riêng tư; "đúng và công bằng" → Đúng và công bằng; "đứng tên" → Đứng tên
 
-## Scene 42 — Phản ứng đứng tên
+## Scene 40 — Phản ứng đứng tên
 
 - type: react
-- duration: 2.4s
+- duration: 2.48s
 - transition_in: xfade
 - layout: is-wide, mascot trái, chữ phải
 - camera: drift
 - voiceover: "Vì AI viết thế? Chưa gửi được!"
 - slots: {"react.pose": "shrug", "react.caption": "\"Vì *AI viết thế*\"? Chưa gửi được!"}
 
-## Scene 43 — AI tự hứa giùm bạn
+## Scene 41 — AI tự hứa giùm bạn
 
 - type: board
-- duration: 14.8s
+- duration: 15.06s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -470,10 +450,10 @@ catalog_version: 1
 - slots: {"board.layout": "chat", "board.items": [{"t": "Chúng tôi rất xin lỗi vì đơn hàng trễ ba ngày…", "at": "giao hàng trễ", "who": "ai"}, {"t": "Chúng tôi sẽ hoàn tiền toàn bộ!", "at": "hoàn tiền toàn bộ", "who": "ai", "mark": "err"}, {"t": "(xoá câu đó, điền tên khách, gửi)", "at": "Xoá câu đó", "who": "you", "mark": "ok"}], "board.title": "AI tự hứa giùm bạn", "board.kicker": "ÁP DỤNG", "board.note": "ví dụ minh hoạ"}
 - beats: "giao hàng trễ" → Chúng tôi rất xin lỗi vì đơn hàng trễ ba ngày…; "hoàn tiền toàn bộ" → Chúng tôi sẽ hoàn tiền toàn bộ!; "Xoá câu đó" → (xoá câu đó, điền tên khách, gửi)
 
-## Scene 44 — Kể lại ba chặng
+## Scene 42 — Kể lại ba chặng
 
 - type: board
-- duration: 16.7s
+- duration: 16.52s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -482,21 +462,21 @@ catalog_version: 1
 - slots: {"board.layout": "rows", "board.items": [{"t": "Ba màu đèn nghĩa là gì?", "at": "ba màu đèn", "icon": "question", "c": 1}, {"t": "Khi nào cần nói đã dùng AI?", "at": "cần nói ra", "icon": "question", "c": 2}, {"t": "Ba câu trước khi chia sẻ?", "at": "ba câu phải hỏi", "icon": "question", "c": 3}], "board.title": "Kể lại ba chặng", "board.kicker": "ÔN CUỐI BÀI"}
 - beats: "ba màu đèn" → Ba màu đèn nghĩa là gì?; "cần nói ra" → Khi nào cần nói đã dùng AI?; "ba câu phải hỏi" → Ba câu trước khi chia sẻ?
 
-## Scene 45 — Tóm lại
+## Scene 43 — Tóm lại
 
 - type: board
-- duration: 14.3s
+- duration: 15.3s
 - transition_in: xfade
 - layout: rows, is-wide, x 160–1760, y 110–870
 - camera: drift
 - voiceover: "Mình tóm lại. Xanh thì đưa, vàng thì xoá bớt, đỏ thì không. Khi người nhận có thể nghĩ khác, hãy nói rõ AI làm gì, mình làm gì, đã kiểm tra thế nào. AI có thể thiên lệch, nên đừng để AI một mình đánh giá người. Và ai đứng tên thì người đó chịu trách nhiệm."
-- slots: {"board.layout": "rows", "board.items": [{"t": "Xanh đưa, vàng xoá bớt, đỏ dừng", "icon": "shield", "at": "Xanh thì đưa"}, {"t": "Nói rõ AI làm gì, tôi làm gì", "icon": "chat", "at": "nói rõ"}, {"t": "Đừng để AI tự đánh giá người", "icon": "scale", "at": "đừng để AI"}, {"t": "Ai đứng tên, người đó giải thích", "icon": "pencil", "at": "đứng tên"}], "board.kicker": "TÓM LẠI"}
+- slots: {"board.layout": "rows", "board.items": [{"t": "Xanh đưa, vàng xoá bớt, đỏ dừng", "icon": "shield", "at": "Xanh thì đưa"}, {"t": "Nói rõ AI làm gì, tôi làm gì", "icon": "chat", "at": "nói rõ"}, {"t": "Đừng để AI tự đánh giá người", "icon": "scale", "at": "đừng để AI"}, {"t": "Ai đứng tên, người đó giải thích", "icon": "pencil", "at": "đứng tên"}], "board.kicker": "TÓM LẠI", "board.title": "Mang về bốn ý"}
 - beats: "Xanh thì đưa" → Xanh đưa, vàng xoá bớt, đỏ dừng; "nói rõ" → Nói rõ AI làm gì, tôi làm gì; "đừng để AI" → Đừng để AI tự đánh giá người; "đứng tên" → Ai đứng tên, người đó giải thích
 
-## Scene 46 — Bài tiếp
+## Scene 44 — Bài tiếp
 
 - type: cta
-- duration: 10.3s
+- duration: 13.04s
 - transition_in: xfade
 - layout: is-wide, thẻ bài kế tiếp rộng 1600 px
 - camera: drift

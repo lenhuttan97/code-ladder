@@ -51,7 +51,7 @@
       margin: 26px 0 0 0;
       max-width: 768px;
       font-family: var(--font-display, "EB Garamond", Georgia, serif);
-      font-weight: 400;
+      font-weight: var(--weight-display, 400);
       font-size: 220px;
       line-height: 0.92;
       letter-spacing: -0.035em;
@@ -79,7 +79,7 @@
     #cta-next-lesson {
       margin: 0;
       font-family: var(--font-display, "EB Garamond", Georgia, serif);
-      font-weight: 400;
+      font-weight: var(--weight-display, 400);
       font-size: 172px;
       line-height: 1;
       letter-spacing: -0.03em;
@@ -141,11 +141,11 @@
   <div
     id="root"
     data-composition-id="cta"
-    data-width="1080"
-    data-height="1920"
+    data-width="1920"
+    data-height="1080"
     data-composition-variables='[{"id":"cta-next-lesson","type":"string","label":"Next lesson","default":"Bài tiếp: Vòng lặp trong Java"}]'
   >
-    <div id="cta-clip" class="clip" data-start="0" data-duration="8" data-track-index="0" data-track-kind="graphics">
+    <div id="cta-clip" class="clip" data-start="0" data-duration="13.04" data-track-index="0" data-track-kind="graphics">
       <div class="content-column">
         <div id="cta-kicker" class="kicker">
           <svg class="kicker-star" viewBox="0 0 24 24" aria-hidden="true">
@@ -179,6 +179,8 @@
       var wideHost = document.querySelector('[data-composition-id="cta"]');
       var wide = !!wideHost && Number(wideHost.getAttribute("data-width")) > Number(wideHost.getAttribute("data-height"));
       if (wide) document.getElementById("cta-clip").classList.add("is-wide");
+      // A short video ends by pointing at its own full version, not at the next lesson.
+      else document.querySelector("#cta-kicker span").textContent = "BẢN ĐẦY ĐỦ";
       var hyperframes = window.__hyperframes;
       var vars =
         hyperframes && typeof hyperframes.getVariables === "function"
@@ -193,6 +195,21 @@
       lessonText = lessonText.replace(/^\s*Bài\s+tiếp\s*:\s*/i, "");
       var lessonEl = document.getElementById("cta-next-lesson");
       var lWords = lessonText.trim().split(/\s+/);
+      // A long title shrinks until its lines leave room for the arrow row; widths are estimated, as in board.html.
+      var room = wide ? { w: 1500, h: 235, max: 136 } : { w: 680, h: 380, max: 172 };
+      var linesAt = function (size) {
+        var lines = 1, used = 0;
+        lWords.forEach(function (word) {
+          var width = word.length * size * 0.43;
+          var gap = used ? size * 0.22 : 0;
+          if (used && used + gap + width > room.w) { lines += 1; used = width; }
+          else used += gap + width;
+        });
+        return lines;
+      };
+      var lessonSize = room.max;
+      while (lessonSize > 84 && linesAt(lessonSize) * lessonSize > room.h) lessonSize -= 4;
+      lessonEl.style.fontSize = lessonSize + "px";
       lessonEl.textContent = "";
       var lessonKey = null;
       lWords.forEach(function (word, index) {

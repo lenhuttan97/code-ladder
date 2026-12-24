@@ -54,7 +54,7 @@
       margin: 0;
       max-width: 768px;
       font-family: var(--font-display, "EB Garamond", Georgia, serif);
-      font-weight: 400;
+      font-weight: var(--weight-display, 400);
       font-size: 200px;
       line-height: 0.93;
       letter-spacing: -0.035em;
@@ -127,11 +127,11 @@
   <div
     id="root"
     data-composition-id="title"
-    data-width="1080"
-    data-height="1920"
+    data-width="1920"
+    data-height="1080"
     data-composition-variables='[{"id":"title-kicker","type":"string","label":"Kicker","default":"JAVA #001"},{"id":"title-title","type":"string","label":"Title","default":"Bytecode là gì?"},{"id":"title-sub","type":"string","label":"Sub line","default":"Hello.java → bytecode → JVM"}]'
   >
-    <div id="title-clip" class="clip" data-start="0" data-duration="8" data-track-index="0" data-track-kind="graphics">
+    <div id="title-clip" class="clip" data-start="0" data-duration="12.56" data-track-index="0" data-track-kind="graphics">
       <div class="content-column">
         <div id="title-kicker" class="kicker">
           <svg class="kicker-star" viewBox="0 0 24 24" aria-hidden="true">
@@ -199,6 +199,7 @@
       if (parts.length < 2) {
         parts = subText.split(/\s+/).filter(Boolean);
       }
+      var longestStep = Math.max.apply(null, parts.slice(0, 3).map(function (part) { return part.trim().length; }));
       parts.slice(0, 3).forEach(function (part, index) {
         if (index > 0) {
           var arrowRow = document.createElement("div");
@@ -219,6 +220,8 @@
           term.id = "title-sub-key";
         }
         term.textContent = part.trim();
+        // All steps share the size at which the longest one fits its box (mono: 0.6 em a letter).
+        term.style.fontSize = Math.min(68, Math.floor((wide ? 540 : 690) / (longestStep * 0.6))) + "px";
         row.appendChild(term);
         sub.appendChild(row);
       });

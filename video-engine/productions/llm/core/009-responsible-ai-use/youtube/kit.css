@@ -113,13 +113,50 @@ html[data-resolution="landscape"] {
 }
 
 html[data-track^="java"] { --brand: #ff8a3d; }
-html[data-track^="python"] { --brand: #ffd23f; }
 html[data-track^="nodejs"] { --brand: #6cc24a; }
 html[data-track^="database"] { --brand: #4fa8ff; }
 html[data-track^="queue"] { --brand: #ff6fae; }
 html[data-track^="react/"] { --brand: #61dafb; }
 html[data-track^="react-native"] { --brand: #b18cff; }
 html[data-track^="llm"] { --brand: #2ee6b0; }
+
+/* Python theme (Q, 2026-12-24): blue and yellow of the Python logo. One
+   look for every level and framework track. */
+html[data-track^="python"] {
+  --night: #0c1e31;
+  --glow: #306998;
+  --card: #17283f;
+  --card-strong: #1d4469;
+  --card-waiting: #26405f;
+  --code: #081624;
+  --text: #ffffff;
+  --muted: #dceaf7;
+  --sub: #e6f0fa;
+  --waiting-opacity: 0.62;
+  --weight-display: 500;
+  --weight-sub: 550;
+  --weight-line: 600;
+  --size-note: 32px;
+  --hairline: rgba(189, 211, 231, 0.3);
+  --c-1: #5fa8e8;
+  --c-2: #8bd3f7;
+  --c-3: #a9b8ff;
+  --c-4: #ffe873;
+  --c-5: #ffae42;
+  --c-6: #ffd43b;
+  --brand: #ffd43b;
+  --scene-bg: radial-gradient(
+      120% 70% at 50% 8%,
+      color-mix(in srgb, var(--glow) 62%, transparent) 0%,
+      transparent 62%
+    ),
+    radial-gradient(
+      90% 50% at 100% 100%,
+      color-mix(in srgb, var(--brand) 9%, transparent) 0%,
+      transparent 70%
+    ),
+    var(--night);
+}
 
 /* Content column: x 120-960, y 240-1380 (center x 540). Readable text must stay x <= 888. */
 .content-column {

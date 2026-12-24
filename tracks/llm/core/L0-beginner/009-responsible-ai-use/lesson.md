@@ -4,7 +4,7 @@ track: llm/core
 level: L0
 prereqs:
   - tracks/llm/core/L0-beginner/008-checking-ai-answers
-status: verified
+status: recorded
 scene3d: null
 sources:
   - https://oecd.ai/en/ai-principles  # năm nguyên tắc: có quyền riêng tư, công bằng, minh bạch, trách nhiệm giải trình
