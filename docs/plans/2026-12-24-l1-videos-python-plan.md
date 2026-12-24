@@ -7,7 +7,7 @@ Spec: [docs/specs/2026-12-24-l1-videos-python.md](../specs/2026-12-24-l1-videos-
 1. [x] Bài 012 (ngắn và dài), lead duyệt mẫu.
 2. [x] 013–015, lead duyệt.
 3. [x] 016–018, lead duyệt.
-4. [ ] 019–021, lead duyệt.
+4. [x] 019–021, lead duyệt.
 5. [ ] 022–024, lead duyệt.
 6. [ ] 025–027, lead duyệt.
 7. [ ] 028–029, lead duyệt.
@@ -27,3 +27,6 @@ cảnh báo, và các snippet chạy ra đúng `.expected`.
 | 016 exceptions | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 60 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 553 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
 | 017 modules-and-stdlib | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 67 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 504 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
 | 018 project-contact-book | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 67 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 533 s | `check_storyboard` 0 `[LỖI]`, 2 cảnh báo `code_without_output` (lead chấp nhận) |
+| 019 file-io | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 62 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 518 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
+| 020 csv-and-json | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 63 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 546 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
+| 021 datetime-zoneinfo | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 63 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 544 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
