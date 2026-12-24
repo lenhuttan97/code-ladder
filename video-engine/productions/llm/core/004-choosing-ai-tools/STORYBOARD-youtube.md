@@ -11,7 +11,7 @@ catalog_version: 1
 ## Scene 1 — Hook
 
 - type: hook
-- duration: 5.5s
+- duration: 5.38s
 - transition_in: cut
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -21,7 +21,7 @@ catalog_version: 1
 ## Scene 2 — Title
 
 - type: title
-- duration: 10.6s
+- duration: 10.66s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -40,7 +40,7 @@ catalog_version: 1
 ## Scene 4 — Các nút bù cho điểm yếu
 
 - type: board
-- duration: 12s
+- duration: 12.42s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -51,7 +51,7 @@ catalog_version: 1
 ## Scene 5 — Analogy
 
 - type: analogy
-- duration: 12.2s
+- duration: 11.96s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -61,7 +61,7 @@ catalog_version: 1
 ## Scene 6 — Lỗi của động cơ hay của xe?
 
 - type: board
-- duration: 11.3s
+- duration: 10.6s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -72,7 +72,7 @@ catalog_version: 1
 ## Scene 7 — Đổi động cơ hay bấm thêm nút?
 
 - type: board
-- duration: 17.6s
+- duration: 16.78s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -84,7 +84,7 @@ catalog_version: 1
 ## Scene 8 — Ba bệnh, ba cách chữa
 
 - type: board
-- duration: 13.4s
+- duration: 12.88s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -95,7 +95,7 @@ catalog_version: 1
 ## Scene 9 — React
 
 - type: react
-- duration: 2.2s
+- duration: 2.08s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -105,7 +105,7 @@ catalog_version: 1
 ## Scene 10 — Trả lời nhanh hay nghĩ kỹ?
 
 - type: board
-- duration: 11s
+- duration: 11.76s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -116,7 +116,7 @@ catalog_version: 1
 ## Scene 11 — Nó viết gì trong tờ nháp?
 
 - type: board
-- duration: 15.5s
+- duration: 15.86s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -127,7 +127,7 @@ catalog_version: 1
 ## Scene 12 — Việc nào dùng kiểu nào?
 
 - type: board
-- duration: 11.3s
+- duration: 11.24s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -138,7 +138,7 @@ catalog_version: 1
 ## Scene 13 — React
 
 - type: react
-- duration: 2.7s
+- duration: 2.52s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -148,31 +148,32 @@ catalog_version: 1
 ## Scene 14 — Nghĩ lâu không thêm tin mới
 
 - type: board
-- duration: 10.3s
+- duration: 10.24s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: Đừng nhé. Đổi giọng một tin nhắn mà ngồi chờ thì không đáng. Hơn nữa, nghĩ lâu không làm nó biết thêm điều gì. Hỏi giá vàng hôm nay mà không có tìm web, thì mô hình suy luận cũng chịu.
-- slots: {"board.layout": "big", "board.items": [{"t": "Nghĩ lâu", "at": "nghĩ lâu không", "icon": "brain", "c": 3, "s": "sắp xếp điều đã có"}, {"t": "0 tin mới", "at": "cũng chịu", "icon": "cross", "c": "err", "s": "không tìm web thì vẫn chịu"}], "board.title": "Nghĩ lâu không thêm tin mới", "board.kicker": "HIỂU LẦM"}
-- beats: "nghĩ lâu không" → Nghĩ lâu; "cũng chịu" → 0 tin mới
+- hold: 1.2s
+- slots: {"board.layout": "big", "board.items": [{"t": "Nghĩ lâu", "at": "nghĩ lâu không", "icon": "brain", "c": 3, "s": "sắp xếp điều đã có"}, {"t": "0 tin mới", "at": "không có tìm web", "icon": "cross", "c": "err", "s": "không tìm web thì vẫn chịu"}], "board.title": "Nghĩ lâu không thêm tin mới", "board.kicker": "HIỂU LẦM"}
+- beats: "nghĩ lâu không" → Nghĩ lâu; "không có tìm web" → 0 tin mới
 - sound: sfx__ui__error-buzz__v1 @ "cũng chịu"
 
 ## Scene 15 — Nhanh hay suy luận?
 
 - type: board
-- duration: 12.9s
+- duration: 13.5s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: Bạn chọn nhé. Việc một, sửa lỗi chính tả một email. Việc hai, xếp ba mươi khách vào năm bàn, có người không muốn ngồi cạnh nhau. Việc ba, dịch thực đơn quán ăn. Việc nào đáng để chờ?
 - hold: 3s
-- slots: {"board.layout": "rows", "board.items": [{"t": "Sửa chính tả một email", "at": "Việc một", "icon": "mail", "c": 1}, {"t": "Xếp 30 khách vào 5 bàn", "at": "Việc hai", "icon": "people", "c": 2}, {"t": "Dịch thực đơn", "at": "Việc ba", "icon": "book", "c": 3}], "board.title": "Nhanh hay suy luận?", "board.kicker": "THỬ NGAY"}
+- slots: {"board.layout": "rows", "board.items": [{"t": "Sửa chính tả một email", "at": "Việc một", "icon": "mail", "c": 1}, {"t": "Xếp 30 khách vào 5 bàn", "at": "Việc hai", "icon": "people", "c": 2}, {"t": "Dịch thực đơn", "at": "Việc ba", "icon": "book", "c": 3}], "board.title": "Nhanh hay suy luận?", "board.kicker": "THỬ NGAY", "board.note": "ví dụ minh hoạ"}
 - beats: "Việc một" → Sửa chính tả một email; "Việc hai" → Xếp 30 khách vào 5 bàn; "Việc ba" → Dịch thực đơn
 
 ## Scene 16 — Cứ bắt đầu bằng kiểu nhanh
 
 - type: board
-- duration: 12.2s
+- duration: 11.78s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -183,7 +184,7 @@ catalog_version: 1
 ## Scene 17 — Tìm web
 
 - type: board
-- duration: 12.4s
+- duration: 12.64s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -194,7 +195,7 @@ catalog_version: 1
 ## Scene 18 — Mở nguồn, xem ngày
 
 - type: board
-- duration: 13.6s
+- duration: 13.26s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -205,7 +206,7 @@ catalog_version: 1
 ## Scene 19 — React
 
 - type: react
-- duration: 2.2s
+- duration: 2.04s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -215,7 +216,7 @@ catalog_version: 1
 ## Scene 20 — Đọc file
 
 - type: board
-- duration: 11.7s
+- duration: 11.34s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -226,7 +227,7 @@ catalog_version: 1
 ## Scene 21 — File 300 trang, hỏi một điều
 
 - type: board
-- duration: 13.3s
+- duration: 13.12s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -238,7 +239,7 @@ catalog_version: 1
 ## Scene 22 — Đưa một chương, xin nguyên văn
 
 - type: board
-- duration: 11.3s
+- duration: 10.78s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -249,7 +250,7 @@ catalog_version: 1
 ## Scene 23 — Bộ nhớ
 
 - type: board
-- duration: 13.1s
+- duration: 12.36s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -260,7 +261,7 @@ catalog_version: 1
 ## Scene 24 — “Nó nhớ mình ăn chay!”
 
 - type: board
-- duration: 13.4s
+- duration: 13.58s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -271,7 +272,7 @@ catalog_version: 1
 ## Scene 25 — Agent
 
 - type: board
-- duration: 12.4s
+- duration: 13.26s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -282,7 +283,7 @@ catalog_version: 1
 ## Scene 26 — Sai trên giấy, sai ngoài đời
 
 - type: board
-- duration: 12.4s
+- duration: 12.38s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -293,7 +294,7 @@ catalog_version: 1
 ## Scene 27 — React
 
 - type: react
-- duration: 2s
+- duration: 1.88s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -303,7 +304,7 @@ catalog_version: 1
 ## Scene 28 — Chạy code để tính
 
 - type: board
-- duration: 12s
+- duration: 11.46s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -314,7 +315,7 @@ catalog_version: 1
 ## Scene 29 — Bốn khả năng bù cho cái gì?
 
 - type: board
-- duration: 13.6s
+- duration: 13.9s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -326,7 +327,7 @@ catalog_version: 1
 ## Scene 30 — Không nút nào làm nó học thêm
 
 - type: board
-- duration: 12.4s
+- duration: 12.58s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -337,7 +338,7 @@ catalog_version: 1
 ## Scene 31 — React
 
 - type: react
-- duration: 2.7s
+- duration: 2.76s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -347,7 +348,7 @@ catalog_version: 1
 ## Scene 32 — Chữ bạn gõ đi đâu?
 
 - type: board
-- duration: 13.1s
+- duration: 12.54s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -358,7 +359,7 @@ catalog_version: 1
 ## Scene 33 — Mở cài đặt, tìm hai dòng
 
 - type: board
-- duration: 15.2s
+- duration: 15.64s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -369,7 +370,7 @@ catalog_version: 1
 ## Scene 34 — Đám mây hay máy mình?
 
 - type: board
-- duration: 11.3s
+- duration: 10.36s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -390,7 +391,7 @@ catalog_version: 1
 ## Scene 36 — Hỏi theo đúng thứ tự này
 
 - type: board
-- duration: 10.3s
+- duration: 10.44s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -401,7 +402,7 @@ catalog_version: 1
 ## Scene 37 — Vì sao câu một đứng đầu?
 
 - type: board
-- duration: 11.7s
+- duration: 11.3s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -412,7 +413,7 @@ catalog_version: 1
 ## Scene 38 — Chọn trường cho em
 
 - type: board
-- duration: 13.1s
+- duration: 13.18s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -423,7 +424,7 @@ catalog_version: 1
 ## Scene 39 — Bỏ gì trước khi gửi?
 
 - type: board
-- duration: 13.4s
+- duration: 13.62s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -434,7 +435,7 @@ catalog_version: 1
 ## Scene 40 — Còn một bước cuối
 
 - type: board
-- duration: 11.3s
+- duration: 10.9s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -445,7 +446,7 @@ catalog_version: 1
 ## Scene 41 — Việc nhỏ thì đừng bật gì
 
 - type: board
-- duration: 10.3s
+- duration: 10.34s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -456,19 +457,19 @@ catalog_version: 1
 ## Scene 42 — Nội quy sáu trang, tìm mâu thuẫn
 
 - type: board
-- duration: 14.6s
+- duration: 14.72s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: Một việc khó hơn. Câu lạc bộ có bản nội quy sáu trang, bạn muốn tìm những chỗ đá nhau, như trang hai cho nghỉ ba buổi, trang năm lại nói hai. Bạn đi qua bốn câu hỏi, rồi chọn nút nhé.
 - hold: 4s
-- slots: {"board.layout": "rows", "board.items": [{"t": "Gửi ra ngoài được không?", "at": "sáu trang", "icon": "lock", "c": 1}, {"t": "Có cần tin mới không?", "at": "đá nhau", "icon": "search", "c": 2}, {"t": "Dựa vào tài liệu nào?", "at": "trang năm", "icon": "file", "c": 3}, {"t": "Nhiều bước ràng buộc không?", "at": "bốn câu hỏi", "icon": "brain", "c": 5}], "board.title": "Nội quy sáu trang, tìm mâu thuẫn", "board.kicker": "CÙNG LÀM"}
-- beats: "sáu trang" → Gửi ra ngoài được không?; "đá nhau" → Có cần tin mới không?; "trang năm" → Dựa vào tài liệu nào?; "bốn câu hỏi" → Nhiều bước ràng buộc không?
+- slots: {"board.layout": "rows", "board.items": [{"t": "Bản nội quy 6 trang", "at": "sáu trang", "icon": "file", "c": 1}, {"t": "Trang 2: nghỉ 3 buổi", "at": "trang hai", "icon": "calendar", "c": 2}, {"t": "Trang 5: nghỉ 2 buổi", "at": "trang năm", "icon": "warning", "c": "warn", "s": "đá nhau với trang 2"}, {"t": "Đi qua bốn câu hỏi", "at": "bốn câu hỏi", "icon": "question", "c": 3, "s": "rồi chọn nút"}], "board.title": "Nội quy sáu trang, tìm mâu thuẫn", "board.kicker": "CÙNG LÀM", "board.note": "ví dụ minh hoạ"}
+- beats: "sáu trang" → Bản nội quy 6 trang; "trang hai" → Trang 2: nghỉ 3 buổi; "trang năm" → Trang 5: nghỉ 2 buổi; "bốn câu hỏi" → Đi qua bốn câu hỏi
 
 ## Scene 43 — Đọc file và suy luận
 
 - type: board
-- duration: 12.7s
+- duration: 12.04s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -479,7 +480,7 @@ catalog_version: 1
 ## Scene 44 — React
 
 - type: react
-- duration: 2s
+- duration: 1.92s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -489,7 +490,7 @@ catalog_version: 1
 ## Scene 45 — Biên bản họp có bảng lương
 
 - type: board
-- duration: 14.3s
+- duration: 14.78s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -501,7 +502,7 @@ catalog_version: 1
 ## Scene 46 — Bỏ phần lương ra trước
 
 - type: board
-- duration: 11.7s
+- duration: 11.84s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -522,7 +523,7 @@ catalog_version: 1
 ## Scene 48 — Ba việc, bật nút nào?
 
 - type: board
-- duration: 14s
+- duration: 14.36s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -534,7 +535,7 @@ catalog_version: 1
 ## Scene 49 — Đáp án ba việc
 
 - type: board
-- duration: 10.6s
+- duration: 10.4s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -545,7 +546,7 @@ catalog_version: 1
 ## Scene 50 — Hai câu nghe rất hợp lý mà sai
 
 - type: board
-- duration: 12.4s
+- duration: 12.46s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -556,18 +557,18 @@ catalog_version: 1
 ## Scene 51 — “Nó nghĩ lâu lắm, chắc đúng”
 
 - type: board
-- duration: 14.1s
+- duration: 13.24s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: Thêm một câu nữa hay gặp. Bạn bật suy luận, hỏi tỷ giá hôm nay, nó nghĩ gần một phút rồi đưa ra con số. Nghĩ lâu vậy chắc đúng rồi. Không đâu. Tờ nháp dài mấy thì cũng không có tỷ giá hôm nay ở trong. Thiếu nút tìm web, con số đó vẫn là đoán.
-- slots: {"board.layout": "chat", "board.items": [{"t": "(bật suy luận) Tỷ giá hôm nay bao nhiêu?", "at": "hỏi tỷ giá", "who": "you"}, {"t": "(nghĩ gần một phút) Tỷ giá là…", "at": "đưa ra con số", "who": "ai"}, {"t": "Nghĩ lâu vậy chắc đúng rồi.", "at": "chắc đúng rồi", "who": "you", "mark": "err"}, {"t": "Chưa bật tìm web thì vẫn là đoán.", "at": "vẫn là đoán", "who": "ai"}], "board.title": "“Nó nghĩ lâu lắm, chắc đúng”", "board.kicker": "TÌM LỖI"}
-- beats: "hỏi tỷ giá" → (bật suy luận) Tỷ giá hôm nay bao nhiêu?; "đưa ra con số" → (nghĩ gần một phút) Tỷ giá là…; "chắc đúng rồi" → Nghĩ lâu vậy chắc đúng rồi.; "vẫn là đoán" → Chưa bật tìm web thì vẫn là đoán.
+- slots: {"board.layout": "chat", "board.items": [{"t": "(bật suy luận) Tỷ giá hôm nay bao nhiêu?", "at": "hỏi tỷ giá", "who": "you"}, {"t": "(nghĩ gần một phút) Tỷ giá là…", "at": "đưa ra con số", "who": "ai"}, {"t": "Nghĩ lâu vậy chắc đúng rồi.", "at": "chắc đúng rồi", "who": "you", "mark": "err"}, {"t": "Chưa bật tìm web thì vẫn là đoán.", "at": "Thiếu nút tìm web", "who": "ai"}], "board.title": "“Nó nghĩ lâu lắm, chắc đúng”", "board.kicker": "TÌM LỖI"}
+- beats: "hỏi tỷ giá" → (bật suy luận) Tỷ giá hôm nay bao nhiêu?; "đưa ra con số" → (nghĩ gần một phút) Tỷ giá là…; "chắc đúng rồi" → Nghĩ lâu vậy chắc đúng rồi.; "Thiếu nút tìm web" → Chưa bật tìm web thì vẫn là đoán.
 
 ## Scene 52 — Đọc lại bốn câu hỏi
 
 - type: board
-- duration: 18.4s
+- duration: 17.82s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -579,7 +580,7 @@ catalog_version: 1
 ## Scene 53 — Đi tìm bốn nút
 
 - type: board
-- duration: 13.6s
+- duration: 13.68s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -590,7 +591,7 @@ catalog_version: 1
 ## Scene 54 — React
 
 - type: react
-- duration: 2.2s
+- duration: 2.26s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -600,18 +601,18 @@ catalog_version: 1
 ## Scene 55 — Mang về bốn ý
 
 - type: board
-- duration: 12s
+- duration: 11.32s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: Tóm lại. Mô hình là động cơ, ứng dụng gắn thêm khả năng. Việc rõ ràng thì để nhanh, việc nhiều bước thì bật suy luận. Tìm web cho tin mới, đưa file để nó bớt đoán. Và luôn hỏi trước tiên: cái này gửi đi được không?
-- slots: {"board.layout": "rows", "board.items": [{"t": "Mô hình là động cơ, ứng dụng là xe", "at": "Mô hình là động cơ"}, {"t": "Rõ: nhanh. Nhiều bước: suy luận", "at": "Việc rõ ràng"}, {"t": "Tin mới: web. Bớt đoán: đưa file", "at": "Tìm web"}, {"t": "Hỏi đầu tiên: gửi đi được không?", "at": "gửi đi được"}], "board.title": "Mang về bốn ý", "board.kicker": "TÓM TẮT"}
-- beats: "Mô hình là động cơ" → Mô hình là động cơ, ứng dụng là xe; "Việc rõ ràng" → Rõ: nhanh. Nhiều bước: suy luận; "Tìm web" → Tin mới: web. Bớt đoán: đưa file; "gửi đi được" → Hỏi đầu tiên: gửi đi được không?
+- slots: {"board.layout": "rows", "board.items": [{"t": "Mô hình là động cơ, ứng dụng là xe", "at": "Mô hình là động cơ"}, {"t": "Rõ: nhanh. Nhiều bước: suy luận", "at": "Việc rõ ràng"}, {"t": "Tin mới: web. Bớt đoán: đưa file", "at": "Tìm web"}, {"t": "Hỏi đầu tiên: gửi đi được không?", "at": "luôn hỏi trước tiên"}], "board.title": "Mang về bốn ý", "board.kicker": "TÓM TẮT"}
+- beats: "Mô hình là động cơ" → Mô hình là động cơ, ứng dụng là xe; "Việc rõ ràng" → Rõ: nhanh. Nhiều bước: suy luận; "Tìm web" → Tin mới: web. Bớt đoán: đưa file; "luôn hỏi trước tiên" → Hỏi đầu tiên: gửi đi được không?
 
 ## Scene 56 — Cta
 
 - type: cta
-- duration: 12.2s
+- duration: 13.62s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
