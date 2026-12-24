@@ -1,0 +1,23 @@
+# Kế hoạch kịch bản video L1 python/core
+
+Spec: [docs/specs/2026-12-24-l1-videos-python.md](../specs/2026-12-24-l1-videos-python.md).
+
+## Bước
+
+1. [x] Bài 012 (ngắn và dài), lead duyệt mẫu.
+2. [ ] 013–015, lead duyệt.
+3. [ ] 016–018, lead duyệt.
+4. [ ] 019–021, lead duyệt.
+5. [ ] 022–024, lead duyệt.
+6. [ ] 025–027, lead duyệt.
+7. [ ] 028–029, lead duyệt.
+8. [ ] Commit sau mỗi đợt đã duyệt (không push).
+
+Mỗi bản đạt khi `fill_storyboard` không báo từ neo thiếu, `check_storyboard` không in `[LỖI]` hay
+cảnh báo, và các snippet chạy ra đúng `.expected`.
+
+## Tiến độ
+
+| Bài | Video ngắn | Video dài | Kết quả kiểm |
+|---|---|---|---|
+| 012 functions | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 67 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 628 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo; 6 snippet khớp `.expected` |
