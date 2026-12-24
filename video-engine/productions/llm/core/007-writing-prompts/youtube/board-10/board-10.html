@@ -202,7 +202,7 @@
     data-height="1080"
     data-composition-variables='[{"id":"board-10-layout","type":"string","label":"cards, rows, chat, bars, flow, versus, big","default":"cards"},{"id":"board-10-items","type":"string","label":"Items JSON; at = seconds from the scene start","default":"[{\"t\":\"Dữ liệu\",\"s\":\"Sách, bài viết, trang web\",\"icon\":\"book\"},{\"t\":\"Phần cứng\",\"s\":\"Chip tính rất nhiều phép cùng lúc\",\"icon\":\"chip\",\"at\":1.5},{\"t\":\"Kiến trúc\",\"s\":\"Transformer, năm 2017\",\"icon\":\"gear\",\"at\":3}]"},{"id":"board-10-kicker","type":"string","label":"Kicker","default":"Ý CHÍNH"},{"id":"board-10-title","type":"string","label":"Title","default":""},{"id":"board-10-note","type":"string","label":"Small note at the bottom","default":""},{"id":"board-10-loop","type":"string","label":"flow only: true draws the return arrow","default":""},{"id":"board-10-verdict","type":"string","label":"versus only: closing line","default":""},{"id":"board-10-verdict-at","type":"string","label":"Seconds at which the verdict shows","default":""}]'
   >
-    <div id="board-10-clip" class="clip" data-start="0" data-duration="16.52" data-track-index="0" data-track-kind="graphics">
+    <div id="board-10-clip" class="clip" data-start="0" data-duration="14.92" data-track-index="0" data-track-kind="graphics">
       <div id="board-10-column">
         <div id="board-10-kicker" class="kicker">
           <svg class="kicker-star" viewBox="0 0 24 24" aria-hidden="true">
@@ -302,10 +302,10 @@
         var n = parseInt(hex.slice(1), 16);
         return "rgba(" + (n >> 16) + ", " + ((n >> 8) & 255) + ", " + (n & 255) + ", " + alpha + ")";
       };
-      var IDLE_LINE = "rgba(147, 166, 194, 0.22)";
+      var IDLE_LINE = "rgba(147, 166, 194, 0.4)";
       var CARD = "#17283f";
-      var WAITING = "#1a2d47"; // a box whose word has not been spoken yet
-      var DIM = 0.24; // its content shows faintly, so the frame is never empty and the viewer sees what is coming
+      var WAITING = "#26405f"; // a box whose word has not been spoken yet
+      var DIM = 0.42; // its content shows faintly, so the frame is never empty and the viewer sees what is coming
 
       // Sizes come from character counts, not from measured boxes: web fonts may still be loading here.
       var fit = function (text, w, h, max, min, em) {
@@ -372,7 +372,8 @@
         top = 56 + titleLines * titleSize * 1.04 + 34;
       }
       document.getElementById("board-10-note").textContent = note;
-      var bottom = note ? H - 58 : H;
+      var noteLines = Math.ceil((note.length * 16.8) / W); // 28 px mono: 16.8 px a letter
+      var bottom = note ? H - 24 - noteLines * 34 : H;
 
       var tl = gsap.timeline({ paused: true });
       var atOf = function (item) { return Math.max(0, Number(item.at) || 0); };
@@ -396,7 +397,8 @@
             Object.assign(b.el.style, on);
           } else {
             if (b.secret) {
-              // A punchline stays hidden behind a question mark.
+              // A punchline stays hidden behind a question mark; the sheen keeps the empty card from reading as background.
+              b.el.style.backgroundImage = "linear-gradient(150deg, " + tint(b.color, 0.42) + ", " + tint(b.color, 0.06) + ")";
               var veil = make("board-10-inner board-10-inner--center", b.el);
               var mark = make("board-10-big", veil, "?");
               mark.style.fontSize = "240px";
@@ -406,7 +408,7 @@
             tl.fromTo(b.inner, { opacity: b.secret ? 0 : DIM, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, b.at);
             tl.fromTo(
               b.el,
-              { borderColor: IDLE_LINE, backgroundColor: b.secret ? "#263e62" : WAITING, boxShadow: "0 0 0px " + tint(b.color, 0) },
+              { borderColor: IDLE_LINE, backgroundColor: WAITING, boxShadow: "0 0 0px " + tint(b.color, 0) },
               Object.assign({ duration: 0.35, ease: "power2.out" }, on),
               b.at,
             );
@@ -478,11 +480,14 @@
         },
         chat: function () {
           var maxW = wide ? 1090 : 640;
-          var face = wide ? 210 : 180;
+          var pad = 30;
+          var gap = items.length > 3 ? 24 : 46;
+          var baseGap = gap;
+          // A bubble is at least 0.72 of a face high, so four faces must shrink before the letters do.
+          var share = (bottom - top - gap * (items.length - 1)) / items.length;
+          var face = Math.min(wide ? 210 : 180, (share / 0.72) * 0.92);
           var moods = ["talk", "thinking", "happy"];
           var mineCount = 0;
-          var pad = 30;
-          var gap = 46;
           var size = wide ? 76 : 80;
           var measure = function (text, s) {
             var oneLine = text.length * s * 0.545;
@@ -505,7 +510,7 @@
           total = items.reduce(function (sum, item) { return sum + measure(String(item.t), size).h + gap; }, -gap);
           var spare = Math.max(0, bottom - top - total);
           gap += Math.min(70, spare / (items.length + 1));
-          var y = top + Math.max(0, bottom - top - total - (gap - 46) * (items.length - 1)) / 2;
+          var y = top + Math.max(0, bottom - top - total - (gap - baseGap) * (items.length - 1)) / 2;
           items.forEach(function (item, i) {
             var mine = item.who === "you";
             var m = measure(String(item.t), size);

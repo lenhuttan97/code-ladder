@@ -83,7 +83,7 @@ rồi bản dài.
 | 004 choosing-ai-tools | xong, chờ Q xem | xong, chờ Q xem | ngắn: 62,0 s, `OK: 62 khung, không lỗi`, I=-14.0 LUFS, TP=-3.0 dBTP; dài: 597,5 s, `OK: 598 khung, không lỗi`, I=-14.0 LUFS, TP=-3.7 dBTP, có `.srt` |
 | 005 ai-fluency-4d | xong, chờ Q xem | xong, chờ Q xem | ngắn: 63,2 s, `OK: 63 khung, không lỗi`, I=-14.0 LUFS, TP=-4.1 dBTP; dài: 593,6 s, `OK: 594 khung, không lỗi`, I=-14.0 LUFS, TP=-3.3 dBTP, có `.srt` |
 | 006 dividing-work-with-ai | xong, chờ Q xem | xong, chờ Q xem | ngắn: 69,5 s, `OK: 69 khung, không lỗi`, I=-14.0 LUFS, TP=-3.7 dBTP; dài: 579,2 s, `OK: 579 khung, không lỗi`, I=-14.0 LUFS, TP=-3.4 dBTP, có `.srt` |
-| 007 writing-prompts | xong, chờ Q xem | kịch bản mới duyệt, ước 9.6 phút | ngắn: 68,9 s, `OK: 69 khung, không lỗi`, I=-14.0 LUFS, TP=-3.9 dBTP |
+| 007 writing-prompts | xong, chờ Q xem | xong, chờ Q xem | ngắn: 68,9 s, `OK: 69 khung, không lỗi`, I=-14.0 LUFS, TP=-3.9 dBTP; dài: 574,1 s, `OK: 574 khung, không lỗi`, I=-14.0 LUFS, TP=-3.7 dBTP, có `.srt` |
 | 008 checking-ai-answers | xong, chờ Q xem | kịch bản mới duyệt, ước 9.5 phút | ngắn: 64,6 s, `OK: 65 khung, không lỗi`, I=-14.0 LUFS, TP=-3.7 dBTP |
 | 009 responsible-ai-use | xong, chờ Q xem | kịch bản mới duyệt, ước 9.4 phút | ngắn: 67,1 s, `OK: 67 khung, không lỗi`, I=-14.0 LUFS, TP=-3.9 dBTP |
 | 010 what-is-ai-agent | xong, chờ Q xem | kịch bản mới duyệt, ước 9.3 phút | ngắn: 65,5 s, `OK: 66 khung, không lỗi`, I=-14.0 LUFS, TP=-3.9 dBTP |

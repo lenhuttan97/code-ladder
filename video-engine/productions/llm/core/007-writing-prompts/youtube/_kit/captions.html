@@ -71,7 +71,7 @@
           var sentenceEnd = /[.!?…]$/.test(word.text.trim());
           var pause = next ? next.start - word.end >= 0.15 : false;
           var newScene = next ? next.start - word.end >= 0.6 : false;
-          if (newScene || current.length === 5 || (current.length >= 3 && (sentenceEnd || pause))) {
+          if (newScene || current.length === 5 || (current.length >= 2 && sentenceEnd) || (current.length >= 3 && pause)) {
             groups.push(current);
             current = [];
           }
