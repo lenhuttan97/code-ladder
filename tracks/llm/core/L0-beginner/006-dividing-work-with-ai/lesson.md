@@ -4,7 +4,7 @@ track: llm/core
 level: L0
 prereqs:
   - tracks/llm/core/L0-beginner/005-ai-fluency-4d
-status: verified
+status: recorded
 scene3d: null
 sources:
   - https://www.nist.gov/itl/ai-risk-management-framework  # trang khung quản lý rủi ro AI của NIST; bản 1.0 (2023), bản nháp 2.0 đang lấy ý kiến tới 2027-02-08 (xem ngày 2026-12-22)

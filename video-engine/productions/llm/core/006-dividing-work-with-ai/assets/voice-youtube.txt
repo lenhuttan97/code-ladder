@@ -1,0 +1,52 @@
+Nhờ AI lên kế hoạch cho chuyến đi, cái gì cũng ổn, trừ đúng một dòng. Mà dòng đó thì không được phép sai.
+Xem xong video này, bạn sẽ biết cách tách một việc lớn ra thành từng phần nhỏ, hỏi đúng hai câu, rồi quyết định phần nào giao cho AI, phần nào làm cùng nó, còn phần nào thì phải tự tay làm.
+Nhiều người chia việc theo cảm giác: khó thì giao cho AI, dễ thì tự làm. Nghe hợp lý, nhưng độ khó không cho biết chuyện gì xảy ra khi làm sai. Ghi ngày họp rất dễ, mà ghi sai là cả nhóm lỡ hẹn.
+Phần một: tách việc ra trước. Có nên dùng AI để làm báo cáo không? Câu này to quá, không trả lời được. Một bài báo cáo gồm chọn đề tài, tìm số liệu, viết nháp, sửa câu, trình bày. Mỗi phần có một câu trả lời riêng.
+Bạn cứ liệt kê ra giấy, khoảng bốn tới sáu phần là vừa. Mẹo nhỏ: mỗi phần bắt đầu bằng một động từ. Tìm cái gì, chọn cái gì, viết cái gì, tính cái gì, gửi cho ai. Có động từ là bạn thấy ngay phải làm gì.
+Tách thử một việc nhé. Bạn tổ chức sinh nhật cho mẹ. Bấm dừng, viết ra bốn phần, mỗi phần mở đầu bằng một động từ. Đây là cách của mình: chọn ngày, viết lời mời, tính tiền đặt bánh, và viết thiệp cho mẹ. Của bạn khác cũng được.
+Tách ra rồi, giờ xét sao đây?
+Phần hai: hai câu hỏi cho từng phần. Câu một: sai thì sao? Nhẹ, là sửa lại thì xong. Nặng, là mất tiền, hại sức khoẻ, làm người khác mất lòng tin, hoặc lỡ làm rồi thì không rút lại được nữa.
+Tập câu này trước. Ba chỗ sai. Một, tên con mèo nghe hơi kỳ. Hai, số tài khoản nhận tiền bị lệch một số. Ba, tin nhắn hẹn cà phê có một lỗi chính tả. Chỗ nào nhẹ, chỗ nào nặng?
+Tên mèo và lỗi chính tả là nhẹ, sửa lại là xong. Số tài khoản thì nặng: tiền đi nhầm chỗ, đòi lại rất mệt. Để ý nhé, gõ số tài khoản là việc dễ nhất trong ba việc. Dễ làm và sai nhẹ là hai chuyện khác nhau.
+Lệch một số, mất cả tháng lương!
+Câu hai: kiểm tra lại có dễ không? Dễ, là nhìn vào thấy ngay, hoặc có nguồn để so. Khó, là bạn không đủ hiểu để biết nó đúng hay sai. Kiểm tra dễ thì lỗi bị bắt trước khi kịp gây hại.
+Câu hai còn tuỳ người. Hai người cùng nhờ AI lập bảng tính thuế. Một người là kế toán, nhìn từng dòng là biết đúng sai. Người kia chưa biết gì về thuế, thấy bảng đẹp là tin. Cùng một bảng, người thứ nhất kiểm được, người thứ hai thì không.
+Hai câu này được rút gọn từ khung quản lý rủi ro AI của NIST, cơ quan tiêu chuẩn của Mỹ. Khung đó tính rủi ro từ hai thứ: chuyện xấu có dễ xảy ra không, và nếu xảy ra thì thiệt hại tới đâu. Mình đổi lại cho hợp với việc hằng ngày.
+Hai thứ đó đi riêng nhau. Gợi ý tên quán thì AI trật hoài, mà trật cũng chẳng sao, bạn bỏ qua là xong. Còn đọc liều thuốc, giả sử nó hiếm khi sai, nhưng chỉ cần một lần là đủ khổ. Vậy nên đừng chỉ hỏi nó có hay sai không, hãy hỏi cả vế sau: sai thì sao.
+Phần ba: thả việc vào ba khay. Khay giao AI cho việc sai nhẹ mà dễ kiểm. Khay tự làm cho việc sai nặng mà khó kiểm. Khay làm cùng nằm ở giữa: nó viết nháp, bạn để mắt từng điểm.
+Ghép hai câu trả lời lại thì có bốn ô. Nhẹ và dễ kiểm: giao AI, liếc lại là được. Nhẹ mà khó kiểm: làm cùng, lấy ý rồi tự chọn. Nặng mà dễ kiểm: làm cùng, dò từng điểm. Nặng và khó kiểm: tự làm, hoặc hỏi người có chuyên môn.
+Ví dụ cho dễ nhớ. Gợi ý hai mươi cái tên, đổi định dạng một danh sách: giao AI. Viết nháp email cho khách, giải thích một khái niệm lạ: làm cùng. Quyết định liều thuốc, ký hợp đồng: đừng giao.
+Che bảng đi, thử nhớ lại. Nhẹ và dễ kiểm thì sao? Nhẹ mà khó kiểm thì sao? Nặng mà dễ kiểm? Nặng mà khó kiểm? Nói thành tiếng nhé. Quên thì tua lại vài giây, không ai trừ điểm đâu.
+Nặng mà khó kiểm thì mình tự làm!
+Có một mẹo hay: bạn đổi được ô, bằng cách làm cho việc dễ kiểm hơn. Bảo nó tóm tắt hợp đồng, thì khó biết nó bỏ sót gì. Bảo nó trích nguyên văn các điều khoản có số tiền, thì bạn dò lại được từng câu.
+Viết ra cho cụ thể. Bạn sắp thuê nhà. Câu cũ: tóm tắt hợp đồng này. Câu mới: trích nguyên văn các điều khoản về tiền cọc, tăng giá, và chấm dứt hợp đồng, kèm số điều. Nó trả về điều năm, điều bảy. Bạn lật đúng trang đó, dò trong hai phút.
+Tới lượt bạn. Có một yêu cầu khó kiểm: kể cho tôi các quán ăn ngon ở Huế. Sửa sao cho dễ kiểm hơn? Một cách là: kể năm quán, mỗi quán ghi địa chỉ, để tôi tra trên bản đồ. Quán nào không tìm thấy thì gạch. Bạn vừa đẩy nó sang ô dễ kiểm.
+Đổi câu hỏi là đổi ô!
+Giờ làm một ca trọn vẹn: nhà bạn đi Đà Lạt, có bé bị dị ứng. Tách ra trước đã. Có năm phần: gợi ý điểm chơi, xếp lịch, tính tiền, chọn món ăn cho bé, và đặt phòng. Giờ mình đi từng phần một.
+Điểm chơi và xếp lịch: sai thì nhẹ, đọc là thấy, nên giao AI. Tính tiền thì làm cùng: nó liệt kê các khoản, bạn cộng bằng bảng tính. Đặt phòng cũng làm cùng: nó so sánh giúp, bạn đọc lại ngày rồi tự bấm trả tiền.
+Phần tính tiền làm cùng thì trông thế này. Bạn nhờ: liệt kê các khoản cho bốn người đi ba ngày. Nó kể ra xe, phòng, ăn, vé, và nhắc thêm một khoản bạn quên: tiền gửi xe. Rồi bạn tự điền giá thật, bảng tính tự cộng. Nó giỏi nhớ đủ món, còn con số thì của bạn.
+Còn món ăn cho bé dị ứng. Sai thì rất nặng. Mà AI đâu biết bếp của quán dùng những gì, bạn cũng không kiểm tra được. Nên dòng này bạn tự làm: hỏi thẳng nhà hàng, và hỏi bác sĩ của bé.
+Một chuyến đi mà có đủ cả ba nhóm. Nếu bạn chỉ hỏi gộp: có nên nhờ AI lên kế hoạch không, thì trả lời kiểu nào cũng sót. Tách ra năm phần, rồi hỏi từng phần, thì dòng nguy hiểm nhất mới hiện ra.
+Một câu nữa cũng quen tai: cứ giao hết cho nhanh, sai đâu sửa đó. Câu này có một điều kiện giấu bên trong: bạn phải thấy được chỗ sai. Lịch chơi bị trùng giờ thì bạn thấy. Còn món ăn có đậu phộng trong nước chấm thì không ai thấy trên màn hình cả.
+May mà tách ra trước!
+Phần bốn: có những việc AI làm rất tốt, mà bạn vẫn nên giữ. Một là làm để học: nó giải bài tập hộ thì bài xong, còn bạn không khá lên. Hai là lời của chính bạn, như lời xin lỗi. Ba là quyết định mà bạn phải gánh kết quả.
+Vậy trước khi hỏi hai câu kia, bạn hỏi thêm một câu. Mình cần kết quả, hay mình cần chính việc làm ra nó? Nếu cần việc làm ra nó, thì tự làm. AI vẫn có ích: nó đứng ngoài hỏi và góp ý cho bạn.
+Đứng ngoài nghĩa là sao? Ví dụ bạn đang giải toán. Đừng dán đề rồi xin lời giải. Hãy nhắn: đây là bài tôi tự làm, đừng cho đáp án, chỉ hỏi tôi một câu ở chỗ bạn thấy lạ. Nó hỏi: vì sao dòng ba bạn đổi dấu? Bạn nhìn lại, tự thấy lỗi. Bài vẫn là của bạn.
+Tự tìm ra lỗi, đã ghê!
+Hỏi thử câu đó với ba việc. Đổi năm mươi tấm ảnh sang cùng một cỡ. Viết thiệp mừng thọ ông. Tập nói đoạn giới thiệu bản thân bằng tiếng Anh. Việc nào bạn chỉ cần kết quả, việc nào cần chính lúc làm?
+Đổi cỡ ảnh thì chỉ cần kết quả, giao thoải mái. Thiệp mừng thọ thì ông cần lời của bạn. Còn tập nói thì phải mở miệng ra nói, chẳng ai tập hộ được. Hai việc sau, AI giỏi cỡ nào cũng để bạn làm.
+Cùng làm một ca nữa nhé. Câu lạc bộ của bạn cần đăng bài tuyển thành viên. Có ba phần. Phần một, nghĩ khẩu hiệu. Phần hai, ghi ngày giờ và địa điểm. Phần ba, trả lời tin nhắn của một bạn đang buồn vì bị từ chối.
+Khẩu hiệu thì giao AI, dở thì bỏ. Ngày giờ thì làm cùng: sai là mọi người tới nhầm chỗ, nhưng dò lại dễ, chỉ cần so với lịch đã chốt. Còn tin nhắn cho bạn đang buồn thì tự viết, vì bạn ấy cần nghe lời của bạn, không phải của máy.
+Trước khi qua ca khác, bắt lỗi câu này: ghi ngày giờ sự kiện là việc dễ, cứ để AI viết rồi đăng luôn. Lỗi nằm ở chữ đăng luôn. Việc viết thì giao được. Còn trước khi đăng, bạn mở lịch đã chốt ra, so ngày, giờ, địa điểm. Ba thứ, chưa tới một phút.
+Có người nói: đã có người xem lại rồi, cứ giao hết. Vậy hỏi họ: bạn kiểm tra chưa? Người thứ nhất đáp: rồi, tôi đọc qua thấy ổn. Người thứ hai đáp: rồi, tôi so từng ngày với lịch trong nhóm. Chỉ người thứ hai là kiểm tra thật, vì nói được mình đã so với cái gì.
+Mình cũng chỉ đọc qua thôi!
+Một câu nữa: AI làm tốt vậy, mình khỏi cần học. Ngược lại mới đúng. Không hiểu việc thì bạn không kiểm tra nổi kết quả. Càng hiểu việc, bạn càng bắt lỗi nhanh, và càng giao được nhiều hơn một cách an toàn.
+Thử ngay ba việc nhé. Việc một: chuyển năm mươi địa chỉ từ chữ thường sang bảng. Việc hai: giải bài tập toán để chuẩn bị thi. Việc ba: dịch hướng dẫn dùng thuốc từ tiếng nước ngoài cho bà. Bạn xếp vào nhóm nào, vì sao?
+Địa chỉ thì giao AI, sai nhẹ và so lại dễ. Bài toán thì tự làm, vì bạn cần chính việc luyện. Hướng dẫn thuốc thì sai rất nặng mà bạn khó kiểm, nên hỏi dược sĩ hoặc bác sĩ, đừng dùng luôn bản dịch của nó.
+Thêm một ca lắt léo. Bạn nhờ AI tóm tắt một bài báo khoa học, ngành bạn không rành, để kể cho bạn bè nghe chơi. Sai thì sao? Kiểm tra có dễ không? Vậy rơi vào nhóm nào? Ca này nhiều người xếp nhầm.
+Sai thì nhẹ, chỉ là chuyện kể chơi. Nhưng khó kiểm, vì bạn không rành ngành đó. Vậy là làm cùng: hỏi kỹ những chỗ chưa hiểu, rồi nói thật với bạn bè là mình chưa chắc. Còn nếu định dựa vào đó để chữa bệnh thì nó thành nặng, phải đổi ô ngay.
+Ờ, mình cũng chưa chắc nữa!
+Giờ lấy một việc bạn sắp làm trong tuần. Kẻ bốn cột. Cột một, từng phần, ít nhất bốn phần. Cột hai, sai thì sao. Cột ba, kiểm tra dễ hay khó. Cột bốn, nhóm. Điền xong, tìm dòng nặng nhất trước. Đó là dòng bạn để mắt kỹ nhất.
+Ôn lần cuối. Trước hết phải làm gì với một việc lớn? Hai câu hỏi về rủi ro là gì? Câu nào phải hỏi trước cả hai câu đó? Và kể một việc AI làm rất tốt mà bạn vẫn giữ. Bấm dừng nếu cần, rồi so với phần tóm tắt.
+Tóm lại. Tách việc ra rồi mới quyết định. Hỏi hai câu: sai thì sao, kiểm tra có dễ không. Nhẹ và dễ thì giao, nặng và khó thì tự làm, còn lại làm cùng. Và giữ lại những việc mà chính việc làm mới là điều bạn cần.
+Chọn được phần giao cho AI rồi, thì nói với nó thế nào để nó làm đúng ý mình? Bài sau là về cách viết prompt, tức là lời bạn giao việc cho AI. Bài đọc và câu hỏi ôn tập có trong mô tả nhé.

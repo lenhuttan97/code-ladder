@@ -11,7 +11,7 @@ catalog_version: 1
 ## Scene 1 — Hook
 
 - type: hook
-- duration: 6.4s
+- duration: 6.76s
 - transition_in: cut
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -21,7 +21,7 @@ catalog_version: 1
 ## Scene 2 — Title
 
 - type: title
-- duration: 10.6s
+- duration: 10.36s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -40,7 +40,7 @@ catalog_version: 1
 ## Scene 4 — Khó thì giao, dễ thì giữ?
 
 - type: board
-- duration: 11.3s
+- duration: 11.52s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -51,7 +51,7 @@ catalog_version: 1
 ## Scene 5 — Tách việc trước đã
 
 - type: board
-- duration: 12s
+- duration: 12.44s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -62,7 +62,7 @@ catalog_version: 1
 ## Scene 6 — Mỗi phần một động từ
 
 - type: board
-- duration: 12s
+- duration: 12.02s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -73,7 +73,7 @@ catalog_version: 1
 ## Scene 7 — Tách thử một buổi sinh nhật
 
 - type: board
-- duration: 12.4s
+- duration: 12.68s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -84,7 +84,7 @@ catalog_version: 1
 ## Scene 8 — React
 
 - type: react
-- duration: 2.4s
+- duration: 2.7s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -94,7 +94,7 @@ catalog_version: 1
 ## Scene 9 — Câu một: sai thì sao?
 
 - type: board
-- duration: 10.6s
+- duration: 11.8s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -105,7 +105,7 @@ catalog_version: 1
 ## Scene 10 — Nhẹ hay nặng?
 
 - type: board
-- duration: 13.3s
+- duration: 13.04s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -117,7 +117,7 @@ catalog_version: 1
 ## Scene 11 — Dễ gõ, mà sai thì nặng
 
 - type: board
-- duration: 12.2s
+- duration: 11.76s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -128,7 +128,7 @@ catalog_version: 1
 ## Scene 12 — React
 
 - type: react
-- duration: 2.4s
+- duration: 2.5s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -138,7 +138,7 @@ catalog_version: 1
 ## Scene 13 — Câu hai: kiểm tra lại có dễ không?
 
 - type: board
-- duration: 10.8s
+- duration: 10.24s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -149,7 +149,7 @@ catalog_version: 1
 ## Scene 14 — Cùng một việc, hai người khác nhau
 
 - type: board
-- duration: 12.7s
+- duration: 12.5s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -160,7 +160,7 @@ catalog_version: 1
 ## Scene 15 — Hai câu này từ đâu ra?
 
 - type: board
-- duration: 13.4s
+- duration: 13.38s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -171,7 +171,7 @@ catalog_version: 1
 ## Scene 16 — Hay sai mà nhẹ, ít sai mà nặng
 
 - type: board
-- duration: 14.8s
+- duration: 14.62s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -182,7 +182,7 @@ catalog_version: 1
 ## Scene 17 — Analogy
 
 - type: analogy
-- duration: 10.3s
+- duration: 10.38s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -192,7 +192,7 @@ catalog_version: 1
 ## Scene 18 — Bốn ô, ba nhóm
 
 - type: board
-- duration: 12.9s
+- duration: 13.98s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -203,7 +203,7 @@ catalog_version: 1
 ## Scene 19 — Mỗi nhóm vài việc
 
 - type: board
-- duration: 10.3s
+- duration: 10.66s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -214,7 +214,7 @@ catalog_version: 1
 ## Scene 20 — Bốn ô, bạn nhớ được mấy?
 
 - type: board
-- duration: 15.3s
+- duration: 14.74s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -226,17 +226,17 @@ catalog_version: 1
 ## Scene 21 — React
 
 - type: react
-- duration: 2.4s
+- duration: 2.44s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
-- voiceover: Liều thuốc thì đừng giao AI nha!
-- slots: {"react.pose": "surprised", "react.caption": "*Liều thuốc* thì đừng!"}
+- voiceover: Nặng mà khó kiểm thì mình tự làm!
+- slots: {"react.pose": "surprised", "react.caption": "Ô cuối: *tự làm*!"}
 
 ## Scene 22 — Đổi câu hỏi để dễ kiểm hơn
 
 - type: board
-- duration: 11.7s
+- duration: 10.94s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -247,7 +247,7 @@ catalog_version: 1
 ## Scene 23 — Hợp đồng thuê nhà
 
 - type: board
-- duration: 13.1s
+- duration: 13.74s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -258,7 +258,7 @@ catalog_version: 1
 ## Scene 24 — Làm cho dễ kiểm hơn
 
 - type: board
-- duration: 13.8s
+- duration: 14.08s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -269,7 +269,7 @@ catalog_version: 1
 ## Scene 25 — React
 
 - type: react
-- duration: 2.2s
+- duration: 2.1s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -279,7 +279,7 @@ catalog_version: 1
 ## Scene 26 — Chuyến Đà Lạt có bé bị dị ứng
 
 - type: board
-- duration: 11.3s
+- duration: 11.1s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -290,7 +290,7 @@ catalog_version: 1
 ## Scene 27 — Phần giao được, phần làm cùng
 
 - type: board
-- duration: 11.7s
+- duration: 11.88s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -301,7 +301,7 @@ catalog_version: 1
 ## Scene 28 — AI liệt kê, bạn bấm máy
 
 - type: board
-- duration: 14.5s
+- duration: 14.44s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -312,7 +312,7 @@ catalog_version: 1
 ## Scene 29 — Dòng không được giao
 
 - type: board
-- duration: 10.8s
+- duration: 10.72s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -324,7 +324,7 @@ catalog_version: 1
 ## Scene 30 — Hỏi gộp là sót dòng nguy hiểm
 
 - type: board
-- duration: 11.3s
+- duration: 11.52s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -335,7 +335,7 @@ catalog_version: 1
 ## Scene 31 — “Giao hết, sai đâu sửa đó”
 
 - type: board
-- duration: 13.6s
+- duration: 13.06s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -346,7 +346,7 @@ catalog_version: 1
 ## Scene 32 — React
 
 - type: react
-- duration: 2s
+- duration: 1.96s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -356,7 +356,7 @@ catalog_version: 1
 ## Scene 33 — AI làm tốt, bạn vẫn nên tự làm
 
 - type: board
-- duration: 12.9s
+- duration: 12.74s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -367,7 +367,7 @@ catalog_version: 1
 ## Scene 34 — Hỏi trước khi nhìn vào bảng
 
 - type: board
-- duration: 11.5s
+- duration: 11.42s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -378,7 +378,7 @@ catalog_version: 1
 ## Scene 35 — AI đứng ngoài hỏi
 
 - type: board
-- duration: 14.8s
+- duration: 14.26s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -389,7 +389,7 @@ catalog_version: 1
 ## Scene 36 — React
 
 - type: react
-- duration: 2.2s
+- duration: 2.34s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -399,7 +399,7 @@ catalog_version: 1
 ## Scene 37 — Cần kết quả hay cần việc làm?
 
 - type: board
-- duration: 14s
+- duration: 13.98s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -411,7 +411,7 @@ catalog_version: 1
 ## Scene 38 — Một việc giao, hai việc giữ
 
 - type: board
-- duration: 11.3s
+- duration: 11.04s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -422,7 +422,7 @@ catalog_version: 1
 ## Scene 39 — Bài đăng tuyển thành viên
 
 - type: board
-- duration: 15s
+- duration: 14.12s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -434,7 +434,7 @@ catalog_version: 1
 ## Scene 40 — Ba phần, ba nhóm
 
 - type: board
-- duration: 13.1s
+- duration: 13.02s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -445,7 +445,7 @@ catalog_version: 1
 ## Scene 41 — “Dễ mà, để AI viết rồi đăng”
 
 - type: board
-- duration: 13.8s
+- duration: 13.94s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -456,39 +456,28 @@ catalog_version: 1
 ## Scene 42 — Đã có người xem lại là yên tâm?
 
 - type: board
-- duration: 11.7s
+- duration: 14.9s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
-- voiceover: Có người nói: tôi có người xem lại rồi, cứ giao hết. Coi chừng. Người xem mà không đủ thời gian, hoặc không đủ hiểu, thì chỉ gật đầu cho qua. Chỉ tính là có kiểm tra, khi nói được mình đã so nó với cái gì.
-- slots: {"board.layout": "versus", "board.items": [{"t": "Gật đầu cho qua", "at": "Coi chừng", "icon": "cross", "c": "err", "l": ["Không đủ thời gian", "Không đủ hiểu việc"]}, {"t": "Kiểm tra thật", "at": "có kiểm tra", "icon": "check", "c": "ok", "l": ["Nói được đã so với cái gì"]}], "board.title": "Đã có người xem lại là yên tâm?", "board.kicker": "HIỂU LẦM"}
-- beats: "Coi chừng" → Gật đầu cho qua; "có kiểm tra" → Kiểm tra thật
-
-## Scene 43 — Kiểm tra thật và gật đầu cho qua
-
-- type: board
-- duration: 12.9s
-- transition_in: xfade
-- layout: .is-wide, nội dung trong x 160–1760, y 90–950
-- camera: drift
-- voiceover: So hai câu trả lời là thấy. Hỏi: bạn kiểm tra chưa? Người thứ nhất nói: rồi, tôi đọc qua thấy ổn. Người thứ hai nói: rồi, tôi so từng ngày với lịch trong nhóm. Chỉ câu thứ hai là kiểm tra thật, vì nó nói được đã so với cái gì.
-- slots: {"board.layout": "versus", "board.items": [{"t": "Gật đầu cho qua", "at": "đọc qua", "icon": "cross", "c": "err", "l": ["“Đọc qua thấy ổn”"]}, {"t": "Kiểm tra thật", "at": "so từng ngày", "icon": "check", "c": "ok", "l": ["“So từng ngày với lịch nhóm”"]}], "board.title": "Kiểm tra thật và gật đầu cho qua", "board.kicker": "ĐÀO SÂU"}
+- voiceover: Có người nói: đã có người xem lại rồi, cứ giao hết. Vậy hỏi họ: bạn kiểm tra chưa? Người thứ nhất đáp: rồi, tôi đọc qua thấy ổn. Người thứ hai đáp: rồi, tôi so từng ngày với lịch trong nhóm. Chỉ người thứ hai là kiểm tra thật, vì nói được mình đã so với cái gì.
+- slots: {"board.layout": "versus", "board.items": [{"t": "Gật đầu cho qua", "at": "đọc qua", "icon": "cross", "c": "err", "l": ["“Đọc qua thấy ổn”", "Không so với cái gì"]}, {"t": "Kiểm tra thật", "at": "so từng ngày", "icon": "check", "c": "ok", "l": ["“So từng ngày với lịch nhóm”", "Nói được đã so với cái gì"]}], "board.title": "Đã có người xem lại là yên tâm?", "board.kicker": "HIỂU LẦM"}
 - beats: "đọc qua" → Gật đầu cho qua; "so từng ngày" → Kiểm tra thật
 
-## Scene 44 — React
+## Scene 43 — React
 
 - type: react
-- duration: 2.2s
+- duration: 2.18s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
-- voiceover: Mình toàn đọc qua thấy ổn…
-- slots: {"react.pose": "oops", "react.caption": "Mình toàn *đọc qua*…"}
+- voiceover: Mình cũng chỉ đọc qua thôi!
+- slots: {"react.pose": "oops", "react.caption": "Mình cũng *chỉ đọc qua*…"}
 
-## Scene 45 — AI giỏi rồi, mình khỏi học?
+## Scene 44 — AI giỏi rồi, mình khỏi học?
 
 - type: board
-- duration: 11s
+- duration: 10.88s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -496,10 +485,10 @@ catalog_version: 1
 - slots: {"board.layout": "flow", "board.items": [{"t": "Hiểu việc", "at": "Không hiểu việc", "icon": "brain", "s": "nhờ tự học, tự làm"}, {"t": "Bắt được lỗi", "at": "bắt lỗi nhanh", "icon": "search", "s": "kiểm tra nhanh hơn"}, {"t": "Giao nhiều hơn", "at": "giao được nhiều hơn", "icon": "robot", "c": "ok", "s": "mà vẫn an toàn"}], "board.title": "AI giỏi rồi, mình khỏi học?", "board.kicker": "HIỂU LẦM"}
 - beats: "Không hiểu việc" → Hiểu việc; "bắt lỗi nhanh" → Bắt được lỗi; "giao được nhiều hơn" → Giao nhiều hơn
 
-## Scene 46 — Xếp ba việc này
+## Scene 45 — Xếp ba việc này
 
 - type: board
-- duration: 15.7s
+- duration: 15.88s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -508,10 +497,10 @@ catalog_version: 1
 - slots: {"board.layout": "rows", "board.items": [{"t": "50 địa chỉ, chuyển sang bảng", "at": "Việc một", "icon": "data", "c": 1}, {"t": "Bài tập toán để chuẩn bị thi", "at": "Việc hai", "icon": "book", "c": 3}, {"t": "Hướng dẫn dùng thuốc cho bà", "at": "Việc ba", "icon": "pill", "c": 4}], "board.title": "Xếp ba việc này", "board.kicker": "THỬ NGAY"}
 - beats: "Việc một" → 50 địa chỉ, chuyển sang bảng; "Việc hai" → Bài tập toán để chuẩn bị thi; "Việc ba" → Hướng dẫn dùng thuốc cho bà
 
-## Scene 47 — Mỗi việc một lý do
+## Scene 46 — Mỗi việc một lý do
 
 - type: board
-- duration: 11.7s
+- duration: 12.06s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -519,10 +508,10 @@ catalog_version: 1
 - slots: {"board.layout": "rows", "board.items": [{"t": "Địa chỉ: giao AI", "at": "giao AI", "icon": "robot", "c": 2, "s": "sai nhẹ, so lại dễ"}, {"t": "Bài toán: tự làm", "at": "tự làm", "icon": "pencil", "c": 5, "s": "cần chính việc luyện"}, {"t": "Thuốc: hỏi dược sĩ, bác sĩ", "at": "hỏi dược sĩ", "icon": "pill", "c": "err", "s": "sai nặng, khó kiểm"}], "board.title": "Mỗi việc một lý do", "board.kicker": "ĐÁP ÁN"}
 - beats: "giao AI" → Địa chỉ: giao AI; "tự làm" → Bài toán: tự làm; "hỏi dược sĩ" → Thuốc: hỏi dược sĩ, bác sĩ
 
-## Scene 48 — Bài báo khoa học ngoài nghề
+## Scene 47 — Bài báo khoa học ngoài nghề
 
 - type: board
-- duration: 15.3s
+- duration: 15.4s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -531,10 +520,10 @@ catalog_version: 1
 - slots: {"board.layout": "rows", "board.items": [{"t": "Tóm tắt một bài báo khoa học", "at": "tóm tắt một bài báo", "icon": "file", "c": 6}, {"t": "Sai thì sao?", "at": "Sai thì sao", "icon": "question", "c": 1}, {"t": "Kiểm tra có dễ không?", "at": "Kiểm tra có dễ", "icon": "question", "c": 2}, {"t": "Nhóm nào?", "at": "nhóm nào", "icon": "question", "c": 5}], "board.title": "Bài báo khoa học ngoài nghề", "board.kicker": "CA KHÓ HƠN"}
 - beats: "tóm tắt một bài báo" → Tóm tắt một bài báo khoa học; "Sai thì sao" → Sai thì sao?; "Kiểm tra có dễ" → Kiểm tra có dễ không?; "nhóm nào" → Nhóm nào?
 
-## Scene 49 — Làm cùng, và nói thật
+## Scene 48 — Làm cùng, và nói thật
 
 - type: board
-- duration: 13.4s
+- duration: 13.42s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -542,20 +531,20 @@ catalog_version: 1
 - slots: {"board.layout": "flow", "board.items": [{"t": "Sai: nhẹ", "at": "Sai thì nhẹ", "icon": "check", "c": "ok", "s": "chỉ kể chơi"}, {"t": "Kiểm: khó", "at": "khó kiểm", "icon": "warning", "c": "warn", "s": "không rành ngành đó"}, {"t": "Làm cùng", "at": "làm cùng", "icon": "people", "c": 5, "s": "hỏi kỹ, nói mình chưa chắc"}], "board.title": "Làm cùng, và nói thật", "board.kicker": "ĐÁP ÁN"}
 - beats: "Sai thì nhẹ" → Sai: nhẹ; "khó kiểm" → Kiểm: khó; "làm cùng" → Làm cùng
 
-## Scene 50 — React
+## Scene 49 — React
 
 - type: react
-- duration: 2.2s
+- duration: 2.58s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: Ờ, mình cũng chưa chắc nữa!
 - slots: {"react.pose": "shrug", "react.caption": "Mình *chưa chắc* nha!"}
 
-## Scene 51 — Một tờ giấy, bốn cột
+## Scene 50 — Một tờ giấy, bốn cột
 
 - type: board
-- duration: 12.4s
+- duration: 13.34s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -563,10 +552,10 @@ catalog_version: 1
 - slots: {"board.layout": "rows", "board.items": [{"t": "Phần việc", "at": "Cột một", "icon": "pencil", "c": 1, "s": "ít nhất bốn phần"}, {"t": "Sai thì sao?", "at": "Cột hai", "icon": "warning", "c": 2, "s": "nhẹ hay nặng"}, {"t": "Kiểm tra?", "at": "Cột ba", "icon": "eye", "c": 3, "s": "dễ hay khó"}, {"t": "Nhóm", "at": "Cột bốn", "icon": "people", "c": 5, "s": "giao, làm cùng, tự làm"}], "board.title": "Một tờ giấy, bốn cột", "board.kicker": "LÀM NGAY HÔM NAY"}
 - beats: "Cột một" → Phần việc; "Cột hai" → Sai thì sao?; "Cột ba" → Kiểm tra?; "Cột bốn" → Nhóm
 
-## Scene 52 — Đóng video lại, còn nhớ gì?
+## Scene 51 — Đóng video lại, còn nhớ gì?
 
 - type: board
-- duration: 17.7s
+- duration: 17.44s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -575,10 +564,10 @@ catalog_version: 1
 - slots: {"board.layout": "rows", "board.items": [{"t": "Việc lớn: làm gì trước?", "at": "việc lớn", "icon": "question", "c": 1}, {"t": "Hai câu hỏi về rủi ro?", "at": "Hai câu hỏi", "icon": "question", "c": 2}, {"t": "Câu nào hỏi trước cả hai?", "at": "hỏi trước", "icon": "question", "c": 3}, {"t": "Việc nào vẫn giữ?", "at": "vẫn giữ", "icon": "question", "c": 5}], "board.title": "Đóng video lại, còn nhớ gì?", "board.kicker": "ÔN CUỐI BÀI"}
 - beats: "việc lớn" → Việc lớn: làm gì trước?; "Hai câu hỏi" → Hai câu hỏi về rủi ro?; "hỏi trước" → Câu nào hỏi trước cả hai?; "vẫn giữ" → Việc nào vẫn giữ?
 
-## Scene 53 — Mang về bốn ý
+## Scene 52 — Mang về bốn ý
 
 - type: board
-- duration: 12.2s
+- duration: 12.08s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -586,10 +575,10 @@ catalog_version: 1
 - slots: {"board.layout": "rows", "board.items": [{"t": "Tách việc rồi mới quyết định", "at": "Tách việc ra"}, {"t": "Sai thì sao? Kiểm có dễ không?", "at": "Hỏi hai câu"}, {"t": "Giao, làm cùng, hoặc tự làm", "at": "Nhẹ và dễ"}, {"t": "Giữ việc làm để học, lời của mình", "at": "giữ lại những việc"}], "board.title": "Mang về bốn ý", "board.kicker": "TÓM TẮT"}
 - beats: "Tách việc ra" → Tách việc rồi mới quyết định; "Hỏi hai câu" → Sai thì sao? Kiểm có dễ không?; "Nhẹ và dễ" → Giao, làm cùng, hoặc tự làm; "giữ lại những việc" → Giữ việc làm để học, lời của mình
 
-## Scene 54 — Cta
+## Scene 53 — Cta
 
 - type: cta
-- duration: 11.5s
+- duration: 12.78s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
