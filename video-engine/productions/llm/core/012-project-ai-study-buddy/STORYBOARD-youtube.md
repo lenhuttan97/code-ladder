@@ -8,7 +8,7 @@ catalog_version: 1
 ## Scene 1 — Mồi
 
 - type: hook
-- duration: 7.3s
+- duration: 7.42s
 - transition_in: cut
 - layout: is-wide, câu hỏi lớn bên trái
 - camera: drift
@@ -18,7 +18,7 @@ catalog_version: 1
 ## Scene 2 — Hứa
 
 - type: title
-- duration: 10.6s
+- duration: 10.18s
 - transition_in: xfade
 - layout: is-wide, tiêu đề lớn, dòng phụ dưới
 - camera: drift
@@ -37,19 +37,19 @@ catalog_version: 1
 ## Scene 4 — Cái bẫy
 
 - type: board
-- duration: 14.5s
+- duration: 15.08s
 - transition_in: xfade
 - layout: versus, is-wide, x 160–1760, y 110–870
 - camera: drift
 - voiceover: "Chuyện này có lý do. Khi đọc một lời giải thích trôi chảy, bạn rất dễ thấy mình đã hiểu. Tắt máy đi, bạn lại không nói lại được. Cảm giác hiểu lúc đó đến từ câu chữ của AI, chưa phải từ đầu bạn. Hiểu khi đang đọc, và tự nói lại được, là hai chuyện khác nhau."
-- slots: {"board.layout": "versus", "board.items": [{"t": "Đang đọc", "icon": "eye", "l": ["Câu chữ trôi chảy", "Thấy hiểu hết"], "c": 1, "at": "đọc một lời giải thích"}, {"t": "Tắt máy", "icon": "brain", "l": ["Không nói lại được"], "c": "err", "at": "Tắt máy đi"}], "board.kicker": "CÁI BẪY"}
+- slots: {"board.layout": "versus", "board.items": [{"t": "Đang đọc", "icon": "eye", "l": ["Câu chữ trôi chảy", "Thấy hiểu hết"], "c": 1, "at": "đọc một lời giải thích"}, {"t": "Tắt máy", "icon": "brain", "l": ["Không nói lại được"], "c": "err", "at": "Tắt máy đi"}], "board.kicker": "CÁI BẪY", "board.title": "Thấy hiểu chưa chắc là nhớ"}
 - beats: "đọc một lời giải thích" → Đang đọc; "Tắt máy đi" → Tắt máy
 - sound: sfx__ui__error-buzz__v1 @ "không nói lại được"
 
 ## Scene 5 — Phản ứng màn hình
 
 - type: react
-- duration: 2.4s
+- duration: 2.28s
 - transition_in: xfade
 - layout: is-wide, mascot trái, chữ phải
 - camera: drift
@@ -59,7 +59,7 @@ catalog_version: 1
 ## Scene 6 — Đóng sách rồi kể lại
 
 - type: analogy
-- duration: 12.7s
+- duration: 12.5s
 - transition_in: xfade
 - layout: is-wide, nhãn trái, hình phải
 - camera: drift
@@ -69,18 +69,18 @@ catalog_version: 1
 ## Scene 7 — Đổi vai
 
 - type: board
-- duration: 12.7s
+- duration: 12.06s
 - transition_in: xfade
 - layout: versus, is-wide, x 160–1760, y 110–870
 - camera: drift
 - voiceover: "Vì vậy, bài này đổi vai một chút. AI giữ vai người hỏi và người nghe. Còn việc nhớ lại và giải thích là của bạn. Nếu bạn chỉ cần kết quả, nhờ AI làm là được. Nhưng khi học, thứ bạn cần chính là việc làm ra kết quả đó."
-- slots: {"board.layout": "versus", "board.items": [{"t": "AI", "icon": "robot", "l": ["Người hỏi", "Người nghe"], "c": 2, "at": "AI giữ vai"}, {"t": "Bạn", "icon": "person", "l": ["Nhớ lại", "Giải thích"], "c": 1, "at": "Còn việc nhớ lại"}], "board.kicker": "ĐỔI VAI"}
+- slots: {"board.layout": "versus", "board.items": [{"t": "AI", "icon": "robot", "l": ["Người hỏi", "Người nghe"], "c": 2, "at": "AI giữ vai"}, {"t": "Bạn", "icon": "person", "l": ["Nhớ lại", "Giải thích"], "c": 1, "at": "Còn việc nhớ lại"}], "board.kicker": "ĐỔI VAI", "board.title": "AI hỏi, bạn trả lời"}
 - beats: "AI giữ vai" → AI; "Còn việc nhớ lại" → Bạn
 
 ## Scene 8 — Cùng một giờ, hai kiểu học
 
 - type: board
-- duration: 14.5s
+- duration: 14.86s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -91,7 +91,7 @@ catalog_version: 1
 ## Scene 9 — Năm chặng
 
 - type: board
-- duration: 15.2s
+- duration: 16.14s
 - transition_in: xfade
 - layout: flow, is-wide, x 160–1760, y 110–870
 - camera: drift
@@ -102,30 +102,30 @@ catalog_version: 1
 ## Scene 10 — Hai chặng nào không dùng AI?
 
 - type: board
-- duration: 12.7s
+- duration: 13.6s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: Đố nhanh, nhìn lại năm chặng: chọn, hiểu, bị hỏi, dạy lại, và chặng cuối. Có hai chặng không đụng tới AI, là hai chặng nào? Chặng đầu và chặng cuối. Đầu buổi, bạn tự biết mình muốn gì. Cuối buổi, bạn tự biết mình có gì.
 - hold: 1s
-- slots: {"board.layout": "cards", "board.items": [{"t": "Năm chặng", "s": "hai chặng không có AI", "at": "nhìn lại năm chặng", "icon": "question", "c": 6}, {"t": "Chặng 1: chọn", "at": "Chặng đầu", "icon": "target", "c": "ok", "s": "tự biết mình muốn gì"}, {"t": "Chặng 5: viết lại", "at": "chặng cuối. Đầu", "icon": "pencil", "c": "ok", "s": "tự biết mình có gì"}], "board.title": "Hai chặng nào không dùng AI?", "board.kicker": "ĐỐ NHANH"}
-- beats: "nhìn lại năm chặng" → Năm chặng; "Chặng đầu" → Chặng 1: chọn; "chặng cuối. Đầu" → Chặng 5: viết lại
+- slots: {"board.layout": "big", "board.items": [{"t": "5 chặng", "s": "hai chặng không có AI", "at": "nhìn lại năm chặng", "c": 6}, {"t": "1 và 5", "s": "chọn chủ đề, và viết lại", "at": "Chặng đầu và chặng cuối", "c": "ok"}], "board.title": "Hai chặng nào không dùng AI?", "board.kicker": "ĐỐ NHANH"}
+- beats: "nhìn lại năm chặng" → 5 chặng; "Chặng đầu và chặng cuối" → 1 và 5
 
 ## Scene 11 — Chọn chủ đề
 
 - type: board
-- duration: 16.1s
+- duration: 16.16s
 - transition_in: xfade
 - layout: rows, is-wide, x 160–1760, y 110–870
 - camera: drift
 - voiceover: "Chặng một, chọn chủ đề. Chủ đề tốt thì nhỏ, và có nguồn để tra. Ví dụ, vì sao có ngày và đêm. Lịch sử thế giới thì quá rộng, học một giờ không hết. Bệnh của người thân thì riêng tư, và rủi ro cao. Chọn xong, viết mục tiêu một câu, và ghi ra những gì bạn đã biết. Chặng này chưa dùng AI."
-- slots: {"board.layout": "rows", "board.items": [{"t": "Hợp: vì sao có ngày và đêm", "s": "nhỏ, có sách giáo khoa để tra", "icon": "check", "c": "ok", "at": "vì sao có ngày và đêm"}, {"t": "Quá rộng: lịch sử thế giới", "icon": "cross", "c": "err", "at": "Lịch sử thế giới"}, {"t": "Riêng tư: bệnh của người thân", "icon": "cross", "c": "err", "at": "Bệnh của người thân"}], "board.kicker": "CHẶNG MỘT"}
+- slots: {"board.layout": "rows", "board.items": [{"t": "Hợp: vì sao có ngày và đêm", "s": "nhỏ, có sách giáo khoa để tra", "icon": "check", "c": "ok", "at": "vì sao có ngày và đêm"}, {"t": "Quá rộng: lịch sử thế giới", "icon": "cross", "c": "err", "at": "Lịch sử thế giới"}, {"t": "Riêng tư: bệnh của người thân", "icon": "cross", "c": "err", "at": "Bệnh của người thân"}], "board.kicker": "CHẶNG MỘT", "board.title": "Chủ đề nhỏ, có nguồn để tra"}
 - beats: "vì sao có ngày và đêm" → Hợp: vì sao có ngày và đêm; "Lịch sử thế giới" → Quá rộng: lịch sử thế giới; "Bệnh của người thân" → Riêng tư: bệnh của người thân
 
 ## Scene 12 — Chủ đề nào hợp?
 
 - type: board
-- duration: 14.8s
+- duration: 14.64s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -137,7 +137,7 @@ catalog_version: 1
 ## Scene 13 — Hai cái được, hai cái vướng
 
 - type: board
-- duration: 13.1s
+- duration: 13.3s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -148,7 +148,7 @@ catalog_version: 1
 ## Scene 14 — React
 
 - type: react
-- duration: 2.4s
+- duration: 2.1s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -158,7 +158,7 @@ catalog_version: 1
 ## Scene 15 — Code Ladder viết gì ở chặng một?
 
 - type: board
-- duration: 15s
+- duration: 15.12s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -166,31 +166,21 @@ catalog_version: 1
 - slots: {"board.layout": "chat", "board.items": [{"t": "Mục tiêu: giải thích cho em lớp 4 vì sao có ngày và đêm, không nhìn tài liệu.", "at": "Mục tiêu: giải thích", "who": "you"}, {"t": "Đã biết: Trái Đất quay.", "at": "Đã biết", "who": "you"}, {"t": "Chưa rõ: quay quanh cái gì thì sinh ra ngày đêm?", "at": "Chưa rõ: quay", "who": "you", "mark": "ok"}], "board.title": "Code Ladder viết gì ở chặng một?", "board.kicker": "XEM THẬT"}
 - beats: "Mục tiêu: giải thích" → Mục tiêu: giải thích cho em lớp 4 vì sao có ngày và đêm, không nhìn tài liệu.; "Đã biết" → Đã biết: Trái Đất quay.; "Chưa rõ: quay" → Chưa rõ: quay quanh cái gì thì sinh ra ngày đêm?
 
-## Scene 16 — Phản ứng chưa dùng AI
-
-- type: react
-- duration: 2.2s
-- transition_in: xfade
-- layout: is-wide, mascot trái, chữ phải
-- camera: drift
-- voiceover: "Chặng này chưa bật AI nhé!"
-- slots: {"react.pose": "point", "react.caption": "Chặng này *chưa bật* AI!"}
-
-## Scene 17 — Chặng hai: hiểu
+## Scene 16 — Chặng hai: hiểu
 
 - type: board
-- duration: 16.8s
+- duration: 17.78s
 - transition_in: xfade
 - layout: chat, is-wide, x 160–1760, y 110–870
 - camera: drift
 - voiceover: "Chặng hai, nhờ AI giải thích. Mình đi cùng Code Ladder, đang học lớp bảy, nhé. Bạn ấy nhắn: Tôi học lớp bảy, muốn hiểu vì sao có ngày và đêm, để giảng cho em lớp bốn. Giải thích tối đa sáu câu, dùng ví dụ quả cam và đèn pin. Chỗ nào không chắc thì nói là không chắc. Có mục tiêu, bối cảnh, đầu ra, đủ cả."
-- slots: {"board.layout": "chat", "board.items": [{"t": "Tôi học lớp 7, muốn hiểu vì sao có ngày và đêm để giảng cho em lớp 4. Giải thích tối đa 6 câu, dùng ví dụ quả cam và đèn pin.", "who": "you", "at": "Tôi học lớp bảy"}, {"t": "Chỗ nào không chắc thì nói là không chắc.", "who": "you", "mark": "ok", "at": "Chỗ nào không chắc"}], "board.kicker": "CHẶNG HAI"}
+- slots: {"board.layout": "chat", "board.items": [{"t": "Tôi học lớp 7, muốn hiểu vì sao có ngày và đêm để giảng cho em lớp 4. Giải thích tối đa 6 câu, dùng ví dụ quả cam và đèn pin.", "who": "you", "at": "Tôi học lớp bảy"}, {"t": "Chỗ nào không chắc thì nói là không chắc.", "who": "you", "mark": "ok", "at": "Chỗ nào không chắc"}], "board.kicker": "CHẶNG HAI", "board.title": "Nhờ AI giải thích"}
 - beats: "Tôi học lớp bảy" → Tôi học lớp 7, muốn hiểu vì sao có ngày và đêm để giảng cho em lớp 4. Giải thích tối đa 6 câu, dùng ví dụ quả cam và đèn pin.; "Chỗ nào không chắc" → Chỗ nào không chắc thì nói là không chắc.
 
-## Scene 18 — Hỏi tiếp sao cho đỡ lan man?
+## Scene 17 — Hỏi tiếp sao cho đỡ lan man?
 
 - type: board
-- duration: 14.8s
+- duration: 14.4s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -198,42 +188,42 @@ catalog_version: 1
 - slots: {"board.layout": "versus", "board.items": [{"t": "Hỏi chung chung", "at": "giải thích thêm đi", "icon": "cross", "c": "err", "l": ["“Giải thích thêm đi”", "Nhận thêm một trang"]}, {"t": "Chỉ đúng chỗ kẹt", "at": "chỉ đúng chỗ kẹt", "icon": "target", "c": "ok", "l": ["“Đất quay, sao không chóng mặt?”", "Câu trả lời ngắn là đủ"]}], "board.title": "Hỏi tiếp sao cho đỡ lan man?", "board.kicker": "KHI CHƯA HIỂU"}
 - beats: "giải thích thêm đi" → Hỏi chung chung; "chỉ đúng chỗ kẹt" → Chỉ đúng chỗ kẹt
 
-## Scene 19 — Quả cam và đèn pin
+## Scene 18 — Quả cam và đèn pin
 
 - type: board
-- duration: 13.8s
+- duration: 13.98s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: Ví dụ quả cam thì bạn làm thật được. Tắt đèn phòng. Bật đèn pin, chiếu vào quả cam. Nửa quay về phía đèn thì sáng, đó là ban ngày. Nửa bên kia tối, là ban đêm. Giờ xoay quả cam từ từ. Chỗ đang sáng đi dần vào tối. Đèn vẫn đứng yên suốt nhé.
-- slots: {"board.layout": "flow", "board.items": [{"t": "Chiếu đèn pin", "at": "chiếu vào quả cam", "icon": "bulb", "c": 5}, {"t": "Nửa sáng", "at": "Nửa quay về", "icon": "eye", "c": "ok", "s": "ban ngày"}, {"t": "Nửa tối", "at": "Nửa bên kia", "icon": "cross", "c": 6, "s": "ban đêm"}, {"t": "Xoay quả cam", "at": "xoay quả cam", "icon": "repeat", "c": 2, "s": "sáng đi dần vào tối"}], "board.title": "Quả cam và đèn pin", "board.kicker": "LÀM THỬ TẠI CHỖ"}
+- slots: {"board.layout": "flow", "board.items": [{"t": "Chiếu đèn pin", "at": "chiếu vào quả cam", "icon": "bulb", "c": 5}, {"t": "Nửa sáng", "at": "Nửa quay về", "icon": "eye", "c": "ok", "s": "ban ngày"}, {"t": "Nửa tối", "at": "Nửa bên kia", "icon": "clock", "c": 6, "s": "ban đêm"}, {"t": "Xoay quả cam", "at": "xoay quả cam", "icon": "repeat", "c": 2, "s": "sáng đi dần vào tối"}], "board.title": "Quả cam và đèn pin", "board.kicker": "LÀM THỬ TẠI CHỖ"}
 - beats: "chiếu vào quả cam" → Chiếu đèn pin; "Nửa quay về" → Nửa sáng; "Nửa bên kia" → Nửa tối; "xoay quả cam" → Xoay quả cam
 
-## Scene 20 — React
+## Scene 19 — React
 
 - type: react
-- duration: 2.4s
+- duration: 2.34s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: Đêm tới mà đèn có tắt đâu!
 - slots: {"react.pose": "surprised", "react.caption": "Đèn *có tắt đâu*!"}
 
-## Scene 21 — Chặng ba: bị hỏi
+## Scene 20 — Chặng ba: bị hỏi
 
 - type: board
-- duration: 14.5s
+- duration: 14.34s
 - transition_in: xfade
 - layout: chat, is-wide, x 160–1760, y 110–870
 - camera: drift
 - voiceover: "Chặng ba, để AI hỏi ngược lại mình. Prompt là: hỏi tôi bốn câu về phần này, từ dễ tới khó, từng câu một, và chờ tôi trả lời. Nếu tôi sai, gợi ý một câu, đừng đưa đáp án ngay. Đừng bỏ câu cuối nhé. Xin luôn đáp án thì bạn chỉ đọc thêm một lần nữa thôi."
-- slots: {"board.layout": "chat", "board.items": [{"t": "Hỏi tôi 4 câu về phần này, từ dễ tới khó. Hỏi từng câu một và chờ tôi trả lời.", "who": "you", "at": "hỏi tôi bốn câu"}, {"t": "Nếu tôi sai, gợi ý một câu, đừng đưa đáp án ngay.", "who": "you", "mark": "ok", "at": "Nếu tôi sai"}], "board.kicker": "CHẶNG BA"}
+- slots: {"board.layout": "chat", "board.items": [{"t": "Hỏi tôi 4 câu về phần này, từ dễ tới khó. Hỏi từng câu một và chờ tôi trả lời.", "who": "you", "at": "hỏi tôi bốn câu"}, {"t": "Nếu tôi sai, gợi ý một câu, đừng đưa đáp án ngay.", "who": "you", "mark": "ok", "at": "Nếu tôi sai"}], "board.kicker": "CHẶNG BA", "board.title": "Để AI hỏi mình"}
 - beats: "hỏi tôi bốn câu" → Hỏi tôi 4 câu về phần này, từ dễ tới khó. Hỏi từng câu một và chờ tôi trả lời.; "Nếu tôi sai" → Nếu tôi sai, gợi ý một câu, đừng đưa đáp án ngay.
 
-## Scene 22 — “Cho tôi 5 câu hỏi kèm đáp án”
+## Scene 21 — “Cho tôi 5 câu hỏi kèm đáp án”
 
 - type: board
-- duration: 15.2s
+- duration: 14.52s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -241,54 +231,54 @@ catalog_version: 1
 - slots: {"board.layout": "chat", "board.items": [{"t": "Cho tôi 5 câu hỏi ôn về lãi kép, kèm đáp án.", "at": "kèm đáp án", "who": "you", "mark": "err"}, {"t": "Hỏi tôi 5 câu về lãi kép, từng câu một. Chờ tôi trả lời. Sai thì gợi ý trước.", "at": "từng câu một", "who": "you", "mark": "ok"}, {"t": "Câu 1: lãi kép khác lãi đơn ở đâu?", "at": "Vẫn năm câu đó", "who": "ai"}], "board.title": "“Cho tôi 5 câu hỏi kèm đáp án”", "board.kicker": "SỬA PROMPT"}
 - beats: "kèm đáp án" → Cho tôi 5 câu hỏi ôn về lãi kép, kèm đáp án.; "từng câu một" → Hỏi tôi 5 câu về lãi kép, từng câu một. Chờ tôi trả lời. Sai thì gợi ý trước.; "Vẫn năm câu đó" → Câu 1: lãi kép khác lãi đơn ở đâu?
 
-## Scene 23 — Trả lời sai rồi tự sửa
+## Scene 22 — Trả lời sai rồi tự sửa
 
 - type: board
-- duration: 14.5s
+- duration: 14.24s
 - transition_in: xfade
 - layout: chat, is-wide, x 160–1760, y 110–870
 - camera: drift
 - voiceover: "Tới câu thứ ba, Code Ladder trả lời sai: có ngày và đêm là do Trái Đất đi quanh Mặt Trời. AI chỉ gợi ý: đi hết một vòng đó mất bao lâu? Một năm. Vậy một ngày một đêm không thể do chuyển động đó được. Bạn ấy tự sửa: là do Trái Đất tự quay quanh trục."
-- slots: {"board.layout": "chat", "board.items": [{"t": "Có ngày và đêm là do Trái Đất đi quanh Mặt Trời.", "who": "you", "mark": "err", "at": "Trái Đất đi quanh Mặt Trời"}, {"t": "Đi hết một vòng quanh Mặt Trời mất bao lâu?", "who": "ai", "at": "mất bao lâu"}, {"t": "Một năm… Vậy là do Trái Đất tự quay quanh trục!", "who": "you", "mark": "ok", "at": "tự quay quanh trục"}], "board.kicker": "CHẶNG BA"}
-- beats: "Trái Đất đi quanh Mặt Trời" → Có ngày và đêm là do Trái Đất đi quanh Mặt Trời.; "mất bao lâu" → Đi hết một vòng quanh Mặt Trời mất bao lâu?; "tự quay quanh trục" → Một năm… Vậy là do Trái Đất tự quay quanh trục!
+- slots: {"board.layout": "chat", "board.items": [{"t": "Có ngày và đêm là do Trái Đất đi quanh Mặt Trời.", "who": "you", "mark": "err", "at": "Trái Đất đi quanh Mặt Trời"}, {"t": "Đi hết một vòng quanh Mặt Trời mất bao lâu?", "who": "ai", "at": "mất bao lâu"}, {"t": "À, do Trái Đất tự quay!", "who": "you", "mark": "ok", "at": "tự quay quanh trục"}], "board.kicker": "CHẶNG BA", "board.title": "Trả lời sai rồi tự sửa"}
+- beats: "Trái Đất đi quanh Mặt Trời" → Có ngày và đêm là do Trái Đất đi quanh Mặt Trời.; "mất bao lâu" → Đi hết một vòng quanh Mặt Trời mất bao lâu?; "tự quay quanh trục" → À, do Trái Đất tự quay!
 - sound: sfx__ui__ding-success__v1 @ "tự quay quanh trục"
 
-## Scene 24 — Phản ứng tự sửa
+## Scene 23 — Phản ứng tự sửa
 
 - type: react
-- duration: 2.2s
+- duration: 2.66s
 - transition_in: xfade
 - layout: is-wide, mascot trái, chữ phải
 - camera: drift
 - voiceover: "Sai một lần, tự sửa luôn!"
 - slots: {"react.pose": "cheer", "react.caption": "Sai một lần, *tự sửa* luôn!"}
 
-## Scene 25 — Chặng bốn: dạy lại
+## Scene 24 — Chặng bốn: dạy lại
 
 - type: board
-- duration: 17.1s
+- duration: 11.82s
 - transition_in: xfade
 - layout: chat, is-wide, x 160–1760, y 110–870
 - camera: drift
-- voiceover: "Chặng bốn, bạn làm thầy. Prompt là: đóng vai học sinh lớp bốn, tôi sẽ giảng, bạn hỏi lại chỗ khó hiểu. Đừng khen, đừng giảng thay tôi. Thế là học sinh hỏi: vậy buổi tối Mặt Trời tắt ạ? Code Ladder phải nghĩ ra một cách nói mới, và nhờ thế hiểu chắc hơn. Nếu AI nhảy vào giảng thay, cứ nhắc: bạn là học sinh, chỉ hỏi thôi."
-- slots: {"board.layout": "chat", "board.items": [{"t": "Đóng vai học sinh lớp 4. Tôi sẽ giảng, bạn hỏi lại chỗ khó hiểu, mỗi lần một câu. Đừng khen, đừng giảng thay tôi.", "who": "you", "at": "đóng vai học sinh lớp bốn"}, {"t": "Vậy buổi tối Mặt Trời tắt ạ?", "who": "ai", "at": "Mặt Trời tắt"}], "board.kicker": "CHẶNG BỐN"}
-- beats: "đóng vai học sinh lớp bốn" → Đóng vai học sinh lớp 4. Tôi sẽ giảng, bạn hỏi lại chỗ khó hiểu, mỗi lần một câu. Đừng khen, đừng giảng thay tôi.; "Mặt Trời tắt" → Vậy buổi tối Mặt Trời tắt ạ?
+- voiceover: "Chặng bốn, bạn làm thầy. Prompt là: đóng vai học sinh lớp bốn, tôi sẽ giảng, bạn hỏi lại chỗ khó hiểu. Đừng khen, đừng giảng thay tôi. Chatbot rất hay nhảy vào giảng thay. Khi đó cứ nhắc: bạn là học sinh, chỉ hỏi thôi."
+- slots: {"board.layout": "chat", "board.items": [{"t": "Đóng vai học sinh lớp 4. Tôi sẽ giảng, bạn hỏi lại chỗ khó hiểu, mỗi lần một câu. Đừng khen, đừng giảng thay tôi.", "who": "you", "at": "đóng vai học sinh lớp bốn"}, {"t": "Để tôi giải thích cho bạn nhé…", "who": "ai", "mark": "err", "at": "nhảy vào giảng thay"}, {"t": "Bạn là học sinh, chỉ hỏi thôi.", "who": "you", "mark": "ok", "at": "bạn là học sinh, chỉ"}], "board.kicker": "CHẶNG BỐN", "board.title": "Bạn giảng, AI làm học sinh"}
+- beats: "đóng vai học sinh lớp bốn" → Đóng vai học sinh lớp 4. Tôi sẽ giảng, bạn hỏi lại chỗ khó hiểu, mỗi lần một câu. Đừng khen, đừng giảng thay tôi.; "nhảy vào giảng thay" → Để tôi giải thích cho bạn nhé…; "bạn là học sinh, chỉ" → Bạn là học sinh, chỉ hỏi thôi.
 
-## Scene 26 — “Buổi tối Mặt Trời tắt ạ?”
+## Scene 25 — “Buổi tối Mặt Trời tắt ạ?”
 
 - type: board
-- duration: 15.9s
+- duration: 16.48s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
-- voiceover: Bạn trả lời em học sinh đó sao? Code Ladder thử lần một: do Trái Đất tự quay quanh trục. Em hỏi lại: trục là gì ạ? Thử lần hai: Mặt Trời vẫn sáng, chỉ là mình đang ở nửa quả cam quay lưng lại với đèn. Em hiểu. Câu trả lời thứ hai không có trong đoạn AI viết, đó là của bạn ấy.
-- slots: {"board.layout": "chat", "board.items": [{"t": "Vậy buổi tối Mặt Trời tắt ạ?", "at": "em học sinh đó", "who": "ai"}, {"t": "Do Trái Đất tự quay quanh trục.", "at": "tự quay quanh trục", "who": "you"}, {"t": "Trục là gì ạ?", "at": "trục là gì ạ", "who": "ai"}, {"t": "Mặt Trời vẫn sáng, mình đang ở nửa quả cam quay lưng lại với đèn.", "at": "Mặt Trời vẫn sáng", "who": "you", "mark": "ok"}], "board.title": "“Buổi tối Mặt Trời tắt ạ?”", "board.kicker": "XEM THẬT"}
-- beats: "em học sinh đó" → Vậy buổi tối Mặt Trời tắt ạ?; "tự quay quanh trục" → Do Trái Đất tự quay quanh trục.; "trục là gì ạ" → Trục là gì ạ?; "Mặt Trời vẫn sáng" → Mặt Trời vẫn sáng, mình đang ở nửa quả cam quay lưng lại với đèn.
+- voiceover: Rồi học sinh hỏi: vậy buổi tối Mặt Trời tắt ạ? Code Ladder thử lần một: do Trái Đất tự quay quanh trục. Em hỏi lại: trục là gì ạ? Thử lần hai: Mặt Trời vẫn sáng, chỉ là mình đang ở nửa quả cam quay lưng lại với đèn. Em hiểu. Câu trả lời thứ hai không có trong đoạn AI viết, đó là của bạn ấy.
+- slots: {"board.layout": "chat", "board.items": [{"t": "Vậy buổi tối Mặt Trời tắt ạ?", "at": "buổi tối Mặt Trời tắt", "who": "ai"}, {"t": "Do Trái Đất tự quay quanh trục.", "at": "tự quay quanh trục", "who": "you"}, {"t": "Trục là gì ạ?", "at": "trục là gì ạ", "who": "ai"}, {"t": "Mặt Trời vẫn sáng, mình đang ở nửa quả cam quay lưng lại với đèn.", "at": "Mặt Trời vẫn sáng", "who": "you", "mark": "ok"}], "board.title": "“Buổi tối Mặt Trời tắt ạ?”", "board.kicker": "XEM THẬT"}
+- beats: "buổi tối Mặt Trời tắt" → Vậy buổi tối Mặt Trời tắt ạ?; "tự quay quanh trục" → Do Trái Đất tự quay quanh trục.; "trục là gì ạ" → Trục là gì ạ?; "Mặt Trời vẫn sáng" → Mặt Trời vẫn sáng, mình đang ở nửa quả cam quay lưng lại với đèn.
 
-## Scene 27 — Kiểm chứng ba chi tiết
+## Scene 26 — Kiểm chứng ba chi tiết
 
 - type: board
-- duration: 16.1s
+- duration: 16.42s
 - transition_in: xfade
 - layout: rows, is-wide, x 160–1760, y 110–870
 - camera: drift
@@ -296,18 +286,18 @@ catalog_version: 1
 - slots: {"board.layout": "rows", "board.items": [{"t": "Ngày đêm do Trái Đất tự quay", "s": "sách giáo khoa: khớp", "icon": "check", "c": "ok", "at": "Trái Đất tự quay"}, {"t": "Quanh Mặt Trời hết khoảng một năm", "s": "sách giáo khoa: khớp", "icon": "check", "c": "ok", "at": "khoảng một năm"}, {"t": "Một câu về tốc độ quay ở Hà Nội", "s": "không tìm thấy nguồn: bỏ", "icon": "question", "c": "warn", "at": "tốc độ quay ở Hà Nội"}], "board.kicker": "CHẶNG BỐN", "board.title": "Kiểm chứng ba chi tiết"}
 - beats: "Trái Đất tự quay" → Ngày đêm do Trái Đất tự quay; "khoảng một năm" → Quanh Mặt Trời hết khoảng một năm; "tốc độ quay ở Hà Nội" → Một câu về tốc độ quay ở Hà Nội
 
-## Scene 28 — Ba chi tiết nào đáng tra?
+## Scene 27 — Ba chi tiết nào đáng tra?
 
 - type: board
-- duration: 15.5s
+- duration: 14.98s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: Bài giảng có cả chục chi tiết, vì sao lại chọn ba cái đó? Hỏi một câu: chi tiết này sai thì bài giảng có đổ không? Nguyên nhân sinh ra ngày đêm: sai là đổ hết. Một vòng quanh Mặt Trời mất một năm: cũng đổ, vì mình dựa vào đó để sửa lỗi. Còn quả cam to hay nhỏ thì thôi.
-- slots: {"board.layout": "rows", "board.items": [{"t": "Nguyên nhân sinh ra ngày đêm", "at": "Nguyên nhân", "icon": "search", "c": "err", "s": "sai là đổ hết: tra"}, {"t": "Một vòng quanh Mặt Trời: một năm", "at": "Một vòng", "icon": "search", "c": "err", "s": "mình dựa vào đó: tra"}, {"t": "Quả cam to hay nhỏ", "at": "quả cam to", "icon": "cross", "c": 6, "s": "không ảnh hưởng: bỏ qua"}], "board.title": "Ba chi tiết nào đáng tra?", "board.kicker": "CÁCH CHỌN"}
+- slots: {"board.layout": "rows", "board.items": [{"t": "Nguyên nhân sinh ra ngày đêm", "at": "Nguyên nhân", "icon": "search", "c": "warn", "s": "sai là đổ hết: tra"}, {"t": "Một vòng quanh Mặt Trời: một năm", "at": "Một vòng", "icon": "search", "c": "warn", "s": "mình dựa vào đó: tra"}, {"t": "Quả cam to hay nhỏ", "at": "quả cam to", "icon": "cross", "c": 6, "s": "không ảnh hưởng: bỏ qua"}], "board.title": "Ba chi tiết nào đáng tra?", "board.kicker": "CÁCH CHỌN"}
 - beats: "Nguyên nhân" → Nguyên nhân sinh ra ngày đêm; "Một vòng" → Một vòng quanh Mặt Trời: một năm; "quả cam to" → Quả cam to hay nhỏ
 
-## Scene 29 — React
+## Scene 28 — React
 
 - type: react
 - duration: 2.2s
@@ -317,21 +307,21 @@ catalog_version: 1
 - voiceover: Quả cam to nhỏ kệ nó!
 - slots: {"react.pose": "happy", "react.caption": "*Quả cam* to nhỏ kệ nó!"}
 
-## Scene 30 — Chặng năm: không có AI
+## Scene 29 — Chặng năm: không có AI
 
 - type: board
-- duration: 12.7s
+- duration: 13.1s
 - transition_in: xfade
 - layout: rows, is-wide, x 160–1760, y 110–870
 - camera: drift
 - voiceover: "Chặng năm, đóng chatbot, viết ra những gì còn nhớ. Code Ladder viết được năm câu, giải thích được vì sao có ngày và đêm. Nhưng tới chỗ vì sao mùa hè ngày lại dài hơn, thì bí. Đó là chỗ còn hổng, và cũng là chủ đề cho lần sau."
-- slots: {"board.layout": "rows", "board.items": [{"t": "Giải thích được", "s": "vì sao có ngày và đêm", "icon": "check", "c": "ok", "at": "giải thích được"}, {"t": "Còn hổng", "s": "vì sao mùa hè ngày dài hơn", "icon": "question", "c": "warn", "at": "mùa hè ngày lại dài hơn"}, {"t": "Lần sau học tiếp chỗ này", "icon": "target", "c": 6, "at": "lần sau"}], "board.kicker": "CHẶNG NĂM"}
-- beats: "giải thích được" → Giải thích được; "mùa hè ngày lại dài hơn" → Còn hổng; "lần sau" → Lần sau học tiếp chỗ này
+- slots: {"board.layout": "rows", "board.items": [{"t": "Giải thích được", "s": "vì sao có ngày và đêm", "icon": "check", "c": "ok", "at": "giải thích được"}, {"t": "Còn hổng", "s": "vì sao mùa hè ngày dài hơn", "icon": "question", "c": "warn", "at": "mùa hè ngày lại dài hơn"}, {"t": "Học tiếp sau", "icon": "target", "c": 6, "at": "lần sau"}], "board.kicker": "CHẶNG NĂM", "board.title": "Đóng chatbot, viết từ trí nhớ"}
+- beats: "giải thích được" → Giải thích được; "mùa hè ngày lại dài hơn" → Còn hổng; "lần sau" → Học tiếp sau
 
-## Scene 31 — Năm câu viết khi đã tắt máy
+## Scene 30 — Năm câu viết khi đã tắt máy
 
 - type: board
-- duration: 14.3s
+- duration: 13.9s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -339,10 +329,10 @@ catalog_version: 1
 - slots: {"board.layout": "rows", "board.items": [{"t": "Mặt Trời luôn sáng.", "at": "Mặt Trời luôn sáng", "icon": "pencil", "c": 1}, {"t": "Trái Đất tự quay quanh trục.", "at": "Trái Đất tự quay", "icon": "pencil", "c": 1}, {"t": "Nửa quay về phía Mặt Trời là ngày.", "at": "là ngày", "icon": "pencil", "c": 1}, {"t": "Nửa quay lưng lại là đêm.", "at": "là đêm", "icon": "pencil", "c": 1}, {"t": "Quay hết một vòng: một ngày đêm.", "at": "một ngày đêm", "icon": "pencil", "c": 1}], "board.title": "Năm câu viết khi đã tắt máy", "board.kicker": "XEM THẬT"}
 - beats: "Mặt Trời luôn sáng" → Mặt Trời luôn sáng.; "Trái Đất tự quay" → Trái Đất tự quay quanh trục.; "là ngày" → Nửa quay về phía Mặt Trời là ngày.; "là đêm" → Nửa quay lưng lại là đêm.; "một ngày đêm" → Quay hết một vòng: một ngày đêm.
 
-## Scene 32 — Bí thì đừng mở chatbot vội
+## Scene 31 — Bí thì đừng mở chatbot vội
 
 - type: board
-- duration: 13.8s
+- duration: 13.84s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -350,31 +340,31 @@ catalog_version: 1
 - slots: {"board.layout": "flow", "board.items": [{"t": "Để dấu hỏi", "at": "một dấu hỏi", "icon": "question", "c": "warn"}, {"t": "Viết tiếp", "at": "viết tiếp", "icon": "pencil", "c": 1}, {"t": "Nhớ thêm 1 phút", "at": "thêm một phút", "icon": "clock", "c": 2}, {"t": "Mới mở ra so", "at": "mở ra so", "icon": "eye", "c": "ok"}], "board.title": "Bí thì đừng mở chatbot vội", "board.kicker": "KHI BÍ"}
 - beats: "một dấu hỏi" → Để dấu hỏi; "viết tiếp" → Viết tiếp; "thêm một phút" → Nhớ thêm 1 phút; "mở ra so" → Mới mở ra so
 
-## Scene 33 — Phản ứng chỗ hổng
+## Scene 32 — Phản ứng chỗ hổng
 
 - type: react
-- duration: 2.4s
+- duration: 2.16s
 - transition_in: xfade
 - layout: is-wide, mascot trái, chữ phải
 - camera: drift
 - voiceover: "Có chỗ hổng mới là học thật!"
 - slots: {"react.pose": "happy", "react.caption": "Có chỗ hổng là *học thật*!"}
 
-## Scene 34 — Ai đã làm phần nào
+## Scene 33 — Ai đã làm phần nào
 
 - type: board
-- duration: 12.4s
+- duration: 12.64s
 - transition_in: xfade
 - layout: versus, is-wide, x 160–1760, y 110–870
 - camera: drift
 - voiceover: "Nhìn lại cả buổi xem ai đã làm phần nào. AI đã giải thích, đặt câu hỏi, và đóng vai người học. Còn Code Ladder thì trả lời, giảng lại, tra sách, và tự viết phần cuối. Những việc phải nhớ và phải nghĩ đều nằm ở phía người học."
-- slots: {"board.layout": "versus", "board.items": [{"t": "AI", "icon": "robot", "l": ["Giải thích", "Đặt câu hỏi", "Đóng vai người học"], "c": 2, "at": "AI đã giải thích"}, {"t": "Code Ladder", "icon": "person", "l": ["Trả lời", "Giảng lại", "Tra sách", "Viết phần cuối"], "c": 1, "at": "Còn Code Ladder"}], "board.kicker": "NHÌN LẠI"}
+- slots: {"board.layout": "versus", "board.items": [{"t": "AI", "icon": "robot", "l": ["Giải thích", "Đặt câu hỏi", "Đóng vai người học"], "c": 2, "at": "AI đã giải thích"}, {"t": "Code Ladder", "icon": "person", "l": ["Trả lời", "Giảng lại", "Tra sách", "Viết phần cuối"], "c": 1, "at": "Còn Code Ladder"}], "board.kicker": "NHÌN LẠI", "board.title": "Ai đã làm phần nào?"}
 - beats: "AI đã giải thích" → AI; "Còn Code Ladder" → Code Ladder
 
-## Scene 35 — Nhật ký học
+## Scene 34 — Nhật ký học
 
 - type: board
-- duration: 16.4s
+- duration: 16.42s
 - transition_in: xfade
 - layout: cards, is-wide, x 160–1760, y 110–870
 - camera: drift
@@ -382,21 +372,21 @@ catalog_version: 1
 - slots: {"board.layout": "cards", "board.items": [{"t": "Mục tiêu một câu", "icon": "target", "at": "mục tiêu một câu"}, {"t": "Ít nhất ba prompt", "icon": "chat", "at": "ba prompt"}, {"t": "Bảng kiểm chứng", "icon": "search", "at": "bảng kiểm chứng"}, {"t": "Phần viết không có AI", "icon": "pencil", "at": "viết lại khi không có AI"}, {"t": "Được gì, hổng gì", "icon": "question", "at": "còn hổng gì"}, {"t": "AI giúp phần nào", "icon": "robot", "at": "AI đã giúp phần nào"}], "board.title": "Nhật ký học gồm gì?"}
 - beats: "mục tiêu một câu" → Mục tiêu một câu; "ba prompt" → Ít nhất ba prompt; "bảng kiểm chứng" → Bảng kiểm chứng; "viết lại khi không có AI" → Phần viết không có AI; "còn hổng gì" → Được gì, hổng gì; "AI đã giúp phần nào" → AI giúp phần nào
 
-## Scene 36 — Tự chấm
+## Scene 35 — Tự chấm
 
 - type: board
-- duration: 16.8s
+- duration: 16.92s
 - transition_in: xfade
 - layout: cards, is-wide, x 160–1760, y 110–870
 - camera: drift
 - voiceover: "Viết xong thì tự chấm. Mục tiêu có gọn trong một câu, với động từ làm được như giải thích, vẽ, tính không? Ba chi tiết có nguồn bạn đã mở ra chưa? Có ghi ít nhất một chỗ hổng không? Và trong prompt có lọt thông tin riêng của người khác không? Chỗ nào chưa đạt thì làm lại đúng chặng đó, không cần làm lại từ đầu."
-- slots: {"board.layout": "cards", "board.items": [{"t": "Mục tiêu", "s": "một câu, có động từ làm được", "icon": "target", "at": "Mục tiêu"}, {"t": "Kiểm chứng", "s": "ba chi tiết, có nguồn đã mở", "icon": "search", "at": "Ba chi tiết"}, {"t": "Trung thực", "s": "có ít nhất một chỗ hổng", "icon": "heart", "at": "một chỗ hổng"}, {"t": "Riêng tư", "s": "không có thông tin của người khác", "icon": "lock", "at": "thông tin riêng"}], "board.kicker": "TỰ CHẤM"}
+- slots: {"board.layout": "cards", "board.items": [{"t": "Mục tiêu", "s": "một câu, có động từ làm được", "icon": "target", "at": "Mục tiêu"}, {"t": "Kiểm chứng", "s": "ba chi tiết, có nguồn đã mở", "icon": "search", "at": "Ba chi tiết"}, {"t": "Trung thực", "s": "có ít nhất một chỗ hổng", "icon": "heart", "at": "một chỗ hổng"}, {"t": "Riêng tư", "s": "không có thông tin của người khác", "icon": "lock", "at": "thông tin riêng"}], "board.kicker": "TỰ CHẤM", "board.title": "Tự chấm cuốn nhật ký"}
 - beats: "Mục tiêu" → Mục tiêu; "Ba chi tiết" → Kiểm chứng; "một chỗ hổng" → Trung thực; "thông tin riêng" → Riêng tư
 
-## Scene 37 — Bắt lỗi một cuốn nhật ký
+## Scene 36 — Bắt lỗi một cuốn nhật ký
 
 - type: board
-- duration: 17.4s
+- duration: 17.8s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -405,10 +395,10 @@ catalog_version: 1
 - slots: {"board.layout": "rows", "board.items": [{"t": "Prompt: “giải thích thêm” × 3", "at": "giải thích thêm", "icon": "chat", "c": 1}, {"t": "Nguồn: “đã hỏi lại chatbot”", "at": "đã hỏi lại chatbot", "icon": "robot", "c": 2}, {"t": "Cuối trang: “đã hiểu hết”", "at": "đã hiểu hết", "icon": "heart", "c": 3}], "board.title": "Bắt lỗi một cuốn nhật ký", "board.kicker": "THỬ NGAY"}
 - beats: "giải thích thêm" → Prompt: “giải thích thêm” × 3; "đã hỏi lại chatbot" → Nguồn: “đã hỏi lại chatbot”; "đã hiểu hết" → Cuối trang: “đã hiểu hết”
 
-## Scene 38 — Ba chỗ cần sửa
+## Scene 37 — Ba chỗ cần sửa
 
 - type: board
-- duration: 13.1s
+- duration: 14.42s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -416,31 +406,31 @@ catalog_version: 1
 - slots: {"board.layout": "rows", "board.items": [{"t": "Thêm “hỏi tôi” và “tôi giảng”", "at": "Chỗ một", "icon": "chat", "c": "ok"}, {"t": "Nguồn: sách, trang chính thức", "at": "Chỗ hai", "icon": "book", "c": "ok"}, {"t": "Làm chặng năm, ghi chỗ hổng", "at": "Chỗ ba", "icon": "pencil", "c": "ok"}], "board.title": "Ba chỗ cần sửa", "board.kicker": "ĐÁP ÁN"}
 - beats: "Chỗ một" → Thêm “hỏi tôi” và “tôi giảng”; "Chỗ hai" → Nguồn: sách, trang chính thức; "Chỗ ba" → Làm chặng năm, ghi chỗ hổng
 
-## Scene 39 — React
+## Scene 38 — React
 
 - type: react
-- duration: 2.4s
+- duration: 2.52s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: Ghi chỗ hổng ra, nhẹ người ghê!
 - slots: {"react.pose": "happy", "react.caption": "Ghi ra là *nhẹ người*!"}
 
-## Scene 40 — Ba lỗi hay gặp
+## Scene 39 — Ba lỗi hay gặp
 
 - type: board
-- duration: 17.1s
+- duration: 18.24s
 - transition_in: xfade
 - layout: rows, is-wide, x 160–1760, y 110–870
 - camera: drift
 - voiceover: "Có ba lỗi hay gặp. Một, xin luôn đáp án của câu hỏi ôn. Hãy viết câu trả lời của mình ra trước, rồi mới xem. Hai, kiểm chứng bằng cách hỏi lại chatbot. Đó đâu phải nguồn ngoài, hãy mở sách hoặc trang chính thức. Ba, chọn chủ đề quá rộng, tới chặng hai đã hết giờ. Hãy thu nhỏ lại, tới khi mục tiêu vừa trong một câu."
-- slots: {"board.layout": "rows", "board.items": [{"t": "Xin luôn đáp án câu hỏi ôn", "s": "sửa: viết câu trả lời ra trước", "icon": "cross", "c": "err", "at": "xin luôn đáp án"}, {"t": "Kiểm chứng bằng cách hỏi lại AI", "s": "sửa: mở sách, mở trang chính thức", "icon": "cross", "c": "err", "at": "kiểm chứng bằng cách hỏi lại"}, {"t": "Chọn chủ đề quá rộng", "s": "sửa: thu nhỏ tới khi vừa một câu", "icon": "cross", "c": "err", "at": "chọn chủ đề quá rộng"}], "board.kicker": "LỖI HAY GẶP"}
+- slots: {"board.layout": "rows", "board.items": [{"t": "Xin luôn đáp án câu hỏi ôn", "s": "sửa: viết câu trả lời ra trước", "icon": "cross", "c": "err", "at": "xin luôn đáp án"}, {"t": "Kiểm chứng bằng cách hỏi lại AI", "s": "sửa: mở sách, mở trang chính thức", "icon": "cross", "c": "err", "at": "kiểm chứng bằng cách hỏi lại"}, {"t": "Chọn chủ đề quá rộng", "s": "sửa: thu nhỏ tới khi vừa một câu", "icon": "cross", "c": "err", "at": "chọn chủ đề quá rộng"}], "board.kicker": "LỖI HAY GẶP", "board.title": "Ba chỗ dễ trượt"}
 - beats: "xin luôn đáp án" → Xin luôn đáp án câu hỏi ôn; "kiểm chứng bằng cách hỏi lại" → Kiểm chứng bằng cách hỏi lại AI; "chọn chủ đề quá rộng" → Chọn chủ đề quá rộng
 
-## Scene 41 — Thử ngay
+## Scene 40 — Thử ngay
 
 - type: board
-- duration: 14.3s
+- duration: 14.36s
 - transition_in: xfade
 - layout: rows, is-wide, x 160–1760, y 110–870
 - camera: drift
@@ -448,21 +438,21 @@ catalog_version: 1
 - slots: {"board.layout": "rows", "board.items": [{"t": "Prompt hiểu", "s": "tôi học lớp ____, muốn ____, tối đa ____ câu", "icon": "book", "at": "để hiểu bài"}, {"t": "Prompt bị hỏi", "s": "hỏi tôi 4 câu, ____; nếu tôi sai thì ____", "icon": "question", "at": "để AI hỏi bạn"}, {"t": "Prompt dạy lại", "s": "đóng vai ____; tôi giảng, bạn ____", "icon": "people", "at": "để bạn dạy lại"}], "board.kicker": "THỬ NGAY", "board.title": "Vòng tuần hoàn của nước"}
 - beats: "để hiểu bài" → Prompt hiểu; "để AI hỏi bạn" → Prompt bị hỏi; "để bạn dạy lại" → Prompt dạy lại
 
-## Scene 42 — Chữa bài
+## Scene 41 — Chữa bài
 
 - type: board
-- duration: 18.9s
+- duration: 20.32s
 - transition_in: xfade
 - layout: rows, is-wide, x 160–1760, y 110–870
 - camera: drift
 - voiceover: "Đây là đáp án mẫu. Prompt một: Tôi học lớp sáu, muốn vẽ và giải thích vòng tuần hoàn của nước, tối đa sáu câu. Prompt hai: hỏi tôi bốn câu, từng câu một, chờ tôi trả lời, sai thì gợi ý trước. Prompt ba: đóng vai bạn cùng lớp chưa học bài này, hỏi lại chỗ khó hiểu, đừng giảng thay. Tới chặng năm, đóng chatbot, vẽ lại hình từ trí nhớ, rồi mới so với sách."
-- slots: {"board.layout": "rows", "board.items": [{"t": "Lớp 6, vẽ và giải thích, 6 câu", "icon": "book", "c": "ok", "at": "Tôi học lớp sáu"}, {"t": "Từng câu một, sai thì gợi ý trước", "icon": "question", "c": "ok", "at": "từng câu một"}, {"t": "Bạn cùng lớp, chỉ hỏi lại", "icon": "people", "c": "ok", "at": "bạn cùng lớp"}], "board.kicker": "ĐÁP ÁN"}
+- slots: {"board.layout": "rows", "board.items": [{"t": "Lớp 6, vẽ và giải thích, 6 câu", "icon": "book", "c": "ok", "at": "Tôi học lớp sáu"}, {"t": "Từng câu một, sai thì gợi ý trước", "icon": "question", "c": "ok", "at": "từng câu một"}, {"t": "Bạn cùng lớp, chỉ hỏi lại", "icon": "people", "c": "ok", "at": "bạn cùng lớp"}], "board.kicker": "ĐÁP ÁN", "board.title": "Ba prompt mẫu"}
 - beats: "Tôi học lớp sáu" → Lớp 6, vẽ và giải thích, 6 câu; "từng câu một" → Từng câu một, sai thì gợi ý trước; "bạn cùng lớp" → Bạn cùng lớp, chỉ hỏi lại
 
-## Scene 43 — Hai ngày sau, quên mất một nửa
+## Scene 42 — Hai ngày sau, quên mất một nửa
 
 - type: board
-- duration: 13.4s
+- duration: 12.6s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -470,10 +460,10 @@ catalog_version: 1
 - slots: {"board.layout": "chat", "board.items": [{"t": "Hai ngày thôi mà quên mất một nửa!", "at": "quên mất một nửa", "who": "you"}, {"t": "Bình thường. Cố nhớ lại giúp nhớ lâu hơn.", "at": "cố lục lại", "who": "ai"}, {"t": "Học lại đúng nửa bị quên, vài ngày sau thử nữa.", "at": "học lại đúng nửa", "who": "you", "mark": "ok"}], "board.title": "Hai ngày sau, quên mất một nửa", "board.kicker": "NÓI THẬT VỚI NHAU"}
 - beats: "quên mất một nửa" → Hai ngày thôi mà quên mất một nửa!; "cố lục lại" → Bình thường. Cố nhớ lại giúp nhớ lâu hơn.; "học lại đúng nửa" → Học lại đúng nửa bị quên, vài ngày sau thử nữa.
 
-## Scene 44 — Kể năm chặng, kèm một câu dặn
+## Scene 43 — Kể năm chặng, kèm một câu dặn
 
 - type: board
-- duration: 16.5s
+- duration: 15.5s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -482,21 +472,21 @@ catalog_version: 1
 - slots: {"board.layout": "flow", "board.items": [{"t": "Chặng 1", "at": "kể năm chặng", "icon": "question", "c": 1}, {"t": "Chặng 2", "at": "theo thứ tự", "icon": "question", "c": 2}, {"t": "Chặng 3", "at": "Mỗi chặng thêm", "icon": "question", "c": 3}, {"t": "Chặng 4", "at": "phải làm gì", "icon": "question", "c": 5}, {"t": "Chặng 5", "at": "tua lại", "icon": "question", "c": 6}], "board.title": "Kể năm chặng, kèm một câu dặn", "board.kicker": "ÔN CUỐI BÀI"}
 - beats: "kể năm chặng" → Chặng 1; "theo thứ tự" → Chặng 2; "Mỗi chặng thêm" → Chặng 3; "phải làm gì" → Chặng 4; "tua lại" → Chặng 5
 
-## Scene 45 — Tóm lại
+## Scene 44 — Tóm lại
 
 - type: board
-- duration: 13.6s
+- duration: 13.94s
 - transition_in: xfade
 - layout: rows, is-wide, x 160–1760, y 110–870
 - camera: drift
 - voiceover: "Mình tóm lại. Khi học, để AI hỏi và nghe, còn bạn nhớ lại và giải thích. Tra ba chi tiết quan trọng trong sách. Rồi đóng chatbot, viết lại bằng lời của mình. Hai ngày sau, thử viết lại lần nữa mà không nhìn nhật ký, bạn sẽ biết mình còn nhớ tới đâu."
-- slots: {"board.layout": "rows", "board.items": [{"t": "AI hỏi và nghe, bạn giải thích", "icon": "chat", "at": "AI hỏi và nghe"}, {"t": "Tra ba chi tiết trong sách", "icon": "book", "at": "Tra ba chi tiết"}, {"t": "Đóng chatbot rồi viết lại", "icon": "lock", "at": "đóng chatbot"}, {"t": "Hai ngày sau, viết lại lần nữa", "icon": "calendar", "at": "Hai ngày sau"}], "board.kicker": "TÓM LẠI"}
+- slots: {"board.layout": "rows", "board.items": [{"t": "AI hỏi và nghe, bạn giải thích", "icon": "chat", "at": "AI hỏi và nghe"}, {"t": "Tra ba chi tiết trong sách", "icon": "book", "at": "Tra ba chi tiết"}, {"t": "Đóng chatbot rồi viết lại", "icon": "lock", "at": "đóng chatbot"}, {"t": "Hai ngày sau, viết lại lần nữa", "icon": "calendar", "at": "Hai ngày sau"}], "board.kicker": "TÓM LẠI", "board.title": "Mang về bốn ý"}
 - beats: "AI hỏi và nghe" → AI hỏi và nghe, bạn giải thích; "Tra ba chi tiết" → Tra ba chi tiết trong sách; "đóng chatbot" → Đóng chatbot rồi viết lại; "Hai ngày sau" → Hai ngày sau, viết lại lần nữa
 
-## Scene 46 — Bài tiếp
+## Scene 45 — Bài tiếp
 
 - type: cta
-- duration: 10.3s
+- duration: 12.76s
 - transition_in: xfade
 - layout: is-wide, thẻ bài kế tiếp rộng 1600 px
 - camera: drift
