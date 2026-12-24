@@ -35,6 +35,7 @@ Mở từng ảnh trong `video-engine/out/review/<tên video>/frames/`, đối c
 | 8c | Mục đầu tiên của cảnh `board` sáng trong khoảng 6 s đầu: xem `beats` và ảnh giữa cảnh |
 | 8d | Mục nào sáng lên thì lời đọc đang nói đúng mục đó (so `at` với nghĩa, không chỉ với chữ); mục hiện theo thứ tự lời đọc |
 | 8e | Không có hai `react` liền nhau; `react` đáp đúng ý của cảnh ngay trước nó; tiêu đề nêu số lượng thì khớp số mục |
+| 8f | Cảnh có `board.verdict` phải có `board.verdict_at`; thiếu thì câu kết hiện ngay từ đầu cảnh |
 | 9 | Cảnh `khop` dưới 70 %: đọc `assets/transcript.json` đoạn đó. Whisper nghe nhầm vài từ tiếng Anh thì bỏ qua; mất cả cụm từ hoặc lặp từ thì giọng hỏng. Khi đó chuyển file wav của dòng đó (tên = sha1, xem `line_wav_name`) sang tên `.bad` rồi bảo worker chạy lại `build` |
 | 9b | Sau `build` (thời lượng đã là số thật), chạy lại `check_storyboard`: phải 0 `[LỖI]` mới được render |
 | 9c | Câu `khop` dưới 50 %: cắt riêng đoạn tiếng đó cho whisper nghe lại. Vẫn sai chữ mang nghĩa thì trả lead đổi lời, không render |

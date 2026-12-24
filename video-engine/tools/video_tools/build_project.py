@@ -262,7 +262,7 @@ def _audio(aid: str, src: str, start: float, dur: float, track: int, volume: flo
             f'data-track-index="{track}" data-volume="{volume:g}"{extra}></audio>\n')
 
 
-def render_index(plan: list[dict], fmt: str, track: str, cues: list[dict], captions: list[dict]) -> str:
+def render_index(plan: list[dict], fmt: str, track: str, cues: list[dict], captions: list[dict], level: str = "") -> str:
     width, height = _FMT_SIZE[fmt]
     total = round(plan[-1]["start"] + plan[-1]["dur"], 3)
     size = f'data-width="{width}" data-height="{height}"'
@@ -286,7 +286,7 @@ def render_index(plan: list[dict], fmt: str, track: str, cues: list[dict], capti
     for i, cue in enumerate(cues):
         body += _audio(f"sfx-{i + 1}", cue["src"], cue["start"], cue["dur"], 16 + i, 0.6)
 
-    s = _root_html(width, height).replace('<html lang="vi"', f'<html lang="vi" data-track="{track}"', 1)
+    s = _root_html(width, height).replace('<html lang="vi"', f'<html lang="vi" data-track="{track}"' + (f' data-level="{level}"' if level else ""), 1)
     s, n = re.subn(r'<div\s+id="root"[\s\S]*?></div>', lambda _: (
         f'<div id="root" data-composition-id="main" data-start="0" data-duration="{total:g}" {size}>\n{body}    </div>'), s, count=1)
     if n != 1:
@@ -325,7 +325,8 @@ def _write_durations(storyboard: Path, plan: list[dict]) -> None:
 
 def build(production: Path, fmt: str) -> list[dict]:
     storyboard = production / f"STORYBOARD-{fmt}.md"
-    scenes = parse_storyboard(storyboard).scenes
+    parsed = parse_storyboard(storyboard)
+    scenes = parsed.scenes
     if "hook.number" not in scenes[0].slots:
         scenes[0].slots.setdefault("hook.pose", "think")  # a hook without a number would leave the frame half empty
     project, assets = production / fmt, production / fmt / "assets"
@@ -393,7 +394,7 @@ def build(production: Path, fmt: str) -> list[dict]:
     track = "/".join(production.resolve().relative_to(VIDEO_ROOT / "productions").parts[:-1])
     cues = _cues(plan, assets, by_id)
     (project / "index.html").write_text(
-        render_index(plan, fmt, track, cues, words if fmt == "tiktok" else []), encoding="utf-8")
+        render_index(plan, fmt, track, cues, words if fmt == "tiktok" else [], parsed.globals.get("level", "")), encoding="utf-8")
     _write_durations(storyboard, plan)
     return plan
 

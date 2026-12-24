@@ -71,7 +71,8 @@ Q's channel layout (2026-12-18) replaces the old strict safe box:
   `--c-1`…`--c-6` (blue, mint, violet, pink, orange, yellow) cycle over items of one kind;
   `--ok` `#3DDC84` and `--err` `#FF5C6C` mean right and wrong. `--brand` comes from
   `data-track` on `<html>` (java, python, nodejs, database, queue, react, react-native,
-  llm; default cyan) and `--accent` follows it. Scenes paint `--scene-bg`: night plus a
+  llm; default cyan) and `--accent` follows it. A group may override the whole palette
+  (python does), and a theme may use `data-level` (L0–L4) to shift its background (python does not). Scenes paint `--scene-bg`: night plus a
   brand glow. Scripts read these with `getComputedStyle(document.documentElement)`.
   No side rails or decorative bands; beats come from content. Nothing readable under
   28 px.

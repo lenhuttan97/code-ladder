@@ -156,6 +156,11 @@ class TestTimeline(unittest.TestCase):
         self.assertIn('data-track="llm/core"', s)
         self.assertIn('<audio id="intro-sting"', s)
 
+    def test_index_carries_the_level_for_the_theme(self):
+        plan = plan_timeline(self.scenes, self.p)
+        self.assertIn('data-track="python/core" data-level="L0"', render_index(plan, "youtube", "python/core", [], [], "L0"))
+        self.assertNotIn("data-level", render_index(plan, "youtube", "python/core", [], []))
+
     def test_long_video_has_no_captions_host(self):
         s = render_index(plan_timeline(self.scenes, self.p), "youtube", "llm/core", [], [])
         self.assertNotIn("captions", s)

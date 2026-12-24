@@ -131,6 +131,13 @@ as a full SDD run, tracked in `video-engine/productions/<group>/<track>/<nnn>-<s
   minimum. A lesson with much content may run longer, with no upper limit. When a lesson is
   short, add worked examples, "try it" questions with answers, comparisons or common
   mistakes from `lesson.md` and `quiz.md`; if that is not enough, extend the lesson first.
+- **Theme per subject** (Q, 2026-12-24): every language or technology (Python, Java,
+  Node.js, …) has its own video colors, in the tone of its logo. Inside one subject, each
+  level and each framework track shifts the color a little. Before the first video of a
+  track, add its theme to `kit.css` and show Q sample frames; build only after Q approves.
+  Python is done (night blue with logo blue and yellow; one look for all its levels and
+  frameworks, Q 2026-12-24). Details: `docs/video-style.md`, "Theme theo phần
+  đang làm".
 - **Never pad.** A video must not drag or bore the viewer: each scene brings a new idea,
   example or question. Cut a scene that only repeats an earlier one, even when the video
   gets shorter. Below 8 minutes, add content, never filler. Details: `docs/video-style.md`, "Độ dài".

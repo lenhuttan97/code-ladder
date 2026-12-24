@@ -392,9 +392,22 @@ Bảng màu mới kết hợp hai cách:
   suốt cảnh (mũi tên và chấm chạy mang màu của node đích).
 - `ok` / `err` chỉ dùng cho đúng / sai, không dùng để xoay vòng.
 - Màu thương hiệu theo track: đặt `data-track="<nhóm>/<track>"` trên `<html>`
-  của project. java `#FF8A3D`, python `#FFD23F`, nodejs `#6CC24A`, database
+  của project. java `#FF8A3D`, python `#FFD43B`, nodejs `#6CC24A`, database
   `#4FA8FF`, queue `#FF6FAE`, react `#61DAFB`, react-native `#B18CFF`, llm
   `#2EE6B0`.
+- **Theme theo phần đang làm** (Q, 2026-12-24): mỗi ngôn ngữ hoặc công nghệ có một bộ
+  màu riêng, lấy tông từ logo của nó, để các playlist không giống nhau. Trong một ngôn
+  ngữ, mỗi cấp độ (L0–L4) và mỗi track framework đổi nhẹ màu nền; các bài cùng track và
+  cấp độ giữ một màu. `ok`, `err` và màu cú pháp code không đổi theo theme.
+  - Khai báo ở `kit.css`: khối `html[data-track^="<nhóm>"]`, thêm `[data-level="L<n>"]`
+    cho từng cấp độ. `build_project` tự ghi `data-track` và `data-level`.
+  - Đã có: `python` (nền xanh đêm, quầng `#306998` và vàng `#FFD43B` của logo; Q chốt
+    2026-12-24: **mọi cấp độ, FastAPI và Django dùng chung một màu này**). `llm` giữ bảng "xanh
+    đêm". Track khác: làm bộ màu và cho Q xem mẫu trước video đầu tiên của track đó.
+  - **Chữ càng rõ càng tốt** (Q, 2026-12-24): chữ chính trắng, tương phản với thẻ từ 7:1;
+    chữ phụ từ 7:1 và đậm hơn; mục đang chờ vẫn phải đọc được. Đặt bằng `--text`,
+    `--sub`, `--muted`, `--card`, `--waiting-opacity`, `--weight-display`, `--weight-sub`,
+    `--weight-line`, `--size-note` trong khối theme. `llm` giữ giá trị cũ cho đồng đều.
 - Nền mỗi cảnh là `--scene-bg`: nền night cộng quầng sáng màu brand ở trên và
   quầng tím nhạt ở góc dưới.
 - Logo công nghệ giữ màu gốc, không chuyển trắng đen.
