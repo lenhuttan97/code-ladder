@@ -34,5 +34,7 @@ cảnh báo, và các snippet chạy ra đúng `.expected`.
 | 023 uv-basics | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 63 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 490 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
 | 024 project-expense-report | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 62 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 503 s | `check_storyboard` 0 `[LỖI]`, 2 cảnh báo `code_without_output` (lead yêu cầu) |
 | 025 http requests | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 62 s | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 509 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
-| 026 debugging | chờ duyệt, ước 62 s | chờ duyệt, ước 609 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
+| 026 debugging | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 62 s | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 576 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
 | 027 classes | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 63 s | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 526 s | `check_storyboard` 0 `[LỖI]`, 2 cảnh báo `code_without_output` |
+| 028 inheritance | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 66 s | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 492 s | `check_storyboard` 0 `[LỖI]`, 2 cảnh báo `code_without_output` |
+| 029 project-bank-accounts | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 65 s | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 506 s | `check_storyboard` 0 `[LỖI]`, 4 cảnh báo `code_without_output` |
