@@ -22,7 +22,7 @@ States: `todo` · `doing` · `done` · `failed` · `waiting-Q` · `skipped`
 |---|---|---|---|---|---|---|
 | 1 | Read the lesson, fix one main point | L | doing | 1 | `lesson.md` status `verified` | Video này giải quyết: `timedelta`, `strptime`, múi giờ và ba lỗi. |
 | 2 | Split into the required segments | L | doing | 1 | 49 cảnh | có code, mistake |
-| 3 | Write the voice script `assets/voice-<fmt>.txt` | L | doing | 1 | `fill_storyboard` ước 544 s | lời đọc ở `voiceover` của storyboard; chưa sinh `assets/voice-youtube.txt` |
+| 3 | Write the voice script `assets/voice-<fmt>.txt` | L | doing | 1 | `fill_storyboard` ước 546 s | lời đọc ở `voiceover` của storyboard; chưa sinh `assets/voice-youtube.txt` |
 | 4 ⛔ | Q approves the script | Q | waiting-Q | 1 | | waiting-lead |
 | 5 | Scaffold the project | W | todo | 0 | | |
 | 6 | Pick a scene per segment, fill slots | L | doing | 1 | 49 cảnh, từ neo đều có trong lời đọc |  |

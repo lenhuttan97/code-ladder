@@ -29,4 +29,4 @@ cảnh báo, và các snippet chạy ra đúng `.expected`.
 | 018 project-contact-book | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 67 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 533 s | `check_storyboard` 0 `[LỖI]`, 2 cảnh báo `code_without_output` (lead chấp nhận) |
 | 019 file-io | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 62 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 518 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
 | 020 csv-and-json | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 63 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 546 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
-| 021 datetime-zoneinfo | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 63 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 544 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
+| 021 datetime-zoneinfo | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 63 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 546 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |

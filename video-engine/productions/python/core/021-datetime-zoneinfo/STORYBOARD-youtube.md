@@ -37,11 +37,11 @@ catalog_version: 1
 ## Scene 4 — Ba kiểu cần biết
 
 - type: board
-- duration: 12.4s
+- duration: 14.1s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
-- voiceover: "Module datetime có ba kiểu hay dùng. date là một ngày. datetime là ngày kèm giờ phút. timedelta là một khoảng thời gian, như ba ngày hai giờ. Mốc cộng khoảng ra mốc mới, mốc trừ mốc ra khoảng. Tháng ba mươi ngày hay năm nhuận, module này lo hết."
+- voiceover: "Module datetime có ba kiểu hay dùng. date là một ngày. datetime là ngày kèm giờ phút. timedelta là một khoảng thời gian, như ba ngày hai giờ. Mốc cộng khoảng ra mốc mới, mốc trừ mốc ra khoảng. Tháng có ba mươi hay ba mươi mốt ngày, năm có nhuận hay không, module này lo hết."
 - slots: {"board.layout": "flow", "board.title": "Ba kiểu cần biết", "board.kicker": "KHÁI NIỆM", "board.items": [{"t": "date: một ngày", "at": "date là một ngày", "icon": "data", "c": 1}, {"t": "datetime: ngày giờ", "at": "datetime là ngày kèm", "icon": "file", "c": 2}, {"t": "timedelta: khoảng", "at": "timedelta là một khoảng", "icon": "repeat", "c": "ok"}]}
 - beats: "date là một ngày" → date: một ngày; "datetime là ngày kèm" → datetime: ngày giờ; "timedelta là một khoảng" → timedelta: khoảng
 
