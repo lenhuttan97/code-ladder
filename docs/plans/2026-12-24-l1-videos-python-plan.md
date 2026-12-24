@@ -8,7 +8,7 @@ Spec: [docs/specs/2026-12-24-l1-videos-python.md](../specs/2026-12-24-l1-videos-
 2. [x] 013–015, lead duyệt.
 3. [x] 016–018, lead duyệt.
 4. [x] 019–021, lead duyệt.
-5. [ ] 022–024, lead duyệt.
+5. [x] 022–024, lead duyệt.
 6. [ ] 025–027, lead duyệt.
 7. [ ] 028–029, lead duyệt.
 8. [ ] Commit sau mỗi đợt đã duyệt (không push).
@@ -30,3 +30,6 @@ cảnh báo, và các snippet chạy ra đúng `.expected`.
 | 019 file-io | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 62 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 518 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
 | 020 csv-and-json | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 63 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 546 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
 | 021 datetime-zoneinfo | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 63 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 546 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
+| 022 virtualenv-and-pip | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 61 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 498 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
+| 023 uv-basics | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 63 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 490 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
+| 024 project-expense-report | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 62 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 503 s | `check_storyboard` 0 `[LỖI]`, 2 cảnh báo `code_without_output` (lead yêu cầu) |

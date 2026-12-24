@@ -43,7 +43,8 @@ tải được cả Python khi dự án cần bản mà máy chưa có.
 
 ## 2. Các file của dự án
 
-`uv init --no-package shop` tạo thư mục `shop`:
+`uv init --no-package shop` tạo thư mục `shop`. Dự án có các file sau; `uv.lock`
+và `.venv/` chỉ xuất hiện khi chạy `uv run`, `uv add` hoặc `uv sync` lần đầu:
 
 | File | Vai trò | Lên Git? |
 |---|---|---|
