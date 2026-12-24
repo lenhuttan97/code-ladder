@@ -12,15 +12,20 @@ lặp, list bằng hình, đọc được lỗi quen thuộc, rồi mở `lesson
 Một thứ giữ một màu trong cả playlist: biến là **nhãn dán** (vàng), giá trị là
 **món đồ** (xanh), lỗi là thẻ đỏ. Mỗi cảnh có tối đa một dòng code.
 
+## Theme
+
+Tông xanh và vàng theo logo Python, mức L0 (Q đã chọn, không đổi màu). Chi tiết ở
+`docs/video-style.md`, "Theme theo phần đang làm".
+
 ## Từng bài
 
 | Bài | Video ngắn giải quyết | Cú lật | Khối của video dài | Hình đời thường |
 |---|---|---|---|---|
-| 001 Python là gì | Python có phải tên con rắn? | Tên lấy từ nhóm hài Monty Python | Python là gì; sinh ra để làm gì; đường đi `.py` → bytecode → chạy; cài và kiểm tra; hai cách chạy; ưu, nhược | thông dịch viên đọc công thức nấu ăn |
-| 002 Biến | Dấu `=` trong code không phải "bằng" | gán lại thì giá trị cũ mất | nhãn và giá trị; luật đặt tên; in nhiều thứ; `NameError` | nhãn dán lên hộp |
-| 003 Kiểu dữ liệu | Vì sao 42 khác "42" | cộng chuỗi với số bị lỗi | bốn kiểu; đổi kiểu; `int("12.5")` lỗi; đúng/sai | tờ tiền thật và chữ "50 nghìn" trên giấy |
-| 004 Toán tử | `/` và `//` khác nhau chỗ nào | `=` và `==` | số học; thứ tự; so sánh; and, or, not | chia kẹo: mỗi người mấy cái, dư mấy cái |
-| 005 Chuỗi | Vì sao máy đếm từ 0 | sửa một chữ trong chuỗi bị lỗi | dãy ký tự; cắt; nối; f-string; bất biến | toa tàu đánh số |
+| 001 Python là gì | Python có phải tên con rắn? | Tên lấy từ nhóm hài Monty Python | Python là gì; ví dụ một dòng; sinh ra để làm gì; đường đi `.py` → bytecode → chạy; cài và kiểm tra; hai cách chạy; chương trình đầu tiên; ba lỗi; ưu, nhược; các lượt tự làm có đáp án | đầu bếp đọc công thức nấu ăn |
+| 002 Biến | Dấu `=` trong code không phải "bằng" | gán lại thì giá trị cũ mất | nhãn và giá trị; phép gán, ghi đè; luật đặt tên; in nhiều thứ, `sep`, `end`; đổi chỗ hai biến; `NameError`, `SyntaxError`; các lượt đoán, tìm lỗi | nhãn dán lên món đồ, ngăn tủ |
+| 003 Kiểu dữ liệu | Vì sao 42 khác "42" | cộng chuỗi với số bị lỗi | bốn kiểu, `type`; cộng và nối; `int`, `float`, `str`; `TypeError`, `ValueError`; `bool`; các lượt đoán, tìm lỗi | tờ tiền thật và chữ "năm mươi nghìn" trên giấy |
+| 004 Toán tử | `/` và `//` khác nhau chỗ nào | `=` và `==` | bảy phép số học; thứ tự; so sánh; and, or, not; chia cho 0, sai kiểu; các lượt làm chung | chia bánh: mỗi người mấy chiếc, dư mấy chiếc |
+| 005 Chuỗi | Chữ đầu tiên nằm ở số mấy | sửa một chữ trong chuỗi bị lỗi | chỉ số, chỉ số âm; cắt; nối, lặp; so sánh, `in`; f-string; bất biến; ba lỗi | đoàn tàu đánh số toa |
 | 006 input | Nhập 18 mà máy tưởng là chữ | quên ép kiểu | `input` luôn trả chuỗi; `int`, `float`; ba lỗi | quầy lễ tân ghi lại mọi thứ bằng chữ |
 | 007 if | Vì sao thứ tự `elif` quan trọng | nhánh rộng che nhánh hẹp | `if`; `elif` từ trên xuống; thụt lề là cú pháp | bảo vệ soát vé từng cửa |
 | 008 match | Khi nào `match` gọn hơn `elif` | tên biến trong `case` luôn khớp | chọn nhánh; `_`; gộp `\|`; guard; cặp giá trị | máy phân loại thư |
