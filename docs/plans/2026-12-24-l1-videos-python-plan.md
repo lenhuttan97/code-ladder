@@ -5,7 +5,7 @@ Spec: [docs/specs/2026-12-24-l1-videos-python.md](../specs/2026-12-24-l1-videos-
 ## Bước
 
 1. [x] Bài 012 (ngắn và dài), lead duyệt mẫu.
-2. [ ] 013–015, lead duyệt.
+2. [x] 013–015, lead duyệt.
 3. [ ] 016–018, lead duyệt.
 4. [ ] 019–021, lead duyệt.
 5. [ ] 022–024, lead duyệt.
@@ -21,3 +21,6 @@ cảnh báo, và các snippet chạy ra đúng `.expected`.
 | Bài | Video ngắn | Video dài | Kết quả kiểm |
 |---|---|---|---|
 | 012 functions | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 67 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 628 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo; 6 snippet khớp `.expected` |
+| 013 tuples-dicts-sets | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 62 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 601 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
+| 014 scope-and-lambda | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 62 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 559 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
+| 015 sorting-with-key | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 61 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 582 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
