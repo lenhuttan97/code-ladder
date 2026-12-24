@@ -113,13 +113,50 @@ html[data-resolution="landscape"] {
 }
 
 html[data-track^="java"] { --brand: #ff8a3d; }
-html[data-track^="python"] { --brand: #ffd23f; }
 html[data-track^="nodejs"] { --brand: #6cc24a; }
 html[data-track^="database"] { --brand: #4fa8ff; }
 html[data-track^="queue"] { --brand: #ff6fae; }
 html[data-track^="react/"] { --brand: #61dafb; }
 html[data-track^="react-native"] { --brand: #b18cff; }
 html[data-track^="llm"] { --brand: #2ee6b0; }
+
+/* Python theme (Q, 2026-12-24): blue and yellow of the Python logo. Each level and
+   each framework track shifts the background a little; the accents stay the same. */
+html[data-track^="python"] {
+  --night: #1c4568;
+  --glow: #4b8bbe;
+  --card: #17395a;
+  --card-strong: #2b6394;
+  --card-waiting: #2d5a80;
+  --code: #0b1c2d;
+  --text: #f3f8fd;
+  --muted: #bdd3e7;
+  --hairline: rgba(189, 211, 231, 0.3);
+  --c-1: #6cb6f5;
+  --c-2: #8be0f2;
+  --c-3: #b3bfff;
+  --c-4: #ffe873;
+  --c-5: #ffae42;
+  --c-6: #ffd43b;
+  --brand: #ffd43b;
+  --scene-bg: radial-gradient(
+      120% 70% at 50% 8%,
+      color-mix(in srgb, var(--glow) 55%, transparent) 0%,
+      transparent 62%
+    ),
+    radial-gradient(
+      90% 50% at 100% 100%,
+      color-mix(in srgb, var(--brand) 14%, transparent) 0%,
+      transparent 70%
+    ),
+    var(--night);
+}
+html[data-track^="python"][data-level="L1"] { --night: #1a4a63; --glow: #4796ae; }
+html[data-track^="python"][data-level="L2"] { --night: #26416f; --glow: #5b86c8; }
+html[data-track^="python"][data-level="L3"] { --night: #313e6e; --glow: #6f80c6; }
+html[data-track^="python"][data-level="L4"] { --night: #15304c; --glow: #3b6f9c; }
+html[data-track="python/fastapi"][data-level] { --night: #17505a; --glow: #3fa39b; }
+html[data-track="python/django"][data-level] { --night: #1b4d4c; --glow: #4a9a7c; }
 
 /* Content column: x 120-960, y 240-1380 (center x 540). Readable text must stay x <= 888. */
 .content-column {

@@ -199,6 +199,7 @@
       if (parts.length < 2) {
         parts = subText.split(/\s+/).filter(Boolean);
       }
+      var longestStep = Math.max.apply(null, parts.slice(0, 3).map(function (part) { return part.trim().length; }));
       parts.slice(0, 3).forEach(function (part, index) {
         if (index > 0) {
           var arrowRow = document.createElement("div");
@@ -219,6 +220,8 @@
           term.id = "title-sub-key";
         }
         term.textContent = part.trim();
+        // All steps share the size at which the longest one fits its box (mono: 0.6 em a letter).
+        term.style.fontSize = Math.min(68, Math.floor((wide ? 540 : 690) / (longestStep * 0.6))) + "px";
         row.appendChild(term);
         sub.appendChild(row);
       });

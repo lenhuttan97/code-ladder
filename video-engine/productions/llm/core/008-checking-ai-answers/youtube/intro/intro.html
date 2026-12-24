@@ -115,7 +115,7 @@
     <div id="intro-clip" class="clip" data-start="0" data-duration="3.6" data-track-index="0" data-track-kind="graphics">
       <div id="intro-bg"></div>
       <div id="intro-stage">
-        <div id="intro-term">
+        <div id="intro-term" data-layout-allow-occlusion>
           <div id="intro-bar">
             <div class="intro-dot" style="background: var(--err, #ff5c6c)"></div>
             <div class="intro-dot" style="background: var(--c-6, #ffd23f)"></div>
@@ -123,7 +123,7 @@
             <span id="intro-bar-title">terminal</span>
           </div>
           <div id="intro-body">
-            <p id="intro-cmd"><span id="intro-prompt">$ </span><span id="intro-typed" data-layout-allow-occlusion><span id="intro-cursor"></span></span></p>
+            <p id="intro-cmd"><span id="intro-prompt">$ </span><span id="intro-typed"><span id="intro-cursor"></span></span></p>
             <div id="intro-out">
               <h1 id="intro-name"><span id="intro-name-head">code</span><span id="intro-name-tail">-ladder</span></h1>
               <p id="intro-tag">› Học lập trình từng bậc</p>
@@ -155,6 +155,7 @@
       var typed = document.getElementById("intro-typed");
       var chars = pick("intro-cmd", "./code-ladder").split("").map(function (ch) {
         var span = document.createElement("span");
+        span.setAttribute("data-layout-allow-occlusion", ""); // the cursor passes over each letter as it is typed
         span.textContent = ch;
         typed.insertBefore(span, document.getElementById("intro-cursor"));
         return span;
@@ -163,7 +164,7 @@
       // Beat times (s). Audio in the host follows them: typing loop over [typeAt, enterAt), click at enterAt, sting at enterAt.
       var t = isShort
         ? { typeAt: 0.08, typeEnd: 0.58, enterAt: 0.64, tagAt: 0, exitAt: 1.22, exitDur: 0.26 }
-        : { typeAt: 0.25, typeEnd: 1.25, enterAt: 1.4, tagAt: 1.95, exitAt: 3.25, exitDur: 0.33 };
+        : { typeAt: 0.25, typeEnd: 1.25, enterAt: 1.4, tagAt: 1.85, exitAt: 3.25, exitDur: 0.33 };
 
       var cursor = document.getElementById("intro-cursor");
       var out = document.getElementById("intro-out");
