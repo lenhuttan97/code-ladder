@@ -33,3 +33,6 @@ cảnh báo, và các snippet chạy ra đúng `.expected`.
 | 022 virtualenv-and-pip | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 61 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 498 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
 | 023 uv-basics | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 63 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 490 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
 | 024 project-expense-report | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 62 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 503 s | `check_storyboard` 0 `[LỖI]`, 2 cảnh báo `code_without_output` (lead yêu cầu) |
+| 025 http requests | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 62 s | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 509 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
+| 026 debugging | chờ duyệt, ước 62 s | chờ duyệt, ước 609 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
+| 027 classes | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 63 s | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 526 s | `check_storyboard` 0 `[LỖI]`, 2 cảnh báo `code_without_output` |

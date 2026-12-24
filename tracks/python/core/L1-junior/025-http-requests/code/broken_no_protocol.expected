@@ -1,1 +1,1 @@
-httpx.UnsupportedProtocol: Request URL
+httpx.UnsupportedProtocol: Request URL is missing an 'http://' or 'https://' protocol.

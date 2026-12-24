@@ -257,7 +257,7 @@ httpx.get("127.0.0.1:8025/books", timeout=2)
 Lỗi thật:
 
 ```text
-httpx.UnsupportedProtocol: Request URL
+httpx.UnsupportedProtocol: Request URL is missing an 'http://' or 'https://' protocol.
 ```
 
 Vì sao: trình duyệt tự thêm `http://` hoặc `https://`, còn thư viện thì không.
