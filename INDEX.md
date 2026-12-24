@@ -51,6 +51,7 @@ Bộ cũ `tools/lesson-l2/`, `tools/lesson-l3/`, `tools/lesson-l4/` giữ để 
 | llm/core 008 | dài | `llm/L0-beginner/llm-core-008-checking-ai-answers-youtube.mp4` | chờ Q duyệt, có `.srt` |
 | llm/core 009 | ngắn | `llm/L0-beginner/llm-core-009-responsible-ai-use-tiktok.mp4` | chờ Q duyệt |
 | llm/core 010 | ngắn | `llm/L0-beginner/llm-core-010-what-is-ai-agent-tiktok.mp4` | chờ Q duyệt |
+| llm/core 010 | dài | `llm/L0-beginner/llm-core-010-what-is-ai-agent-youtube.mp4` | chờ Q duyệt, có `.srt` |
 | llm/core 011 | ngắn | `llm/L0-beginner/llm-core-011-what-is-mcp-tiktok.mp4` | chờ Q duyệt |
 | llm/core 012 | ngắn | `llm/L0-beginner/llm-core-012-project-ai-study-buddy-tiktok.mp4` | chờ Q duyệt |
 | java/core 019 | ngắn | `demo/java-core-019-hashmap-tiktok.mp4` | mẫu |
