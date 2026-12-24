@@ -16,6 +16,8 @@ một video dài, loại `tech`, dùng chung theme Python của L0. Chỉ viết
 4. Thẻ `mistake` chứa tối đa 7 dòng, 39 ký tự mỗi dòng. Khi `code/` không có bản sửa vừa thẻ,
    đặt đoạn rút gọn ở `video-engine/productions/python/core/<slug>/snippets/`, mỗi file kèm
    `.expected` và phải chạy ra đúng nội dung đó. Không sửa file trong `tracks/`.
+   Snippet import module của bài thì không chép module đó; chạy từ `snippets/` bằng
+   `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=<thư mục code/ của bài> python3 <file>.py`.
 5. Video ngắn giải một vấn đề, tối đa 2 cảnh code (file ≤ 8 dòng), không `terminal`,
    không nhắc YouTube; lời gọi là "đầy đủ ở mô tả và bình luận".
 6. Video dài có: hỏi trước khi giải thích (ít nhất 3 lượt), `react` cách nhau dưới 120 s,
