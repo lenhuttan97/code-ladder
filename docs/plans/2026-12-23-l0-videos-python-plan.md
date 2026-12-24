@@ -48,7 +48,8 @@ Thứ tự: bài 001 (hai bản) trước, gửi lead duyệt rồi mới viết
 
 | Bài | Ngắn | Dài | Bằng chứng |
 |---|---|---|---|
-| 001 install-and-run | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 63 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 553 s | `check_storyboard` thoát 0, không in dòng nào |
+| 000 what-is-python | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 64 s | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 517 s | `check_storyboard` thoát 0, không in dòng nào |
+| 001 install-and-run | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 67 s | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 499 s | `check_storyboard` thoát 0, không in dòng nào |
 | 002 hello-world | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 63 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 584 s | 1 cảnh báo `new_asset_pending` (hình hộp dán nhãn, chờ lead vẽ) |
 | 003 data-types | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 61 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 546 s | `check_storyboard` thoát 0, không in dòng nào |
 | 004 operators | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 63 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 552 s | `check_storyboard` thoát 0, không in dòng nào |

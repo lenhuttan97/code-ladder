@@ -23,7 +23,8 @@ Mục tiêu bậc: đọc và chạy được chương trình Python đơn giả
 
 | # | Bài | Mục tiêu | Học trước | Nguồn |
 |---|---|---|---|---|
-| 001 | `install-and-run` — Cài Python và chạy script | Cài Python, chạy file `.py` và dùng REPL | — | https://docs.python.org/3/tutorial/interpreter.html |
+| 000 | `what-is-python` — Python là gì | Giải thích Python, triết lý, cách chạy, lịch sử, ưu nhược điểm và vì sao gắn với AI | — | https://docs.python.org/3/faq/general.html; https://peps.python.org/pep-0020/; https://arxiv.org/abs/1912.01703 |
+| 001 | `install-and-run` — Cài Python và chạy script | Cài Python, chạy file `.py` và dùng REPL | 000 | https://docs.python.org/3/tutorial/interpreter.html |
 | 002 | `hello-world` — Biến và in ra màn hình | Khai báo biến và in bằng `print` | 001 | https://docs.python.org/3/tutorial/introduction.html |
 | 003 | `data-types` — Kiểu dữ liệu cơ bản | Phân biệt `int`, `float`, `str`, `bool` | 002 | https://docs.python.org/3/library/stdtypes.html |
 | 004 | `operators` — Toán tử | Dùng toán tử số học, so sánh và logic | 003 | https://docs.python.org/3/reference/expressions.html |

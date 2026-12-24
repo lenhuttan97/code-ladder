@@ -1,19 +1,19 @@
 ---
 format: tiktok
-lesson: tracks/python/core/L0-beginner/001-install-and-run/lesson.md
-level: L0
+lesson: tracks/python/core/L1-junior/001-install-and-run/lesson.md
+level: L1
 catalog_version: 1
 ---
 
 ## Scene 1 — Mồi
 
 - type: hook
-- duration: 3.1s
+- duration: 6.4s
 - transition_in: cut
 - layout: vùng an toàn 9:16, nội dung trong x 120–888, y 288–1248
 - camera: drift
-- voiceover: "Python có phải được đặt tên theo con rắn không?"
-- slots: {"hook.text": "Python là tên con rắn?"}
+- voiceover: "Bạn chép đúng y một dòng lệnh trên mạng vào file rồi chạy. Python lại báo sai cú pháp. Dòng đó sai chỗ nào?"
+- slots: {"hook.text": "Chép y nguyên, sao vẫn lỗi?"}
 
 ## Scene 2 — Intro kênh
 
@@ -24,99 +24,106 @@ catalog_version: 1
 - camera: drift
 - slots: {"intro.mode": "short"}
 
-## Scene 3 — Logo dễ gây nhầm
+## Scene 3 — Dòng được chép
 
 - type: board
-- duration: 7.3s
+- duration: 6.1s
 - transition_in: xfade
 - layout: vùng an toàn 9:16, nội dung trong x 120–888, y 288–1248
 - camera: drift
-- voiceover: "Nghe tên là nhiều người nghĩ tới rắn. Nhưng trong máy tính, Python là một ngôn ngữ lập trình, tức là cách viết lệnh để máy làm theo."
-- slots: {"board.layout": "versus", "board.title": "Python là gì?", "board.kicker": "DỄ NHẦM", "board.items": [{"t": "Con rắn?", "at": "tới rắn", "icon": "question", "c": 5, "l": ["Nghe tên", "dễ nghĩ tới rắn"]}, {"t": "Ngôn ngữ", "at": "ngôn ngữ lập trình", "icon": "file", "c": 1, "l": ["Cách viết lệnh", "cho máy làm theo"]}]}
-- beats: "tới rắn" → Con rắn?; "ngôn ngữ lập trình" → Ngôn ngữ
+- voiceover: "Trên trang hướng dẫn, dòng in lời chào có ba dấu lớn hơn đứng trước. Bạn chép cả cụm vào file rồi chạy."
+- slots: {"board.layout": "chat", "board.title": "Dòng được chép", "board.kicker": "CHUYỆN GÌ VẬY", "board.items": [{"t": ">>> print(\"Xin chào\")", "at": "dòng in lời chào", "who": "you"}, {"t": "SyntaxError: invalid syntax", "at": "rồi chạy", "who": "ai", "mark": "err"}]}
+- beats: "dòng in lời chào" → >>> print("Xin chào"); "rồi chạy" → SyntaxError: invalid syntax
 
-## Scene 4 — Công thức và đầu bếp
+## Scene 4 — Hai nơi gõ code
 
 - type: board
-- duration: 9.2s
+- duration: 7.1s
 - transition_in: xfade
 - layout: vùng an toàn 9:16, nội dung trong x 120–888, y 288–1248
 - camera: drift
-- voiceover: "Giống như là bạn viết công thức nấu ăn ra giấy, rồi đầu bếp đọc và làm theo. Tờ giấy là file chứa code của bạn. Đầu bếp là trình thông dịch, chương trình chạy code."
-- slots: {"board.layout": "flow", "board.title": "Giống như một bếp ăn", "board.kicker": "VÍ DỤ", "board.items": [{"t": "Công thức", "s": "bạn viết ra", "at": "công thức nấu ăn", "icon": "file"}, {"t": "Đầu bếp", "s": "trình thông dịch", "at": "rồi đầu bếp", "icon": "person"}, {"t": "Món ăn", "s": "kết quả", "at": "làm theo", "icon": "check", "c": "ok"}]}
-- beats: "công thức nấu ăn" → Công thức; "rồi đầu bếp" → Đầu bếp; "làm theo" → Món ăn
+- voiceover: "Python có hai nơi để gõ. Một là R E P L, gõ dòng nào chạy dòng đó. Hai là file, viết xong mới chạy cả bài."
+- slots: {"board.layout": "versus", "board.title": "Hai nơi gõ code", "board.kicker": "BỐI CẢNH", "board.items": [{"t": "REPL", "at": "Một là R E P L", "icon": "chat", "c": 1, "l": ["gõ từng dòng"]}, {"t": "File .py", "at": "Hai là file", "icon": "file", "c": 2, "l": ["chạy cả file"]}]}
+- beats: "Một là R E P L" → REPL; "Hai là file" → File .py
 
-## Scene 5 — Python là gì
+## Scene 5 — Đoán dấu của ai
 
 - type: board
-- duration: 7.3s
+- duration: 11.4s
 - transition_in: xfade
 - layout: vùng an toàn 9:16, nội dung trong x 120–888, y 288–1248
 - camera: drift
-- voiceover: "Python được gọi là ngôn ngữ bậc cao, nghĩa là gần với cách người nói. Nó đa mục đích, làm được nhiều loại việc, và khá dễ đọc."
-- slots: {"board.layout": "cards", "board.title": "Ngôn ngữ kiểu gì?", "board.kicker": "TÓM GỌN", "board.items": [{"t": "Bậc cao", "s": "gần cách người nói", "at": "bậc cao", "icon": "person"}, {"t": "Đa mục đích", "s": "nhiều loại việc", "at": "đa mục đích", "icon": "globe"}, {"t": "Dễ đọc", "s": "nhìn là đoán được", "at": "dễ đọc", "icon": "eye"}]}
-- beats: "bậc cao" → Bậc cao; "đa mục đích" → Đa mục đích; "dễ đọc" → Dễ đọc
+- voiceover: "Ba dấu lớn hơn ở đầu dòng không do người viết hướng dẫn nghĩ ra. Theo bạn, ai đã in chúng lên màn hình?"
+- hold: 5s
+- slots: {"board.layout": "rows", "board.title": "Đoán dấu của ai", "board.kicker": "ĐOÁN KẾT QUẢ", "board.items": [{"t": ">>>", "at": "Ba dấu lớn hơn", "icon": "question", "c": 6}, {"t": "ai in ra?", "at": "ai đã in", "icon": "question", "c": 6}]}
+- beats: "Ba dấu lớn hơn" → >>>; "ai đã in" → ai in ra?
 
-## Scene 6 — Người viết ra nó
+## Scene 6 — Đáp án dấu của ai
 
 - type: board
-- duration: 10.1s
+- duration: 7.1s
 - transition_in: xfade
 - layout: vùng an toàn 9:16, nội dung trong x 120–888, y 288–1248
 - camera: drift
-- voiceover: "Người viết ra Python là Guido van Rossum. Cuối năm một nghìn chín trăm tám mươi chín, ở Hà Lan, ông tranh thủ kỳ nghỉ Giáng sinh để bắt đầu, vì cần một cách làm việc đỡ dài dòng hơn."
-- slots: {"board.layout": "flow", "board.title": "Ai viết ra Python?", "board.kicker": "BỐI CẢNH", "board.items": [{"t": "Guido van Rossum", "s": "người viết Python", "at": "Guido van Rossum", "icon": "person"}, {"t": "Hà Lan, 1989", "at": "ở Hà Lan", "icon": "calendar"}, {"t": "Kỳ nghỉ Giáng sinh", "s": "bắt đầu viết", "at": "kỳ nghỉ Giáng sinh", "icon": "bulb"}]}
-- beats: "Guido van Rossum" → Guido van Rossum; "ở Hà Lan" → Hà Lan, 1989; "kỳ nghỉ Giáng sinh" → Kỳ nghỉ Giáng sinh
+- voiceover: "Chính R E P L in ra, để mời bạn gõ. Nó là dấu nhắc, không phải một phần của lệnh Python. Trong file thì nó thừa."
+- slots: {"board.layout": "big", "board.title": "Đáp án dấu của ai", "board.kicker": "ĐÁP ÁN", "board.items": [{"t": "REPL", "s": "dấu nhắc chờ bạn gõ", "at": "Chính R E P L", "c": "ok"}]}
+- beats: "Chính R E P L" → REPL
+- sound: sfx__ui__ding-success__v1 @ "Chính R E P L"
 
-## Scene 7 — Cái tên từ đâu
-
-- type: board
-- duration: 6.8s
-- transition_in: xfade
-- layout: vùng an toàn 9:16, nội dung trong x 120–888, y 288–1248
-- camera: drift
-- voiceover: "Còn cái tên? Ông không lấy từ con vật nào, mà lấy từ một nhóm hài tên là Monty Python. Chẳng liên quan gì đến rắn."
-- slots: {"board.layout": "cards", "board.title": "Tên lấy từ đâu?", "board.kicker": "BẤT NGỜ", "board.items": [{"t": "Con rắn?", "s": "không phải", "at": "con vật nào", "icon": "cross", "c": "err"}, {"t": "Monty Python", "s": "nhóm hài", "at": "Monty Python", "icon": "people", "c": "ok"}]}
-- beats: "con vật nào" → Con rắn?; "Monty Python" → Monty Python
-
-## Scene 8 — Phản ứng
+## Scene 7 — Phản ứng
 
 - type: react
-- duration: 2.4s
+- duration: 2.2s
 - transition_in: xfade
 - layout: vùng an toàn 9:16, nội dung trong x 120–888, y 288–1248
 - camera: drift
-- voiceover: "Hoá ra là tên một nhóm hài!"
-- slots: {"react.pose": "surprised", "react.caption": "Tên một *nhóm hài*!"}
+- voiceover: "Lời mời mà tưởng là lệnh!"
+- slots: {"react.pose": "surprised", "react.caption": "Lời mời, *không phải lệnh*!"}
 
-## Scene 9 — Vì sao chọn tên đó
+## Scene 8 — Đoán xoá một dấu
 
 - type: board
-- duration: 7.5s
+- duration: 11.6s
 - transition_in: xfade
 - layout: vùng an toàn 9:16, nội dung trong x 120–888, y 288–1248
 - camera: drift
-- voiceover: "Theo trang hỏi đáp chính thức, ông muốn một cái tên ngắn, dễ nhớ, và hơi bí ẩn. Tên của nhóm hài đó hợp cả ba điều ông cần."
-- slots: {"board.layout": "cards", "board.title": "Ông muốn gì ở cái tên?", "board.kicker": "LÝ DO", "board.items": [{"t": "Ngắn", "at": "tên ngắn", "icon": "check", "c": "ok"}, {"t": "Dễ nhớ", "at": "dễ nhớ", "icon": "brain", "c": "ok"}, {"t": "Hơi bí ẩn", "at": "bí ẩn", "icon": "eye", "c": "ok"}], "board.note": "Nguồn: docs.python.org, FAQ"}
-- beats: "tên ngắn" → Ngắn; "dễ nhớ" → Dễ nhớ; "bí ẩn" → Hơi bí ẩn
+- voiceover: "Chép hai dòng như vậy vào file, xoá ba dấu ở dòng đầu, dòng sau để nguyên. Chạy lên, dòng đầu có in ra không?"
+- hold: 5s
+- slots: {"board.layout": "rows", "board.title": "Đoán xoá một dấu", "board.kicker": "ĐOÁN KẾT QUẢ", "board.items": [{"t": "dòng 1: đã xoá >>>", "at": "ở dòng đầu", "icon": "check", "c": 1}, {"t": "dòng 2: còn >>>", "at": "dòng sau để nguyên", "icon": "warning", "c": 6}, {"t": "dòng 1 có in?", "at": "có in ra không", "icon": "question", "c": 6}]}
+- beats: "ở dòng đầu" → dòng 1: đã xoá >>>; "dòng sau để nguyên" → dòng 2: còn >>>; "có in ra không" → dòng 1 có in?
 
-## Scene 10 — Chốt
+## Scene 9 — Đáp án xoá một dấu
+
+- type: board
+- duration: 7.1s
+- transition_in: xfade
+- layout: vùng an toàn 9:16, nội dung trong x 120–888, y 288–1248
+- camera: drift
+- voiceover: "Không. Lỗi cú pháp bị bắt khi Python soát cả file, trước khi chạy bất cứ dòng nào. Còn sót một chỗ là cả file đứng im."
+- slots: {"board.layout": "big", "board.title": "Đáp án xoá một dấu", "board.kicker": "ĐÁP ÁN", "board.items": [{"t": "Không in", "s": "soát cả file trước", "at": "Không. Lỗi", "c": "ok"}]}
+- beats: "Không. Lỗi" → Không in
+- sound: sfx__ui__ding-success__v1 @ "Không. Lỗi"
+
+## Scene 10 — Bài tiếp
 
 - type: cta
-- duration: 7.5s
+- duration: 6.4s
 - transition_in: xfade
 - layout: vùng an toàn 9:16, nội dung trong x 120–888, y 288–1248
 - camera: drift
-- voiceover: "Vậy Python không đặt theo con rắn, mà theo một nhóm hài. Muốn biết cài và chạy ra sao, bản đầy đủ ở mô tả và bình luận nhé!"
-- slots: {"cta.next_lesson": "Python là gì và cài thế nào"}
+- voiceover: "Chép vào file thì bỏ ba dấu ở mọi dòng. Cách cài và chạy đầy đủ có ở mô tả và bình luận nhé!"
+- slots: {"cta.next_lesson": "Biến và in ra màn hình"}
 
 ## Build list
 
 Không nhạc nền: chỉ giọng và SFX. Mọi dòng là tài nguyên đã có trong `video-engine/library/index.json`.
 
+- DONE: SFX (sfx__ui__ding-success__v1)
 - DONE: SFX whoosh ở mỗi điểm cắt (sfx__transition__whoosh__v1) — do `video_tools.xfade` thêm
 
 ## Sound cue sheet
 
 | Cảnh | source id | từ neo |
 |---|---|---|
+| 6 | sfx__ui__ding-success__v1 | "Chính R E P L" |
+| 9 | sfx__ui__ding-success__v1 | "Không. Lỗi" |

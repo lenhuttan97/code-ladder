@@ -5,7 +5,7 @@
 - Kind: beginner
 - Current step: 4
 - State: in-progress   <!-- in-progress | blocked | done -->
-- Updated: 2026-12-24
+- Updated: 2026-12-25
 
 Process: `docs/specs/2026-12-19-video-skills.md`, "Quy trình". Skills:
 `video-script` (1–4), `video-storyboard` (5–11), `video-build` (12–22).
@@ -20,9 +20,9 @@ States: `todo` · `doing` · `done` · `failed` · `waiting-Q` · `skipped`
 
 | Step | Work | Who | State | Tries | Evidence | Notes |
 |---|---|---|---|---|---|---|
-| 1 | Read the lesson, fix one main point | L | doing | 1 | `lesson.md` status `verified` | Video này giải quyết: Python có phải được đặt tên theo con rắn không? |
+| 1 | Read the lesson, fix one main point | L | doing | 1 | `lesson.md` status `verified` | Video này giải quyết: chép dấu `>>>` vào file thì báo lỗi cú pháp. |
 | 2 | Split into the required segments | L | doing | 1 | 10 cảnh | không có code, terminal, mistake |
-| 3 | Write the voice script `assets/voice-<fmt>.txt` | L | doing | 1 | `fill_storyboard` ước 63 s | lời đọc ở `voiceover` của storyboard; chưa sinh `assets/voice-tiktok.txt` |
+| 3 | Write the voice script `assets/voice-<fmt>.txt` | L | doing | 1 | `fill_storyboard` ước 67 s | lời đọc ở `voiceover` của storyboard; chưa sinh `assets/voice-tiktok.txt` |
 | 4 ⛔ | Q approves the script | Q | waiting-Q | 1 | | waiting-lead |
 | 5 | Scaffold the project | W | todo | 0 | | |
 | 6 | Pick a scene per segment, fill slots | L | doing | 1 | 10 cảnh, từ neo đều có trong lời đọc |  |
@@ -50,7 +50,7 @@ States: `todo` · `doing` · `done` · `failed` · `waiting-Q` · `skipped`
 
 ## Notes
 
-- Video này giải quyết: Python có phải được đặt tên theo con rắn không?
+- Video này giải quyết: chép dấu `>>>` vào file thì báo lỗi cú pháp.
 - Phiên bản Python kiểm ngày 2026-12-24: 3.15.3, phát hành 8/12/2026, khớp bài. Nguồn: https://www.python.org/downloads/ và https://peps.python.org/pep-0790/
 - Step 5 (scaffold) chưa chạy: lượt này chỉ viết kịch bản.
 - Hình đời thường "công thức và đầu bếp" dựng bằng `board` `flow`, không cần minh hoạ mới. Người đọc công thức gọi là "đầu bếp" theo `lesson.md` (spec ghi "thông dịch viên đọc công thức").
@@ -62,4 +62,4 @@ States: `todo` · `doing` · `done` · `failed` · `waiting-Q` · `skipped`
   - `>>>` → "ba dấu lớn hơn"; `^` → "dấu mũ"; `;` → "dấu chấm phẩy".
   - `NameError` → "Name Error"; `SyntaxError` → "Syntax Error"; `prnt` → "prnt"; `exit()` → "lệnh exit".
   - `3.15.3` → "ba chấm mười lăm chấm ba"; `3.14` → "ba chấm mười bốn".
-- Sửa theo lead 2026-12-24: bản dài bỏ cảnh mở rộng bằng C, cache bytecode, GIL, lịch sử, ABC, kiểu động, bộ nhớ; thêm ví dụ một dòng ở đầu và các lượt hỏi đáp. Bản ngắn bỏ cảnh cài đặt.
+- 2026-12-25: tách phần định nghĩa, tên, lịch sử, Zen, bytecode, ưu nhược sang bài 000; hook và câu đố mới về cài và chạy.
