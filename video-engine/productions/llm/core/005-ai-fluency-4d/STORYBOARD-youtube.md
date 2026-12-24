@@ -11,7 +11,7 @@ catalog_version: 1
 ## Scene 1 — Hook
 
 - type: hook
-- duration: 6.8s
+- duration: 6.5s
 - transition_in: cut
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -21,7 +21,7 @@ catalog_version: 1
 ## Scene 2 — Title
 
 - type: title
-- duration: 10.6s
+- duration: 10.38s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -40,7 +40,7 @@ catalog_version: 1
 ## Scene 4 — Analogy
 
 - type: analogy
-- duration: 12s
+- duration: 11.92s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -50,7 +50,7 @@ catalog_version: 1
 ## Scene 5 — 4D: bốn năng lực
 
 - type: board
-- duration: 11s
+- duration: 12.64s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -61,7 +61,7 @@ catalog_version: 1
 ## Scene 6 — Delegation: việc nào của ai?
 
 - type: board
-- duration: 11.5s
+- duration: 11.8s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -72,41 +72,30 @@ catalog_version: 1
 ## Scene 7 — Description: nói với nó thế nào?
 
 - type: board
-- duration: 11.7s
+- duration: 10.72s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
-- voiceover: Chữ D thứ hai, mô tả: mình nói với AI thế nào? Làm tốt là nó biết phải ra kết quả gì, theo cách nào. Vẫn lá thư đó, bạn nêu người nhận là ai, lý do nghỉ, giọng lịch sự, và dài dưới một trăm chữ.
-- slots: {"board.layout": "rows", "board.items": [{"t": "Gửi cho ai", "at": "ra kết quả gì", "icon": "person"}, {"t": "Vì lý do gì", "at": "lý do nghỉ", "icon": "question"}, {"t": "Giọng thế nào", "at": "giọng lịch sự", "icon": "chat", "s": "lịch sự"}, {"t": "Dài bao nhiêu", "at": "dài dưới", "icon": "file", "s": "dưới 100 chữ"}], "board.title": "Description: nói với nó thế nào?", "board.kicker": "CHỮ D THỨ HAI"}
-- beats: "ra kết quả gì" → Gửi cho ai; "lý do nghỉ" → Vì lý do gì; "giọng lịch sự" → Giọng thế nào; "dài dưới" → Dài bao nhiêu
+- voiceover: Chữ D thứ hai, mô tả: mình nói với AI thế nào? Vẫn lá thư đó, bạn nêu người nhận là ai, lý do nghỉ, giọng lịch sự, và dài dưới một trăm chữ. Đọc xong là nó biết phải ra kết quả gì.
+- slots: {"board.layout": "rows", "board.items": [{"t": "Gửi cho ai", "at": "người nhận", "icon": "person"}, {"t": "Vì lý do gì", "at": "lý do nghỉ", "icon": "question"}, {"t": "Giọng thế nào", "at": "giọng lịch sự", "icon": "chat", "s": "lịch sự"}, {"t": "Dài bao nhiêu", "at": "dài dưới", "icon": "file", "s": "dưới 100 chữ"}], "board.title": "Description: nói với nó thế nào?", "board.kicker": "CHỮ D THỨ HAI"}
+- beats: "người nhận" → Gửi cho ai; "lý do nghỉ" → Vì lý do gì; "giọng lịch sự" → Giọng thế nào; "dài dưới" → Dài bao nhiêu
 
-## Scene 8 — Mô tả ba thứ, không phải một
-
-- type: board
-- duration: 14.3s
-- transition_in: xfade
-- layout: .is-wide, nội dung trong x 160–1760, y 90–950
-- camera: drift
-- voiceover: Mô tả thì có ba thứ để nói, mà nhiều người chỉ nói một. Kết quả: thư dưới một trăm chữ. Cách làm: đọc ghi chú của tôi trước, rồi mới viết. Và cách cư xử: thiếu thông tin thì hỏi tôi, đừng tự thêm. Có câu cuối này thì chuyện sốt cao đã khó xảy ra hơn.
-- slots: {"board.layout": "cards", "board.items": [{"t": "Kết quả", "at": "Kết quả:", "icon": "file", "c": 1, "s": "thư dưới 100 chữ"}, {"t": "Cách làm", "at": "Cách làm:", "icon": "gear", "c": 2, "s": "đọc ghi chú trước, rồi viết"}, {"t": "Cách cư xử", "at": "cách cư xử", "icon": "chat", "c": 5, "s": "thiếu thì hỏi, đừng tự thêm"}], "board.title": "Mô tả ba thứ, không phải một", "board.kicker": "ĐÀO SÂU"}
-- beats: "Kết quả:" → Kết quả; "Cách làm:" → Cách làm; "cách cư xử" → Cách cư xử
-
-## Scene 9 — Discernment: dùng được không?
+## Scene 8 — Discernment: dùng được không?
 
 - type: board
-- duration: 11.5s
+- duration: 10.84s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: Chữ D thứ ba, đánh giá: kết quả này dùng được không? Thư viết ra nghe rất hay. Nhưng đọc kỹ thì thấy nó tự thêm một câu: em bị sốt cao. Bạn đâu có sốt, và bạn cũng chưa từng nói với nó như vậy.
-- slots: {"board.layout": "chat", "board.items": [{"t": "Viết thư xin nghỉ học, lý do: nhà có việc.", "at": "kết quả này", "who": "you"}, {"t": "…Dạ thưa cô, vì em bị sốt cao nên…", "at": "em bị sốt cao", "who": "ai", "mark": "err"}], "board.title": "Discernment: dùng được không?", "board.kicker": "CHỮ D THỨ BA"}
-- beats: "kết quả này" → Viết thư xin nghỉ học, lý do: nhà có việc.; "em bị sốt cao" → …Dạ thưa cô, vì em bị sốt cao nên…
+- slots: {"board.layout": "chat", "board.items": [{"t": "Viết thư xin nghỉ học, lý do: về quê ăn giỗ.", "at": "kết quả này", "who": "you"}, {"t": "…Dạ thưa cô, vì em bị sốt cao nên…", "at": "em bị sốt cao", "who": "ai", "mark": "err"}], "board.title": "Discernment: dùng được không?", "board.kicker": "CHỮ D THỨ BA"}
+- beats: "kết quả này" → Viết thư xin nghỉ học, lý do: về quê ăn giỗ.; "em bị sốt cao" → …Dạ thưa cô, vì em bị sốt cao nên…
 - sound: sfx__ui__error-buzz__v1 @ "sốt cao"
 
-## Scene 10 — Diligence: dám đứng tên không?
+## Scene 9 — Diligence: dám đứng tên không?
 
 - type: board
-- duration: 10.8s
+- duration: 10.98s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -114,20 +103,20 @@ catalog_version: 1
 - slots: {"board.layout": "flow", "board.items": [{"t": "Xoá chi tiết bịa", "at": "xoá câu sốt cao", "icon": "trash", "s": "trước khi gửi"}, {"t": "Bạn ký tên", "at": "người ký", "icon": "pencil", "s": "bạn chịu trách nhiệm"}, {"t": "Nói thật", "at": "nói thật", "icon": "chat", "c": "ok", "s": "AI đã giúp phần nào"}], "board.title": "Diligence: dám đứng tên không?", "board.kicker": "CHỮ D THỨ TƯ"}
 - beats: "xoá câu sốt cao" → Xoá chi tiết bịa; "người ký" → Bạn ký tên; "nói thật" → Nói thật
 
-## Scene 11 — React
+## Scene 10 — React
 
 - type: react
-- duration: 2.4s
+- duration: 2.48s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: Suýt nữa cô gọi điện hỏi thăm!
 - slots: {"react.pose": "oops", "react.caption": "Suýt bị *hỏi thăm*!"}
 
-## Scene 12 — Lá thư, từ đầu tới cuối
+## Scene 11 — Lá thư, từ đầu tới cuối
 
 - type: board
-- duration: 14.8s
+- duration: 15.18s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -135,10 +124,21 @@ catalog_version: 1
 - slots: {"board.layout": "chat", "board.items": [{"t": "Viết thư xin nghỉ học thứ Sáu, gửi cô chủ nhiệm, lý do về quê ăn giỗ, lịch sự, dưới 100 chữ.", "at": "viết thư xin nghỉ", "who": "you"}, {"t": "Thưa cô, em bị sốt cao và phải về quê…", "at": "em bị sốt cao", "who": "ai", "mark": "err"}, {"t": "(xoá “bị sốt cao”, đọc lại, rồi gửi)", "at": "xoá chữ sốt cao", "who": "you", "mark": "ok"}], "board.title": "Lá thư, từ đầu tới cuối", "board.kicker": "XEM THẬT", "board.note": "ví dụ minh hoạ"}
 - beats: "viết thư xin nghỉ" → Viết thư xin nghỉ học thứ Sáu, gửi cô chủ nhiệm, lý do về quê ăn giỗ, lịch sự, dưới 100 chữ.; "em bị sốt cao" → Thưa cô, em bị sốt cao và phải về quê…; "xoá chữ sốt cao" → (xoá “bị sốt cao”, đọc lại, rồi gửi)
 
+## Scene 12 — Mô tả ba thứ, không phải một
+
+- type: board
+- duration: 14s
+- transition_in: xfade
+- layout: .is-wide, nội dung trong x 160–1760, y 90–950
+- camera: drift
+- voiceover: Mô tả thì có ba thứ để nói, mà nhiều người chỉ nói một. Kết quả: thư dưới một trăm chữ. Cách làm: đọc ghi chú của tôi trước, rồi mới viết. Và cách cư xử: thiếu thông tin thì hỏi tôi, đừng tự thêm. Có câu cuối này thì chuyện sốt cao đã khó xảy ra hơn.
+- slots: {"board.layout": "cards", "board.items": [{"t": "Kết quả", "at": "Kết quả:", "icon": "file", "c": 1, "s": "thư dưới 100 chữ"}, {"t": "Cách làm", "at": "Cách làm:", "icon": "gear", "c": 2, "s": "đọc ghi chú trước, rồi viết"}, {"t": "Cách cư xử", "at": "cách cư xử", "icon": "chat", "c": 5, "s": "thiếu thì hỏi, đừng tự thêm"}], "board.title": "Mô tả ba thứ, không phải một", "board.kicker": "ĐÀO SÂU"}
+- beats: "Kết quả:" → Kết quả; "Cách làm:" → Cách làm; "cách cư xử" → Cách cư xử
+
 ## Scene 13 — Mỗi việc thuộc chữ D nào?
 
 - type: board
-- duration: 17.9s
+- duration: 18.98s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -150,7 +150,7 @@ catalog_version: 1
 ## Scene 14 — Trách nhiệm, phân việc, đánh giá, mô tả
 
 - type: board
-- duration: 14.1s
+- duration: 13.5s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -161,7 +161,7 @@ catalog_version: 1
 ## Scene 15 — Nhìn ra lỗi, rồi sao nữa?
 
 - type: board
-- duration: 13.4s
+- duration: 13.38s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -172,7 +172,7 @@ catalog_version: 1
 ## Scene 16 — Không phải bốn bước một lần
 
 - type: board
-- duration: 12s
+- duration: 11.18s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -183,7 +183,7 @@ catalog_version: 1
 ## Scene 17 — Nói thiếu một câu, sửa mười phút
 
 - type: board
-- duration: 14.8s
+- duration: 15.6s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -194,7 +194,7 @@ catalog_version: 1
 ## Scene 18 — React
 
 - type: react
-- duration: 2.2s
+- duration: 2.32s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -204,7 +204,7 @@ catalog_version: 1
 ## Scene 19 — Giỏi prompt là đủ?
 
 - type: board
-- duration: 10.6s
+- duration: 11.12s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -215,7 +215,7 @@ catalog_version: 1
 ## Scene 20 — Ba cách làm việc với AI
 
 - type: board
-- duration: 11.5s
+- duration: 13.4s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -226,7 +226,7 @@ catalog_version: 1
 ## Scene 21 — Bạn có mặt lúc nào?
 
 - type: board
-- duration: 11.3s
+- duration: 13.36s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -237,7 +237,7 @@ catalog_version: 1
 ## Scene 22 — Một việc, đi qua cả ba cách
 
 - type: board
-- duration: 13.8s
+- duration: 13.14s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -248,7 +248,7 @@ catalog_version: 1
 ## Scene 23 — Càng vắng mặt càng phải lo kỹ
 
 - type: board
-- duration: 12.4s
+- duration: 12.56s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -259,7 +259,7 @@ catalog_version: 1
 ## Scene 24 — Một lỗi, ba mươi khách
 
 - type: board
-- duration: 14.3s
+- duration: 13.76s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -270,7 +270,7 @@ catalog_version: 1
 ## Scene 25 — Dặn gì trước khi đi ngủ?
 
 - type: board
-- duration: 13.4s
+- duration: 13.16s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -281,17 +281,17 @@ catalog_version: 1
 ## Scene 26 — React
 
 - type: react
-- duration: 2s
+- duration: 2.06s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
-- voiceover: Đừng hứa giảm giá nha!
+- voiceover: Đừng có hứa giảm giá nha!
 - slots: {"react.pose": "oops", "react.caption": "*Đừng hứa* giảm giá!"}
 
 ## Scene 27 — Ba việc, cách nào?
 
 - type: board
-- duration: 14s
+- duration: 13.96s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -303,7 +303,7 @@ catalog_version: 1
 ## Scene 28 — Đáp án: xem bạn có mặt lúc nào
 
 - type: board
-- duration: 10.6s
+- duration: 11.44s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -314,7 +314,7 @@ catalog_version: 1
 ## Scene 29 — Phiếu tự chấm 4D
 
 - type: board
-- duration: 12.4s
+- duration: 12.96s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -325,7 +325,7 @@ catalog_version: 1
 ## Scene 30 — 0, 1 hay 2 điểm?
 
 - type: board
-- duration: 13.6s
+- duration: 13.3s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -336,7 +336,7 @@ catalog_version: 1
 ## Scene 31 — Đừng cộng tổng điểm
 
 - type: board
-- duration: 11s
+- duration: 11.56s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -347,7 +347,7 @@ catalog_version: 1
 ## Scene 32 — 2, 2, 0, 2: luyện gì?
 
 - type: board
-- duration: 14.6s
+- duration: 15.1s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -359,7 +359,7 @@ catalog_version: 1
 ## Scene 33 — 6/8 mà chưa hề kiểm tra
 
 - type: board
-- duration: 12.4s
+- duration: 12.24s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -370,7 +370,7 @@ catalog_version: 1
 ## Scene 34 — React
 
 - type: react
-- duration: 2.7s
+- duration: 2.4s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -380,7 +380,7 @@ catalog_version: 1
 ## Scene 35 — Bài thuyết trình về rác
 
 - type: board
-- duration: 12.9s
+- duration: 13.08s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -391,7 +391,7 @@ catalog_version: 1
 ## Scene 36 — Chấm từng dòng
 
 - type: board
-- duration: 12.7s
+- duration: 13.12s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -402,18 +402,18 @@ catalog_version: 1
 ## Scene 37 — Sửa dòng nào trước?
 
 - type: board
-- duration: 10.3s
+- duration: 10.58s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
-- voiceover: Có hai dòng không điểm, sửa dòng nào trước? Mình chọn phân việc. Nếu ngay từ đầu Code Ladder giữ phần số liệu lại để tự tìm, thì con số tám mươi phần trăm kia đã không lọt được vào bài.
-- slots: {"board.layout": "flow", "board.items": [{"t": "Giữ phần số liệu", "at": "giữ phần số liệu", "icon": "person", "s": "tự tìm, có nguồn"}, {"t": "AI viết phần lời", "at": "tự tìm", "icon": "robot", "s": "dựa trên số đã có"}, {"t": "80% không lọt vào", "at": "không lọt được", "icon": "shield", "c": "ok", "s": "chặn ngay từ đầu"}], "board.title": "Sửa dòng nào trước?", "board.kicker": "VÍ DỤ"}
-- beats: "giữ phần số liệu" → Giữ phần số liệu; "tự tìm" → AI viết phần lời; "không lọt được" → 80% không lọt vào
+- voiceover: Có hai dòng không điểm, sửa dòng nào trước? Mình chọn phân việc, dòng đầu tiên. Nếu ngay từ đầu Code Ladder giữ phần số liệu lại để tự tìm, thì con số tám mươi phần trăm kia đã không lọt được vào bài.
+- slots: {"board.layout": "flow", "board.items": [{"t": "Giữ phần số liệu", "at": "giữ phần số liệu", "icon": "person", "s": "không giao cho AI"}, {"t": "Tự tìm số", "at": "tự tìm", "icon": "search", "s": "có nguồn để dò lại"}, {"t": "80% không lọt vào", "at": "không lọt được", "icon": "shield", "c": "ok", "s": "chặn ngay từ đầu"}], "board.title": "Sửa dòng nào trước?", "board.kicker": "VÍ DỤ"}
+- beats: "giữ phần số liệu" → Giữ phần số liệu; "tự tìm" → Tự tìm số; "không lọt được" → 80% không lọt vào
 
 ## Scene 38 — Vẫn bài đó, nói cho rõ
 
 - type: board
-- duration: 15s
+- duration: 15.52s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -424,7 +424,7 @@ catalog_version: 1
 ## Scene 39 — Hai mươi thẻ từ vựng
 
 - type: board
-- duration: 12s
+- duration: 11.28s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -435,7 +435,7 @@ catalog_version: 1
 ## Scene 40 — Chỉ thiếu vài phút dò lại
 
 - type: board
-- duration: 11s
+- duration: 10.38s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -446,7 +446,7 @@ catalog_version: 1
 ## Scene 41 — Dò lại hai mươi thẻ
 
 - type: board
-- duration: 13.4s
+- duration: 13.3s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -457,7 +457,7 @@ catalog_version: 1
 ## Scene 42 — Hai năng lực nào bị bỏ qua?
 
 - type: board
-- duration: 15.5s
+- duration: 15.26s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -469,7 +469,7 @@ catalog_version: 1
 ## Scene 43 — Đánh giá và trách nhiệm
 
 - type: board
-- duration: 10.8s
+- duration: 10.58s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -480,7 +480,7 @@ catalog_version: 1
 ## Scene 44 — React
 
 - type: react
-- duration: 2.2s
+- duration: 2.26s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -490,7 +490,7 @@ catalog_version: 1
 ## Scene 45 — Không dùng AI cũng là giỏi
 
 - type: board
-- duration: 12.7s
+- duration: 13.2s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -501,7 +501,7 @@ catalog_version: 1
 ## Scene 46 — Việc nào đừng giao?
 
 - type: board
-- duration: 14.5s
+- duration: 14.74s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -513,18 +513,18 @@ catalog_version: 1
 ## Scene 47 — Giữ hai, giao một
 
 - type: board
-- duration: 11.7s
+- duration: 11.46s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: Lời chia buồn thì giữ, người nhận cần lời của bạn. Bài luyện thi cũng giữ, làm hộ thì bài xong mà bạn chưa luyện được gì. Còn danh sách lớp thì giao, sai chỗ nào nhìn là thấy. Bài sau mình nói kỹ cách chọn này.
-- slots: {"board.layout": "rows", "board.items": [{"t": "Lời chia buồn: giữ", "at": "chia buồn thì giữ", "icon": "heart", "c": "err", "s": "cần lời của bạn"}, {"t": "Bài luyện thi: giữ", "at": "luyện thi cũng giữ", "icon": "pencil", "c": "err", "s": "cần chính việc luyện"}, {"t": "Danh sách lớp: giao", "at": "thì giao", "icon": "check", "c": "ok", "s": "sai là thấy ngay"}], "board.title": "Giữ hai, giao một", "board.kicker": "ĐÁP ÁN"}
+- slots: {"board.layout": "rows", "board.items": [{"t": "Lời chia buồn: giữ", "at": "chia buồn thì giữ", "icon": "heart", "c": 4, "s": "cần lời của bạn"}, {"t": "Bài luyện thi: giữ", "at": "luyện thi cũng giữ", "icon": "pencil", "c": 5, "s": "cần chính việc luyện"}, {"t": "Danh sách lớp: giao", "at": "thì giao", "icon": "check", "c": "ok", "s": "sai là thấy ngay"}], "board.title": "Giữ hai, giao một", "board.kicker": "ĐÁP ÁN"}
 - beats: "chia buồn thì giữ" → Lời chia buồn: giữ; "luyện thi cũng giữ" → Bài luyện thi: giữ; "thì giao" → Danh sách lớp: giao
 
 ## Scene 48 — “Lần sau tôi sẽ…”
 
 - type: board
-- duration: 17.3s
+- duration: 18.12s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -536,7 +536,7 @@ catalog_version: 1
 ## Scene 49 — Nói tên, rồi nói câu hỏi
 
 - type: board
-- duration: 16.5s
+- duration: 16.64s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -548,7 +548,7 @@ catalog_version: 1
 ## Scene 50 — Bốn câu mang về
 
 - type: board
-- duration: 11s
+- duration: 10.48s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -559,7 +559,7 @@ catalog_version: 1
 ## Scene 51 — Cta
 
 - type: cta
-- duration: 11.3s
+- duration: 12.4s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift

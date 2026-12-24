@@ -4,7 +4,7 @@ track: llm/core
 level: L0
 prereqs:
   - tracks/llm/core/L0-beginner/004-choosing-ai-tools
-status: verified
+status: recorded
 scene3d: null
 sources:
   - tài liệu AI Fluency summary 1.2 (khung 4D, ba cách làm việc), 1.3 (Delegation), 1.5 (Description), 1.8 (Diligence)  # Rick Dakan, Joseph Feller và Anthropic, 2025, CC BY-NC-SA 4.0

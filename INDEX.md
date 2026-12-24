@@ -42,6 +42,7 @@ Bộ cũ `tools/lesson-l2/`, `tools/lesson-l3/`, `tools/lesson-l4/` giữ để 
 | llm/core 004 | ngắn | `llm/L0-beginner/llm-core-004-choosing-ai-tools-tiktok.mp4` | chờ Q duyệt |
 | llm/core 004 | dài | `llm/L0-beginner/llm-core-004-choosing-ai-tools-youtube.mp4` | chờ Q duyệt, có `.srt` |
 | llm/core 005 | ngắn | `llm/L0-beginner/llm-core-005-ai-fluency-4d-tiktok.mp4` | chờ Q duyệt |
+| llm/core 005 | dài | `llm/L0-beginner/llm-core-005-ai-fluency-4d-youtube.mp4` | chờ Q duyệt, có `.srt` |
 | llm/core 006 | ngắn | `llm/L0-beginner/llm-core-006-dividing-work-with-ai-tiktok.mp4` | chờ Q duyệt |
 | llm/core 007 | ngắn | `llm/L0-beginner/llm-core-007-writing-prompts-tiktok.mp4` | chờ Q duyệt |
 | llm/core 008 | ngắn | `llm/L0-beginner/llm-core-008-checking-ai-answers-tiktok.mp4` | chờ Q duyệt |
