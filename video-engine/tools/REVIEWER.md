@@ -33,6 +33,8 @@ Mở từng ảnh trong `video-engine/out/review/<tên video>/frames/`, đối c
 | 8 | Độ dài: ngắn 60–180 s, dài từ 480 s, nhắm 600–900 s |
 | 8b | Bản dài không lê thê: theo mục "Độ dài" của `docs/video-style.md`. Ghi số cảnh lặp ý hoặc nhàm vào báo cáo, đề xuất cắt |
 | 8c | Mục đầu tiên của cảnh `board` sáng trong khoảng 6 s đầu: xem `beats` và ảnh giữa cảnh |
+| 8d | Mục nào sáng lên thì lời đọc đang nói đúng mục đó (so `at` với nghĩa, không chỉ với chữ); mục hiện theo thứ tự lời đọc |
+| 8e | Không có hai `react` liền nhau; `react` đáp đúng ý của cảnh ngay trước nó; tiêu đề nêu số lượng thì khớp số mục |
 | 9 | Cảnh `khop` dưới 70 %: đọc `assets/transcript.json` đoạn đó. Whisper nghe nhầm vài từ tiếng Anh thì bỏ qua; mất cả cụm từ hoặc lặp từ thì giọng hỏng. Khi đó chuyển file wav của dòng đó (tên = sha1, xem `line_wav_name`) sang tên `.bad` rồi bảo worker chạy lại `build` |
 
 ## Cổng 2: file cuối

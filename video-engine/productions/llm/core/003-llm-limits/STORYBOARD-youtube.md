@@ -11,7 +11,7 @@ catalog_version: 1
 ## Scene 1 — Hook
 
 - type: hook
-- duration: 5.7s
+- duration: 5.48s
 - transition_in: cut
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -21,12 +21,12 @@ catalog_version: 1
 ## Scene 2 — Title
 
 - type: title
-- duration: 10.8s
+- duration: 11.08s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: Trong video này, mình sẽ cùng bạn đi qua bốn giới hạn của AI: tin cũ, bịa, quên, và tính sai. Xem xong, gặp một câu trả lời đáng ngờ, bạn sẽ biết nó đang vướng ở đâu, và nên làm gì tiếp.
-- slots: {"title.kicker": "LLM #003", "title.title": "Vì sao AI nói sai mà vẫn tự tin?", "title.sub": "Tin cũ → Bịa → Quên → Tính sai"}
+- slots: {"title.kicker": "LLM #003", "title.title": "Vì sao AI nói sai mà vẫn tự tin?", "title.sub": "Tin cũ → Bịa → Quên và tính sai"}
 
 ## Scene 3 — Intro
 
@@ -40,7 +40,7 @@ catalog_version: 1
 ## Scene 4 — Hai điều từ bài trước
 
 - type: board
-- duration: 10.6s
+- duration: 11.16s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -51,7 +51,7 @@ catalog_version: 1
 ## Scene 5 — Hai câu, cùng một giọng
 
 - type: board
-- duration: 12.7s
+- duration: 12.56s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -62,7 +62,7 @@ catalog_version: 1
 ## Scene 6 — Analogy
 
 - type: analogy
-- duration: 11.3s
+- duration: 11.4s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -72,7 +72,7 @@ catalog_version: 1
 ## Scene 7 — Mốc kiến thức
 
 - type: board
-- duration: 12.7s
+- duration: 11.96s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -83,7 +83,7 @@ catalog_version: 1
 ## Scene 8 — Giá vàng hôm nay
 
 - type: board
-- duration: 12.4s
+- duration: 11.92s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -94,7 +94,7 @@ catalog_version: 1
 ## Scene 9 — Cần tin mới thì làm gì?
 
 - type: board
-- duration: 10.6s
+- duration: 10.96s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -105,7 +105,7 @@ catalog_version: 1
 ## Scene 10 — Câu nào cần tin mới?
 
 - type: board
-- duration: 17.6s
+- duration: 16.62s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -117,7 +117,7 @@ catalog_version: 1
 ## Scene 11 — Hộ chiếu mới là câu dễ mắc bẫy
 
 - type: board
-- duration: 11.7s
+- duration: 11.96s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -128,27 +128,17 @@ catalog_version: 1
 ## Scene 12 — React
 
 - type: react
-- duration: 2s
-- transition_in: xfade
-- layout: .is-wide, nội dung trong x 160–1760, y 90–950
-- camera: drift
-- voiceover: Suýt nữa mình tin luôn!
-- slots: {"react.pose": "surprised", "react.caption": "*Suýt nữa* tin luôn!"}
-
-## Scene 13 — React
-
-- type: react
-- duration: 2.9s
+- duration: 3.1s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: Ủa, mà sao nó không nói là không biết?
 - slots: {"react.pose": "surprised", "react.caption": "Sao không nói *không biết*?"}
 
-## Scene 14 — Hallucination: hai kiểu bịa
+## Scene 13 — Hallucination: hai kiểu bịa
 
 - type: board
-- duration: 14.1s
+- duration: 14.42s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -156,10 +146,10 @@ catalog_version: 1
 - slots: {"board.layout": "versus", "board.items": [{"t": "Sai với thực tế", "at": "Kiểu một", "icon": "globe", "c": "err", "l": ["Sách không tồn tại", "Gán nhầm năm sự kiện"]}, {"t": "Sai với tài liệu", "at": "Kiểu hai", "icon": "file", "c": "err", "l": ["Bạn đưa một bài báo", "Nó thêm chi tiết lạ"]}], "board.title": "Hallucination: hai kiểu bịa", "board.kicker": "GIỚI HẠN 2"}
 - beats: "Kiểu một" → Sai với thực tế; "Kiểu hai" → Sai với tài liệu
 
-## Scene 15 — Bịa kiểu một hay kiểu hai?
+## Scene 14 — Bịa kiểu một hay kiểu hai?
 
 - type: board
-- duration: 18.3s
+- duration: 18.98s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -168,10 +158,10 @@ catalog_version: 1
 - slots: {"board.layout": "rows", "board.items": [{"t": "Gán bài hát cho nhầm nhạc sĩ", "at": "Ca một", "icon": "question", "c": 1}, {"t": "Tóm tắt thêm một quyết định lạ", "at": "Ca hai", "icon": "question", "c": 2}, {"t": "Ghi sai năm của một sự kiện", "at": "Ca ba", "icon": "question", "c": 3}], "board.title": "Bịa kiểu một hay kiểu hai?", "board.kicker": "CÙNG LÀM"}
 - beats: "Ca một" → Gán bài hát cho nhầm nhạc sĩ; "Ca hai" → Tóm tắt thêm một quyết định lạ; "Ca ba" → Ghi sai năm của một sự kiện
 
-## Scene 16 — Kiểu hai hay bị bỏ qua
+## Scene 15 — Kiểu hai hay bị bỏ qua
 
 - type: board
-- duration: 13.6s
+- duration: 12.34s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -179,20 +169,20 @@ catalog_version: 1
 - slots: {"board.layout": "versus", "board.items": [{"t": "Sai so với thực tế", "at": "sai so với thực tế", "icon": "search", "c": 1, "l": ["Nhầm nhạc sĩ, nhầm năm", "Phải tra bên ngoài"]}, {"t": "Sai so với bài đưa", "at": "sai so với biên bản", "icon": "file", "c": 5, "l": ["Thêm quyết định lạ", "Dò lại chính tài liệu đó"]}], "board.title": "Kiểu hai hay bị bỏ qua", "board.kicker": "ĐÁP ÁN"}
 - beats: "sai so với thực tế" → Sai so với thực tế; "sai so với biên bản" → Sai so với bài đưa
 
-## Scene 17 — React
+## Scene 16 — React
 
 - type: react
-- duration: 2.7s
+- duration: 2.3s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: Ra là phải dò lại cả tóm tắt!
 - slots: {"react.pose": "surprised", "react.caption": "*Tóm tắt* cũng phải dò!"}
 
-## Scene 18 — Không có bước kiểm tra
+## Scene 17 — Không có bước kiểm tra
 
 - type: board
-- duration: 11.7s
+- duration: 12.24s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -201,10 +191,10 @@ catalog_version: 1
 - beats: "Đọc," → Đọc; "tính điểm" → Tính điểm; "chọn chữ" → Chọn chữ; "không có bước nào" → Có thật không?
 - sound: sfx__ui__error-buzz__v1 @ "không có bước nào"
 
-## Scene 19 — Bịa mà y như thật
+## Scene 18 — Bịa mà y như thật
 
 - type: board
-- duration: 12s
+- duration: 11.62s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -212,10 +202,10 @@ catalog_version: 1
 - slots: {"board.layout": "cards", "board.items": [{"t": "Tên tác giả", "at": "tên tác giả", "icon": "person", "s": "có khuôn quen"}, {"t": "Tên tạp chí", "at": "tên tạp chí", "icon": "book", "s": "có khuôn quen"}, {"t": "Số trang", "at": "số trang", "icon": "file", "s": "có khuôn quen"}, {"t": "Một trích dẫn", "at": "một trích dẫn", "icon": "cross", "c": "err", "s": "trông chỉn chu, không có thật"}], "board.title": "Bịa mà y như thật", "board.kicker": "VÌ SAO"}
 - beats: "tên tác giả" → Tên tác giả; "tên tạp chí" → Tên tạp chí; "số trang" → Số trang; "một trích dẫn" → Một trích dẫn
 
-## Scene 20 — Một trích dẫn giả ra đời thế nào?
+## Scene 19 — Một trích dẫn giả ra đời thế nào?
 
 - type: board
-- duration: 14.8s
+- duration: 14.38s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -223,52 +213,52 @@ catalog_version: 1
 - slots: {"board.layout": "flow", "board.items": [{"t": "Tên tác giả", "at": "tên tác giả", "icon": "people", "c": 1}, {"t": "Năm", "at": "năm xuất bản", "icon": "data", "c": 2}, {"t": "Tên tạp chí", "at": "tên tạp chí", "icon": "book", "c": 3}, {"t": "Số trang", "at": "số trang", "icon": "file", "c": 5}, {"t": "Chưa ai kiểm tra", "at": "chưa ô nào", "icon": "warning", "c": "err"}], "board.title": "Một trích dẫn giả ra đời thế nào?", "board.kicker": "MỔ XẺ"}
 - beats: "tên tác giả" → Tên tác giả; "năm xuất bản" → Năm; "tên tạp chí" → Tên tạp chí; "số trang" → Số trang; "chưa ô nào" → Chưa ai kiểm tra
 
-## Scene 21 — Analogy
+## Scene 20 — Analogy
 
 - type: analogy
-- duration: 12.4s
+- duration: 12.3s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: Tệ hơn nữa, chữ sai vừa viết ra lại thành chỗ dựa cho chữ tiếp theo. Các nhà nghiên cứu ví nó với quả cầu tuyết lăn xuống dốc. Lúc đầu chỉ là một chi tiết nhỏ. Lăn một hồi thì cả đoạn văn được xây trên chỗ sai đó.
 - slots: {"analogy.illustration": ["illus__object__snowball__v1"], "analogy.label": "Sai nhỏ lăn thành sai to", "analogy.kicker": "Tương tự như"}
 
-## Scene 22 — Một năm sai kéo theo ba câu sai
+## Scene 21 — Một năm sai kéo theo hai câu sai
 
 - type: board
-- duration: 14.1s
+- duration: 14.06s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: Xem quả cầu lăn thật nhé. Câu đầu nó viết: cuốn sách ra đời năm một nghìn chín trăm năm mươi, mà năm này là bịa. Câu sau dựa vào đó: vậy là sách viết ngay sau chiến tranh. Câu sau nữa: nên giọng văn mới buồn như thế. Nghe rất có lý, mà nền thì rỗng.
-- slots: {"board.layout": "rows", "board.items": [{"t": "“Sách ra đời năm 1950”", "at": "Câu đầu", "icon": "cross", "c": "err", "s": "năm này bịa"}, {"t": "“Viết ngay sau chiến tranh”", "at": "Câu sau dựa", "icon": "warning", "c": "warn", "s": "dựa vào năm bịa"}, {"t": "“Nên giọng văn mới buồn”", "at": "Câu sau nữa", "icon": "warning", "c": "warn", "s": "dựa vào câu trên"}], "board.title": "Một năm sai kéo theo ba câu sai", "board.kicker": "VÍ DỤ", "board.note": "ví dụ minh hoạ"}
+- slots: {"board.layout": "rows", "board.items": [{"t": "“Sách ra đời năm 1950”", "at": "Câu đầu", "icon": "cross", "c": "err", "s": "năm này bịa"}, {"t": "“Viết ngay sau chiến tranh”", "at": "Câu sau dựa", "icon": "warning", "c": "warn", "s": "dựa vào năm bịa"}, {"t": "“Nên giọng văn mới buồn”", "at": "Câu sau nữa", "icon": "warning", "c": "warn", "s": "dựa vào câu trên"}], "board.title": "Một năm sai kéo theo hai câu sai", "board.kicker": "VÍ DỤ", "board.note": "ví dụ minh hoạ"}
 - beats: "Câu đầu" → “Sách ra đời năm 1950”; "Câu sau dựa" → “Viết ngay sau chiến tranh”; "Câu sau nữa" → “Nên giọng văn mới buồn”
 
-## Scene 23 — React
+## Scene 22 — React
 
 - type: react
-- duration: 2.2s
+- duration: 2.12s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: Sai một câu, đổ cả đoạn!
 - slots: {"react.pose": "oops", "react.caption": "Đổ *cả đoạn*!"}
 
-## Scene 24 — Hỏi lại có làm nó đúng hơn?
+## Scene 23 — Hỏi lại có làm nó đúng hơn?
 
 - type: board
-- duration: 11.3s
+- duration: 10.96s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: Nhiều bạn hay hỏi lại lần nữa cho chắc. Lần hai có thể khác lần đầu, nhưng khác thì chưa chắc đúng hơn, vì nó vẫn thiếu đúng thông tin đó. Có khi bạn nói sai rồi, nó còn đổi luôn cả câu đang đúng.
-- slots: {"board.layout": "versus", "board.items": [{"t": "Hỏi lại suông", "at": "hỏi lại lần nữa", "icon": "repeat", "c": "err", "l": ["Vẫn thiếu thông tin cũ", "Có khi đổi cả câu đúng"]}, {"t": "Hỏi kèm tài liệu", "at": "thiếu đúng thông tin", "icon": "file", "c": "ok", "l": ["Có cái thật để dựa vào", "Mình đối chiếu lại được"]}], "board.title": "Hỏi lại có làm nó đúng hơn?", "board.kicker": "HIỂU LẦM"}
-- beats: "hỏi lại lần nữa" → Hỏi lại suông; "thiếu đúng thông tin" → Hỏi kèm tài liệu
+- slots: {"board.layout": "versus", "board.items": [{"t": "Hỏi lại lần hai", "at": "hỏi lại lần nữa", "icon": "repeat", "c": "warn", "l": ["Vẫn thiếu đúng thông tin đó", "Khác đi, chưa chắc đúng hơn"]}, {"t": "Nói “sai rồi”", "at": "nói sai rồi", "icon": "warning", "c": "err", "l": ["Có khi nó đổi luôn", "cả câu đang đúng"]}], "board.title": "Hỏi lại có làm nó đúng hơn?", "board.kicker": "HIỂU LẦM"}
+- beats: "hỏi lại lần nữa" → Hỏi lại lần hai; "nói sai rồi" → Nói “sai rồi”
 
-## Scene 25 — Nó đang đúng, mình bảo sai
+## Scene 24 — Nó đang đúng, mình bảo sai
 
 - type: board
-- duration: 12.7s
+- duration: 13.04s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -276,10 +266,10 @@ catalog_version: 1
 - slots: {"board.layout": "chat", "board.items": [{"t": "7 × 8 bằng mấy?", "at": "bảy nhân tám", "who": "you"}, {"t": "Bằng 56.", "at": "năm mươi sáu", "who": "ai", "mark": "ok"}, {"t": "Sai rồi!", "at": "sai rồi", "who": "you"}, {"t": "Xin lỗi bạn, kết quả là 54.", "at": "năm mươi tư", "who": "ai", "mark": "err"}], "board.title": "Nó đang đúng, mình bảo sai", "board.kicker": "THỬ NÓ MỘT CÚ", "board.note": "ví dụ minh hoạ"}
 - beats: "bảy nhân tám" → 7 × 8 bằng mấy?; "năm mươi sáu" → Bằng 56.; "sai rồi" → Sai rồi!; "năm mươi tư" → Xin lỗi bạn, kết quả là 54.
 
-## Scene 26 — Thay vì hỏi “chắc không?”
+## Scene 25 — Thay vì hỏi “chắc không?”
 
 - type: board
-- duration: 11.7s
+- duration: 10.6s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -287,10 +277,10 @@ catalog_version: 1
 - slots: {"board.layout": "versus", "board.items": [{"t": "Hỏi suông", "at": "bạn chắc không", "icon": "repeat", "c": "err", "l": ["“Bạn chắc không?”", "Vẫn thiếu thông tin cũ"]}, {"t": "Đưa bằng chứng", "at": "đây là đoạn", "icon": "file", "c": "ok", "l": ["“Đây là đoạn trong sách…”", "Có cái thật để dựa vào"]}], "board.title": "Thay vì hỏi “chắc không?”", "board.kicker": "SỬA LẠI CHO ĐÚNG"}
 - beats: "bạn chắc không" → Hỏi suông; "đây là đoạn" → Đưa bằng chứng
 
-## Scene 27 — “Nó đổi đáp án, chắc giờ mới đúng”
+## Scene 26 — “Nó đổi đáp án, chắc giờ mới đúng”
 
 - type: board
-- duration: 13.6s
+- duration: 13.36s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -298,10 +288,20 @@ catalog_version: 1
 - slots: {"board.layout": "chat", "board.items": [{"t": "Nó đổi đáp án rồi, chắc giờ mới đúng!", "at": "nó đổi đáp án", "who": "you", "mark": "err"}, {"t": "Mình chỉ viết lại thêm một lượt thôi.", "at": "viết lại một lượt", "who": "ai"}, {"t": "Vậy phải so với nguồn bên ngoài.", "at": "nguồn nằm ngoài", "who": "you", "mark": "ok"}], "board.title": "“Nó đổi đáp án, chắc giờ mới đúng”", "board.kicker": "TÌM LỖI"}
 - beats: "nó đổi đáp án" → Nó đổi đáp án rồi, chắc giờ mới đúng!; "viết lại một lượt" → Mình chỉ viết lại thêm một lượt thôi.; "nguồn nằm ngoài" → Vậy phải so với nguồn bên ngoài.
 
+## Scene 27 — React
+
+- type: react
+- duration: 2.44s
+- transition_in: xfade
+- layout: .is-wide, nội dung trong x 160–1760, y 90–950
+- camera: drift
+- voiceover: Hoá ra hỏi lại cũng bằng không!
+- slots: {"react.pose": "oops", "react.caption": "Hỏi lại cũng *bằng không*!"}
+
 ## Scene 28 — AI cố tình nói dối?
 
 - type: board
-- duration: 11.7s
+- duration: 11.08s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -309,20 +309,10 @@ catalog_version: 1
 - slots: {"board.layout": "versus", "board.items": [{"t": "Hay nghĩ", "at": "cố tình nói dối", "icon": "cross", "c": "err", "l": ["AI biết sự thật", "Rồi cố tình giấu"]}, {"t": "Thực ra", "at": "không biết câu đó sai", "icon": "check", "c": "ok", "l": ["Không biết câu đó sai", "Thiếu thông tin thì dễ bịa"]}], "board.title": "AI cố tình nói dối?", "board.kicker": "HIỂU LẦM"}
 - beats: "cố tình nói dối" → Hay nghĩ; "không biết câu đó sai" → Thực ra
 
-## Scene 29 — React
-
-- type: react
-- duration: 2.4s
-- transition_in: xfade
-- layout: .is-wide, nội dung trong x 160–1760, y 90–950
-- camera: drift
-- voiceover: Hoá ra hỏi lại cũng bằng không!
-- slots: {"react.pose": "oops", "react.caption": "Hỏi lại cũng *bằng không*!"}
-
-## Scene 30 — Giảm bịa bằng ba việc
+## Scene 29 — Giảm bịa bằng ba việc
 
 - type: board
-- duration: 12.2s
+- duration: 12.46s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -330,10 +320,10 @@ catalog_version: 1
 - slots: {"board.layout": "rows", "board.items": [{"t": "Cho phép nói “không đủ thông tin”", "at": "được phép trả lời", "icon": "chat"}, {"t": "Đưa tài liệu thật", "at": "Đưa tài liệu", "icon": "file"}, {"t": "Tự tra tên, số, trích dẫn", "at": "tự tra lại", "icon": "search"}], "board.title": "Giảm bịa bằng ba việc", "board.kicker": "CÁCH XỬ LÝ"}
 - beats: "được phép trả lời" → Cho phép nói “không đủ thông tin”; "Đưa tài liệu" → Đưa tài liệu thật; "tự tra lại" → Tự tra tên, số, trích dẫn
 
-## Scene 31 — Thêm hai câu vào yêu cầu
+## Scene 30 — Thêm hai câu vào yêu cầu
 
 - type: board
-- duration: 14.1s
+- duration: 13.68s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -341,10 +331,10 @@ catalog_version: 1
 - slots: {"board.layout": "chat", "board.items": [{"t": "Dưới đây là bài giới thiệu trường. Chỉ dùng thông tin trong bài. Chỗ nào bài không nói thì ghi “không có thông tin”.", "at": "Dưới đây là", "who": "you"}, {"t": "Học phí bao nhiêu?", "at": "hỏi học phí", "who": "you"}, {"t": "Bài không có thông tin về học phí.", "at": "nói không biết", "who": "ai", "mark": "ok"}], "board.title": "Thêm hai câu vào yêu cầu", "board.kicker": "LÀM MẪU"}
 - beats: "Dưới đây là" → Dưới đây là bài giới thiệu trường. Chỉ dùng thông tin trong bài. Chỗ nào bài không nói thì ghi “không có thông tin”.; "hỏi học phí" → Học phí bao nhiêu?; "nói không biết" → Bài không có thông tin về học phí.
 
-## Scene 32 — Kiểm một trích dẫn
+## Scene 31 — Kiểm một trích dẫn
 
 - type: board
-- duration: 13.8s
+- duration: 13.6s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -352,41 +342,41 @@ catalog_version: 1
 - slots: {"board.layout": "flow", "board.items": [{"t": "Chép tên bài", "at": "Chép nguyên tên bài", "icon": "search", "c": 1, "s": "tìm ở nguồn ngoài"}, {"t": "Không thấy", "at": "Không thấy", "icon": "trash", "c": "err", "s": "bỏ"}, {"t": "Thấy", "at": "Thấy thì", "icon": "eye", "c": 2, "s": "mở ra đọc"}, {"t": "So nội dung", "at": "thật sự nói", "icon": "check", "c": "ok", "s": "có đúng ý AI kể?"}], "board.title": "Kiểm một trích dẫn", "board.kicker": "LÀM MẪU"}
 - beats: "Chép nguyên tên bài" → Chép tên bài; "Không thấy" → Không thấy; "Thấy thì" → Thấy; "thật sự nói" → So nội dung
 
-## Scene 33 — React
+## Scene 32 — React
 
 - type: react
-- duration: 2.2s
+- duration: 2.1s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: Tìm không thấy là bỏ liền!
 - slots: {"react.pose": "happy", "react.caption": "Không thấy là *bỏ*!"}
 
-## Scene 34 — Analogy
+## Scene 33 — Analogy
 
 - type: analogy
-- duration: 12.7s
+- duration: 11.72s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: Giới hạn thứ ba là cửa sổ ngữ cảnh. Có thể hiểu là một chiếc bàn làm việc. Câu hỏi của bạn, tài liệu bạn dán, cả câu nó đang viết, đều phải nằm trên bàn. Bàn chỉ to chừng đó thôi, giấy nhiều quá thì phải bỏ bớt ra ngoài.
 - slots: {"analogy.illustration": ["illus__object__work-desk__v1"], "analogy.label": "Chiếc bàn chỉ to chừng đó", "analogy.kicker": "Có thể hiểu là"}
 
-## Scene 35 — Đoạn giữa hay bị bỏ sót
+## Scene 34 — Đoạn giữa hay bị bỏ sót
 
 - type: board
-- duration: 11.7s
+- duration: 11.6s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
-- voiceover: Mà giấy còn trên bàn cũng chưa chắc ổn, vì bàn bừa thì khó tìm. Năm hai nghìn không trăm hai mươi ba, một nghiên cứu thấy các mô hình được thử dùng thông tin ở đầu và ở cuối tốt hơn thông tin nằm ở giữa.
-- slots: {"board.layout": "flow", "board.items": [{"t": "Đầu tài liệu", "at": "bàn bừa", "icon": "check", "c": "ok", "s": "dùng tốt hơn"}, {"t": "Giữa tài liệu", "at": "nằm ở giữa", "icon": "warning", "c": "warn", "s": "hay bị dùng kém"}, {"t": "Cuối tài liệu", "icon": "check", "c": "ok", "s": "dùng tốt hơn"}], "board.title": "Đoạn giữa hay bị bỏ sót", "board.kicker": "GIỚI HẠN 3", "board.note": "Nghiên cứu năm 2023, trên các mô hình được thử"}
-- beats: "bàn bừa" → Đầu tài liệu; "nằm ở giữa" → Giữa tài liệu
+- voiceover: Mà giấy còn trên bàn cũng chưa chắc ổn, vì bàn bừa thì khó tìm. Năm hai nghìn không trăm hai mươi ba, một nghiên cứu thấy các mô hình được thử dùng thông tin ở đầu khá tốt, ở giữa thì kém hơn, tới cuối lại khá tốt.
+- slots: {"board.layout": "flow", "board.items": [{"t": "Đầu tài liệu", "at": "một nghiên cứu", "icon": "check", "c": "ok", "s": "dùng tốt hơn"}, {"t": "Giữa tài liệu", "at": "ở giữa thì", "icon": "warning", "c": "warn", "s": "hay bị dùng kém"}, {"t": "Cuối tài liệu", "icon": "check", "c": "ok", "s": "dùng tốt hơn", "at": "tới cuối"}], "board.title": "Đoạn giữa hay bị bỏ sót", "board.kicker": "GIỚI HẠN 3", "board.note": "Nghiên cứu năm 2023, trên các mô hình được thử"}
+- beats: "một nghiên cứu" → Đầu tài liệu; "ở giữa thì" → Giữa tài liệu; "tới cuối" → Cuối tài liệu
 
-## Scene 36 — Giữ cho bàn gọn
+## Scene 35 — Giữ cho bàn gọn
 
 - type: board
-- duration: 10.8s
+- duration: 10.02s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -394,31 +384,31 @@ catalog_version: 1
 - slots: {"board.layout": "rows", "board.items": [{"t": "Chỉ đưa phần liên quan", "at": "Chỉ đưa", "icon": "target"}, {"t": "Hỏi từng phần", "at": "hỏi từng phần", "icon": "file"}, {"t": "Nhắc lại yêu cầu ở cuối", "at": "nhắc lại ở cuối", "icon": "repeat"}, {"t": "Đổi chủ đề: trò chuyện mới", "at": "đổi chủ đề", "icon": "chat"}], "board.title": "Giữ cho bàn gọn", "board.kicker": "CÁCH XỬ LÝ"}
 - beats: "Chỉ đưa" → Chỉ đưa phần liên quan; "hỏi từng phần" → Hỏi từng phần; "nhắc lại ở cuối" → Nhắc lại yêu cầu ở cuối; "đổi chủ đề" → Đổi chủ đề: trò chuyện mới
 
-## Scene 37 — Hỏi về quy định nghỉ phép
+## Scene 36 — Hỏi về quy định nghỉ phép
 
 - type: board
-- duration: 14.5s
+- duration: 14.62s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: So hai cách hỏi. Bạn muốn biết công ty cho nghỉ phép mấy ngày. Cách một, dán cả cuốn sổ tay tám mươi trang rồi hỏi ngay ở đầu. Cách hai, chỉ dán chương nghỉ phép, câu hỏi để ở cuối, kèm yêu cầu trích nguyên văn. Cách hai bàn gọn hơn nhiều, mà bạn còn dò lại được.
-- slots: {"board.layout": "versus", "board.items": [{"t": "Dán hết", "at": "Cách một", "icon": "file", "c": "err", "l": ["Cả sổ tay 80 trang", "Câu hỏi nằm ở đầu"]}, {"t": "Dán đủ", "at": "Cách hai,", "icon": "target", "c": "ok", "l": ["Chỉ chương nghỉ phép", "Hỏi ở cuối, trích nguyên văn"]}], "board.title": "Hỏi về quy định nghỉ phép", "board.kicker": "VÍ DỤ"}
+- slots: {"board.layout": "versus", "board.items": [{"t": "Dán hết", "at": "Cách một", "icon": "file", "c": "err", "l": ["Cả sổ tay 80 trang", "Câu hỏi nằm ở đầu"]}, {"t": "Dán đủ", "at": "Cách hai,", "icon": "target", "c": "ok", "l": ["Chỉ chương nghỉ phép", "Hỏi ở cuối, trích nguyên văn"]}], "board.title": "Hỏi về quy định nghỉ phép", "board.kicker": "VÍ DỤ", "board.note": "ví dụ minh hoạ"}
 - beats: "Cách một" → Dán hết; "Cách hai," → Dán đủ
 
-## Scene 38 — React
+## Scene 37 — React
 
 - type: react
-- duration: 2.2s
+- duration: 2s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: Bàn mình cũng bừa y vậy!
 - slots: {"react.pose": "oops", "react.caption": "Bàn mình cũng *bừa* thế!"}
 
-## Scene 39 — Sai một bước, sai cả chuỗi
+## Scene 38 — Sai một bước, sai cả chuỗi
 
 - type: board
-- duration: 10.6s
+- duration: 10.1s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -426,10 +416,10 @@ catalog_version: 1
 - slots: {"board.layout": "flow", "board.items": [{"t": "Bước 1", "at": "Bài càng dài", "icon": "check", "c": "ok", "s": "đúng"}, {"t": "Bước 2", "at": "Sai một bước", "icon": "cross", "c": "err", "s": "sai một chút"}, {"t": "Bước 3", "at": "sai theo", "icon": "cross", "c": "err", "s": "sai theo"}, {"t": "Lời giải", "at": "trơn tru", "icon": "file", "c": "warn", "s": "trình bày vẫn đẹp"}], "board.title": "Sai một bước, sai cả chuỗi", "board.kicker": "GIỚI HẠN 4"}
 - beats: "Bài càng dài" → Bước 1; "Sai một bước" → Bước 2; "sai theo" → Bước 3; "trơn tru" → Lời giải
 
-## Scene 40 — Lệch một chút ở năm thứ hai
+## Scene 39 — Lệch một chút ở năm thứ hai
 
 - type: board
-- duration: 16.1s
+- duration: 15.94s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -437,10 +427,10 @@ catalog_version: 1
 - slots: {"board.layout": "versus", "board.items": [{"t": "Tính đúng", "at": "Tính đúng", "icon": "check", "c": "ok", "l": ["Năm 1: 11 triệu", "Năm 2: 12,1 triệu", "Năm 3: 13,31 triệu"]}, {"t": "Trượt năm 2", "at": "lỡ ghi", "icon": "cross", "c": "err", "l": ["Năm 1: 11 triệu", "Năm 2: 12 triệu", "Năm 3: 13,2 triệu"]}], "board.title": "Lệch một chút ở năm thứ hai", "board.kicker": "TÍNH THỬ", "board.note": "10 triệu, lãi 10%/năm, lãi nhập gốc"}
 - beats: "Tính đúng" → Tính đúng; "lỡ ghi" → Trượt năm 2
 
-## Scene 41 — Lời giải đẹp chưa phải là đúng
+## Scene 40 — Lời giải đẹp chưa phải là đúng
 
 - type: board
-- duration: 11.7s
+- duration: 10.74s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -448,10 +438,10 @@ catalog_version: 1
 - slots: {"board.layout": "rows", "board.items": [{"t": "Bảo nó viết từng bước", "at": "trình bày từng bước", "icon": "pencil", "c": "ok", "s": "mình dễ dò chỗ sai hơn"}, {"t": "Mô hình mới tính giỏi hơn", "at": "tính giỏi hơn", "icon": "brain", "c": 1, "s": "nhưng vẫn có lúc sai"}, {"t": "Trình bày đẹp ≠ đúng", "at": "trình bày đẹp", "icon": "warning", "c": "warn", "s": "vẫn phải tính lại"}], "board.title": "Lời giải đẹp chưa phải là đúng", "board.kicker": "GIỚI HẠN 4"}
 - beats: "trình bày từng bước" → Bảo nó viết từng bước; "tính giỏi hơn" → Mô hình mới tính giỏi hơn; "trình bày đẹp" → Trình bày đẹp ≠ đúng
 
-## Scene 42 — Cộng bốn mươi dòng doanh thu
+## Scene 41 — Cộng bốn mươi dòng doanh thu
 
 - type: board
-- duration: 11.3s
+- duration: 11.08s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -459,7 +449,7 @@ catalog_version: 1
 - slots: {"board.layout": "versus", "board.items": [{"t": "Cộng nhẩm bằng chữ", "at": "cộng nhẩm", "icon": "cross", "c": "err", "l": ["40 dòng, 40 chỗ dễ sai", "Sai mà không báo"]}, {"t": "Dùng công cụ", "at": "viết công thức", "icon": "check", "c": "ok", "l": ["AI viết công thức", "Bảng tính ra con số"]}], "board.title": "Cộng bốn mươi dòng doanh thu", "board.kicker": "VÍ DỤ"}
 - beats: "cộng nhẩm" → Cộng nhẩm bằng chữ; "viết công thức" → Dùng công cụ
 
-## Scene 43 — Loại dần từng giới hạn
+## Scene 42 — Loại dần từng giới hạn
 
 - type: board
 - duration: 14.5s
@@ -470,20 +460,20 @@ catalog_version: 1
 - slots: {"board.layout": "rows", "board.items": [{"t": "Tin mới?", "at": "Tin mới à", "icon": "cross", "c": 6, "s": "không, số liệu mình đưa"}, {"t": "Bàn quá đầy?", "at": "Bàn quá đầy", "icon": "cross", "c": 6, "s": "không, 40 dòng còn ngắn"}, {"t": "Bịa tên, bịa nguồn?", "at": "Bịa tên", "icon": "cross", "c": 6, "s": "không có tên nào"}, {"t": "Nhiều phép tính nối nhau", "at": "Còn lại", "icon": "check", "c": "ok", "s": "đúng rồi: toán"}], "board.title": "Loại dần từng giới hạn", "board.kicker": "CÁCH NGHĨ"}
 - beats: "Tin mới à" → Tin mới?; "Bàn quá đầy" → Bàn quá đầy?; "Bịa tên" → Bịa tên, bịa nguồn?; "Còn lại" → Nhiều phép tính nối nhau
 
-## Scene 44 — React
+## Scene 43 — React
 
 - type: react
-- duration: 2.2s
+- duration: 2.14s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: Loại dần như chơi đoán hình!
 - slots: {"react.pose": "happy", "react.caption": "*Loại dần* là ra!"}
 
-## Scene 45 — Nhìn dấu hiệu, đoán giới hạn
+## Scene 44 — Nhìn dấu hiệu, đoán giới hạn
 
 - type: board
-- duration: 12.4s
+- duration: 12.72s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -491,10 +481,10 @@ catalog_version: 1
 - slots: {"board.layout": "rows", "board.items": [{"t": "“Hôm nay”, “mới nhất”", "at": "hôm nay", "icon": "clock", "s": "mốc kiến thức: tìm web"}, {"t": "Tên riêng, trích dẫn, đường dẫn", "at": "tên riêng", "icon": "search", "s": "dễ bịa: tra từng chi tiết"}, {"t": "Tài liệu dài, trò chuyện lâu", "at": "Tài liệu dài", "icon": "file", "s": "cửa sổ ngữ cảnh: chia nhỏ"}, {"t": "Nhiều phép tính nối nhau", "at": "Nhiều phép tính", "icon": "data", "s": "tính lại bằng công cụ"}], "board.title": "Nhìn dấu hiệu, đoán giới hạn", "board.kicker": "GHI NHỚ"}
 - beats: "hôm nay" → “Hôm nay”, “mới nhất”; "tên riêng" → Tên riêng, trích dẫn, đường dẫn; "Tài liệu dài" → Tài liệu dài, trò chuyện lâu; "Nhiều phép tính" → Nhiều phép tính nối nhau
 
-## Scene 46 — Bật tìm web là hết lo?
+## Scene 45 — Bật tìm web là hết lo?
 
 - type: board
-- duration: 15s
+- duration: 14.44s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -503,10 +493,10 @@ catalog_version: 1
 - slots: {"board.layout": "chat", "board.items": [{"t": "(đã bật tìm web) Sáng nay có tin gì?", "at": "bật tìm web", "who": "you"}, {"t": "Theo một trang báo…", "at": "tin tức sáng nay", "who": "ai"}, {"t": "Giảm được gì? Còn lại gì?", "at": "vẫn còn nguyên", "who": "you"}], "board.title": "Bật tìm web là hết lo?", "board.kicker": "ĐỐ BẠN"}
 - beats: "bật tìm web" → (đã bật tìm web) Sáng nay có tin gì?; "tin tức sáng nay" → Theo một trang báo…; "vẫn còn nguyên" → Giảm được gì? Còn lại gì?
 
-## Scene 47 — Có tin mới, vẫn có thể kể sai
+## Scene 46 — Có tin mới, vẫn có thể kể sai
 
 - type: board
-- duration: 11s
+- duration: 11.12s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -514,10 +504,10 @@ catalog_version: 1
 - slots: {"board.layout": "versus", "board.items": [{"t": "Giảm được", "at": "Giảm được", "icon": "check", "c": "ok", "l": ["Mốc kiến thức", "Có trang mới để đọc"]}, {"t": "Vẫn còn", "at": "đọc nhầm", "icon": "warning", "c": "warn", "l": ["Đọc nhầm, tóm tắt lệch", "Nhớ bấm vào nguồn"]}], "board.title": "Có tin mới, vẫn có thể kể sai", "board.kicker": "ĐÁP ÁN"}
 - beats: "Giảm được" → Giảm được; "đọc nhầm" → Vẫn còn
 
-## Scene 48 — Giới hạn nào đây?
+## Scene 47 — Giới hạn nào đây?
 
 - type: board
-- duration: 15.3s
+- duration: 15.26s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -526,10 +516,10 @@ catalog_version: 1
 - slots: {"board.layout": "chat", "board.items": [{"t": "(dán hợp đồng 200 trang) Điều khoản này nói gì?", "at": "hai trăm trang", "who": "you"}, {"t": "(trả lời nhầm sang điều khoản khác)", "at": "trả lời nhầm", "who": "ai", "mark": "err"}], "board.title": "Giới hạn nào đây?", "board.kicker": "THỬ NGAY"}
 - beats: "hai trăm trang" → (dán hợp đồng 200 trang) Điều khoản này nói gì?; "trả lời nhầm" → (trả lời nhầm sang điều khoản khác)
 
-## Scene 49 — Cửa sổ ngữ cảnh
+## Scene 48 — Cửa sổ ngữ cảnh
 
 - type: board
-- duration: 10.8s
+- duration: 10.28s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -537,20 +527,20 @@ catalog_version: 1
 - slots: {"board.layout": "flow", "board.items": [{"t": "Dán đúng chương", "at": "chỉ dán chương", "icon": "file", "s": "bỏ phần thừa"}, {"t": "Hỏi ở cuối", "at": "câu hỏi ở cuối", "icon": "question", "s": "sau phần tài liệu"}, {"t": "Trích nguyên văn", "at": "trích nguyên văn", "icon": "check", "c": "ok", "s": "để dò lại được"}], "board.title": "Cửa sổ ngữ cảnh", "board.kicker": "ĐÁP ÁN"}
 - beats: "chỉ dán chương" → Dán đúng chương; "câu hỏi ở cuối" → Hỏi ở cuối; "trích nguyên văn" → Trích nguyên văn
 
-## Scene 50 — React
+## Scene 49 — React
 
 - type: react
-- duration: 2.7s
+- duration: 2.34s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: Thêm ba ca nữa cho quen tay nào!
 - slots: {"react.pose": "cheer", "react.caption": "Thêm *ba ca* nữa nào!"}
 
-## Scene 51 — Đoán giới hạn cho từng ca
+## Scene 50 — Đoán giới hạn cho từng ca
 
 - type: board
-- duration: 15.4s
+- duration: 15.02s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -559,10 +549,10 @@ catalog_version: 1
 - slots: {"board.layout": "rows", "board.items": [{"t": "Đường dẫn bấm vào không có trang", "at": "Ca một", "icon": "globe", "c": 1}, {"t": "Quy định mới, trả lời theo bản cũ", "at": "Ca hai", "icon": "clock", "c": 3}, {"t": "Sau hai tiếng, quên yêu cầu đầu", "at": "Ca ba", "icon": "chat", "c": 4}], "board.title": "Đoán giới hạn cho từng ca", "board.kicker": "CÙNG LÀM"}
 - beats: "Ca một" → Đường dẫn bấm vào không có trang; "Ca hai" → Quy định mới, trả lời theo bản cũ; "Ca ba" → Sau hai tiếng, quên yêu cầu đầu
 
-## Scene 52 — Đáp án ba ca
+## Scene 51 — Đáp án ba ca
 
 - type: board
-- duration: 11.5s
+- duration: 10.38s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -570,10 +560,10 @@ catalog_version: 1
 - slots: {"board.layout": "rows", "board.items": [{"t": "Bịa: tự tìm ở nguồn ngoài", "at": "là bịa", "icon": "search", "c": 1}, {"t": "Mốc kiến thức: đưa bản mới vào", "at": "mốc kiến thức", "icon": "globe", "c": 3}, {"t": "Cửa sổ ngữ cảnh: nhắc lại", "at": "cửa sổ ngữ cảnh", "icon": "repeat", "c": 4}], "board.title": "Đáp án ba ca", "board.kicker": "ĐÁP ÁN"}
 - beats: "là bịa" → Bịa: tự tìm ở nguồn ngoài; "mốc kiến thức" → Mốc kiến thức: đưa bản mới vào; "cửa sổ ngữ cảnh" → Cửa sổ ngữ cảnh: nhắc lại
 
-## Scene 53 — Bốn câu, nói thành tiếng
+## Scene 52 — Bốn câu, nói thành tiếng
 
 - type: board
-- duration: 17.9s
+- duration: 17.3s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -582,10 +572,10 @@ catalog_version: 1
 - slots: {"board.layout": "cards", "board.items": [{"t": "Giá vàng hôm nay?", "at": "giá vàng hôm nay", "icon": "question", "c": 1}, {"t": "Bài báo không có thật?", "at": "ghép được", "icon": "question", "c": 2}, {"t": "Dán nhiều, dễ sót?", "at": "dán nhiều", "icon": "question", "c": 3}, {"t": "Phép tính dài?", "at": "phép tính dài", "icon": "question", "c": 5}], "board.title": "Bốn câu, nói thành tiếng", "board.kicker": "ÔN CUỐI BÀI"}
 - beats: "giá vàng hôm nay" → Giá vàng hôm nay?; "ghép được" → Bài báo không có thật?; "dán nhiều" → Dán nhiều, dễ sót?; "phép tính dài" → Phép tính dài?
 
-## Scene 54 — Mang về bốn ý
+## Scene 53 — Mang về bốn ý
 
 - type: board
-- duration: 13.1s
+- duration: 11.98s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
@@ -593,10 +583,10 @@ catalog_version: 1
 - slots: {"board.layout": "rows", "board.items": [{"t": "Chuyện mới: tìm web, tự đưa vào", "at": "Chuyện mới"}, {"t": "Thiếu thông tin nó vẫn viết tiếp", "at": "Thiếu thông tin"}, {"t": "Dán nhiều chưa chắc tốt", "at": "Dán nhiều"}, {"t": "Phép tính dài: để công cụ làm", "at": "phép tính dài"}], "board.title": "Mang về bốn ý", "board.kicker": "TÓM TẮT"}
 - beats: "Chuyện mới" → Chuyện mới: tìm web, tự đưa vào; "Thiếu thông tin" → Thiếu thông tin nó vẫn viết tiếp; "Dán nhiều" → Dán nhiều chưa chắc tốt; "phép tính dài" → Phép tính dài: để công cụ làm
 
-## Scene 55 — Cta
+## Scene 54 — Cta
 
 - type: cta
-- duration: 11.7s
+- duration: 13.14s
 - transition_in: xfade
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift

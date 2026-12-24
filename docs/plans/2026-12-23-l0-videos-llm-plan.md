@@ -79,7 +79,7 @@ rồi bản dài.
 |---|---|---|---|
 | 001 what-is-generative-ai | xong, chờ Q xem | xong, chờ Q xem | ngắn: 68,4 s, 1080×1920, `OK: 68 khung, không lỗi`, `[DAT] I=-14.00 LUFS, TP=-2.80 dBTP`; dài: 590,5 s, `OK: 590 khung, không lỗi`, I=-14.0 LUFS, TP=-3.4 dBTP, có `.srt` |
 | 002 how-llm-works | xong, chờ Q xem | xong, chờ Q xem | ngắn: 69,8 s, `OK: 70 khung, không lỗi`, I=-14.0 LUFS, TP=-3.1 dBTP; dài: 585,9 s, `OK: 586 khung, không lỗi`, I=-14.0 LUFS, TP=-3.6 dBTP, có `.srt` |
-| 003 llm-limits | xong, chờ Q xem | kịch bản mới duyệt, ước 10.0 phút | ngắn: 65,0 s, `OK: 65 khung, không lỗi`, I=-14.0 LUFS, TP=-4.0 dBTP |
+| 003 llm-limits | xong, chờ Q xem | xong, chờ Q xem | ngắn: 65,0 s, `OK: 65 khung, không lỗi`, I=-14.0 LUFS, TP=-4.0 dBTP; dài: 588,0 s, `OK: 588 khung, không lỗi`, I=-14.0 LUFS, TP=-3.3 dBTP, có `.srt` |
 | 004 choosing-ai-tools | xong, chờ Q xem | kịch bản mới duyệt, ước 10.0 phút | ngắn: 62,0 s, `OK: 62 khung, không lỗi`, I=-14.0 LUFS, TP=-3.0 dBTP |
 | 005 ai-fluency-4d | xong, chờ Q xem | kịch bản mới duyệt, ước 9.8 phút | ngắn: 63,2 s, `OK: 63 khung, không lỗi`, I=-14.0 LUFS, TP=-4.1 dBTP |
 | 006 dividing-work-with-ai | xong, chờ Q xem | kịch bản mới duyệt, ước 9.8 phút | ngắn: 69,5 s, `OK: 69 khung, không lỗi`, I=-14.0 LUFS, TP=-3.7 dBTP |
@@ -90,12 +90,28 @@ rồi bản dài.
 | 011 what-is-mcp | xong, chờ Q xem | kịch bản mới duyệt, ước 9.2 phút | ngắn: 65,4 s, `OK: 65 khung, không lỗi`, I=-14.0 LUFS, TP=-4.4 dBTP |
 | 012 project-ai-study-buddy | storyboard xong | kịch bản mới duyệt, ước 9.3 phút | chưa render |
 
-## Điểm dừng 2026-12-24 00:45
+## Chạy tiếp 2026-12-24 (thứ tự theo bài)
 
-Xong 13/24: ngắn 001–011, dài 001–002. Làm tiếp theo thứ tự:
+Còn 11 video: dài 003–012 và ngắn 012. Lead đọc lại từng kịch bản trước khi giao,
+rồi mới mở bài cho `sonnet-1`; bài chưa mở thì không dựng.
 
-1. Ngắn 012: bản raw trượt `frame_check` ([9–15 s], [28–32 s]). Kịch bản hai cảnh đó đã sửa (thêm tiêu đề và ý), lời đọc không đổi. Build lại, render, kiểm lại.
-2. Dài 003 → 012: kịch bản đã duyệt và qua `check_storyboard`; chưa build. Mỗi bản render khoảng 10 phút.
-3. Bài nào đủ cả hai bản thì đổi `lesson.md` sang `recorded` (001 và 002 đã đổi).
+1. Dài 003, rồi dài 004, … tới dài 011.
+2. Bài 012: bản ngắn trước, bản dài sau.
+3. Bài nào đủ cả hai bản đã duyệt thì đổi `lesson.md` sang `recorded` (001 và 002 đã đổi).
 
-Bài học cho cổng 1: cảnh chat chỉ có một bong bóng ngắn, hoặc cảnh versus 9:16 không tiêu đề và ít chữ, sẽ trượt `frame_check`; sửa kịch bản trước khi build.
+| Bài | Lead soát lại kịch bản | Ghi chú |
+|---|---|---|
+| 003 dài | xong, mở | bỏ một `react` thừa, sửa hình cảnh 21, 23, 34 |
+| 004 dài | xong, mở | sửa hình cảnh 42 cho khớp lời |
+| 012 ngắn | xong, chờ tới lượt | thêm tiêu đề cảnh 9; bản raw cũ trượt `frame_check` ở 9–15 s và 28–32 s |
+| 005 dài | xong | đổi chỗ cảnh "Mô tả ba thứ" ra sau câu chuyện "sốt cao"; sửa màu, từ neo |
+| 006 dài | xong | gộp hai cảnh nói cùng một ý (người xem lại) |
+| 007 dài | xong | thêm tiêu đề, bớt 2 `react`, sửa từ neo |
+| 008 dài | xong | thêm tiêu đề, bớt 2 `react`, cảnh chat một bong bóng được bổ sung |
+| 009 dài | xong | thêm tiêu đề, giãn lại các `react` |
+| 010 dài | xong | tách "prompt injection" thành ví dụ rồi định nghĩa, sửa một từ neo sai chỗ |
+| 011 dài | xong | thêm tiêu đề, sửa dấu đúng/sai ở cảnh từ chối quyền |
+| 012 dài | xong | bỏ đoạn lặp ở chặng bốn, thêm tiêu đề |
+
+Bài học cho cổng 1: cảnh chat chỉ có một bong bóng ngắn, hoặc cảnh versus 9:16 không
+tiêu đề và ít chữ, sẽ trượt `frame_check`; sửa kịch bản trước khi build.
