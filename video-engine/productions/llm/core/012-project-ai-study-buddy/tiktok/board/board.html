@@ -54,7 +54,7 @@
       width: 100%;
       margin: 0;
       font-family: var(--font-display, "EB Garamond", Georgia, serif);
-      font-weight: 400;
+      font-weight: var(--weight-display, 400);
       line-height: 1.04;
       letter-spacing: -0.02em;
       color: var(--text, #e8eef7);
@@ -65,7 +65,7 @@
       bottom: 0;
       width: 100%;
       font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
-      font-size: 28px;
+      font-size: var(--size-note, 28px);
       line-height: 1.2;
       color: var(--muted, #93a6c2);
     }
@@ -131,13 +131,13 @@
     }
     .board-s {
       margin-top: 10px;
-      font-weight: 450;
+      font-weight: var(--weight-sub, 450);
       line-height: 1.24;
-      color: #c3d0e3;
+      color: var(--sub, #c3d0e3);
     }
     .board-big {
       font-family: var(--font-display, "EB Garamond", Georgia, serif);
-      font-weight: 400;
+      font-weight: var(--weight-display, 400);
       line-height: 1;
       letter-spacing: -0.03em;
     }
@@ -145,7 +145,7 @@
       display: flex;
       gap: 16px;
       align-items: baseline;
-      font-weight: 500;
+      font-weight: var(--weight-line, 500);
       line-height: 1.2;
     }
     .board-dot {
@@ -303,9 +303,9 @@
         return "rgba(" + (n >> 16) + ", " + ((n >> 8) & 255) + ", " + (n & 255) + ", " + alpha + ")";
       };
       var IDLE_LINE = "rgba(147, 166, 194, 0.4)";
-      var CARD = "#17283f";
-      var WAITING = "#26405f"; // a box whose word has not been spoken yet
-      var DIM = 0.42; // its content shows faintly, so the frame is never empty and the viewer sees what is coming
+      var CARD = cssVar("--card", "#17283f");
+      var WAITING = cssVar("--card-waiting", "#26405f"); // a box whose word has not been spoken yet
+      var DIM = Number(cssVar("--waiting-opacity", "0.42")); // its content shows faintly, so the frame is never empty and the viewer sees what is coming
 
       // Sizes come from character counts, not from measured boxes: web fonts may still be loading here.
       var fit = function (text, w, h, max, min, em) {

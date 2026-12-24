@@ -88,7 +88,7 @@ rồi bản dài.
 | 009 responsible-ai-use | xong, chờ Q xem | kịch bản mới duyệt, ước 9.4 phút | ngắn: 67,1 s, `OK: 67 khung, không lỗi`, I=-14.0 LUFS, TP=-3.9 dBTP |
 | 010 what-is-ai-agent | xong, chờ Q xem | kịch bản mới duyệt, ước 9.3 phút | ngắn: 65,5 s, `OK: 66 khung, không lỗi`, I=-14.0 LUFS, TP=-3.9 dBTP |
 | 011 what-is-mcp | xong, chờ Q xem | kịch bản mới duyệt, ước 9.2 phút | ngắn: 65,4 s, `OK: 65 khung, không lỗi`, I=-14.0 LUFS, TP=-4.4 dBTP |
-| 012 project-ai-study-buddy | storyboard xong | kịch bản mới duyệt, ước 9.3 phút | chưa render |
+| 012 project-ai-study-buddy | xong, chờ Q xem | kịch bản mới duyệt, ước 9.3 phút | ngắn: 63,3 s, `OK: 63 khung, không lỗi`, I=-14.0 LUFS, TP=-3.6 dBTP |
 
 ## Chạy tiếp 2026-12-24 (thứ tự theo bài)
 

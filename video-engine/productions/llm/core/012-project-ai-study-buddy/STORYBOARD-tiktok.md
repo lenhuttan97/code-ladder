@@ -97,7 +97,7 @@ catalog_version: 1
 - layout: flow, cột x 120–960, y 240–1380
 - camera: drift
 - voiceover: "Cuối cùng, dành mười phút đóng chatbot lại, và viết ra những gì bạn nhớ. Chỗ nào không viết được, đó là chỗ còn hổng để học tiếp."
-- slots: {"board.layout": "flow", "board.items": [{"t": "Đóng chatbot", "icon": "lock", "at": "đóng chatbot"}, {"t": "Viết từ trí nhớ", "icon": "pencil", "at": "viết ra những gì"}, {"t": "Trống là còn hổng", "icon": "search", "c": "warn", "at": "Chỗ nào không viết được"}], "board.kicker": "CHẶNG QUYẾT ĐỊNH"}
+- slots: {"board.layout": "flow", "board.items": [{"t": "Đóng chatbot", "icon": "lock", "at": "đóng chatbot"}, {"t": "Viết từ trí nhớ", "icon": "pencil", "at": "viết ra những gì"}, {"t": "Trống là còn hổng", "icon": "search", "c": "warn", "at": "Chỗ nào không viết được"}], "board.kicker": "CHẶNG QUYẾT ĐỊNH", "board.title": "Đóng lại, tự viết ra"}
 - beats: "đóng chatbot" → Đóng chatbot; "viết ra những gì" → Viết từ trí nhớ; "Chỗ nào không viết được" → Trống là còn hổng
 
 ## Scene 10 — Chốt
