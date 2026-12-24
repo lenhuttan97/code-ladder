@@ -1,9 +1,0 @@
-AI chưa hề biết câu trả lời của nó sẽ kết thúc thế nào!
-Giống như bàn phím điện thoại vậy đó. Bạn gõ hôm nay trời, nó gợi ý chữ tiếp theo. AI cũng đoán chữ tiếp theo, nhưng giỏi hơn rất nhiều.
-Trước hết, nó cắt câu thành những mẩu nhỏ, gọi là token. Từ hay gặp thì để nguyên. Từ hiếm thì cắt ra. Như từ unwatched trong tiếng Anh có thể thành ba mẩu.
-Rồi nó chạy một vòng bốn bước. Đọc hết những gì đang có. Tính điểm cho từng token có thể đứng tiếp. Chọn một token. Gắn vào cuối câu, và quay lại từ đầu.
-Xem thử nhé. Câu đang có là: Hôm nay trời rất. Nó chọn chữ nóng. Câu mới thành: Hôm nay trời rất nóng. Rồi nó đọc lại cả câu này, và đoán tiếp.
-Nhìn nó gõ, bạn dễ tưởng nó soạn xong trong đầu rồi. Thật ra không có bản nháp nào hết. Chữ vừa viết ra quyết định luôn chữ tiếp theo.
-Ủa, viết tới đâu hay tới đó á?
-Ba ý mang về. Token là một mẩu chữ. AI viết bằng cách đoán token kế tiếp, lặp đi lặp lại. Và câu trả lời là bản vừa viết ra, không phải bản lấy từ trong kho.
-AI học được chuyện đó từ đâu, và vì sao bạn sửa lỗi cho nó mà hôm sau nó vẫn sai? Bản đầy đủ có trong mô tả và bình luận nhé.

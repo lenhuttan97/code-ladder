@@ -1,9 +1,0 @@
-AI luôn chọn đáp án có khả năng đúng cao nhất? Sai rồi nhé!
-Ví dụ, bạn viết: Hôm nay trời rất. Rồi nhờ AI viết tiếp. Nó không nghĩ ra chữ kế tiếp như bạn đâu. Nó chấm điểm cho từng chữ có thể đứng ở đó.
-Chữ đẹp, bốn mươi lăm phần trăm. Chữ nóng, hai mươi lăm. Chữ lạnh, hai mươi. Chữ mưa, tám. Còn chữ bàn, hai phần trăm thôi. Mấy con số này gọi là xác suất.
-Có điểm rồi thì chọn sao? Cách một: luôn lấy số cao nhất, lần nào cũng ra chữ đẹp. Cách hai: bốc thăm theo điểm. Chữ đẹp dễ trúng nhất, nhưng chữ nóng, chữ lạnh vẫn có cửa.
-Vì vậy, hỏi cùng một câu hai lần, bạn có thể nhận hai câu trả lời khác nhau. Lần sau nó bốc trúng chữ khác, vậy thôi.
-Điểm cao thì có chắc đúng không? Không đâu. Đó là mức mô hình tự ước lượng, từ những gì nó đã học. Nó tự tin chín mươi chín phần trăm mà vẫn sai được như thường.
-Ơ, tự tin vậy mà sai á?
-Nhớ ba điều này nhé. AI chấm xác suất, rồi mới chọn. Chọn cao nhất hay bốc thăm là tùy cài đặt. Và xác suất cao không phải là sự thật.
-Vậy AI tạo sinh khác AI lọc thư rác ở chỗ nào, và vì sao nó bùng nổ? Bản đầy đủ có trong mô tả và bình luận nhé.

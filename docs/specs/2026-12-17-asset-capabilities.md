@@ -293,7 +293,7 @@ Các lệnh dưới đây giữ đúng cú pháp trong skill docs. Chạy từ t
 HyperFrames; `REPO` là gốc repo `code-ladder`:
 
 ```sh
-REPO="$(git rev-parse --show-toplevel)"
+REPO="$(git rev-parse --show-toplevel)"; REPO="${REPO%/video-engine}"
 HF="node $REPO/.claude/skills/hyperframes/scripts/plugin-cli.mjs"
 ```
 

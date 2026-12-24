@@ -1,9 +1,0 @@
-Viết prompt giỏi mới chỉ là một phần tư của việc dùng AI giỏi!
-Trước khi ký tên vào một tờ giấy, bạn đọc kỹ rồi mới ký. Dùng AI cũng vậy, có bốn câu cần hỏi mình. Prompt chỉ nằm trong một câu thôi.
-Câu một: việc nào của mình, việc nào của AI? Câu hai: mình nói với nó đã đủ chưa? Viết prompt chính là câu hai này đó.
-Câu ba: kết quả này có dùng được không? Câu bốn: mình có dám đứng tên không? Hai câu này hay bị bỏ qua nhất, vì đọc thấy trơn tru là gửi luôn.
-Ví dụ Code Ladder nhờ AI viết thư xin nghỉ học. Prompt rất rõ: gửi ai, lý do gì, dưới một trăm chữ. Thư hay lắm, nhưng AI tự thêm câu: em bị sốt cao.
-Ơ, mình có sốt đâu!
-Prompt hay cỡ nào cũng không chặn được chi tiết đó. Phải có người đọc kỹ để thấy nó, rồi xoá đi, vì người ký tên dưới thư là bạn.
-Lần tới, bạn hỏi mình đủ bốn câu. Việc của ai? Nói đủ chưa? Dùng được không? Dám đứng tên không? Câu nào bạn hay quên nhất, thì tập câu đó trước.
-Có một phiếu tự chấm rất ngắn, giúp bạn biết mình yếu câu nào. Bản đầy đủ có trong mô tả và bình luận nhé.

@@ -1,9 +1,0 @@
-AI agent khác chatbot ở chỗ nào?
-Bạn nhờ chatbot tìm quán ăn chay còn chỗ tối nay. Nó gợi ý vài quán, rồi khuyên bạn gọi điện hỏi. Gọi điện, đặt bàn, bạn tự làm hết.
-Còn agent thì giống như nhờ một người đi tìm giúp. Quán đầu kín chỗ, nó tự chuyển sang quán thứ hai. Nó tự chọn bước tiếp theo.
-Agent chạy theo một vòng. Nghĩ xem bước tiếp theo là gì. Làm, tức là dùng công cụ, như tìm web, đọc lịch. Xem kết quả thật, rồi lặp lại, cho tới khi xong việc.
-Vì nó tự làm, lỗi cũng thành việc thật. Chatbot viết sai ngày, bạn sửa một chữ. Agent đặt vé sai ngày, bạn mất tiền thật.
-Có một cái bẫy: agent báo đã gửi thành công. Câu đó cũng là chữ do AI viết ra. Muốn chắc, hãy tự mở hộp thư đã gửi ra xem có thư đó không.
-Báo xong chưa chắc đã xong!
-Với mỗi việc, hỏi hai câu: có rút lại được không, có đụng tới người khác hay tới tiền không? Tìm web thì cứ để nó làm. Gửi email, trả tiền thì phải duyệt trước.
-Vậy chatbot thì trả lời, còn agent tự chọn bước và tự làm. Nên việc khó rút lại thì bạn duyệt trước. Bản đầy đủ ở mô tả và bình luận nhé!

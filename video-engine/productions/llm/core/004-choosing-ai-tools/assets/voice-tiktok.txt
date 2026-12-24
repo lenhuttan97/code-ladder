@@ -1,9 +1,0 @@
-Bật chế độ Suy nghĩ lên, AI vẫn không biết giá vàng hôm nay!
-Ứng dụng AI hay có hai nút này: Suy nghĩ, và Tìm web. Nhiều bạn bấm đại một nút, rồi ngồi chờ rất lâu mà vẫn nhận tin cũ.
-Bật Suy nghĩ, nó viết một phần nháp trước: chia nhỏ bài toán, thử vài hướng, rồi mới trả lời. Vì vậy bạn phải chờ lâu hơn.
-Nó hợp với việc nhiều bước, nhiều điều kiện, như xếp thời khoá biểu cho năm giáo viên. Còn dịch một đoạn, viết lại một câu, thì cứ để chế độ nhanh.
-Nhưng nghĩ lâu hơn không làm nó biết thêm chuyện gì mới. Hỏi giá vàng hôm nay, nó nháp cả trang giấy cũng vẫn không biết.
-Ủa, vậy nút kia để làm gì?
-Muốn tin mới thì bật Tìm web. Ứng dụng đi tìm vài trang, đưa cho nó đọc rồi mới trả lời. Trang tìm được cũng có thể sai, nên bạn mở nguồn ra xem ngày đăng nhé.
-Nhớ hai câu này. Cần tin mới không? Có thì bật Tìm web. Việc có nhiều bước ràng buộc nhau không? Có thì bật Suy nghĩ. Không cả hai thì khỏi bật gì.
-Còn một câu phải hỏi trước cả hai câu đó, vì sai là không rút lại được. Bản đầy đủ có trong mô tả và bình luận nhé.

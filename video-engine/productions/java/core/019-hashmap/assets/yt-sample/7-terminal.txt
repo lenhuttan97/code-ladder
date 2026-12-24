@@ -1,1 +1,0 @@
-Biên dịch rồi chạy chương trình. Kết quả in ra: and hai, bird một, cat một, dog một, the ba.

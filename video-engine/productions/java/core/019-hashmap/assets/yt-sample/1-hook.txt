@@ -1,1 +1,0 @@
-Bỏ vào HashMap rồi lấy lại bị null. Vì sao? Hôm nay mình gỡ đúng lỗi này.

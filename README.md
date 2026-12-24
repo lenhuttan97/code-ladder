@@ -64,7 +64,7 @@ tracks/<nhóm>/<track>/L<n>-<level>/<nnn>-<slug>/  một bài học
   code/                                    ví dụ chạy được, kèm test
   quiz.md                                  câu hỏi ôn tập
 news/<yyyy>/W<ww>.md                       tin công nghệ và repo trending theo tuần
-video-engine/                              package video tự chứa: productions/, scenes/, brand/, clips/, voice/
+video-engine/                              package video tự chứa (git riêng, chỉ ở máy): productions/, scenes/, brand/, clips/, voice/
 video-engine/productions/                  kịch bản video, asset, project HyperFrames của từng bài
 video-engine/scenes/                       cảnh 2D dùng lại (HyperFrames)
 video-engine/clips/                        clip Manim/Three.js khi bài cần

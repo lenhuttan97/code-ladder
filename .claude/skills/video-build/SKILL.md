@@ -13,7 +13,7 @@ only the lead sets `done`, with the evidence line.
 Names used below:
 
 ```sh
-REPO=$(git rev-parse --show-toplevel)
+REPO=$(git rev-parse --show-toplevel); REPO=${REPO%/video-engine}   # video-engine/ is its own Git repository
 HF="node $REPO/.claude/skills/hyperframes/scripts/plugin-cli.mjs"   # = npx hyperframes
 PROD=$REPO/video-engine/productions/<group>/<track>/<nnn>-<slug>
 P=$PROD/<fmt>                                    # the HyperFrames project

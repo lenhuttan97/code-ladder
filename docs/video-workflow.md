@@ -29,11 +29,11 @@ Mọi thứ chạy local trên CPU. Công cụ đã cài được ghi trong `AGE
 | 5 | Thu giọng đọc (VieNeu-TTS) | `cd video-engine/voice && uv run python tts.py ../productions/<track>/<slug>/assets/voice-tiktok.txt ../productions/<track>/<slug>/assets/voice-tiktok.wav --voice "Hải Đăng"` | `assets/voice-tiktok.wav` (lưu cạnh `assets/voice-tiktok.txt` trong production) | `scripted` |
 | 6 | Làm phụ đề | `npx hyperframes transcribe ../assets/voice-tiktok.wav --model small --language vi` (chạy trong `<format>/` của production) | transcript có mốc thời gian từng từ | `scripted` |
 | 7 | Điền biến vào cảnh | điền `data-variable-values` của mỗi scene từ transcript + slots trong `STORYBOARD-<fmt>.md` | dự án `<format>/` sẵn sàng render | `scripted` |
-| 8 | Render bản thảo | `npx hyperframes render --quality draft -o "$(git rev-parse --show-toplevel)/video-engine/out/<group>/L<n>-<level>/<group>-<track>-<nnn>-<slug>-<format>-draft.mp4"` | file MP4 draft | `scripted` |
+| 8 | Render bản thảo | `npx hyperframes render --quality draft -o "$(git rev-parse --show-toplevel)/out/<group>/L<n>-<level>/<group>-<track>-<nnn>-<slug>-<format>-draft.mp4"` | file MP4 draft | `scripted` |
 | 9 | Kiểm tra khung hình | `uv run python -m video_tools.frame_check <draft.mp4> --format <format>` | không có khung trống, frame 0 không trống, coverage hình chính ≥ 0.60, không đứng yên quá lâu | `scripted` |
 | 10 | Master âm lượng | `uv run python -m video_tools.loudness master <voice-mix.wav> <voice-mix-mastered.wav>` | `I ≈ -14 LUFS ± 1`, `TP ≤ -1.5 dBTP`; file mastered thay file giọng trộn trong project | `scripted` |
 | 11 | Xem trước | `npx hyperframes preview --background` (chạy trong `<format>/`) | link preview, Q duyệt | `scripted` |
-| 12 | Render chính thức | `npx hyperframes render --quality delivery -o "$(git rev-parse --show-toplevel)/video-engine/out/<group>/L<n>-<level>/<group>-<track>-<nnn>-<slug>-<format>.mp4"` | file MP4, `ffprobe` đúng thời lượng và kích thước (1920×1080 hoặc 1080×1920) | `recorded` |
+| 12 | Render chính thức | `npx hyperframes render --quality delivery -o "$(git rev-parse --show-toplevel)/out/<group>/L<n>-<level>/<group>-<track>-<nnn>-<slug>-<format>.mp4"` | file MP4, `ffprobe` đúng thời lượng và kích thước (1920×1080 hoặc 1080×1920) | `recorded` |
 | 13 | Đăng | Q đăng, ghi link vào front matter `lesson.md` (`video:`) | link video | `published` |
 
 `<track>` là tên đầy đủ `<nhóm>/<track>` (ví dụ `java/core`, `database/postgresql`); trong tên file render, `/` đổi thành `-` (`java-core-000-tiktok.mp4`). `<format>` là `youtube` hoặc `tiktok`. `<nnn>` là số bài học theo roadmap (ví dụ `000`). Thư mục bài học: `tracks/<track>/L<n>-<level>/<nnn>-<slug>/`. Thư mục production: `video-engine/productions/<track>/<nnn>-<slug>/`.
@@ -138,7 +138,7 @@ Bước 7 phụ thuộc vào bước 6 (cần transcript), không chạy song so
 Trong thư mục `<format>/` của production:
 
 ```sh
-OUT="$(git rev-parse --show-toplevel)/video-engine/out"
+OUT="$(git rev-parse --show-toplevel)/out"
 npx hyperframes render --quality draft -o "$OUT/<group>-<track>-<nnn>-<format>-draft.mp4"
 ```
 
@@ -173,7 +173,7 @@ Chạy trong thư mục `<format>/` của production. Gửi link cho Q. Q xem, g
 Trong thư mục `<format>/` của production:
 
 ```sh
-OUT="$(git rev-parse --show-toplevel)/video-engine/out"
+OUT="$(git rev-parse --show-toplevel)/out"
 npx hyperframes render --quality delivery -o "$OUT/<group>-<track>-<nnn>-<format>.mp4"
 ```
 

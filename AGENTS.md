@@ -80,6 +80,19 @@ through LeetCode problems. Python is the main language; where Java or Node.js
 differs, the lesson adds a "Khác ở Java và Node.js" section with short
 snippets. Link each problem and paraphrase it; never copy LeetCode statement text.
 
+## Two Git repositories
+
+`video-engine/` is its own Git repository (Q, 2026-12-25): local only, no remote, ignored
+by this one. Its path does not change, so every tool works as before.
+
+- Commit video files (scripts, storyboards, scenes, tools) with `git -C video-engine …`;
+  commit lessons, docs, `INDEX.md` and skills here.
+- A change that touches both needs one commit in each repository.
+- Do not add a remote to `video-engine/` or track its files here unless Q asks.
+- Do not check out a commit older than 2026-12-25 in this checkout: Git would overwrite
+  `video-engine/`. Use `git show`, or a worktree.
+- A search from the root that respects `.gitignore` skips `video-engine/`: search inside it.
+
 ## Reuse and index
 
 `INDEX.md` lists the main tools, media and rendered videos of this project.
@@ -94,7 +107,7 @@ snippets. Link each problem and paraphrase it; never copy LeetCode statement tex
    (lessons) or `video-engine/tools/` (video), never only in `.worktrees/`,
    `/tmp` or a scratch folder. Resolve paths from the repo root, not from an
    absolute path.
-4. **Record it in the same commit.** A new or changed main tool or a rendered
+4. **Record it in the same commit** (or its pair in the other repository). A new or changed main tool or a rendered
    video: `INDEX.md`. An image, icon, illustration, photo, clip, SFX or music:
    `video-engine/library/index.json` with source URL and license, then
    `video_tools.library check`. A scene: `video-engine/schema/scene-catalog.json`.
