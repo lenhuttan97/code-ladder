@@ -500,7 +500,7 @@ catalog_version: 1
 - camera: drift
 - voiceover: "Làm chung một bài. Màn hình cần hiện ba dòng: Bắt đầu, rồi một câu nói Python chạy file từ trên xuống, cuối cùng là Kết thúc. Bạn cần mấy lệnh print, xếp theo thứ tự nào? Bấm dừng và thử viết."
 - hold: 5s
-- slots: {"board.layout": "rows", "board.title": "In ba dòng đúng thứ tự", "board.kicker": "LÀM CHUNG", "board.items": [{"t": "Bắt đầu", "at": "Bắt đầu, rồi", "icon": "file", "c": 1}, {"t": "Python chạy từ trên xuống", "at": "một câu nói", "icon": "repeat", "c": 2}, {"t": "Kết thúc", "at": "cuối cùng là", "icon": "check", "c": 3}]}
+- slots: {"board.layout": "rows", "board.title": "In ba dòng đúng thứ tự", "board.kicker": "LÀM CHUNG", "board.items": [{"t": "Bắt đầu", "at": "Bắt đầu, rồi", "icon": "file", "c": 1}, {"t": "Python chạy từ trên xuống", "at": "một câu nói", "icon": "repeat", "c": 2}, {"t": "Kết thúc", "at": "cuối cùng là", "icon": "file", "c": 3}]}
 - beats: "Bắt đầu, rồi" → Bắt đầu; "một câu nói" → Python chạy từ trên xuống; "cuối cùng là" → Kết thúc
 
 ## Scene 46 — Đáp án ba dòng

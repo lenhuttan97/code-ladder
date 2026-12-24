@@ -53,9 +53,9 @@ Thứ tự: bài 001 (hai bản) trước, gửi lead duyệt rồi mới viết
 | 003 data-types | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 61 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 546 s | `check_storyboard` thoát 0, không in dòng nào |
 | 004 operators | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 63 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 552 s | `check_storyboard` thoát 0, không in dòng nào |
 | 005 strings | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 63 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 577 s | `check_storyboard` thoát 0, không in dòng nào |
-| 006 input-and-cast | todo | todo | |
-| 007 conditionals | todo | todo | |
-| 008 match-case | todo | todo | |
-| 009 loops | todo | todo | |
-| 010 lists | todo | todo | |
-| 011 project-number-guess | todo | todo | |
+| 006 input-and-cast | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 60 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 522 s | `check_storyboard` thoát 0, không in dòng nào |
+| 007 conditionals | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 60 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 526 s | `check_storyboard` thoát 0, không in dòng nào |
+| 008 match-case | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 60 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 520 s | `check_storyboard` thoát 0, không in dòng nào |
+| 009 loops | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 61 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 532 s | `check_storyboard` thoát 0, không in dòng nào |
+| 010 lists | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 63 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 534 s | `check_storyboard` thoát 0, không in dòng nào |
+| 011 project-number-guess | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 66 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 538 s | `check_storyboard` thoát 0, không in dòng nào |

@@ -26,12 +26,12 @@ Tông xanh và vàng theo logo Python, mức L0 (Q đã chọn, không đổi m�
 | 003 Kiểu dữ liệu | Vì sao 42 khác "42" | cộng chuỗi với số bị lỗi | bốn kiểu, `type`; cộng và nối; `int`, `float`, `str`; `TypeError`, `ValueError`; `bool`; các lượt đoán, tìm lỗi | tờ tiền thật và chữ "năm mươi nghìn" trên giấy |
 | 004 Toán tử | `/` và `//` khác nhau chỗ nào | `=` và `==` | bảy phép số học; thứ tự; so sánh; and, or, not; chia cho 0, sai kiểu; các lượt làm chung | chia bánh: mỗi người mấy chiếc, dư mấy chiếc |
 | 005 Chuỗi | Chữ đầu tiên nằm ở số mấy | sửa một chữ trong chuỗi bị lỗi | chỉ số, chỉ số âm; cắt; nối, lặp; so sánh, `in`; f-string; bất biến; ba lỗi | đoàn tàu đánh số toa |
-| 006 input | Nhập 18 mà máy tưởng là chữ | quên ép kiểu | `input` luôn trả chuỗi; `int`, `float`; ba lỗi | quầy lễ tân ghi lại mọi thứ bằng chữ |
-| 007 if | Vì sao thứ tự `elif` quan trọng | nhánh rộng che nhánh hẹp | `if`; `elif` từ trên xuống; thụt lề là cú pháp | bảo vệ soát vé từng cửa |
-| 008 match | Khi nào `match` gọn hơn `elif` | tên biến trong `case` luôn khớp | chọn nhánh; `_`; gộp `\|`; guard; cặp giá trị | máy phân loại thư |
-| 009 Vòng lặp | Vì sao chương trình chạy mãi không dừng | quên đổi biến | `while`; `for` và `range`; `break`, `continue`; cộng dồn | chạy vòng quanh sân, đếm vòng |
-| 010 List | Sửa `b` mà `a` cũng đổi | hai tên, một list | tạo, cắt; thêm, xoá; duyệt; chép bằng `a[:]` | hai nhãn dán trên một tủ |
-| 011 Đoán số | Máy nghĩ ra số bí mật thế nào | seed cố định thì "ngẫu nhiên" lặp lại | số bí mật; vòng lặp trò chơi; lịch sử; giới hạn lượt | trò đoán số lớn hơn, nhỏ hơn |
+| 006 input | Gõ 20 mà máy tưởng là chữ | quên ép kiểu | `input` và lời nhắc; luôn trả chuỗi; `int`, `float`; `TypeError`, `ValueError`; các lượt đoán, tự làm | quầy lễ tân ghi lại mọi thứ bằng chữ |
+| 007 if | Vì sao thứ tự `elif` quan trọng | nhánh rộng che nhánh hẹp | `if`, `else`, `elif` từ trên xuống; thụt lề; ba lỗi; các lượt đoán, tự làm | bảo vệ soát vé từng cửa |
+| 008 match | Khi nào `match` gọn hơn `elif` | tên biến trong `case` luôn khớp | `match`, `case`; `_`; gộp `\|`; guard; cặp giá trị; ba lỗi | máy phân loại thư |
+| 009 Vòng lặp | Vì sao chương trình chạy mãi không dừng | quên đổi biến | `while`; `for` và `range`; cộng dồn; `break`, `continue`; ba lỗi | chạy vòng quanh sân, đếm vòng |
+| 010 List | Sửa `b` mà `a` cũng đổi | hai tên, một list | tạo, đọc, cắt; thêm, xoá, sửa, sắp xếp; duyệt; chép; ba lỗi | hai nhãn dán trên một tủ |
+| 011 Đoán số | Máy nghĩ ra số bí mật thế nào | seed cố định thì "ngẫu nhiên" lặp lại | `random`; vòng lặp trò chơi; lịch sử; giới hạn lượt; ba lỗi | trò đoán số lớn hơn, nhỏ hơn |
 
 ## Lưu ý riêng
 

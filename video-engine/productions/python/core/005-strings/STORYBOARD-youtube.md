@@ -336,7 +336,7 @@ catalog_version: 1
 - camera: drift
 - voiceover: "Một bạn nói: ha nhân ba ra hahaha, vậy ha cộng ba cũng ra hahaha. Bạn đồng ý không? Nếu không thì máy sẽ làm gì với dòng cộng? Nhớ lại bài kiểu dữ liệu, bấm dừng rồi trả lời."
 - hold: 4s
-- slots: {"board.layout": "rows", "board.title": "Đoán cộng và nhân", "board.kicker": "THỬ NGAY", "board.items": [{"t": "\"ha\" * 3", "at": "ha nhân ba", "icon": "check", "c": "ok"}, {"t": "\"ha\" + 3", "at": "ha cộng ba", "icon": "question", "c": 6}, {"t": "Máy làm gì?", "at": "máy sẽ làm gì", "icon": "question", "c": 1}]}
+- slots: {"board.layout": "rows", "board.title": "Đoán cộng và nhân", "board.kicker": "THỬ NGAY", "board.items": [{"t": "\"ha\" * 3", "at": "ha nhân ba", "icon": "repeat", "c": 1}, {"t": "\"ha\" + 3", "at": "ha cộng ba", "icon": "question", "c": 6}, {"t": "Máy làm gì?", "at": "máy sẽ làm gì", "icon": "question", "c": 1}]}
 - beats: "ha nhân ba" → "ha" * 3; "ha cộng ba" → "ha" + 3; "máy sẽ làm gì" → Máy làm gì?
 
 ## Scene 31 — Đáp án ha cộng ba

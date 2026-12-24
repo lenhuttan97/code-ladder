@@ -567,7 +567,7 @@ catalog_version: 1
 - camera: drift
 - voiceover: "Bài cho bạn. Tạo hai biến cho một con thú cưng: tên là Miu, tuổi là hai. In ra hai dòng, mỗi dòng có nhãn chữ đứng trước. Xong thì đổi tuổi và chạy lại, chỉ sửa đúng một chỗ."
 - hold: 3s
-- slots: {"board.layout": "rows", "board.title": "Thú cưng của bạn", "board.kicker": "TỰ LÀM", "board.items": [{"t": "pet_name: Miu", "at": "tên là Miu", "icon": "heart", "c": 6}, {"t": "pet_age: 2", "at": "tuổi là hai", "icon": "data", "c": 6}, {"t": "In hai dòng có nhãn", "at": "In ra hai dòng", "icon": "file", "c": 1}, {"t": "Đổi tuổi, sửa một chỗ", "at": "đổi tuổi", "icon": "repeat", "c": "ok"}]}
+- slots: {"board.layout": "rows", "board.title": "Thú cưng của bạn", "board.kicker": "TỰ LÀM", "board.items": [{"t": "pet_name: Miu", "at": "tên là Miu", "icon": "heart", "c": 6}, {"t": "pet_age: 2", "at": "tuổi là hai", "icon": "data", "c": 6}, {"t": "In hai dòng có nhãn", "at": "In ra hai dòng", "icon": "file", "c": 1}, {"t": "Đổi tuổi, sửa một chỗ", "at": "đổi tuổi", "icon": "repeat", "c": 2}]}
 - beats: "tên là Miu" → pet_name: Miu; "tuổi là hai" → pet_age: 2; "In ra hai dòng" → In hai dòng có nhãn; "đổi tuổi" → Đổi tuổi, sửa một chỗ
 
 ## Scene 52 — Giá và số lượng
