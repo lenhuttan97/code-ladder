@@ -409,7 +409,7 @@ catalog_version: 1
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: "Vẫn như cũ. apply to all gom kết quả vào result, là một list mới sinh ra trong hàm, chứ không ghi ngược vào prices. Vì thế một danh sách gốc dùng lại được cho bao nhiêu cách đổi giá cũng được."
-- slots: {"code.file": "tracks/python/core/L1-junior/014-scope-and-lambda/code/price_changes.py", "code.highlight": "2,6,21", "code.lang": "python", "code.output": "Giá gốc: [50000, 120000, 80000]"}
+- slots: {"code.file": "tracks/python/core/L1-junior/014-scope-and-lambda/code/price_changes.py", "code.highlight": "2,5,21", "code.lang": "python", "code.output": "Giá gốc: [50000, 120000, 80000]"}
 
 ## Scene 38 — Chạy cả file
 

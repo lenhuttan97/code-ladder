@@ -400,7 +400,7 @@ catalog_version: 1
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: "Là một timedelta, và thuộc tính days cho ra số ngày, ở đây là một. Phép so submitted lớn hơn deadline chạy được vì cả hai mốc đều không có múi giờ. Ta chỉ quan tâm tới ngày. Trễ bao nhiêu giờ cũng tính được từ khoảng đó."
-- slots: {"code.file": "tracks/python/core/L1-junior/021-datetime-zoneinfo/code/we_do_deadline.py", "code.highlight": "7,11-13", "code.lang": "python", "code.output": "Trễ 1 ngày"}
+- slots: {"code.file": "tracks/python/core/L1-junior/021-datetime-zoneinfo/code/we_do_deadline.py", "code.highlight": "7,10-11", "code.lang": "python", "code.output": "Trễ 1 ngày"}
 
 ## Scene 37 — Đoán vì sao truyền now
 

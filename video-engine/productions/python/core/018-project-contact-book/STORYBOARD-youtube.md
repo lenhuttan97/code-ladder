@@ -202,7 +202,7 @@ catalog_version: 1
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: "Ra một. Ba lần sai đều bị từ chối và không để lại gì. File kiểm tra này chạy lại bao nhiêu lần cũng cho kết quả như nhau, không phải gõ từng lệnh vào chương trình để thử các trường hợp sai."
-- slots: {"code.file": "tracks/python/core/L1-junior/018-project-contact-book/code/check_contacts.py", "code.highlight": "3-12,14", "code.lang": "python", "code.output": "Số người: 1"}
+- slots: {"code.file": "tracks/python/core/L1-junior/018-project-contact-book/code/check_contacts.py", "code.highlight": "3-11,13", "code.lang": "python", "code.output": "Số người: 1"}
 
 ## Scene 19 — Chạy kiểm tra
 
@@ -310,7 +310,7 @@ catalog_version: 1
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: "Dùng lại find phone. Nó vừa kiểm tra tên vừa trả về số, rồi del contacts name, rồi return số đó. Nhờ vậy thông báo lỗi của lệnh xoá giống hệt lệnh tìm, và không phải viết hai lần cùng một kiểm tra."
-- slots: {"code.file": "tracks/python/core/L1-junior/018-project-contact-book/code/we_do_remove.py", "code.highlight": "4-7,11-17", "code.lang": "python", "code.output": "Đã xóa số: 0901234567\n{'Minh': '0907654321'}\nLỗi: không tìm thấy Lan"}
+- slots: {"code.file": "tracks/python/core/L1-junior/018-project-contact-book/code/we_do_remove.py", "code.highlight": "4-7,11-16", "code.lang": "python", "code.output": "Đã xóa số: 0901234567\n{'Minh': '0907654321'}\nLỗi: không tìm thấy Lan"}
 
 ## Scene 29 — Đoán int số điện thoại
 

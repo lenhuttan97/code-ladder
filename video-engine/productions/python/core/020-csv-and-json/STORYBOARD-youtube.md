@@ -318,7 +318,7 @@ catalog_version: 1
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: "Phần đọc dùng DictReader. Dòng tên cột không bị tính là dữ liệu, vì nó đã được lấy làm khoá. Mỗi dòng cộng điểm đã đổi bằng float và đếm thêm một. Trung bình ra bảy phẩy bảy lăm. Đọc cũng truyền newline rỗng như lúc ghi."
-- slots: {"code.file": "tracks/python/core/L1-junior/020-csv-and-json/code/we_do_scores_csv.py", "code.highlight": "13-19", "code.lang": "python", "code.output": "Trung bình: 7.75"}
+- slots: {"code.file": "tracks/python/core/L1-junior/020-csv-and-json/code/we_do_scores_csv.py", "code.highlight": "11-17", "code.lang": "python", "code.output": "Trung bình: 7.75"}
 
 ## Scene 30 — Đoán khoá số
 

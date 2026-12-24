@@ -424,7 +424,7 @@ catalog_version: 1
 - layout: .is-wide, nội dung trong x 160–1760, y 90–950
 - camera: drift
 - voiceover: "Mười ba. Lan ba chữ, Minh bốn, Hoa ba, cộng lại mười, rồi thêm ba ký tự xuống dòng. Ký tự xuống dòng không nhìn thấy trên màn hình nhưng vẫn nằm trong file và vẫn được đếm. len đếm ký tự, không đếm byte."
-- slots: {"code.file": "tracks/python/core/L1-junior/019-file-io/code/you_do_1_write.py", "code.highlight": "1-7", "code.lang": "python", "code.output": "13"}
+- slots: {"code.file": "tracks/python/core/L1-junior/019-file-io/code/you_do_1_write.py", "code.highlight": "1-6", "code.lang": "python", "code.output": "13"}
 
 ## Scene 39 — Tự làm lọc dòng lỗi
 
