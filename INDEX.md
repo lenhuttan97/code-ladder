@@ -63,4 +63,5 @@ Bộ cũ `tools/lesson-l2/`, `tools/lesson-l3/`, `tools/lesson-l4/` giữ để 
 | python/core 001 | ngắn | `python/L0-beginner/python-core-001-install-and-run-tiktok.mp4` | chờ Q duyệt |
 | python/core 002 | ngắn | `python/L0-beginner/python-core-002-hello-world-tiktok.mp4` | chờ Q duyệt |
 | python/core 003 | ngắn | `python/L0-beginner/python-core-003-data-types-tiktok.mp4` | chờ Q duyệt |
+| python/core 001 | dài | `python/L0-beginner/python-core-001-install-and-run-youtube.mp4` | chờ Q duyệt, có `.srt` |
 | mọi cảnh | 9:16 | `demo/gallery.mp4` | mẫu |
