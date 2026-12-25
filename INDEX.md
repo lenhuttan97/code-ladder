@@ -9,7 +9,7 @@ video. Quy tắc nằm ở `AGENTS.md`, mục "Reuse and index".
 |---|---|---|
 | Viết, dựng, kiểm bài học | `tools/lesson-rest/` (`mk.py`, `snap.sh`, `check.sh`, `lint.sh`, `accept.sh`) | `tools/lesson-rest/README.md` |
 | Khung code, Docker image cho bài học | `tools/lesson-rest/templates/`, `tools/lesson-rest/img/` | `tools/lesson-rest/README.md` |
-| Tạo, dựng, kiểm video | `video-engine/tools/video_tools/` (`scaffold`, `fill_storyboard`, `check_storyboard`, `build_project`, `retime`, `xfade`, `frame_check`, `loudness`, `srt`, `library`, `approve`) | `AGENTS.md`, "Installed tools" |
+| Tạo, dựng, kiểm video | `video-engine/tools/video_tools/` (`scaffold`, `fill_storyboard`, `check_storyboard`, `build_project`, `retime`, `xfade`, `frame_check`, `loudness`, `srt`, `library`, `retake`, `approve`) | `AGENTS.md`, "Installed tools" |
 | Dựng và render một video bằng hai lệnh; hướng dẫn cho worker và người kiểm | `video-engine/tools/video.sh` (`build`, `render`), `WORKER.md`, `REVIEWER.md` | `video-engine/tools/WORKER.md` |
 | Giọng đọc | `video-engine/voice/tts.py` | `video-engine/voice/README.md` |
 | Cắt, ghép footage | `.claude/skills/ffmpeg-skill/` | `AGENTS.md`, "Footage tools" |
