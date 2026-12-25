@@ -61,4 +61,5 @@ Bộ cũ `tools/lesson-l2/`, `tools/lesson-l3/`, `tools/lesson-l4/` giữ để 
 | java/core 019 | ngắn | `demo/java-core-019-hashmap-tiktok.mp4` | mẫu |
 | java/core 019 | dài | `demo/java-core-019-hashmap-youtube-sample.mp4` | mẫu, có `.srt` |
 | python/core 001 | ngắn | `python/L0-beginner/python-core-001-install-and-run-tiktok.mp4` | đang render lại (sai tên ở cảnh cuối) |
+| python/core 002 | ngắn | `python/L0-beginner/python-core-002-hello-world-tiktok.mp4` | chờ Q duyệt |
 | mọi cảnh | 9:16 | `demo/gallery.mp4` | mẫu |
