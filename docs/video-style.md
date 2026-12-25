@@ -238,6 +238,53 @@ Camera:
 - Không hai tween trên cùng một thuộc tính (một scene đã có zoom riêng thì bỏ
   drift).
 
+### Câu hỏi, khoảng dừng và đáp án
+
+Áp dụng cho mọi video của mọi track (Q, 2026-12-25 và 2026-12-26).
+
+1. **Ba nhịp, hai cảnh.** Cảnh hỏi đọc câu hỏi rồi dừng; cảnh ngay sau là đáp án. Không
+   gộp hỏi và đáp vào một cảnh: đáp án sẽ hiện trước khi người xem kịp nghĩ.
+2. **Dừng 1–2 giây, có tiếng đồng hồ nhỏ.** Viết `- hold: 1s clock` ở cảnh hỏi; công cụ tự
+   đặt tiếng, âm lượng Q đã duyệt nên không đổi. Mọi lời có "bấm dừng", "thử đoán" đều cần
+   dòng này. `- hold: 1s` không có `clock` chỉ dùng cho cảnh không hỏi gì.
+3. **Không kéo dài khoảng dừng để đủ thời lượng.** Video ngắn hơn mức tối thiểu thì thêm ví
+   dụ hoặc câu hỏi mới. Hai cảnh `hold` không đứng liền nhau, và không đặt `hold` ngay
+   trước intro: khoảng lặng cộng lại sẽ quá 2 giây.
+4. **Hỏi mấy món, đáp đủ từng ấy món**, cả trong lời lẫn trên hình. Câu "Ôn nhanh ba câu"
+   phải được đáp "Câu một… Câu hai… Câu ba…", không thay bằng đoạn tóm tắt chung.
+5. **Đáp án đặt ở chỗ dễ thấy:** một dòng của `board`, hoặc tiêu đề cảnh ("Tổng bằng 10").
+   Cảnh code dùng `code.title`. `board.verdict` chỉ hiện ở kiểu `versus`.
+6. **Cảnh hỏi không lộ đáp án** bằng màu, icon hay chữ. Ở cảnh đáp: xanh là đúng, đỏ là sai.
+
+Trước khi dựng, in phiếu cặp hỏi–đáp để soát: `uv run python -m video_tools.answer_pairs
+<group>/<track> <thư mục>`. Tiêu chí của người kiểm: `video-engine/tools/REVIEWER.md`, 8m.
+
+### Khi nào dùng 3D
+
+Dùng cảnh `scene-3d` khi **chiều sâu, lớp chồng hoặc việc di chuyển** giúp hiểu nhanh hơn
+bảng 2D. Thử hỏi: "bỏ chuyển động đi thì người xem có mất ý không?". Không mất thì dùng `board`.
+
+| Ý cần giải thích | Kiểu | Ví dụ đã dựng |
+|---|---|---|
+| Lớp trên gọi lớp dưới, việc nặng nằm ở dưới | `stack` | Python 000: Python, thư viện C++, GPU |
+| Xét lần lượt từ trên xuống, dừng ở chỗ đúng đầu tiên | `stack`, bi rơi | Python 007, 008: `if`/`elif`, `match`; 014: tìm tên biến; 028: tìm ở lớp cha |
+| Tên trỏ sang giá trị khác, hai tên trỏ chung một thứ | `boxes` + `tags` | Python 002: gán lại, đổi chỗ hai biến; 010, 027: `b = a` |
+| Vị trí, chỉ số, đoạn cắt | `boxes` có `s` là chỉ số | Python 005: chỉ số từ 0; 010: `fruits[1:3]` |
+| Phần tử nào được lấy, phần tử nào bị bỏ | `boxes`, màu `ok` / `warn` | Python 009: `break`, `continue`; 013: set bỏ trùng |
+| Chuỗi dài dần từng bước | `boxes` | LLM 001: mỗi vòng thêm một mẩu chữ |
+
+Gợi ý cho track khác, chưa dựng thử: `database` chỉ mục và trang dữ liệu; `queue` tin nhắn
+nằm trong hàng, partition và offset; `java` stack và heap; `nodejs` hàng đợi của event loop;
+`dsa` con trỏ trái/phải trên mảng, ngăn xếp; `git` nhánh là nhãn gắn trên commit.
+
+- **Không dùng** cho danh sách, so sánh hai bên, con số, hội thoại, hay chỉ để cho đẹp. Bài
+  không có ý nào hợp thì không có cảnh 3D (LLM 006 và 012).
+- **Giới hạn:** bản dài tối đa 4 cảnh, bản ngắn 1 cảnh; `stack` 2–4 lớp, `boxes` 1–8 khối
+  (bản 9:16 tối đa 5). Chữ trên khối thật ngắn, đọc được trong một giây.
+- Khối phải sáng đúng từ đang đọc (`at`), nhãn chỉ đúng khối, không khối nào che chữ.
+- Xem thử trước khi dựng: `video-engine/tools/lead.sh snap <track> youtube <bài>:<cảnh>`.
+  Slot và ví dụ: `video-engine/scenes/scene-3d/spec.md`.
+
 ### Tiêu đề và thumbnail
 
 - Tiêu đề theo các mẫu ở mục "Tiêu đề" phía trên; thêm mẫu "X chạy thế nào
@@ -261,9 +308,8 @@ Camera:
   lặp lại ở đây.
 - Âm thanh và chuyển cảnh theo spec §5.4 (whoosh 400–500 ms đỉnh đúng khung
   cắt, tối đa 1 SFX mỗi 4–5 s). Không dùng nhạc nền (BGM): chỉ giọng đọc và SFX.
-- Khoảng dừng sau câu hỏi: 1–2 giây, kèm tiếng đồng hồ nhỏ (Q, 2026-12-25). Trong
-  STORYBOARD viết `- hold: 1s clock`; công cụ tự đặt tiếng. Không kéo dài khoảng dừng
-  để đủ thời lượng video.
+- Khoảng dừng sau câu hỏi: 1–2 giây, kèm tiếng đồng hồ nhỏ. Xem mục "Câu hỏi, khoảng
+  dừng và đáp án".
 - Video dài (YouTube) không đốt phụ đề vào hình: bỏ host `captions`, xuất file
   `.srt` bằng `video_tools.srt` để tải lên khi đăng.
 - Lời đầu tiên bắt đầu sau ít nhất 0,2 s, để không mất âm đầu.

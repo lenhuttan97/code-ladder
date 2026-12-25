@@ -151,6 +151,10 @@ as a full SDD run, tracked in `video-engine/productions/<group>/<track>/<nnn>-<s
   Python is done (night blue with logo blue and yellow; one look for all its levels and
   frameworks, Q 2026-12-24). Details: `docs/video-style.md`, "Theme theo phần
   đang làm".
+- **Questions and 3D** (Q, 2026-12-26), every track: after a question pause 1–2 s with the soft
+  clock (`- hold: 1s clock`), then a separate scene that answers every item asked, in voice and
+  on screen. Use `scene-3d` where depth, layers or movement explain faster than 2D. Rules and
+  examples: `docs/video-style.md`, "Câu hỏi, khoảng dừng và đáp án" and "Khi nào dùng 3D".
 - **Never pad.** A video must not drag or bore the viewer: each scene brings a new idea,
   example or question. Cut a scene that only repeats an earlier one, even when the video
   gets shorter. Below 8 minutes, add content, never filler. Details: `docs/video-style.md`, "Độ dài".

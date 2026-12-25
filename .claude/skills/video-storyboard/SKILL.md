@@ -32,7 +32,7 @@ Commands run from `video-engine/tools/` unless stated.
 |---|---|---|
 | Anything 2D: text, cards, code, terminal, flow, compare, numbers | HyperFrames scenes in `video-engine/scenes/hyperframes/` | default; see `gallery/` for each scene |
 | A formula that builds up symbol by symbol | `formula` (ManimCE) | write `Text` objects (no LaTeX installed) in `video-engine/clips/manim/<name>.py` like `formula_hash_index.py`, one `Scene` class named after the idea (`BigONSquared`); render `uv run manim -qh --transparent --format webm <name>.py <Scene>` (run in `clips/manim/`); WebM VP9 keeps alpha (a `.mov` does not play with alpha in Chromium); the clip goes to `<fmt>/assets/`; slot `formula.clip` = `assets/<name>.webm` (relative to the project) |
-| Space, layers or movement 2D cannot show (layers of a system, a name moving to another value, indexed cells) | `scene-3d` (Three.js, in-page, seek-safe) | slots, limits and an example in `video-engine/scenes/scene-3d/spec.md`: model `stack` or `boxes`, items light up on their word (`at`); works in 16:9 and 9:16 (`boxes`: at most 5 cells in 9:16); at most four in a long video, one in a short one |
+| Space, layers or movement 2D cannot show (layers of a system, a name moving to another value, indexed cells) | `scene-3d` (Three.js, in-page, seek-safe) | slots, limits and an example in `video-engine/scenes/scene-3d/spec.md`: model `stack` or `boxes`, items light up on their word (`at`); works in 16:9 and 9:16 (`boxes`: at most 5 cells in 9:16); at most four in a long video, one in a short one. Which idea fits which model: `docs/video-style.md`, "Khi nào dùng 3D" |
 | Another 3D or effect | HyperFrames registry | `node <repo>/.claude/skills/hyperframes/scripts/plugin-cli.mjs catalog --query "<idea>" --json`, then restyle to the kit |
 
 ## Scenes with several items: `board`
@@ -57,6 +57,8 @@ person on screen is always the mascot, named Code Ladder.
   by `xfade`); intro has its own typing/click/sting; at most one other SFX per
   4–5 s, anchored to a word (`sound: <library id> @ "<word>"`). After a question
   write `- hold: 1s clock`: a pause of about 2 s with a soft clock (never longer).
+  The next scene is the answer and shows every item asked (`docs/video-style.md`,
+  "Câu hỏi, khoảng dừng và đáp án").
 - **Captions**: short video burns captions in; long video has none in the
   picture (an `.srt` is exported in Step 21).
 
