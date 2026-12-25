@@ -54,6 +54,8 @@ Trước khi dựng 008–011 và 021–029, lead phải xong hai việc soát:
 | Dựng và kiểm | `sonnet-1`, `sonnet-2` (SendMessage) | cổng 1 và 2 theo `REVIEWER.md`; không commit |
 | Việc nhỏ | OpenCode `t36` (tốt), `t37` (hay báo xong sai) qua `hc send` | chỉ đọc và ghi phiếu; lead kiểm lại |
 
+Lúc dừng, phiên của `sonnet-1`, `sonnet-2` và `t36` đã đóng. Mở phiên mới thì gửi cho họ file này
+cùng `video-engine/tools/REVIEWER.md` (người kiểm) hoặc `WORKER.md` (thợ dựng).
 Id terminal đổi theo phiên: tìm bằng `hc ls --table`. Cả hai sonnet chạy chung tối đa 2 lệnh
 nặng cùng lúc, 3 khi tải máy dưới 12.
 
