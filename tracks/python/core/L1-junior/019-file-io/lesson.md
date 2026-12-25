@@ -54,7 +54,9 @@ thì dữ liệu có thể chưa được ghi hết xuống ổ đĩa.
 
 Duyệt file bằng `for line in file:` để lấy từng dòng; cách này không nạp cả file
 vào bộ nhớ. Mỗi `line` còn ký tự xuống dòng ở cuối, bỏ bằng `line.strip()`. Muốn
-lấy hết thành một chuỗi thì dùng `file.read()`.
+lấy hết thành một chuỗi thì dùng `file.read()`. File đang mở nhớ vị trí đã đọc tới,
+nên gọi `file.read()` lần thứ hai chỉ nhận chuỗi rỗng; cần dùng lại thì cất vào một
+biến.
 
 File trên ổ đĩa là các byte. **Bảng mã** (encoding) là quy tắc đổi giữa byte và
 chữ. Tiếng Việt nên dùng UTF-8. Từ Python 3.15, `open` mặc định dùng UTF-8; các

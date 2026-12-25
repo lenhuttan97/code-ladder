@@ -91,6 +91,9 @@ Vì sao viết thế này?
 - Kiểm tra hết rồi mới gán `contacts[name] = phone` ở dòng cuối. Có lỗi thì danh
   bạ không bị sửa dở.
 - `isdecimal()` trả về `True` khi chuỗi chỉ gồm chữ số.
+- `add_contact` cắt khoảng trắng ở tên còn `find_phone` thì chưa, nên tìm `"Lan "`
+  sẽ báo không tìm thấy. Muốn chịu được lỗi gõ này, thêm `name = name.strip()` vào
+  đầu `find_phone`: thêm và tìm phải làm sạch tên theo cùng một cách.
 - Hàm không trả về gì: dict sửa được tại chỗ nên chỗ gọi thấy ngay thay đổi.
 
 ## Bước 2: kiểm tra phần xử lý

@@ -44,11 +44,17 @@ dung của nó:
 Tránh `from pricing import *`: nó đổ mọi tên vào file của bạn, đọc code không
 biết tên nào từ đâu và dễ đè lên nhau.
 
+Một tên chỉ trỏ tới một thứ: lấy `add_tax` bằng `from`, rồi tự viết thêm một hàm
+`add_tax` thì hàm viết sau được dùng, Python không nhắc gì. Cần cả hai thì viết
+`import pricing` và gọi `pricing.add_tax`.
+
 ## 2. Python tìm module ở đâu
 
 Khi chạy `python3 app.py`, Python tìm trong thư mục chứa `app.py` trước (trừ vài
 module nạp sẵn cùng Python), rồi tới thư viện chuẩn và các package đã cài. Đặt
-hai file cạnh nhau là `import` được.
+hai file cạnh nhau là `import` được. Nơi bạn đứng gõ lệnh không được tính: chạy
+`python3 shop/shop_app.py` trong khi `pricing.py` nằm ngoài thư mục `shop/` thì báo
+`ModuleNotFoundError`.
 
 ## 3. `import` chạy cả file
 
