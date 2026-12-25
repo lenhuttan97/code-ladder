@@ -222,7 +222,7 @@ hình của video ngắn; video dài không đốt phụ đề, xem mục âm th
 
 | | Video dài | Video ngắn |
 |---|---|---|
-| Một cảnh dài | 10–25 s | 6–12 s |
+| Một cảnh dài | 10–25 s; cảnh hỏi (`hold: 1s clock`) được ngắn tới 6 s | 6–12 s |
 | Khung đứng yên tối đa | 4 s | 3 s |
 | Có thay đổi trên màn hình | mỗi 3–5 s | mỗi 1,5–3 s |
 
