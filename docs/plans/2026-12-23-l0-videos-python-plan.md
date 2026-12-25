@@ -97,7 +97,7 @@ Bài khác: lead quyết định khi soát kịch bản và ghi thêm vào bản
 
 | Bài | Ngắn | Dài | Bằng chứng |
 |---|---|---|---|
-| 000 what-is-python | **xong**, 62.7 s, -14.0 LUFS, -4.2 dBTP, lead duyệt 2026-12-25, chờ Q | dựng lại với khoảng dừng ngắn (bản trước đã đạt nhưng dừng quá lâu) | `check_storyboard` thoát 0, không in dòng nào |
+| 000 what-is-python | **xong**, 62.7 s, -14.0 LUFS, -4.2 dBTP, lead duyệt 2026-12-25, chờ Q | **xong**, 496.0 s, -14.0 LUFS, -3.4 dBTP, lead duyệt 2026-12-25, chờ Q | `check_storyboard` thoát 0, không in dòng nào |
 | 001 install-and-run | **xong**, 60.9 s, -14.0 LUFS, -4.0 dBTP, lead duyệt 2026-12-25, chờ Q | dựng lại với khoảng dừng ngắn (bản trước đã đạt nhưng dừng quá lâu) | `check_storyboard` thoát 0, không in dòng nào |
 | 002 hello-world | **xong**, 65.0 s, -14.0 LUFS, -3.7 dBTP, lead duyệt 2026-12-25, chờ Q | dựng lại với khoảng dừng ngắn (bản trước đã đạt nhưng dừng quá lâu) | 1 cảnh báo `new_asset_pending` (hình hộp dán nhãn, chờ lead vẽ) |
 | 003 data-types | **xong**, 60.9 s, -14.0 LUFS, -3.4 dBTP, lead duyệt 2026-12-25, chờ Q | dựng lại với khoảng dừng ngắn (bản trước đã đạt nhưng dừng quá lâu) | `check_storyboard` thoát 0, không in dòng nào |
