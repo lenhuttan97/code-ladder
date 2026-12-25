@@ -72,12 +72,12 @@ Chỉ dùng khi chiều sâu, lớp chồng, hoặc việc di chuyển giúp hi�
 
 | Bài | Cảnh 3D | Giúp hiểu điều gì |
 |---|---|---|
-| 000 | **xong**, 62.7 s, -14.0 LUFS, -4.2 dBTP, lead duyệt 2026-12-25, chờ Q | **xong**, 531.0 s, -14.0 LUFS, -3.5 dBTP, lead duyệt 2026-12-25, chờ Q
-| 002 | **xong**, 65.0 s, -14.0 LUFS, -3.7 dBTP, lead duyệt 2026-12-25, chờ Q | **xong**, 595.3 s, -14.0 LUFS, -3.3 dBTP, lead duyệt 2026-12-25, chờ Q
-| 005 | **xong**, 63.6 s, -14.0 LUFS, -3.9 dBTP, lead duyệt 2026-12-25, chờ Q | chỉ số bắt đầu từ 0 |
-| 003 | **xong**, 60.9 s, -14.0 LUFS, -3.4 dBTP, lead duyệt 2026-12-25, chờ Q | **xong**, 554.5 s, -14.0 LUFS, -2.5 dBTP, lead duyệt 2026-12-25, chờ Q
-| 004 | **xong**, 64.0 s, -14.0 LUFS, -4.1 dBTP, lead duyệt 2026-12-25, chờ Q | chia lấy phần nguyên và phần dư |
-| 006 | **xong**, 61.7 s, -14.0 LUFS, -4.1 dBTP, lead duyệt 2026-12-25, chờ Q | ép kiểu |
+| 000 | chồng lớp: Python, thư viện C++, GPU | một dòng ở trên, việc nặng ở lớp dưới |
+| 002 | nhãn dán rời món đồ này sang món đồ khác; đổi chỗ hai biến | gán lại là chuyển nhãn, vì sao cần nhãn tạm |
+| 005 | hàng khối đánh số | chỉ số bắt đầu từ 0 |
+| 003 | số 42 là một khối, chuỗi "42" là hai khối | nhìn giống nhau mà khác kiểu |
+| 004 | bảy khối chia hai nhóm, dư một | chia lấy phần nguyên và phần dư |
+| 006 | hai khối chữ thành một khối số | ép kiểu |
 | 007, 008 | bi rơi qua từng lớp điều kiện rồi dừng | nhánh đúng đầu tiên, các nhánh dưới không xét |
 | 009 | hàng số của `range`, `break`, `continue` | số nào được lấy, số nào bị bỏ |
 | 010 | hai nhãn trên một khối; hai khối riêng | `b = a` không chép list, `a[:]` thì có |
@@ -97,13 +97,13 @@ Bài khác: lead quyết định khi soát kịch bản và ghi thêm vào bản
 
 | Bài | Ngắn | Dài | Bằng chứng |
 |---|---|---|---|
-| 000 what-is-python | 66.73 s, −14.0 LUFS, đang render lại: sai tên ở cảnh cuối | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 517 s | `check_storyboard` thoát 0, không in dòng nào |
-| 001 install-and-run | **xong**, 60.9 s, -14.0 LUFS, -4.0 dBTP, lead duyệt 2026-12-25, chờ Q | **xong**, 509.0 s, -14.0 LUFS, -3.7 dBTP, lead duyệt 2026-12-25, chờ Q | `check_storyboard` thoát 0, không in dòng nào |
-| 002 hello-world | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 63 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 584 s | 1 cảnh báo `new_asset_pending` (hình hộp dán nhãn, chờ lead vẽ) |
-| 003 data-types | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 61 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 546 s | `check_storyboard` thoát 0, không in dòng nào |
-| 004 operators | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 63 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 552 s | `check_storyboard` thoát 0, không in dòng nào |
-| 005 strings | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 63 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 577 s | `check_storyboard` thoát 0, không in dòng nào |
-| 006 input-and-cast | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 60 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 522 s | `check_storyboard` thoát 0, không in dòng nào |
+| 000 what-is-python | **xong**, 62.7 s, -14.0 LUFS, -4.2 dBTP, lead duyệt 2026-12-25, chờ Q | dựng lại với khoảng dừng ngắn (bản trước đã đạt nhưng dừng quá lâu) | `check_storyboard` thoát 0, không in dòng nào |
+| 001 install-and-run | **xong**, 60.9 s, -14.0 LUFS, -4.0 dBTP, lead duyệt 2026-12-25, chờ Q | dựng lại với khoảng dừng ngắn (bản trước đã đạt nhưng dừng quá lâu) | `check_storyboard` thoát 0, không in dòng nào |
+| 002 hello-world | **xong**, 65.0 s, -14.0 LUFS, -3.7 dBTP, lead duyệt 2026-12-25, chờ Q | dựng lại với khoảng dừng ngắn (bản trước đã đạt nhưng dừng quá lâu) | 1 cảnh báo `new_asset_pending` (hình hộp dán nhãn, chờ lead vẽ) |
+| 003 data-types | **xong**, 60.9 s, -14.0 LUFS, -3.4 dBTP, lead duyệt 2026-12-25, chờ Q | dựng lại với khoảng dừng ngắn (bản trước đã đạt nhưng dừng quá lâu) | `check_storyboard` thoát 0, không in dòng nào |
+| 004 operators | **xong**, 64.0 s, -14.0 LUFS, -4.1 dBTP, lead duyệt 2026-12-25, chờ Q | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 552 s | `check_storyboard` thoát 0, không in dòng nào |
+| 005 strings | **xong**, 63.6 s, -14.0 LUFS, -3.9 dBTP, lead duyệt 2026-12-25, chờ Q | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 577 s | `check_storyboard` thoát 0, không in dòng nào |
+| 006 input-and-cast | **xong**, 61.7 s, -14.0 LUFS, -4.1 dBTP, lead duyệt 2026-12-25, chờ Q | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 522 s | `check_storyboard` thoát 0, không in dòng nào |
 | 007 conditionals | **xong**, 60.9 s, -14.0 LUFS, -4.3 dBTP, lead duyệt 2026-12-25, chờ Q | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 526 s | `check_storyboard` thoát 0, không in dòng nào |
 | 008 match-case | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 60 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 520 s | `check_storyboard` thoát 0, không in dòng nào |
 | 009 loops | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 61 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 532 s | `check_storyboard` thoát 0, không in dòng nào |
