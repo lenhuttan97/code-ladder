@@ -75,7 +75,7 @@ Chỉ dùng khi chiều sâu, lớp chồng, hoặc việc di chuyển giúp hi�
 | 000 | **xong**, 66.8 s, -14.0 LUFS, -4.1 dBTP, lead duyệt 2026-12-25, chờ Q | **xong**, 531.0 s, -14.0 LUFS, -3.5 dBTP, lead duyệt 2026-12-25, chờ Q
 | 002 | **xong**, 65.0 s, -14.0 LUFS, -3.7 dBTP, lead duyệt 2026-12-25, chờ Q | **xong**, 595.3 s, -14.0 LUFS, -3.3 dBTP, lead duyệt 2026-12-25, chờ Q
 | 005 | **xong**, 63.6 s, -14.0 LUFS, -3.9 dBTP, lead duyệt 2026-12-25, chờ Q | chỉ số bắt đầu từ 0 |
-| 003 | **xong**, 60.9 s, -14.0 LUFS, -3.4 dBTP, lead duyệt 2026-12-25, chờ Q | nhìn giống nhau mà khác kiểu |
+| 003 | **xong**, 60.9 s, -14.0 LUFS, -3.4 dBTP, lead duyệt 2026-12-25, chờ Q | **xong**, 554.5 s, -14.0 LUFS, -2.5 dBTP, lead duyệt 2026-12-25, chờ Q
 | 004 | **xong**, 64.0 s, -14.0 LUFS, -4.1 dBTP, lead duyệt 2026-12-25, chờ Q | chia lấy phần nguyên và phần dư |
 | 006 | hai khối chữ thành một khối số | ép kiểu |
 | 007, 008 | bi rơi qua từng lớp điều kiện rồi dừng | nhánh đúng đầu tiên, các nhánh dưới không xét |
