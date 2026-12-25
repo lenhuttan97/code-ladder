@@ -4,7 +4,7 @@ track: python/core
 level: L0
 prereqs:
   - tracks/python/core/L0-beginner/002-hello-world
-status: verified
+status: recorded
 scene3d: null
 sources:
   - https://docs.python.org/3/library/stdtypes.html
