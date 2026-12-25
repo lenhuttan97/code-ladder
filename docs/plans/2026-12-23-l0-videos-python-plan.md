@@ -72,7 +72,7 @@ Chỉ dùng khi chiều sâu, lớp chồng, hoặc việc di chuyển giúp hi�
 
 | Bài | Cảnh 3D | Giúp hiểu điều gì |
 |---|---|---|
-| 000 | chồng lớp: Python, thư viện C++, GPU | một dòng ở trên, việc nặng ở lớp dưới |
+| 000 | **xong**, 66.8 s, -14.0 LUFS, -4.1 dBTP, lead duyệt 2026-12-25, chờ Q | một dòng ở trên, việc nặng ở lớp dưới |
 | 002 | **xong**, 65.0 s, -14.0 LUFS, -3.7 dBTP, lead duyệt 2026-12-25, chờ Q | gán lại là chuyển nhãn, vì sao cần nhãn tạm |
 | 005 | hàng khối đánh số | chỉ số bắt đầu từ 0 |
 | 003 | số 42 là một khối, chuỗi "42" là hai khối | nhìn giống nhau mà khác kiểu |
