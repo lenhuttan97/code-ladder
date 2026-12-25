@@ -32,7 +32,7 @@ Commands run from `video-engine/tools/` unless stated.
 |---|---|---|
 | Anything 2D: text, cards, code, terminal, flow, compare, numbers | HyperFrames scenes in `video-engine/scenes/hyperframes/` | default; see `gallery/` for each scene |
 | A formula that builds up symbol by symbol | `formula` (ManimCE) | write `Text` objects (no LaTeX installed) in `video-engine/clips/manim/<name>.py` like `formula_hash_index.py`, one `Scene` class named after the idea (`BigONSquared`); render `uv run manim -qh --transparent --format webm <name>.py <Scene>` (run in `clips/manim/`); WebM VP9 keeps alpha (a `.mov` does not play with alpha in Chromium); the clip goes to `<fmt>/assets/`; slot `formula.clip` = `assets/<name>.webm` (relative to the project) |
-| Space or layers 2D cannot show (stack, layers of a system) | `scene-3d` (Three.js, in-page, seek-safe) | storyboard slots `scene-3d.title` and `scene-3d.layers` (`{"layer_1": …, "layer_4": …}`, top to bottom); they become the host variables `title`, `layer_1..layer_4`; **16:9 only** — on a short video pick a 2D scene (a 9:16 3D scene is built when a lesson needs it, Q 2026-12-20) |
+| Space, layers or movement 2D cannot show (layers of a system, a name moving to another value, indexed cells) | `scene-3d` (Three.js, in-page, seek-safe) | slots, limits and an example in `video-engine/scenes/scene-3d/spec.md`: model `stack` or `boxes`, items light up on their word (`at`); works in 16:9 and 9:16 (`boxes`: at most 5 cells in 9:16); at most four in a long video, one in a short one |
 | Another 3D or effect | HyperFrames registry | `node <repo>/.claude/skills/hyperframes/scripts/plugin-cli.mjs catalog --query "<idea>" --json`, then restyle to the kit |
 
 ## Scenes with several items: `board`
@@ -73,7 +73,7 @@ Record the one-sentence reason for each such choice in the plan Notes.
 
 | Mistake | Fix |
 |---|---|
-| `scene-3d` in a short video | 2D scene instead (3D is 16:9 only) |
+| `scene-3d` for a plain list or comparison | `board`; 3D only when depth or movement explains it |
 | Formula clip rendered as `.mov` | `--format webm` (alpha) |
 | Background music in the cue sheet | remove it |
 | Hard cut (`transition_in: cut`) after the hook | `xfade` |
