@@ -57,6 +57,7 @@ Bộ cũ `tools/lesson-l2/`, `tools/lesson-l3/`, `tools/lesson-l4/` giữ để 
 | llm/core 011 | dài | `llm/L0-beginner/llm-core-011-what-is-mcp-youtube.mp4` | chờ Q duyệt, có `.srt` |
 | llm/core 012 | ngắn | `llm/L0-beginner/llm-core-012-project-ai-study-buddy-tiktok.mp4` | chờ Q duyệt |
 | llm/core 012 | dài | `llm/L0-beginner/llm-core-012-project-ai-study-buddy-youtube.mp4` | chờ Q duyệt, có `.srt` |
+| python/core 000 | ngắn | `python/L0-beginner/python-core-000-what-is-python-tiktok.mp4` | chờ Q duyệt |
 | java/core 019 | ngắn | `demo/java-core-019-hashmap-tiktok.mp4` | mẫu |
 | java/core 019 | dài | `demo/java-core-019-hashmap-youtube-sample.mp4` | mẫu, có `.srt` |
 | mọi cảnh | 9:16 | `demo/gallery.mp4` | mẫu |
