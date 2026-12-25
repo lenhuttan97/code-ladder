@@ -99,7 +99,7 @@ Bài khác: lead quyết định khi soát kịch bản và ghi thêm vào bản
 |---|---|---|---|
 | 000 what-is-python | **xong**, 62.7 s, -14.0 LUFS, -4.2 dBTP, lead duyệt 2026-12-25, chờ Q | **xong**, 496.0 s, -14.0 LUFS, -3.4 dBTP, lead duyệt 2026-12-25, chờ Q | `check_storyboard` thoát 0, không in dòng nào |
 | 001 install-and-run | **xong**, 60.9 s, -14.0 LUFS, -4.0 dBTP, lead duyệt 2026-12-25, chờ Q | **xong**, 492.6 s, -14.0 LUFS, -3.4 dBTP, lead duyệt 2026-12-26, chờ Q | `check_storyboard` thoát 0, không in dòng nào |
-| 002 hello-world | **xong**, 65.0 s, -14.0 LUFS, -3.7 dBTP, lead duyệt 2026-12-25, chờ Q | dựng lại với khoảng dừng ngắn (bản trước đã đạt nhưng dừng quá lâu) | 1 cảnh báo `new_asset_pending` (hình hộp dán nhãn, chờ lead vẽ) |
+| 002 hello-world | **xong**, 65.0 s, -14.0 LUFS, -3.7 dBTP, lead duyệt 2026-12-25, chờ Q | **xong**, 558.3 s, -14.0 LUFS, -3.0 dBTP, lead duyệt 2026-12-26, chờ Q | 1 cảnh báo `new_asset_pending` (hình hộp dán nhãn, chờ lead vẽ) |
 | 003 data-types | **xong**, 60.9 s, -14.0 LUFS, -3.4 dBTP, lead duyệt 2026-12-25, chờ Q | dựng lại với khoảng dừng ngắn (bản trước đã đạt nhưng dừng quá lâu) | `check_storyboard` thoát 0, không in dòng nào |
 | 004 operators | **xong**, 64.0 s, -14.0 LUFS, -4.1 dBTP, lead duyệt 2026-12-25, chờ Q | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 552 s | `check_storyboard` thoát 0, không in dòng nào |
 | 005 strings | **xong**, 63.6 s, -14.0 LUFS, -3.9 dBTP, lead duyệt 2026-12-25, chờ Q | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 577 s | `check_storyboard` thoát 0, không in dòng nào |
