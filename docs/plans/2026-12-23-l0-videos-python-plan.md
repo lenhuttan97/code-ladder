@@ -72,7 +72,7 @@ Chỉ dùng khi chiều sâu, lớp chồng, hoặc việc di chuyển giúp hi�
 
 | Bài | Cảnh 3D | Giúp hiểu điều gì |
 |---|---|---|
-| 000 | **xong**, 66.8 s, -14.0 LUFS, -4.1 dBTP, lead duyệt 2026-12-25, chờ Q | **xong**, 531.0 s, -14.0 LUFS, -3.5 dBTP, lead duyệt 2026-12-25, chờ Q
+| 000 | **xong**, 62.7 s, -14.0 LUFS, -4.2 dBTP, lead duyệt 2026-12-25, chờ Q | **xong**, 531.0 s, -14.0 LUFS, -3.5 dBTP, lead duyệt 2026-12-25, chờ Q
 | 002 | **xong**, 65.0 s, -14.0 LUFS, -3.7 dBTP, lead duyệt 2026-12-25, chờ Q | **xong**, 595.3 s, -14.0 LUFS, -3.3 dBTP, lead duyệt 2026-12-25, chờ Q
 | 005 | **xong**, 63.6 s, -14.0 LUFS, -3.9 dBTP, lead duyệt 2026-12-25, chờ Q | chỉ số bắt đầu từ 0 |
 | 003 | **xong**, 60.9 s, -14.0 LUFS, -3.4 dBTP, lead duyệt 2026-12-25, chờ Q | **xong**, 554.5 s, -14.0 LUFS, -2.5 dBTP, lead duyệt 2026-12-25, chờ Q
