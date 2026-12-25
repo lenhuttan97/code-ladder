@@ -29,5 +29,6 @@ check you_do_3.py $'Bắt đầu\nPython chạy file .py từ trên xuống dư�
 check_fail broken_typo.py "NameError: name 'prnt' is not defined"
 check_fail broken_missing_quote.py "SyntaxError: unterminated string literal"
 check_fail broken_repl_prompt.py "SyntaxError: invalid syntax"
+check_fail helo.py "No such file or directory"
 
 echo "PASS"

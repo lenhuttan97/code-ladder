@@ -176,8 +176,8 @@ tên; `run.sh` chạy và kiểm tra cả ba.
 
 # Lỗi hay gặp
 
-Ba đoạn dưới đây là lỗi thật của người mới học. Mỗi đoạn có file
-`broken_*.py` trong `code/`; `run.sh` chạy và kiểm tra rằng nó báo đúng
+Bốn mục dưới đây là lỗi thật của người mới học. Ba mục đầu có file
+`broken_*.py` trong `code/`; `run.sh` chạy và kiểm tra rằng cả bốn báo đúng
 thông báo lỗi.
 
 ## 1. Gõ sai tên hàm `print`
@@ -232,6 +232,25 @@ SyntaxError: invalid syntax
 Vì sao: `>>>` chỉ là dấu nhắc của REPL, không phải lệnh Python. Cách sửa:
 xóa `>>>` khỏi file, chỉ giữ `print("Xin chào")`. Khi đã ở trong REPL thì
 không cần viết lại `>>>`; cứ gõ code sau dấu nhắc.
+
+## 4. Chạy file mà máy không thấy file
+
+Lệnh gõ sai tên file, hoặc terminal đang mở ở thư mục khác:
+
+```bash
+python3 helo.py
+```
+
+Lỗi thật (phần đường dẫn tuỳ máy):
+
+```text
+python3: can't open file '/home/ban/helo.py': [Errno 2] No such file or directory
+```
+
+Vì sao: Python chưa đọc dòng code nào, nó còn chưa tìm ra file. Cách sửa: so
+từng chữ của tên file trong lệnh với tên file đã lưu; đúng tên rồi thì mở
+terminal ngay tại thư mục chứa file và chạy lại. Đường dẫn trong dòng lỗi cho
+biết máy đã tìm ở đâu.
 
 # Tóm tắt
 

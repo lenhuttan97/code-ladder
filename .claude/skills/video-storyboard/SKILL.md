@@ -55,7 +55,8 @@ person on screen is always the mascot, named Code Ladder.
   `video_tools.xfade` builds them in Step 16; do not hand-write them.
 - **Sound**: no background music. Voice + SFX only. Whoosh at every cut (added
   by `xfade`); intro has its own typing/click/sting; at most one other SFX per
-  4–5 s, anchored to a word (`sound: <library id> @ "<word>"`).
+  4–5 s, anchored to a word (`sound: <library id> @ "<word>"`). After a question
+  write `- hold: 1s clock`: a pause of about 2 s with a soft clock (never longer).
 - **Captions**: short video burns captions in; long video has none in the
   picture (an `.srt` is exported in Step 21).
 

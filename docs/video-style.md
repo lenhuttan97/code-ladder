@@ -261,6 +261,9 @@ Camera:
   lặp lại ở đây.
 - Âm thanh và chuyển cảnh theo spec §5.4 (whoosh 400–500 ms đỉnh đúng khung
   cắt, tối đa 1 SFX mỗi 4–5 s). Không dùng nhạc nền (BGM): chỉ giọng đọc và SFX.
+- Khoảng dừng sau câu hỏi: 1–2 giây, kèm tiếng đồng hồ nhỏ (Q, 2026-12-25). Trong
+  STORYBOARD viết `- hold: 1s clock`; công cụ tự đặt tiếng. Không kéo dài khoảng dừng
+  để đủ thời lượng video.
 - Video dài (YouTube) không đốt phụ đề vào hình: bỏ host `captions`, xuất file
   `.srt` bằng `video_tools.srt` để tải lên khi đăng.
 - Lời đầu tiên bắt đầu sau ít nhất 0,2 s, để không mất âm đầu.
