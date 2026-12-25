@@ -104,7 +104,7 @@ Bài khác: lead quyết định khi soát kịch bản và ghi thêm vào bản
 | 004 operators | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 63 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 552 s | `check_storyboard` thoát 0, không in dòng nào |
 | 005 strings | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 63 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 577 s | `check_storyboard` thoát 0, không in dòng nào |
 | 006 input-and-cast | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 60 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 522 s | `check_storyboard` thoát 0, không in dòng nào |
-| 007 conditionals | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 60 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 526 s | `check_storyboard` thoát 0, không in dòng nào |
+| 007 conditionals | **xong**, 60.9 s, -14.0 LUFS, -4.3 dBTP, lead duyệt 2026-12-25, chờ Q | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 526 s | `check_storyboard` thoát 0, không in dòng nào |
 | 008 match-case | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 60 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 520 s | `check_storyboard` thoát 0, không in dòng nào |
 | 009 loops | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 61 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 532 s | `check_storyboard` thoát 0, không in dòng nào |
 | 010 lists | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 63 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 534 s | `check_storyboard` thoát 0, không in dòng nào |
