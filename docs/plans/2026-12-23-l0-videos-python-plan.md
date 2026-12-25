@@ -52,7 +52,7 @@ rồi 001, … tới 011; sau đó L1 012–029 theo plan L1. Bài chưa đượ
 | Vai | Người | Việc |
 |---|---|---|
 | Đạo diễn | lead | soát lại kịch bản, sửa storyboard, làm cảnh 3D, mở bài, duyệt cuối, commit |
-| Người kiểm | `sonnet-1` | giao việc, cổng 1 và cổng 2 theo `video-engine/tools/REVIEWER.md`, điền `PLAN-<fmt>.md` |
+| Người kiểm | `sonnet-1` (Python 000–011, 021–029), `sonnet-2` (LLM dựng lại, Python 012–020; Q thêm 2026-12-25) | giao việc, cổng 1 và cổng 2 theo `video-engine/tools/REVIEWER.md`, điền `PLAN-<fmt>.md` |
 | Thợ dựng | 2 OpenCode | làm đúng `video-engine/tools/WORKER.md`, mỗi người một video |
 
 Đạt khi qua cả hai cổng của `REVIEWER.md`, và thêm cho Python:
