@@ -56,6 +56,12 @@ là tháng, khóa trong là nhóm. Tháng viết dạng `2026-01` để sắp th
 `["report.py", "expenses.csv", "report.json"]`. Nhờ vậy, một chương trình dùng được
 cho nhiều file mà không phải sửa code.
 
+## Dễ nhầm
+
+- Câu `if` đếm đối số không biết tên file có đúng không: gõ sai tên file vào thì
+  `open` báo `FileNotFoundError`. Muốn thân thiện hơn thì bắt lỗi đó và in tên file.
+- Chạy lại với cùng tên file ra thì báo cáo cũ bị ghi đè, vì file mở bằng `"w"`.
+
 # Ví dụ
 
 Các file nằm trong `code/`; `bash code/run.sh` chạy và kiểm tra tất cả. Tự dựng

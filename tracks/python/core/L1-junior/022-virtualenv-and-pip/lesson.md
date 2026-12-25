@@ -78,6 +78,13 @@ Người khác không cần chép `.venv` của bạn, họ cần danh sách pac
 Đưa `requirements.txt` vào Git, còn `.venv/` thì ghi vào `.gitignore`: thư mục này
 lớn, phụ thuộc máy, và tạo lại được bất cứ lúc nào.
 
+## Dễ nhầm
+
+- Đã có `httpx` thì `pip install httpx` báo `Requirement already satisfied` rồi dừng.
+  Nâng cấp bằng `python -m pip install --upgrade httpx`, chạy thử, rồi `freeze` lại.
+- `pip uninstall httpx` chỉ gỡ đúng `httpx`; các package cài kèm như `idna` vẫn còn.
+  Muốn sạch thì xóa `.venv`, tạo lại và cài những gói cần dùng.
+
 # Ví dụ
 
 Các file nằm trong `code/`; `bash code/run.sh` tạo môi trường ảo trong thư mục

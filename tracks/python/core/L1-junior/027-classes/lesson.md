@@ -79,6 +79,12 @@ phương thức `__str__` trả về một chuỗi thì `print` dùng chuỗi đ
 Dữ liệu chỉ đọc rồi in, không có quy tắc: dict hoặc tuple là đủ. Có dữ liệu **và**
 các thao tác luôn đi cùng nó: viết lớp.
 
+## Dễ nhầm
+
+- Hai đối tượng cùng nội dung so bằng `==` vẫn ra `False` khi lớp chưa định nghĩa
+  phép so: Python chỉ hỏi có phải cùng một đối tượng không. Muốn so nội dung thì so
+  từng thuộc tính, ví dụ `a.size == b.size`.
+
 # Ví dụ
 
 Các file nằm trong `code/`; `bash code/run.sh` chạy và kiểm tra tất cả.

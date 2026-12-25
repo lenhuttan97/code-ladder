@@ -71,6 +71,12 @@ thì bắt loại con; muốn báo chung thì bắt `BankError` và được c�
 ngoài, nhưng người đọc biết là phải đi qua `deposit` và `withdraw`. Để ngoài đọc
 được số dư, ta viết phương thức `balance()`.
 
+## Dễ nhầm
+
+- `transfer(lan, lan, 100000)` không đổi số dư nhưng thêm hai dòng vô nghĩa vào lịch
+  sử, và phép kiểm tổng tiền không phát hiện ra. Không muốn cho phép thì kiểm nguồn
+  trùng đích ở đầu `transfer` rồi `raise BankError(...)`.
+
 # Ví dụ
 
 Các file nằm trong `code/`; `bash code/run.sh` chạy và kiểm tra tất cả.

@@ -70,6 +70,13 @@ chương trình của bạn cũng treo theo. `httpx` mặc định 5 giây; nên
 - **Có phản hồi 200 nhưng nội dung không phải JSON**: `response.json()` báo
   `JSONDecodeError`, một loại `ValueError`.
 
+## Dễ nhầm
+
+- Tìm không ra cuốn nào thì API này trả `200` với `books` rỗng, không phải `404`: địa
+  chỉ có thật, chỉ là không có gì khớp. Chỗ gọi tự kiểm list rỗng.
+- Máy chủ chưa bật thì lỗi hiện gần như ngay, không chờ hết timeout: đó là
+  `httpx.ConnectError`, cũng thuộc `httpx.RequestError`.
+
 # Ví dụ
 
 Để kết quả lần nào cũng giống nhau, ta gọi một API nhỏ chạy ngay trên máy:

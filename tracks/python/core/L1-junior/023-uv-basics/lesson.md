@@ -77,6 +77,15 @@ lên. `uv.lock` ghi điều **đang dùng**: đúng bản nào, kể cả các p
 `uv run` kiểm tra môi trường khớp với `uv.lock` rồi mới chạy, nên không cần kích
 hoạt gì.
 
+## Dễ nhầm
+
+- `uv sync` làm môi trường khớp với `uv.lock`, không tự lên bản mới. Muốn lên bản
+  mới: `uv lock --upgrade-package httpx`, rồi `uv sync`, chạy thử và commit `uv.lock`.
+- Xóa dòng `import rich` trong code không gỡ package: uv chỉ nhìn `pyproject.toml`.
+  Gỡ bằng `uv remove rich`.
+- Đứng trong thư mục con của dự án vẫn dùng được `uv add`: uv đi ngược lên tới khi
+  gặp `pyproject.toml`.
+
 # Ví dụ
 
 `bash code/run.sh` tạo dự án trong thư mục tạm và chạy thử, không cần mạng; phần

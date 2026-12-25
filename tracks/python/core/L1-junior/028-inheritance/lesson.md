@@ -61,6 +61,15 @@ Thử nói câu "A **là một** B". "Ô tô là một phương tiện": đúng.
 sách xe": không ổn, bãi xe **có** danh sách xe. Trường hợp sau thì cất list vào một
 thuộc tính, đừng kế thừa `list`; nếu không, ai cũng gọi được `parking.clear()`.
 
+## Dễ nhầm
+
+- Sửa `hourly_rate` ở `Vehicle` thì `Motorbike` đổi theo, còn `Car` thì không, vì
+  `Car` đã ghi đè giá.
+- Ghi đè mà gõ sai tên (`fees` thay vì `fee`) thì không có lỗi nào: bản của lớp cha
+  vẫn chạy. Viết xong hãy chạy thử một lần.
+- `type(car) == Vehicle` là `False`, còn `isinstance(car, Vehicle)` là `True`: chỉ
+  `isinstance` tính cả lớp cha.
+
 # Ví dụ
 
 Các file nằm trong `code/`; `bash code/run.sh` chạy và kiểm tra tất cả.
