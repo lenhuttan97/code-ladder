@@ -3,7 +3,7 @@ title: "Python là gì? Sinh ra để làm gì, và vì sao gắn với AI"
 track: python/core
 level: L0
 prereqs: []
-status: verified
+status: recorded
 scene3d: null
 sources:
   - https://www.python.org/downloads/  # bản ổn định hiện tại 3.15.3 (8/12/2026), bản 3.14 và 3.15 vẫn được sửa lỗi
