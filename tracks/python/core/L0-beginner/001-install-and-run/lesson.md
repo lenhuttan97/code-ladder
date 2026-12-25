@@ -4,7 +4,7 @@ track: python/core
 level: L0
 prereqs:
   - tracks/python/core/L0-beginner/000-what-is-python
-status: verified
+status: recorded
 scene3d: null
 sources:
   - https://www.python.org/downloads/  # bản ổn định hiện tại 3.15.3 (8/12/2026), bản 3.14 và 3.15 vẫn được sửa lỗi
