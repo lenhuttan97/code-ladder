@@ -69,4 +69,5 @@ Bộ cũ `tools/lesson-l2/`, `tools/lesson-l3/`, `tools/lesson-l4/` giữ để 
 | python/core 004 | ngắn | `python/L0-beginner/python-core-004-operators-tiktok.mp4` | chờ Q duyệt |
 | python/core 005 | ngắn | `python/L0-beginner/python-core-005-strings-tiktok.mp4` | chờ Q duyệt |
 | python/core 003 | dài | `python/L0-beginner/python-core-003-data-types-youtube.mp4` | chờ Q duyệt, có `.srt` |
+| python/core 006 | ngắn | `python/L0-beginner/python-core-006-input-and-cast-tiktok.mp4` | chờ Q duyệt |
 | mọi cảnh | 9:16 | `demo/gallery.mp4` | mẫu |
