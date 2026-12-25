@@ -76,7 +76,7 @@ Chỉ dùng khi chiều sâu, lớp chồng, hoặc việc di chuyển giúp hi�
 | 002 | **xong**, 65.0 s, -14.0 LUFS, -3.7 dBTP, lead duyệt 2026-12-25, chờ Q | **xong**, 595.3 s, -14.0 LUFS, -3.3 dBTP, lead duyệt 2026-12-25, chờ Q
 | 005 | hàng khối đánh số | chỉ số bắt đầu từ 0 |
 | 003 | **xong**, 60.9 s, -14.0 LUFS, -3.4 dBTP, lead duyệt 2026-12-25, chờ Q | nhìn giống nhau mà khác kiểu |
-| 004 | bảy khối chia hai nhóm, dư một | chia lấy phần nguyên và phần dư |
+| 004 | **xong**, 64.0 s, -14.0 LUFS, -4.1 dBTP, lead duyệt 2026-12-25, chờ Q | chia lấy phần nguyên và phần dư |
 | 006 | hai khối chữ thành một khối số | ép kiểu |
 | 007, 008 | bi rơi qua từng lớp điều kiện rồi dừng | nhánh đúng đầu tiên, các nhánh dưới không xét |
 | 009 | hàng số của `range`, `break`, `continue` | số nào được lấy, số nào bị bỏ |
