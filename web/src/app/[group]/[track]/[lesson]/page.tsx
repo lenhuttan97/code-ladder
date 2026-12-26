@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CodeFiles } from "../../../../components/CodeFiles";
+import { LessonNav } from "../../../../components/LessonNav";
+import { Quiz } from "../../../../components/Quiz";
+import { YouTubeEmbed } from "../../../../components/YouTubeEmbed";
 import { DocsShell } from "../../../../components/DocsShell";
 import { getCatalog, getMarkdownRenderer } from "../../../../content/compose";
+import { fileToOpen } from "../../../../lib/codeFiles";
 import { inlineCode } from "../../../../lib/inline";
 import { vi } from "../../../../messages/vi";
 
@@ -25,9 +30,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function LessonPage({ params }: Props) {
   const { track, level, lesson } = await find(params);
-  const { content, headings } = await getMarkdownRenderer().render(lesson.body);
+  const markdown = getMarkdownRenderer();
+  const { content, headings } = await markdown.render(lesson.body);
+  const block = async (text: string) => (await markdown.render(text)).content;
+  const files = await Promise.all(lesson.files.map(async ({ path, content: code, language, isSolution }) => (
+    { path, isSolution, node: await markdown.highlight(code, language) }
+  )));
+  const quiz = await Promise.all(lesson.quiz.map(async ({ question, answer }) => (
+    { question: await block(question), answer: await block(answer) }
+  )));
+  const toc = [
+    ...headings,
+    ...(files.length ? [{ id: "code-vi-du", text: vi.codeExamples }] : []),
+    ...(quiz.length ? [{ id: "quiz", text: vi.quiz }] : []),
+  ];
+
   return (
-    <DocsShell tracks={getCatalog().tracks} current={track} currentUrl={lesson.url} toc={headings}>
+    <DocsShell tracks={getCatalog().tracks} current={track} currentUrl={lesson.url} toc={toc}>
       <article className="lesson">
         <h1>{inlineCode(lesson.title)}</h1>
         <p className="muted">
@@ -41,7 +60,16 @@ export default async function LessonPage({ params }: Props) {
             ))}
           </p>
         )}
+        {lesson.youtubeId && <YouTubeEmbed id={lesson.youtubeId} />}
+        {lesson.tiktokUrl && <p><a href={lesson.tiktokUrl} rel="noopener">{vi.watchTikTok}</a></p>}
+        <details className="toc-inline">
+          <summary>{vi.onThisPage}</summary>
+          <ul>{toc.map(({ id, text }) => <li key={id}><a href={`#${id}`}>{text}</a></li>)}</ul>
+        </details>
         {content}
+        <CodeFiles files={files} open={fileToOpen(files, lesson.body)} />
+        <Quiz intro={lesson.quizIntro ? await block(lesson.quizIntro) : null} items={quiz} />
+        <LessonNav prev={lesson.prev} next={lesson.next} />
       </article>
     </DocsShell>
   );
