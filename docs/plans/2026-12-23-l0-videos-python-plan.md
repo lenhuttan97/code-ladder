@@ -101,7 +101,7 @@ Bài khác: lead quyết định khi soát kịch bản và ghi thêm vào bản
 | 001 install-and-run | **xong**, 60.9 s, -14.0 LUFS, -4.0 dBTP, lead duyệt 2026-12-25, chờ Q | **xong**, 499.9 s, -14.0 LUFS, -3.7 dBTP, lead duyệt 2026-12-26, chờ Q | `check_storyboard` thoát 0, không in dòng nào |
 | 002 hello-world | **xong**, 65.0 s, -14.0 LUFS, -3.7 dBTP, lead duyệt 2026-12-25, chờ Q | **xong**, 564.4 s, -14.0 LUFS, -4.0 dBTP, lead duyệt 2026-12-26, chờ Q | 1 cảnh báo `new_asset_pending` (hình hộp dán nhãn, chờ lead vẽ) |
 | 003 data-types | **xong**, 60.9 s, -14.0 LUFS, -3.4 dBTP, lead duyệt 2026-12-25, chờ Q | **xong**, 527.1 s, -14.0 LUFS, -3.5 dBTP, lead duyệt 2026-12-26, chờ Q | `check_storyboard` thoát 0, không in dòng nào |
-| 004 operators | **xong**, 64.0 s, -14.0 LUFS, -4.1 dBTP, lead duyệt 2026-12-25, chờ Q | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 552 s | `check_storyboard` thoát 0, không in dòng nào |
+| 004 operators | **xong**, 64.0 s, -14.0 LUFS, -4.1 dBTP, lead duyệt 2026-12-25, chờ Q | **xong**, 512.5 s, -14.0 LUFS, -4.1 dBTP, lead duyệt 2026-12-26, chờ Q | `check_storyboard` thoát 0, không in dòng nào |
 | 005 strings | **xong**, 63.6 s, -14.0 LUFS, -3.9 dBTP, lead duyệt 2026-12-25, chờ Q | **xong**, 550.0 s, -14.0 LUFS, -2.8 dBTP, lead duyệt 2026-12-26, chờ Q | `check_storyboard` thoát 0, không in dòng nào |
 | 006 input-and-cast | **xong**, 61.7 s, -14.0 LUFS, -4.1 dBTP, lead duyệt 2026-12-25, chờ Q | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 522 s | `check_storyboard` thoát 0, không in dòng nào |
 | 007 conditionals | **xong**, 60.9 s, -14.0 LUFS, -4.3 dBTP, lead duyệt 2026-12-25, chờ Q | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 526 s | `check_storyboard` thoát 0, không in dòng nào |
