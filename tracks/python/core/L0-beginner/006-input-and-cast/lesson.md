@@ -5,7 +5,7 @@ level: L0
 prereqs:
   - tracks/python/core/L0-beginner/004-operators
   - tracks/python/core/L0-beginner/005-strings
-status: verified
+status: recorded
 scene3d: null
 sources:
   - https://docs.python.org/3/library/functions.html#input  # input() luôn trả về str, bỏ newline cuối
