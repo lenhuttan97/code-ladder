@@ -79,7 +79,7 @@ rồi bản dài.
 |---|---|---|---|
 | 001 what-is-generative-ai | xong, chờ Q xem | **xong**, 575.2 s, -14.0 LUFS, -3.7 dBTP, lead duyệt 2026-12-26, chờ Q | ngắn: 68,4 s, 1080×1920, `OK: 68 khung, không lỗi`, `[DAT] I=-14.00 LUFS, TP=-2.80 dBTP` |
 | 002 how-llm-works | xong, chờ Q xem | **xong**, 566.9 s, -14.0 LUFS, -3.4 dBTP, lead duyệt 2026-12-26, chờ Q | ngắn: 69,8 s, `OK: 70 khung, không lỗi`, I=-14.0 LUFS, TP=-3.1 dBTP; dài: 585,9 s, `OK: 586 khung, không lỗi`, I=-14.0 LUFS, TP=-3.6 dBTP, có `.srt` |
-| 003 llm-limits | xong, chờ Q xem | **chờ dựng lại**, đang có bản cũ 12-25 | ngắn: 65,0 s, `OK: 65 khung, không lỗi`, I=-14.0 LUFS, TP=-4.0 dBTP; dài: 588,0 s, `OK: 588 khung, không lỗi`, I=-14.0 LUFS, TP=-3.3 dBTP, có `.srt` |
+| 003 llm-limits | xong, chờ Q xem | **xong**, 573.1 s, -14.0 LUFS, -3.3 dBTP, lead duyệt 2026-12-26, chờ Q | ngắn: 65,0 s, `OK: 65 khung, không lỗi`, I=-14.0 LUFS, TP=-4.0 dBTP; dài: 588,0 s, `OK: 588 khung, không lỗi`, I=-14.0 LUFS, TP=-3.3 dBTP, có `.srt` |
 | 004 choosing-ai-tools | xong, chờ Q xem | **chờ dựng lại**, đang có bản cũ 12-25 | ngắn: 62,0 s, `OK: 62 khung, không lỗi`, I=-14.0 LUFS, TP=-3.0 dBTP; dài: 597,5 s, `OK: 598 khung, không lỗi`, I=-14.0 LUFS, TP=-3.7 dBTP, có `.srt` |
 | 005 ai-fluency-4d | xong, chờ Q xem | **chờ dựng lại**, đang có bản cũ 12-25 | ngắn: 63,2 s, `OK: 63 khung, không lỗi`, I=-14.0 LUFS, TP=-4.1 dBTP; dài: 593,6 s, `OK: 594 khung, không lỗi`, I=-14.0 LUFS, TP=-3.3 dBTP, có `.srt` |
 | 006 dividing-work-with-ai | xong, chờ Q xem | **chờ dựng lại**, đang có bản cũ 12-25 | ngắn: 69,5 s, `OK: 69 khung, không lỗi`, I=-14.0 LUFS, TP=-3.7 dBTP; dài: 579,2 s, `OK: 579 khung, không lỗi`, I=-14.0 LUFS, TP=-3.4 dBTP, có `.srt` |
