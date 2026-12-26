@@ -107,6 +107,7 @@ details[open] > .sidebar-heading::after { transform: rotate(90deg); }
 
 @media (max-width: 600px) {
   h1 { font-size: 32px; }
+  .site-header .header-link { display: none; }
   .rows thead, .rows td:nth-child(3):not(:has(.tag)) { display: none; }
 }
 
