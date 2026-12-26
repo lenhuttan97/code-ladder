@@ -248,7 +248,7 @@ it("hands mermaid fences to the Mermaid component", ...)
 ### Task 7: Code, quiz, video, điều hướng
 
 **Files:**
-- Create: `src/components/{CodeFiles,Quiz,YouTubeEmbed,LessonNav,TrackSidebar}.tsx`
+- Create: `src/components/{CodeFiles,Quiz,YouTubeEmbed,LessonNav}.tsx` (sidebar dùng lại `Sidebar.tsx`, đã làm sau Task 5)
 - Modify: `src/app/[group]/[track]/[lesson]/page.tsx`
 - Test: `web/test/lessonParts.test.tsx`
 

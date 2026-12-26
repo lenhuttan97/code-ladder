@@ -220,6 +220,9 @@ python / core
 │    012  ...
 ```
 
+Trang track và trang bài có sidebar: danh sách mọi track, track đang xem mở ra theo thang
+level. Từ 1100 px sidebar là cột trái cố định; hẹp hơn mở bằng nút "Danh sách bài".
+
 Trang bài, từ 1100 px:
 
 ```

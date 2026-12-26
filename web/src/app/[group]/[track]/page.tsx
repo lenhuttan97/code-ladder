@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Ladder } from "../../../components/Ladder";
+import { Sidebar } from "../../../components/Sidebar";
 import { SiteHeader } from "../../../components/SiteHeader";
 import { getCatalog } from "../../../content/compose";
 import { vi } from "../../../messages/vi";
@@ -23,10 +24,13 @@ export default async function TrackPage({ params }: Props) {
   return (
     <>
       <SiteHeader />
-      <main id="content">
-        <h1>{name}</h1>
-        <Ladder levels={track.levels} />
-      </main>
+      <div className="with-sidebar">
+        <Sidebar tracks={getCatalog().tracks} current={track} />
+        <main id="content">
+          <h1>{name}</h1>
+          <Ladder levels={track.levels} />
+        </main>
+      </div>
     </>
   );
 }
