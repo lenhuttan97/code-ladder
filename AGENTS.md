@@ -46,6 +46,7 @@ video-engine/templates/                    storyboard and scene-spec templates
 video-engine/tools/                        video check tools
 video-engine/out/<group>/L<n>-<level>/      rendered output (gitignored): <group>-<track>-<nnn>-<slug>-<fmt>.mp4, .srt
 video-engine/out/demo/                     sample renders that are not a lesson's final video
+web/                                       public lesson site (Next.js static export; see web/README.md)
 INDEX.md                                   index of main tools, media and rendered videos
 tools/                                     lesson tools (main set: lesson-rest/)
 templates/                                 file templates

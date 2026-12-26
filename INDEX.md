@@ -11,6 +11,7 @@ video. Quy tắc nằm ở `AGENTS.md`, mục "Reuse and index".
 | Khung code, Docker image cho bài học | `tools/lesson-rest/templates/`, `tools/lesson-rest/img/` | `tools/lesson-rest/README.md` |
 | Tạo, dựng, kiểm video | `video-engine/tools/video_tools/` (`scaffold`, `fill_storyboard`, `check_storyboard`, `build_project`, `retime`, `xfade`, `frame_check`, `loudness`, `srt`, `library`, `retake`, `approve`, `check_voice`: câu đọc lệch lời, `answer_pairs`: phiếu cặp hỏi–đáp, `preview_scenes`: dựng thử vài cảnh, `clean_done`: xoá file dư của bài đã duyệt) | `AGENTS.md`, "Installed tools" |
 | Dựng và render một video bằng hai lệnh; hướng dẫn cho worker và người kiểm | `video-engine/tools/video.sh` (`build`, `render`), `video-engine/tools/lead.sh` (lead: `see`, `snap`, `approve`), `WORKER.md`, `REVIEWER.md` | `video-engine/tools/WORKER.md` |
+| Web công khai bài giảng; lấy link một bài để dán vào mô tả video | `web/` (`npm run dev`, `npm run build`, `npm run link -- <group>/<track>/<nnn>`) | `web/README.md` |
 | Giọng đọc | `video-engine/voice/tts.py` | `video-engine/voice/README.md` |
 | Cắt, ghép footage | `.claude/skills/ffmpeg-skill/` | `AGENTS.md`, "Footage tools" |
 | Vẽ mascot | `video-engine/brand/build_mascot.py` | `video-engine/brand/README.md` |
@@ -87,4 +88,5 @@ Bộ cũ `tools/lesson-l2/`, `tools/lesson-l3/`, `tools/lesson-l4/` giữ để 
 | python/core 012 | ngắn | `python/L1-junior/python-core-012-functions-tiktok.mp4` | chờ Q duyệt |
 | python/core 021 | dài | `python/L1-junior/python-core-021-datetime-zoneinfo-youtube.mp4` | chờ Q duyệt, có `.srt` |
 | python/core 022 | ngắn | `python/L1-junior/python-core-022-virtualenv-and-pip-tiktok.mp4` | chờ Q duyệt |
+| python/core 023 | ngắn | `python/L1-junior/python-core-023-uv-basics-tiktok.mp4` | chờ Q duyệt |
 | mọi cảnh | 9:16 | `demo/gallery.mp4` | mẫu |
