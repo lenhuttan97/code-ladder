@@ -14,7 +14,7 @@ const roadmap: Roadmap = {
 };
 const lesson = (level: Level, number: string, prereqs: string[] = []): LessonSource => ({
   group: "java", track: "core", level, number, slug: `s${number}`, title: `Lesson ${number}`, status: "verified",
-  prereqs, body: "", quizIntro: "", quiz: [], files: [], youtubeId: null, tiktokUrl: null,
+  prereqs, body: "", quizIntro: "", quiz: [], files: [], scenes: [], youtubeId: null, tiktokUrl: null,
 });
 
 const root = fixtureRepo({ "roadmap/java/core.md": "x" });

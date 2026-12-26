@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CodeFiles } from "../../../../components/CodeFiles";
 import { LessonNav } from "../../../../components/LessonNav";
+import { SceneStepper } from "../../../../components/SceneStepper";
 import { Quiz } from "../../../../components/Quiz";
 import { YouTubeEmbed } from "../../../../components/YouTubeEmbed";
 import { DocsShell } from "../../../../components/DocsShell";
@@ -41,6 +42,7 @@ export default async function LessonPage({ params }: Props) {
   )));
   const toc = [
     ...headings,
+    ...(lesson.scenes.length ? [{ id: "so-do", text: vi.diagrams }] : []),
     ...(files.length ? [{ id: "code-vi-du", text: vi.codeExamples }] : []),
     ...(quiz.length ? [{ id: "quiz", text: vi.quiz }] : []),
   ];
@@ -67,6 +69,12 @@ export default async function LessonPage({ params }: Props) {
           <ul>{toc.map(({ id, text }) => <li key={id}><a href={`#${id}`}>{text}</a></li>)}</ul>
         </details>
         {content}
+        {lesson.scenes.length > 0 && (
+          <section>
+            <h2 id="so-do">{vi.diagrams}</h2>
+            {lesson.scenes.map((scene, i) => <SceneStepper key={`${lesson.url}-${i}`} scene={scene} />)}
+          </section>
+        )}
         <CodeFiles files={files} open={fileToOpen(files, lesson.body)} />
         <Quiz intro={lesson.quizIntro ? await block(lesson.quizIntro) : null} items={quiz} />
         <LessonNav prev={lesson.prev} next={lesson.next} />

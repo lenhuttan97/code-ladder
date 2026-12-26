@@ -126,6 +126,20 @@ describe("FsLessonReader", () => {
     expect(() => read({ "roadmap/java/core.md": "x" })).toThrow(/No lessons/);
   });
 
+  it("attaches the exported scenes of a lesson, and none when there is no file", () => {
+    const scene = { kind: "flow", title: "T", items: [{ t: "A", step: 0 }] };
+    expect(read(lesson)[0]!.scenes).toEqual([]);
+    const file = "web/content/scenes/java/core/001-demo.json";
+    expect(read({ ...lesson, [file]: JSON.stringify([scene]) })[0]!.scenes).toEqual([scene]);
+  });
+
+  it.each(["{", JSON.stringify([{ kind: "pie", title: "T", items: [] }]), JSON.stringify([{ kind: "flow", title: "T" }])])(
+    "stops on a broken scene file %s",
+    (content) => {
+      expect(() => read({ ...lesson, "web/content/scenes/java/core/001-demo.json": content })).toThrow(/001-demo\.json/);
+    },
+  );
+
   it("reads all lessons in the repository", () => {
     const root = path.resolve(import.meta.dirname, "../..");
     const published = readdirSync(path.join(root, "tracks"), { recursive: true, encoding: "utf8" })

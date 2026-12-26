@@ -10,7 +10,7 @@ export interface QuizItem { question: string; answer: string }
 export interface LessonSource {
   group: string; track: string; level: Level; number: string; slug: string;
   title: string; status: string; prereqs: string[];
-  body: string; quizIntro: string; quiz: QuizItem[]; files: CodeFile[];
+  body: string; quizIntro: string; quiz: QuizItem[]; files: CodeFile[]; scenes: Scene[];
   youtubeId: string | null; tiktokUrl: string | null;
 }
 

@@ -35,15 +35,17 @@ interface Scene { kind: "flow" | "stack" | "boxes"; title: string; loop?: boolea
 
 **Interfaces:** `parseScenes(storyboard: string): Scene[]`; `npm run scenes` đọc `VIDEO_ENGINE` (mặc định `../video-engine`).
 
-- [ ] Test: lấy `flow` và `scene-3d`, bỏ layout khác; đánh `step` đúng; `board.loop` → `loop`; `slots` hỏng thì lỗi có tên file; không có `voiceover` trong kết quả.
-- [ ] Viết, chạy trên máy Q, xem số cảnh ra đúng 184; commit JSON.
+- [x] Test: lấy `flow` và `scene-3d`, bỏ layout khác; đánh `step` đúng; `board.loop` → `loop`; `slots` hỏng thì lỗi có tên file; không có `voiceover` trong kết quả.
+- [x] Viết, chạy trên máy Q, xem số cảnh ra đúng 184; commit JSON.
 
 ### Task 2: Trình bước và trang bài
 
 **Files:** Create `web/src/components/{SceneStepper,SceneView}.tsx`; Modify `FsLessonReader.ts` (đọc JSON, thêm `scenes: Scene[]`), `types.ts`, trang bài, `globals.css`, `vi.ts`; Test `web/test/sceneStepper.test.tsx`.
 
-- [ ] Test: HTML tĩnh chứa mọi mục (đọc được khi không có JavaScript); nút "Trước", "Tiếp", "bước 1/n"; bài không có cảnh thì không có mục "Sơ đồ"; file JSON của bài không tồn tại thì bỏ qua, JSON sai dạng thì build dừng.
-- [ ] Mục "Sơ đồ" nằm sau nội dung, trước code; có trong mục lục.
-- [ ] `flow`: các ô đánh số nối mũi tên, ngang trên màn rộng, dọc trên điện thoại.
-- [ ] `stack`, `boxes`: khối 3D bằng CSS (`transform-style: preserve-3d`), màu từ token; tắt chuyển động khi máy đặt giảm chuyển động.
+- [x] Test: HTML tĩnh chứa mọi mục (đọc được khi không có JavaScript); nút "Trước", "Tiếp", "bước 1/n"; bài không có cảnh thì không có mục "Sơ đồ"; file JSON của bài không tồn tại thì bỏ qua, JSON sai dạng thì build dừng.
+- [x] Mục "Sơ đồ" nằm sau nội dung, trước code; có trong mục lục.
+- [x] `flow`: các ô đánh số nối mũi tên, ngang trên màn rộng, dọc trên điện thoại.
+- [x] `stack`, `boxes`: khối 3D bằng CSS (`transform-style: preserve-3d`), màu từ token; tắt chuyển động khi máy đặt giảm chuyển động.
 - [ ] `npm test && npm run typecheck && npm run build`; Q xem ở trình duyệt.
+
+Ghi chú: khối 3D vẽ bằng hai mặt nghiêng (`skew`), không dùng `preserve-3d`, để chữ luôn nét.
