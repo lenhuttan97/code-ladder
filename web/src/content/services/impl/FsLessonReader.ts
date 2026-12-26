@@ -10,6 +10,8 @@ const SKIPPED_DIRS = new Set(["expected", "__pycache__", "node_modules", "target
 // Dot entries are skipped, except the Git files that some lessons are about.
 const KEPT_DOT_ENTRIES = new Set([".github", ".githooks", ".gitignore"]);
 const SOLUTION = /you_?do|(^|\/)(test_)?(answers?|solutions?)[\w-]*\./i;
+const SOLUTION_HEADER = /solutions for/i;
+const STATUSES = new Set(["draft", "verified", "scripted", "recorded", "published"]);
 const LANGUAGES: Record<string, string> = {
   py: "python", java: "java", js: "javascript", mjs: "javascript", cjs: "javascript", ts: "typescript",
   jsx: "jsx", tsx: "tsx", sql: "sql", sh: "bash", json: "json", html: "html", css: "css",
@@ -32,6 +34,7 @@ export class FsLessonReader implements LessonReader {
         }
       }
     }
+    if (!lessons.length) throw new Error(`No lessons found under ${tracks}`);
     return lessons;
   }
 
@@ -50,13 +53,19 @@ export class FsLessonReader implements LessonReader {
         if (typeof data[field] !== "string") throw new Error(`missing "${field}"`);
       }
       if (!Array.isArray(data.prereqs)) throw new Error('missing "prereqs"');
+      if (!STATUSES.has(data.status)) throw new Error(`unknown status "${data.status}"`);
+      if (data.level !== level[1]) throw new Error(`level "${data.level}" differs from folder ${levelDir}`);
+      const video = data.video;
+      if (typeof video !== "object" || !video || Object.keys(video).some((key) => key !== "youtube" && key !== "tiktok")) {
+        throw new Error('"video" must hold only "youtube" and "tiktok"');
+      }
       if (data.status === "draft") return null;
 
       return {
         group, track, level: level[1] as Level, number: name[1]!, slug: name[2]!,
         title: data.title, status: data.status, prereqs: data.prereqs.map(String),
         body: content.trim(), ...readQuiz(path.join(dir, "quiz.md")), files: readCode(path.join(dir, "code")),
-        youtubeId: youtubeId(data.video?.youtube ?? null), tiktokUrl: tiktokUrl(data.video?.tiktok ?? null),
+        youtubeId: youtubeId(video.youtube ?? null), tiktokUrl: tiktokUrl(video.tiktok ?? null),
       };
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
@@ -79,7 +88,8 @@ function readQuiz(file: string): { quizIntro: string; quiz: QuizItem[] } {
   const questions = numberedItems(match[1]!.replace(/^# .*$/m, ""));
   const answers = numberedItems(match[2]!);
   const numbers = (items: [number, string][]) => items.map(([n]) => n).join(",");
-  if (!questions.items.length || numbers(questions.items) !== numbers(answers.items)) {
+  const leftover = answers.intro || text.slice(match[0].length).trim();
+  if (leftover || !questions.items.length || numbers(questions.items) !== numbers(answers.items)) {
     throw new Error(`${file}: questions and answers do not pair up`);
   }
   return {
@@ -118,11 +128,12 @@ function readCode(dir: string, prefix = ""): CodeFile[] {
     if (!entry.isFile() || /\.(expected|class|pyc)$|(^|_)expected\.txt$/.test(entry.name) || statSync(full).size > MAX_CODE_BYTES) continue;
     const bytes = readFileSync(full);
     if (bytes.includes(0)) continue;
+    const content = bytes.toString("utf8");
     files.push({
       path: relative,
       language: LANGUAGES[path.extname(entry.name).slice(1)] ?? "text",
-      content: bytes.toString("utf8"),
-      isSolution: SOLUTION.test(relative),
+      content,
+      isSolution: SOLUTION.test(relative) || SOLUTION_HEADER.test(content.split("\n", 3).join("\n")),
     });
   }
   return files.sort((a, b) => a.path.localeCompare(b.path));

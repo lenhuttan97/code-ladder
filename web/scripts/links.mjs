@@ -4,13 +4,14 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import matter from "gray-matter";
 
 export function lessonUrls(repoRoot) {
   const tracks = path.join(repoRoot, "tracks");
   return readdirSync(tracks, { recursive: true, encoding: "utf8" })
     .map((file) => file.split(path.sep))
     .filter((parts) => parts.length === 5 && parts[4] === "lesson.md")
-    .filter((parts) => !/^status:\s*draft/m.test(readFileSync(path.join(tracks, ...parts), "utf8")))
+    .filter((parts) => matter(readFileSync(path.join(tracks, ...parts), "utf8")).data.status !== "draft")
     .map(([group, track, , lesson]) => `/${group}/${track}/${lesson}`)
     .sort();
 }
@@ -19,6 +20,10 @@ export function findLesson(urls, query) {
   const found = urls.find((url) => url.startsWith(`/${query}-`) || url === `/${query}`);
   if (!found) throw new Error(`No lesson matches "${query}". Use <group>/<track>/<nnn>.`);
   return found;
+}
+
+export function liveRedirects(redirects, urls) {
+  return redirects.filter((r) => urls.includes(r.destination)).map((r) => r.source);
 }
 
 export function missingLinks(published, urls, redirectSources) {
@@ -34,7 +39,7 @@ function main([command, query]) {
 
   if (command === "check") {
     const redirects = existsSync(path.join(web, "vercel.json")) ? (read("vercel.json").redirects ?? []) : [];
-    const missing = missingLinks(published, urls, redirects.map((r) => r.source));
+    const missing = missingLinks(published, urls, liveRedirects(redirects, urls));
     if (missing.length) {
       console.error(`Published links are gone. Add a redirect in web/vercel.json for:\n${missing.join("\n")}`);
       process.exit(1);

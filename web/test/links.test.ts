@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findLesson, lessonUrls, missingLinks } from "../scripts/links.mjs";
+import { findLesson, lessonUrls, liveRedirects, missingLinks } from "../scripts/links.mjs";
 import { fixtureRepo, lessonMd } from "./fixtureRepo";
 
 const urls = ["/java/core/001-jdk-setup", "/java/core/002-hello"];
@@ -11,6 +11,19 @@ describe("published links", () => {
 
   it("accepts it when vercel.json redirects it", () => {
     expect(missingLinks(["/java/core/009-old"], urls, ["/java/core/009-old"])).toEqual([]);
+  });
+
+  it("ignores a redirect that leads to a missing page", () => {
+    const redirects = [{ source: "/a", destination: urls[0]! }, { source: "/b", destination: "/java/core/009-typo" }];
+    expect(liveRedirects(redirects, urls)).toEqual(["/a"]);
+  });
+
+  it("reads the status the way the site does", () => {
+    const root = fixtureRepo({
+      "tracks/java/core/L0-beginner/001-quoted/lesson.md": lessonMd({ status: '"draft"' }),
+      "tracks/java/core/L0-beginner/002-body/lesson.md": lessonMd({}, "status: draft\n"),
+    });
+    expect(lessonUrls(root)).toEqual(["/java/core/002-body"]);
   });
 
   it("does not fail on new unpublished lessons", () => {

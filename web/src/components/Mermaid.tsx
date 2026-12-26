@@ -16,8 +16,9 @@ export function Mermaid({ code }: { code: string }) {
         mermaid.initialize({ startOnLoad: false, theme: dark ? "dark" : "neutral" });
         const { svg } = await mermaid.render(`mermaid-${crypto.randomUUID()}`, code);
         if (box.current) box.current.innerHTML = svg;
-      } catch {
+      } catch (error) {
         // The diagram source stays visible as text.
+        console.error("Mermaid diagram failed", error);
       }
     }
 

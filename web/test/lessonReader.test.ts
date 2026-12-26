@@ -94,6 +94,38 @@ describe("FsLessonReader", () => {
     expect(files.map((f) => f.path).sort()).toEqual([".githooks/pre-commit", ".github/workflows/ci.yml", ".gitignore"]);
   });
 
+  it("treats a file whose header says it holds solutions as a solution", () => {
+    const code = `${dir}/code`;
+    const files = read({
+      ...lesson,
+      [`${code}/exercises.py`]: '"""Solutions for the You Do exercises."""',
+      [`${code}/word_tools.py`]: "# module: solutions for the exercises",
+      [`${code}/demo.py`]: "a = 1\nb = 2\nc = 3\n# solutions for later",
+    })[0]!.files;
+    expect(files.filter((f) => f.isSolution).map((f) => f.path)).toEqual(["exercises.py", "word_tools.py"]);
+  });
+
+  it.each([
+    ["an unknown status", { status: "Draft" }],
+    ["a level that differs from its folder", { level: "L3" }],
+    ["a missing video block", { video: "" }],
+    ["a mistyped video key", { video: "\n  youtub: null" }],
+    ["a video block that is a string", { video: "https://youtu.be/abc123DEF45" }],
+  ])("stops on %s", (_, fields) => {
+    expect(() => read({ ...lesson, [`${dir}/lesson.md`]: lessonMd(fields) })).toThrow(/001-demo\/lesson\.md/);
+  });
+
+  it.each([
+    ["text after the answers", `${quizMd}\nThêm đáp án.\n`],
+    ["text before the first answer", quizMd.replace("</summary>\n", "</summary>\n\nLưu ý.\n")],
+  ])("stops on a quiz with %s", (_, quiz) => {
+    expect(() => read({ ...lesson, [`${dir}/quiz.md`]: quiz })).toThrow(/quiz\.md/);
+  });
+
+  it("stops when there is no lesson at all", () => {
+    expect(() => read({ "roadmap/java/core.md": "x" })).toThrow(/No lessons/);
+  });
+
   it("reads all lessons in the repository", () => {
     const root = path.resolve(import.meta.dirname, "../..");
     const published = readdirSync(path.join(root, "tracks"), { recursive: true, encoding: "utf8" })
