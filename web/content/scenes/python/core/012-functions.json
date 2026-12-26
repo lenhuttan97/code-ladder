@@ -24,6 +24,7 @@
     "c": "ok"
    }
   ],
+  "answer": true,
   "section": {
    "heading": "1. Định nghĩa rồi gọi",
    "n": 1
@@ -46,6 +47,19 @@
     "c": "2"
    }
   ],
+  "tags": [
+   {
+    "t": "width",
+    "on": 0,
+    "step": 1
+   },
+   {
+    "t": "height",
+    "on": 1,
+    "step": 2
+   }
+  ],
+  "answer": true,
   "section": {
    "heading": "2. Tham số nhận dữ liệu từ ngoài",
    "n": 1
@@ -70,6 +84,7 @@
     "step": 3
    }
   ],
+  "answer": true,
   "section": {
    "heading": "Ví dụ mẫu (I Do): ticket_price.py",
    "n": 1
@@ -83,6 +98,18 @@
     "t": "cùng 1 list",
     "step": 1,
     "c": "1"
+   }
+  ],
+  "tags": [
+   {
+    "t": "gọi 1: sữa",
+    "on": 0,
+    "step": 2
+   },
+   {
+    "t": "gọi 2: bánh",
+    "on": 0,
+    "step": 3
    }
   ],
   "section": {

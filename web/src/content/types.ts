@@ -27,4 +27,7 @@ export interface SceneItem { t: string; s?: string; step: number; c?: string }  
 export interface Scene {
   kind: "flow" | "stack" | "boxes"; title: string; loop?: boolean; items: SceneItem[];
   section?: { heading: string; n: number };  // the lesson heading it sits under
+  tags?: { t: string; on: number; step: number }[];  // names on a box; a later entry moves the name
+  note?: string;
+  answer?: boolean;  // answers a question, so it starts closed
 }

@@ -22,6 +22,7 @@
     "c": "ok"
    }
   ],
+  "answer": true,
   "section": {
    "heading": "1. try / except: bắt lỗi",
    "n": 1
@@ -46,6 +47,7 @@
     "c": "ok"
    }
   ],
+  "answer": true,
   "section": {
    "heading": "3. raise: tự báo lỗi",
    "n": 1

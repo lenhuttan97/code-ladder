@@ -52,6 +52,8 @@
     "c": "ok"
    }
   ],
+  "note": "uv run không nằm trong list",
+  "answer": true,
   "section": {
    "heading": "4. Đối số dòng lệnh",
    "n": 1

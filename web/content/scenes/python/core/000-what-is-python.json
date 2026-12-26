@@ -119,6 +119,7 @@
     "c": "ok"
    }
   ],
+  "answer": true,
   "section": {
    "heading": "Python ra lệnh, C++ và GPU làm phần nặng",
    "n": 1
@@ -194,6 +195,7 @@
     "c": "ok"
    }
   ],
+  "answer": true,
   "section": {
    "heading": "Bốn nguyên nhân",
    "n": 1

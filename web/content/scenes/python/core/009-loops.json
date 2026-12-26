@@ -19,6 +19,7 @@
     "c": "ok"
    }
   ],
+  "answer": true,
   "section": {
    "heading": "Giải thích",
    "n": 1
@@ -53,6 +54,7 @@
     "c": "warn"
    }
   ],
+  "answer": true,
   "section": {
    "heading": "2. for và range(): lặp qua một dãy số",
    "n": 1
@@ -89,6 +91,7 @@
     "c": "warn"
    }
   ],
+  "answer": true,
   "section": {
    "heading": "2. for và range(): lặp qua một dãy số",
    "n": 1
@@ -215,6 +218,8 @@
     "c": "warn"
    }
   ],
+  "note": "1 + 2 + 3 + 4 = 10",
+  "answer": true,
   "section": {
    "heading": "Cùng làm (We Do): we_do_skip_break.py",
    "n": 1
@@ -267,6 +272,8 @@
     "c": "ok"
    }
   ],
+  "note": "1 + 2 + 3 + 4 + 6 + 7 = 23",
+  "answer": true,
   "section": {
    "heading": "Cùng làm (We Do): we_do_skip_break.py",
    "n": 1

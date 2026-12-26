@@ -28,6 +28,7 @@
     "c": "ok"
    }
   ],
+  "answer": true,
   "section": {
    "heading": "1. List là dãy có thứ tự",
    "n": 1
@@ -56,6 +57,7 @@
     "c": "warn"
    }
   ],
+  "answer": true,
   "section": {
    "heading": "1. List là dãy có thứ tự",
    "n": 1
@@ -124,6 +126,19 @@
     "c": "1"
    }
   ],
+  "tags": [
+   {
+    "t": "a",
+    "on": 0,
+    "step": 1
+   },
+   {
+    "t": "b",
+    "on": 0,
+    "step": 2
+   }
+  ],
+  "answer": true,
   "section": {
    "heading": "4. Gán list là chia sẻ cùng một list",
    "n": 1
@@ -144,6 +159,19 @@
     "c": "2"
    }
   ],
+  "tags": [
+   {
+    "t": "a",
+    "on": 0,
+    "step": 1
+   },
+   {
+    "t": "c",
+    "on": 1,
+    "step": 3
+   }
+  ],
+  "answer": true,
   "section": {
    "heading": "4. Gán list là chia sẻ cùng một list",
    "n": 1
@@ -169,6 +197,7 @@
     "c": "1"
    }
   ],
+  "answer": true,
   "section": {
    "heading": "Tóm tắt",
    "n": 1

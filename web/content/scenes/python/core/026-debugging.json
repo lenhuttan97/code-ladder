@@ -19,6 +19,7 @@
     "c": "3"
    }
   ],
+  "answer": true,
   "section": {
    "heading": "2. Đọc traceback từ dưới lên",
    "n": 1
@@ -44,6 +45,25 @@
     "c": "1"
    }
   ],
+  "tags": [
+   {
+    "t": "mũi tên",
+    "on": 0,
+    "step": 0
+   },
+   {
+    "t": "mũi tên",
+    "on": 1,
+    "step": 1
+   },
+   {
+    "t": "mũi tên",
+    "on": 2,
+    "step": 2
+   }
+  ],
+  "note": "Khối mờ là dòng đã chạy xong",
+  "answer": true,
   "section": {
    "heading": "4. Dừng lại bằng breakpoint()",
    "n": 1

@@ -44,6 +44,7 @@
     "c": "warn"
    }
   ],
+  "answer": true,
   "section": {
    "heading": "3. Guard: thêm điều kiện cho case",
    "n": 1
@@ -68,6 +69,7 @@
     "c": "ok"
    }
   ],
+  "answer": true,
   "section": {
    "heading": "Cùng làm (We Do): we_do_traffic.py",
    "n": 1

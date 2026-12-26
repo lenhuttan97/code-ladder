@@ -18,6 +18,7 @@
     "step": 3
    }
   ],
+  "answer": true,
   "section": {
    "heading": "Ví dụ mẫu (I Do), bước 1: phần xử lý",
    "n": 1
@@ -38,6 +39,19 @@
     "c": "ok"
    }
   ],
+  "tags": [
+   {
+    "t": "contacts",
+    "on": 0,
+    "step": 2
+   },
+   {
+    "t": "ở ngoài",
+    "on": 0,
+    "step": 3
+   }
+  ],
+  "answer": true,
   "section": {
    "heading": "Ví dụ mẫu (I Do), bước 1: phần xử lý",
    "n": 1

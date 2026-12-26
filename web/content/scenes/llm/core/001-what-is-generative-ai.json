@@ -80,6 +80,8 @@
     "c": "ok"
    }
   ],
+  "note": "số minh hoạ",
+  "answer": true,
   "section": {
    "heading": "2. Bên trong AI: tính khả năng rồi chọn",
    "n": 1
@@ -107,6 +109,7 @@
     "c": "2"
    }
   ],
+  "note": "số minh hoạ",
   "section": {
    "heading": "3. Hai kiểu AI: truyền thống và tạo sinh",
    "n": 1

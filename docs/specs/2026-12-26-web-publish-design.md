@@ -110,6 +110,9 @@ thì chạy lại lệnh xuất để bổ sung.
   Danh sách và các kiểu khác không lấy.
 - Mỗi sơ đồ nằm cuối mục bài mà nó giải thích. Lệnh xuất chọn mục bằng cách so chữ của cảnh với
   chữ từng mục, giữ đúng thứ tự của video; không thấy tiêu đề thì sơ đồ nằm cuối bài.
+- Sơ đồ trả lời câu đố (nhãn hoặc tiêu đề "Đáp án", hoặc đứng sau khoảng dừng trong video)
+  đóng sẵn sau nút "Xem đáp án".
+- Nhãn tên trên khối và dòng ghi chú của cảnh được giữ.
 - Mỗi mục trong sơ đồ có màu như trong video (sáu màu, `ok`, `err`, `warn`); đây là chỗ duy
   nhất web dùng nhiều màu. Người đọc bấm "Trước", "Tiếp". Không có JavaScript
   thì thấy trọn sơ đồ.

@@ -99,6 +99,7 @@
     "c": "ok"
    }
   ],
+  "answer": true,
   "section": {
    "heading": "2. Vòng lặp đoán token kế tiếp",
    "n": 1

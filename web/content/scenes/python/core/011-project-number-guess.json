@@ -51,6 +51,7 @@
     "c": "2"
    }
   ],
+  "answer": true,
   "section": {
    "heading": "2. Vòng lặp trò chơi",
    "n": 1
@@ -103,6 +104,14 @@
     "c": "ok"
    }
   ],
+  "tags": [
+   {
+    "t": "len = 3",
+    "on": 2,
+    "step": 4
+   }
+  ],
+  "answer": true,
   "section": {
    "heading": "Cùng làm (We Do): number_guess.py",
    "n": 1
@@ -131,6 +140,7 @@
     "c": "ok"
    }
   ],
+  "answer": true,
   "section": {
    "heading": "Tự làm (You Do)",
    "n": 1
@@ -154,6 +164,7 @@
     "step": 3
    }
   ],
+  "answer": true,
   "section": {
    "heading": "Tự làm (You Do)",
    "n": 1
@@ -200,6 +211,7 @@
     "c": "1"
    }
   ],
+  "answer": true,
   "section": {
    "heading": "Tự làm (You Do)",
    "n": 1

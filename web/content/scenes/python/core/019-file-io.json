@@ -49,6 +49,30 @@
     "c": "warn"
    }
   ],
+  "tags": [
+   {
+    "t": "vị trí",
+    "on": 0,
+    "step": 2
+   },
+   {
+    "t": "vị trí",
+    "on": 1,
+    "step": 3
+   },
+   {
+    "t": "vị trí",
+    "on": 2,
+    "step": 4
+   },
+   {
+    "t": "vị trí",
+    "on": 3,
+    "step": 1
+   }
+  ],
+  "note": "Cất vào biến: text = file.read()",
+  "answer": true,
   "section": {
    "heading": "3. Đọc và bảng mã",
    "n": 1

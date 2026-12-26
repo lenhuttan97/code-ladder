@@ -7,7 +7,8 @@ import { pathToFileURL } from "node:url";
 
 // The narration only serves to find the right lesson section; it is never written out.
 export function parseScenes(storyboard, lessonBody = "") {
-  const scenes = storyboard.split(/^## /m).slice(1).flatMap((block) => {
+  const blocks = storyboard.split(/^## /m).slice(1);
+  const scenes = blocks.flatMap((block, index) => {
     const type = /^- type: (\S+)/m.exec(block)?.[1];
     if (type !== "board" && type !== "scene-3d") return [];
     const name = block.split("\n")[0];
@@ -26,7 +27,11 @@ export function parseScenes(storyboard, lessonBody = "") {
       kind,
       title: slot("title") ?? "",
       ...(slot("loop") ? { loop: true } : {}),
-      items: withSteps(slot("items")),
+      ...steps(slot("items"), slot("tags") ?? []),
+      ...(slot("note") ? { note: String(slot("note")) } : {}),
+      // Videos pause on a clock after a question; what follows answers it.
+      ...(/đáp án/i.test(`${slot("kicker")} ${slot("title")}`) || /^- hold: .*clock/m.test(blocks[index - 1] ?? "")
+        ? { answer: true } : {}),
     } }];
   });
   const sections = place(scenes.map((s) => s.words), sectionsOf(lessonBody));
@@ -88,13 +93,17 @@ function place(scenes, sections) {
   return chosen;
 }
 
-// Items light up in narration order; items sharing an anchor light up together.
-function withSteps(items) {
+// Items and name tags light up in narration order; those sharing an anchor light up together.
+function steps(items, tags) {
   const anchors = [];
-  return items.map(({ t, s, at, c }) => {
-    if (at && !anchors.includes(at)) anchors.push(at);
-    return { t: String(t), ...(s ? { s: String(s) } : {}), step: at ? anchors.indexOf(at) + 1 : 0, ...(c ? { c: String(c) } : {}) };
-  });
+  const step = (at) => {
+    if (!at) return 0;
+    if (!anchors.includes(at)) anchors.push(at);
+    return anchors.indexOf(at) + 1;
+  };
+  const placed = items.map(({ t, s, at, c }) => ({ t: String(t), ...(s ? { s: String(s) } : {}), step: step(at), ...(c ? { c: String(c) } : {}) }));
+  const named = tags.map(({ t, on, at }) => ({ t: String(t), on: Number(on), step: step(at) }));
+  return { items: placed, ...(named.length ? { tags: named } : {}) };
 }
 
 function lessonBody(web, group, track, lesson) {
@@ -110,10 +119,8 @@ function main() {
   const productions = path.join(engine, "productions");
   if (!existsSync(productions)) throw new Error(`No productions folder at ${productions}. Set VIDEO_ENGINE.`);
 
-  const target = path.join(web, "content", "scenes");
-  rmSync(target, { recursive: true, force: true });
-  let lessons = 0;
-  let total = 0;
+  // Read everything before replacing the folder, so one bad storyboard loses nothing.
+  const found = [];
   for (const file of readdirSync(productions, { recursive: true, encoding: "utf8" }).sort()) {
     const parts = file.split(path.sep);
     if (parts.length !== 4 || parts[3] !== "STORYBOARD-youtube.md") continue;
@@ -124,13 +131,17 @@ function main() {
     } catch (error) {
       throw new Error(`${file}: ${error.message}`);
     }
-    if (!scenes.length) continue;
+    if (scenes.length) found.push({ group, track, lesson, scenes });
+  }
+  if (!found.length) throw new Error(`No scenes under ${productions}; content/scenes is left as it was.`);
+
+  const target = path.join(web, "content", "scenes");
+  rmSync(target, { recursive: true, force: true });
+  for (const { group, track, lesson, scenes } of found) {
     mkdirSync(path.join(target, group, track), { recursive: true });
     writeFileSync(path.join(target, group, track, `${lesson}.json`), `${JSON.stringify(scenes, null, 1)}\n`);
-    lessons += 1;
-    total += scenes.length;
   }
-  console.log(`${total} scenes in ${lessons} lessons`);
+  console.log(`${found.reduce((sum, f) => sum + f.scenes.length, 0)} scenes in ${found.length} lessons`);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) main();

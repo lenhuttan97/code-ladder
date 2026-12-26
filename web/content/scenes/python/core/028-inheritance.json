@@ -19,6 +19,7 @@
     "c": "err"
    }
   ],
+  "answer": true,
   "section": {
    "heading": "1. Lớp cha và lớp con",
    "n": 1
@@ -47,6 +48,7 @@
     "c": "ok"
    }
   ],
+  "answer": true,
   "section": {
    "heading": "1. Lớp cha và lớp con",
    "n": 1

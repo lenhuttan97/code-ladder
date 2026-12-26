@@ -47,6 +47,27 @@ describe("parseScenes", () => {
     expect(parseScenes(flow)[0]!.items[3]).toMatchObject({ c: "1" });
   });
 
+  it("marks answer scenes by label, title, or the pause before them", () => {
+    const labelled = boxes.replace('"scene-3d.model"', '"scene-3d.kicker":"ĐÁP ÁN","scene-3d.model"');
+    const titled = flow.replace("Ba bước", "Đáp án câu 1");
+    const question = "## Scene 1 — hỏi\n\n- type: title\n- hold: 1s clock\n\n";
+    expect(parseScenes(labelled + titled + question + flow + boxes).map((s) => s.answer ?? false))
+      .toEqual([true, true, true, false]);
+  });
+
+  it("keeps name tags, their moves, and the footnote", () => {
+    const tagged = scene("scene-3d", JSON.stringify({
+      "scene-3d.model": "boxes", "scene-3d.title": "Tên", "scene-3d.note": "số minh hoạ",
+      "scene-3d.items": [{ t: "1" }, { t: "2", at: "hai" }],
+      "scene-3d.tags": [{ t: "a", on: 0, at: "hai" }, { t: "a", on: 1, at: "ba" }],
+    }));
+    expect(parseScenes(tagged)[0]).toMatchObject({
+      note: "số minh hoạ",
+      items: [{ t: "1", step: 0 }, { t: "2", step: 1 }],
+      tags: [{ t: "a", on: 0, step: 1 }, { t: "a", on: 1, step: 2 }],
+    });
+  });
+
   it("stops on broken slots", () => {
     expect(() => parseScenes(scene("scene-3d", "{broken"))).toThrow(/Scene 1/);
   });

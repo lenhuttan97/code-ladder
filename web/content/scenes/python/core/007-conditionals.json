@@ -22,6 +22,7 @@
     "c": "warn"
    }
   ],
+  "answer": true,
   "section": {
    "heading": "2. elif kiểm tra từ trên xuống",
    "n": 1
@@ -45,6 +46,7 @@
     "c": "ok"
    }
   ],
+  "answer": true,
   "section": {
    "heading": "Tự làm (You Do)",
    "n": 1

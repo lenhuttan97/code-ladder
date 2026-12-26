@@ -203,7 +203,11 @@ summary { cursor: pointer; }
 .scene-sub { font-size: 13px; color: var(--muted); }
 .scene-loop { margin: 0; text-align: center; font-size: 14px; color: var(--muted); }
 .scene-controls { display: flex; justify-content: center; align-items: center; gap: 16px; font-size: 14px; }
-.scene-controls button:disabled { opacity: 0.4; cursor: default; }
+.scene-controls button[aria-disabled="true"] { opacity: 0.4; cursor: default; }
+.scene-tag { align-self: center; margin-bottom: 4px; padding: 0 8px; border-radius: 99px; background: var(--text); color: var(--bg); font: 13px var(--font-mono), monospace; }
+.scene-answer { margin: 24px 0; }
+.scene-answer > summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: 14px; }
+.scene-answer > .scene { margin-top: 8px; }
 
 /* Flow: numbered steps joined by arrows, top to bottom on phones. */
 .scene ol.scene-flow { display: flex; flex-direction: column; gap: 28px; counter-reset: step; }

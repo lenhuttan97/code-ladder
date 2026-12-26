@@ -67,6 +67,18 @@
     "c": "1"
    }
   ],
+  "tags": [
+   {
+    "t": "age",
+    "on": 0,
+    "step": 3
+   },
+   {
+    "t": "name",
+    "on": 1,
+    "step": 4
+   }
+  ],
   "section": {
    "heading": "1. Biến và phép gán",
    "n": 1
@@ -85,6 +97,18 @@
     "t": "\"năm\"",
     "step": 1,
     "c": "1"
+   }
+  ],
+  "tags": [
+   {
+    "t": "x",
+    "on": 0,
+    "step": 2
+   },
+   {
+    "t": "x",
+    "on": 1,
+    "step": 3
    }
   ],
   "section": {
@@ -145,6 +169,7 @@
     "c": "ok"
    }
   ],
+  "answer": true,
   "section": {
    "heading": "1. Biến và phép gán",
    "n": 1
@@ -171,6 +196,7 @@
     "c": "ok"
    }
   ],
+  "answer": true,
   "section": {
    "heading": "3. In nhiều giá trị với print()",
    "n": 1
@@ -191,6 +217,24 @@
     "c": "1"
    }
   ],
+  "tags": [
+   {
+    "t": "left",
+    "on": 0,
+    "step": 0
+   },
+   {
+    "t": "right",
+    "on": 1,
+    "step": 0
+   },
+   {
+    "t": "left",
+    "on": 1,
+    "step": 1
+   }
+  ],
+  "answer": true,
   "section": {
    "heading": "Cùng làm (We Do): we_do_swap.py",
    "n": 1
@@ -236,6 +280,33 @@
     "c": "1"
    }
   ],
+  "tags": [
+   {
+    "t": "left",
+    "on": 0,
+    "step": 0
+   },
+   {
+    "t": "right",
+    "on": 1,
+    "step": 0
+   },
+   {
+    "t": "temp",
+    "on": 0,
+    "step": 1
+   },
+   {
+    "t": "left",
+    "on": 1,
+    "step": 2
+   },
+   {
+    "t": "right",
+    "on": 0,
+    "step": 3
+   }
+  ],
   "section": {
    "heading": "Cùng làm (We Do): we_do_swap.py",
    "n": 1
@@ -261,6 +332,7 @@
     "c": "ok"
    }
   ],
+  "answer": true,
   "section": {
    "heading": "1. Dùng biến chưa được gán",
    "n": 1
@@ -286,6 +358,7 @@
     "c": "ok"
    }
   ],
+  "answer": true,
   "section": {
    "heading": "1. Dùng biến chưa được gán",
    "n": 1

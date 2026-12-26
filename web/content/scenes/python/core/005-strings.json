@@ -98,6 +98,7 @@
     "c": "1"
    }
   ],
+  "answer": true,
   "section": {
    "heading": "1. Chuỗi là dãy ký tự",
    "n": 1
@@ -122,6 +123,7 @@
     "c": "ok"
    }
   ],
+  "answer": true,
   "section": {
    "heading": "1. Chuỗi là dãy ký tự",
    "n": 1
@@ -174,6 +176,7 @@
     "c": "warn"
    }
   ],
+  "answer": true,
   "section": {
    "heading": "1. Chuỗi là dãy ký tự",
    "n": 1
@@ -245,6 +248,7 @@
     "c": "ok"
    }
   ],
+  "answer": true,
   "section": {
    "heading": "4. Chuỗi bất biến",
    "n": 1
@@ -270,6 +274,7 @@
     "c": "ok"
    }
   ],
+  "answer": true,
   "section": {
    "heading": "3. Quên dấu ngoặc nhọn trong f-string",
    "n": 1
