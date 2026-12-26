@@ -8,7 +8,7 @@ prereqs:
   - tracks/python/core/L0-beginner/008-match-case
   - tracks/python/core/L0-beginner/009-loops
   - tracks/python/core/L0-beginner/010-lists
-status: verified
+status: recorded
 scene3d: null
 sources:
   - https://docs.python.org/3/library/random.html#random.seed  # seed tạo dãy ngẫu nhiên lặp lại được
