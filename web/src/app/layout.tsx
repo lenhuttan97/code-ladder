@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
+import { DisclaimerDialog } from "../components/DisclaimerDialog";
 import { SiteFooter } from "../components/SiteFooter";
 import { vi } from "../messages/vi";
 import "../styles/globals.css";
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a href="#content" className="skip">{vi.skipToContent}</a>
         {children}
         <SiteFooter />
+        <DisclaimerDialog />
       </body>
     </html>
   );

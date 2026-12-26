@@ -44,6 +44,8 @@ export const vi = {
     sources: "Bài viết được đối chiếu với tài liệu chính thức. Nội dung hiện bằng tiếng Việt; bản tiếng Anh sẽ làm sau. Code, tên biến và tên file viết bằng tiếng Anh.",
   },
   aboutIntro: "Code Ladder là ghi chép tự học lập trình theo lộ trình cá nhân: học từng bậc, rồi ghi lại thành bài viết và video.",
+  disclaimerShort: "Đây là ghi chép học tập cá nhân, soạn với sự hỗ trợ của AI, có thể sai hoặc đã cũ. Hãy kiểm tra lại với tài liệu chính thức; bạn tự chịu trách nhiệm khi dùng nội dung và code ở đây.",
+  understood: "Tôi đã hiểu",
   disclaimerTitle: "Miễn trừ trách nhiệm",
   disclaimerPoints: [
     "Đây là ghi chép học tập cá nhân, không phải giáo trình chính thức hay tài liệu của chuyên gia. Người viết đang học, nên nội dung có thể sai, thiếu hoặc đã cũ.",
