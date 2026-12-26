@@ -4,7 +4,7 @@ track: python/core
 level: L0
 prereqs:
   - tracks/python/core/L0-beginner/009-loops
-status: verified
+status: recorded
 scene3d: null
 sources:
   - https://docs.python.org/3/tutorial/introduction.html#lists  # tạo list, cắt, nối, sửa, append
