@@ -19,10 +19,10 @@
 | 3 | Ghép Catalog | xong |
 | 4 | Token, khung trang, giao diện, Giới thiệu, 404 | xong |
 | 5 | Trang chủ và trang track (cái thang) | xong |
-| 6 | Trang bài: nội dung markdown | chưa |
-| 7 | Trang bài: code, quiz, video, điều hướng | chưa |
-| 8 | Dialog miễn trừ | chưa |
-| 9 | Link đã công bố, kiểm bản xuất, Vercel, tài liệu | chưa |
+| 6 | Trang bài: nội dung markdown | xong (chưa kiểm trên trình duyệt) |
+| 7 | Trang bài: code, quiz, video, điều hướng | xong (chưa kiểm trên trình duyệt) |
+| 8 | Dialog miễn trừ | xong (chưa kiểm trên trình duyệt) |
+| 9 | Link đã công bố, kiểm bản xuất, Vercel, tài liệu | xong (chưa kiểm trên trình duyệt) |
 
 ## Thay đổi sau Task 5: kiểu Vercel Docs
 
@@ -236,7 +236,7 @@ it("takes the lesson goal from the roadmap row", ...)
 **Interfaces:**
 - Produces: `interface MarkdownRenderer { render(markdown: string): Promise<{ content: ReactNode; headings: { id: string; text: string }[] }>; highlight(code: string, language: string): Promise<ReactNode> }`; `compose.ts` thêm `getMarkdownRenderer()`.
 
-- [ ] **Step 1:** test (dùng `react-dom/server` `renderToStaticMarkup`).
+- [x] **Step 1:** test (dùng `react-dom/server` `renderToStaticMarkup`).
 
 ```ts
 it("shows angle brackets in code and prose as text", ...)   // "`List<String>`" và khối jsx: output chứa &lt;String, không có thẻ <string>
@@ -246,9 +246,9 @@ it("returns h1 and h2 headings with unique ids", ...)       // tiêu đề tiế
 it("hands mermaid fences to the Mermaid component", ...)
 ```
 
-- [ ] **Step 2:** FAIL → viết: remark + gfm + rehype (không `allowDangerousHtml`), shiki theme `dark-plus`, `pre` → `CodeBlock` (nhãn ngôn ngữ, nút "Chép"/"Đã chép"), bảng bọc khung cuộn, sơ đồ `text` không ligature, giãn dòng 1.35.
-- [ ] **Step 3:** `Mermaid`: `import("mermaid")` động, theme theo giao diện; lỗi thì giữ khối chữ.
-- [ ] **Step 4:** trang bài: tiêu đề, level, học trước, nội dung, mục trong bài; `generateMetadata` dùng `goal` làm description, có Open Graph.
+- [x] **Step 2:** FAIL → viết: remark + gfm + rehype (không `allowDangerousHtml`), shiki theme `dark-plus`, `pre` → `CodeBlock` (nhãn ngôn ngữ, nút "Chép"/"Đã chép"), bảng bọc khung cuộn, sơ đồ `text` không ligature, giãn dòng 1.35.
+- [x] **Step 3:** `Mermaid`: `import("mermaid")` động, theme theo giao diện; lỗi thì giữ khối chữ.
+- [x] **Step 4:** trang bài: tiêu đề, level, học trước, nội dung, mục trong bài; `generateMetadata` dùng `goal` làm description, có Open Graph.
 - [ ] **Step 5:** `npm test && npm run build` → PASS. `playwright-cli` ở 360 px: một bài `database/core#014` (Mermaid) và một bài có sơ đồ ASCII rộng; `document.documentElement.scrollWidth <= 360`. Commit `feat(web): lesson page content`.
 
 ### Task 7: Code, quiz, video, điều hướng
@@ -261,7 +261,7 @@ it("hands mermaid fences to the Mermaid component", ...)
 **Interfaces:**
 - Consumes: `Lesson`, `MarkdownRenderer`, `Ladder compact`.
 
-- [ ] **Step 1:** test render tĩnh.
+- [x] **Step 1:** test render tĩnh.
 
 ```ts
 it("keeps solution files inside a closed 'Lời giải' block", ...)
@@ -271,7 +271,7 @@ it("renders no iframe before the reader clicks", ...)     // chỉ nút, không 
 it("renders nothing for a lesson without video or code", ...)
 ```
 
-- [ ] **Step 2:** FAIL → viết. Video: khung 16:9, bấm mới chèn iframe `https://www.youtube-nocookie.com/embed/<id>?autoplay=1`; TikTok là link ngoài. Quiz dùng `<details>`/nút "Xem đáp án"/"Ẩn đáp án". Từ 1100 px: cột danh sách bài (thang thu nhỏ) và mục trong bài; hẹp hơn: nút "Danh sách bài" và khối mục gập.
+- [x] **Step 2:** FAIL → viết. Video: khung 16:9, bấm mới chèn iframe `https://www.youtube-nocookie.com/embed/<id>?autoplay=1`; TikTok là link ngoài. Quiz dùng `<details>`/nút "Xem đáp án"/"Ẩn đáp án". Từ 1100 px: cột danh sách bài (thang thu nhỏ) và mục trong bài; hẹp hơn: nút "Danh sách bài" và khối mục gập.
 - [ ] **Step 3:** `npm test && npm run build` → PASS. `playwright-cli`: mở quiz bằng bàn phím, chép code, sang bài sau. Với bản fixture có link YouTube, bấm thấy iframe. Commit `feat(web): code, quiz, video and navigation`.
 
 ### Task 8: Dialog miễn trừ
@@ -284,7 +284,7 @@ it("renders nothing for a lesson without video or code", ...)
 **Interfaces:**
 - Produces: `decideDisclaimer(input: { navigationType: string; referrer: string; host: string; acknowledged: boolean }): { clear: boolean; show: boolean }`.
 
-- [ ] **Step 1:** test bảng.
+- [x] **Step 1:** test bảng.
 
 ```ts
 it.each([
@@ -300,7 +300,7 @@ it.each([
 ])
 ```
 
-- [ ] **Step 2:** FAIL → viết hàm. Component: chạy một lần mỗi lần tải tài liệu; cookie `cl_ack=1; Path=/; SameSite=Lax` (không `Max-Age`); `<dialog>.showModal()`, mascot `neutral`, câu lưu ý trong spec, nút "Tôi đã hiểu" được focus, link "Giới thiệu"; mọi cách đóng (nút, Esc) qua sự kiện `close` đều ghi cookie.
+- [x] **Step 2:** FAIL → viết hàm. Component: chạy một lần mỗi lần tải tài liệu; cookie `cl_ack=1; Path=/; SameSite=Lax` (không `Max-Age`); `<dialog>.showModal()`, mascot `neutral`, câu lưu ý trong spec, nút "Tôi đã hiểu" được focus, link "Giới thiệu"; mọi cách đóng (nút, Esc) qua sự kiện `close` đều ghi cookie.
 - [ ] **Step 3:** `npm test && npm run build`; `playwright-cli` kiểm: lần đầu hiện, chuyển trang và reload không hiện, xoá cookie thì hiện lại, Esc đóng, cookie bị chặn vẫn đóng được. Commit `feat(web): disclaimer dialog`.
 
 ### Task 9: Link đã công bố, kiểm bản xuất, Vercel, tài liệu
@@ -313,7 +313,7 @@ it.each([
 **Interfaces:**
 - Produces: `missingLinks(published: string[], lessonUrls: string[], redirectSources: string[]): string[]`; `npm run link -- java/core/001` in ra đường dẫn bài và ghi vào `published-links.json`; `prebuild` chạy `node scripts/links.mjs check`; `npm run test:export` chạy sau build.
 
-- [ ] **Step 1:** test.
+- [x] **Step 1:** test.
 
 ```ts
 it("reports a published link that no longer exists", ...)
@@ -325,9 +325,9 @@ it("never mentions the GitHub account or links this repository", ...)   // /lenh
 it("shows the CC licence on llm/core 005", ...)                          // trang chứa "CC BY-NC-SA"
 ```
 
-- [ ] **Step 2:** FAIL → viết. `vitest` mặc định loại `export.test.ts`; `test:export` chạy riêng.
-- [ ] **Step 3:** `web/README.md`: chạy thử, lấy link, đổi tên bài (thêm `redirects` vào `vercel.json`), deploy: project Vercel Root Directory `web`, bật đọc file ngoài Root Directory, tên project và tài khoản không chứa tên GitHub.
-- [ ] **Step 4:** `npm test && npm run typecheck && npm run build && npm run test:export` → PASS; ghi số trang và dung lượng `out/`.
-- [ ] **Step 5:** commit `feat(web): published links, export checks and vercel config`.
+- [x] **Step 2:** FAIL → viết. `vitest` mặc định loại `export.test.ts`; `test:export` chạy riêng.
+- [x] **Step 3:** `web/README.md`: chạy thử, lấy link, đổi tên bài (thêm `redirects` vào `vercel.json`), deploy: project Vercel Root Directory `web`, bật đọc file ngoài Root Directory, tên project và tài khoản không chứa tên GitHub.
+- [x] **Step 4:** `npm test && npm run typecheck && npm run build && npm run test:export` → PASS; ghi số trang và dung lượng `out/`.
+- [x] **Step 5:** commit `feat(web): published links, export checks and vercel config`.
 
 Kết nối Vercel và push là việc của Q (hoặc làm khi Q yêu cầu). Tiêu chí nghiệm thu 8 chỉ kiểm được sau lần deploy đầu.
