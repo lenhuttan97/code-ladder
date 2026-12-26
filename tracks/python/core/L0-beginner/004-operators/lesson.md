@@ -4,7 +4,7 @@ track: python/core
 level: L0
 prereqs:
   - tracks/python/core/L0-beginner/003-data-types
-status: verified
+status: recorded
 scene3d: null
 sources:
   - https://docs.python.org/3/reference/expressions.html
