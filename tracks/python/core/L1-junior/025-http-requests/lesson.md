@@ -6,7 +6,7 @@ prereqs:
   - tracks/python/core/L1-junior/016-exceptions
   - tracks/python/core/L1-junior/020-csv-and-json
   - tracks/python/core/L1-junior/023-uv-basics
-status: verified
+status: recorded
 scene3d: null
 sources:
   - https://www.python-httpx.org/quickstart/  # get, params, json, raise_for_status, ngoại lệ
