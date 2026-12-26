@@ -10,8 +10,10 @@ let catalog: Catalog | undefined;
 
 export function getCatalog(): Catalog {
   const repoRoot = path.join(process.cwd(), "..");
-  catalog ??= new DefaultCatalogBuilder(repoRoot, new MarkdownRoadmapParser(), new FsLessonReader(repoRoot)).build();
-  return catalog;
+  const build = () => new DefaultCatalogBuilder(repoRoot, new MarkdownRoadmapParser(), new FsLessonReader(repoRoot)).build();
+  // `next dev` rereads the files each time, so an edited lesson shows on reload.
+  if (process.env.NODE_ENV === "development") return build();
+  return (catalog ??= build());
 }
 
 let renderer: MarkdownRenderer | undefined;

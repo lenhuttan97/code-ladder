@@ -13,7 +13,7 @@ export function Mermaid({ code }: { code: string }) {
       try {
         const { default: mermaid } = await import("mermaid");
         const dark = root.dataset.theme ? root.dataset.theme === "dark" : media.matches;
-        mermaid.initialize({ startOnLoad: false, theme: dark ? "dark" : "neutral" });
+        mermaid.initialize({ startOnLoad: false, suppressErrorRendering: true, theme: dark ? "dark" : "neutral" });
         const { svg } = await mermaid.render(`mermaid-${crypto.randomUUID()}`, code);
         if (box.current) box.current.innerHTML = svg;
       } catch (error) {
