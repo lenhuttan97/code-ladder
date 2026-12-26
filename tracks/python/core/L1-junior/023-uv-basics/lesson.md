@@ -4,7 +4,7 @@ track: python/core
 level: L1
 prereqs:
   - tracks/python/core/L1-junior/022-virtualenv-and-pip
-status: verified
+status: recorded
 scene3d: null
 sources:
   - https://docs.astral.sh/uv/getting-started/installation/  # cài uv
