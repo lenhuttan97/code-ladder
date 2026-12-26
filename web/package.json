@@ -13,7 +13,6 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@shikijs/rehype": "^4.8.2",
     "gray-matter": "^4.0.3",
     "hast-util-to-jsx-runtime": "^2.3.7",
     "mermaid": "^13.0.0",

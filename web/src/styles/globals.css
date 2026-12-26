@@ -128,3 +128,18 @@ details[open] > .sidebar-heading::after { transform: rotate(90deg); }
 }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
 .rows .track-link { display: inline-flex; align-items: center; gap: 8px; }
+
+.table-scroll { overflow-x: auto; margin: 16px 0; }
+.table-scroll table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.55; }
+.table-scroll th, .table-scroll td { padding: 8px 16px 8px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.table-scroll th { font-weight: 500; color: var(--muted); }
+
+.code-block { margin: 16px 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #1e1e1e; }
+.code-block figcaption { display: flex; justify-content: space-between; align-items: center; padding: 0 4px 0 14px; background: var(--surface); border-bottom: 1px solid var(--line); font: 13px var(--font-mono), monospace; color: var(--muted); }
+.code-block figcaption button { min-height: 44px; border-color: transparent; background: transparent; font-family: var(--font-body), sans-serif; font-size: 13px; }
+.code-block pre, .mermaid-diagram pre { margin: 0; padding: 14px 16px; overflow-x: auto; font-size: 14px; line-height: 1.55; font-variant-ligatures: none; }
+.mermaid-diagram { overflow-x: auto; margin: 16px 0; text-align: center; }
+
+.lesson blockquote { margin: 16px 0; padding: 0 0 0 16px; border-left: 3px solid var(--line); color: var(--muted); }
+.prereqs .tag { margin-left: 4px; }
+.toc-sub a { padding-left: 32px; }

@@ -5,7 +5,7 @@ import { SiteHeader } from "./SiteHeader";
 import { Toc } from "./Toc";
 
 export function DocsShell({ tracks, current, currentUrl, toc, children }: {
-  tracks: Track[]; current?: Track; currentUrl?: string; toc?: { id: string; text: string }[]; children: ReactNode;
+  tracks: Track[]; current?: Track; currentUrl?: string; toc?: { id: string; text: string; sub?: boolean }[]; children: ReactNode;
 }) {
   return (
     <>
