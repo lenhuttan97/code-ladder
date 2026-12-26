@@ -1,0 +1,231 @@
+[
+ {
+  "kind": "flow",
+  "title": "Chép ba lần",
+  "items": [
+   {
+    "t": "Lệnh 1: chép tên",
+    "step": 1
+   },
+   {
+    "t": "Lệnh 2: chép lại",
+    "step": 2
+   },
+   {
+    "t": "Sót một chỗ là sai",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Một nhãn, dùng mãi",
+  "items": [
+   {
+    "t": "name = ...",
+    "s": "một dòng duy nhất",
+    "step": 1
+   },
+   {
+    "t": "Dùng name",
+    "s": "ở chỗ nào cũng được",
+    "step": 2
+   },
+   {
+    "t": "Sửa một dòng",
+    "s": "đổi cả ba chỗ",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "boxes",
+  "title": "Nhãn dán lên hộp",
+  "items": [
+   {
+    "t": "20",
+    "step": 1
+   },
+   {
+    "t": "Code Ladder",
+    "step": 2
+   }
+  ]
+ },
+ {
+  "kind": "boxes",
+  "title": "Một nhãn, đổi món được",
+  "items": [
+   {
+    "t": "5",
+    "step": 0
+   },
+   {
+    "t": "\"năm\"",
+    "step": 1
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Vì sao chạy được?",
+  "items": [
+   {
+    "t": "age = age + 1",
+    "step": 1
+   },
+   {
+    "t": "Đọc ra 20",
+    "step": 2
+   },
+   {
+    "t": "Cộng thành 21",
+    "step": 3
+   },
+   {
+    "t": "Nhãn sang số mới",
+    "step": 4
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Đi từng dòng một",
+  "items": [
+   {
+    "t": "5",
+    "s": "lúc đầu",
+    "step": 1
+   },
+   {
+    "t": "10",
+    "s": "sau khi nhân",
+    "step": 2
+   },
+   {
+    "t": "7",
+    "s": "kết quả in ra",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Ba chuỗi và một sep",
+  "items": [
+   {
+    "t": "Ba chuỗi",
+    "step": 1
+   },
+   {
+    "t": "sep=\"-\"",
+    "step": 2
+   },
+   {
+    "t": "A-B-C",
+    "s": "chỉ ở giữa",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "boxes",
+  "title": "Mất một món",
+  "items": [
+   {
+    "t": "trái",
+    "step": 0
+   },
+   {
+    "t": "phải",
+    "step": 0
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Ba bước đổi chỗ",
+  "items": [
+   {
+    "t": "temp giữ món cũ",
+    "step": 1
+   },
+   {
+    "t": "left lấy của right",
+    "step": 2
+   },
+   {
+    "t": "right lấy của temp",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "boxes",
+  "title": "Đổi chỗ thành công",
+  "items": [
+   {
+    "t": "trái",
+    "step": 0
+   },
+   {
+    "t": "phải",
+    "step": 0
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Từ khoá thì tránh ra",
+  "items": [
+   {
+    "t": "SyntaxError",
+    "step": 1
+   },
+   {
+    "t": "class là từ khoá",
+    "step": 2
+   },
+   {
+    "t": "class_name",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Gán trước, dùng sau",
+  "items": [
+   {
+    "t": "NameError ở dòng 1",
+    "step": 1
+   },
+   {
+    "t": "Chưa dán nhãn",
+    "step": 2
+   },
+   {
+    "t": "Gán trước, in sau",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Ba việc khi thấy lỗi",
+  "items": [
+   {
+    "t": "Xem số dòng",
+    "step": 1
+   },
+   {
+    "t": "Đã gán chưa?",
+    "step": 2
+   },
+   {
+    "t": "Đúng từng chữ?",
+    "step": 3
+   }
+  ]
+ }
+]

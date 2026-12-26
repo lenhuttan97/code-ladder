@@ -1,0 +1,180 @@
+[
+ {
+  "kind": "flow",
+  "title": "Công thức và đầu bếp",
+  "items": [
+   {
+    "t": "Công thức",
+    "s": "file .py",
+    "step": 1
+   },
+   {
+    "t": "Đầu bếp",
+    "s": "trình thông dịch",
+    "step": 2
+   },
+   {
+    "t": "Món ăn",
+    "s": "kết quả",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Cuối năm 1989",
+  "items": [
+   {
+    "t": "Guido van Rossum",
+    "step": 1
+   },
+   {
+    "t": "CWI, Hà Lan",
+    "step": 2
+   },
+   {
+    "t": "Quản trị Amoeba",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Giáng sinh 1989",
+  "items": [
+   {
+    "t": "ABC",
+    "s": "dễ đọc, khó mở rộng",
+    "step": 1
+   },
+   {
+    "t": "12/1989",
+    "s": "bắt đầu viết",
+    "step": 2
+   },
+   {
+    "t": "2/1991",
+    "s": "công bố",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Hai bước bên trong",
+  "items": [
+   {
+    "t": "File .py",
+    "step": 1
+   },
+   {
+    "t": "Bytecode",
+    "s": "ghi chú trung gian",
+    "step": 2
+   },
+   {
+    "t": "Thông dịch",
+    "s": "làm từng lệnh",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Nhạc trưởng và dàn nhạc",
+  "items": [
+   {
+    "t": "Python",
+    "s": "ra hiệu",
+    "step": 1
+   },
+   {
+    "t": "Thư viện C, C++",
+    "s": "chơi nhạc",
+    "step": 2
+   },
+   {
+    "t": "CPU hoặc GPU",
+    "s": "nơi tính",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "stack",
+  "title": "Một dòng, triệu phép",
+  "items": [
+   {
+    "t": "Python",
+    "s": "bạn viết 1 dòng",
+    "step": 1
+   },
+   {
+    "t": "Thư viện C++",
+    "s": "nhận lệnh",
+    "step": 2
+   },
+   {
+    "t": "GPU",
+    "s": "nhiều phép cùng lúc",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Vì sao 1: mở rộng được",
+  "items": [
+   {
+    "t": "Mở rộng được",
+    "s": "mục tiêu 1989",
+    "step": 1
+   },
+   {
+    "t": "Thư viện C",
+    "s": "đã có sẵn",
+    "step": 2
+   },
+   {
+    "t": "Gọi từ Python",
+    "s": "khỏi viết lại",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Vì sao 3: nền số học sớm",
+  "items": [
+   {
+    "t": "1995: Numeric",
+    "s": "bảng số vào Python",
+    "step": 1
+   },
+   {
+    "t": "2005: NumPy",
+    "s": "một nền chung",
+    "step": 2
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Vì sao 4: đông càng đông",
+  "loop": true,
+  "items": [
+   {
+    "t": "Nhiều người dùng",
+    "step": 1
+   },
+   {
+    "t": "Nhiều thư viện",
+    "step": 2
+   },
+   {
+    "t": "Thêm người học",
+    "step": 3
+   }
+  ]
+ }
+]

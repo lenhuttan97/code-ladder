@@ -1,0 +1,143 @@
+[
+ {
+  "kind": "flow",
+  "title": "Hai điều từ bài trước",
+  "items": [
+   {
+    "t": "Đoán từng token",
+    "s": "chọn chữ hợp với câu",
+    "step": 1
+   },
+   {
+    "t": "Không học thêm",
+    "s": "trò chuyện xong vẫn vậy",
+    "step": 2
+   },
+   {
+    "t": "Bốn giới hạn",
+    "s": "đều từ đây mà ra",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Không có bước kiểm tra",
+  "items": [
+   {
+    "t": "Đọc",
+    "s": "câu đang có",
+    "step": 1
+   },
+   {
+    "t": "Tính điểm",
+    "s": "lúc nào cũng có bảng điểm",
+    "step": 2
+   },
+   {
+    "t": "Chọn chữ",
+    "s": "lúc nào cũng chọn được",
+    "step": 3
+   },
+   {
+    "t": "Có thật không?",
+    "s": "không có bước này",
+    "step": 4
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Một trích dẫn giả ra đời thế nào?",
+  "items": [
+   {
+    "t": "Tên tác giả",
+    "step": 1
+   },
+   {
+    "t": "Năm",
+    "step": 2
+   },
+   {
+    "t": "Tên tạp chí",
+    "step": 3
+   },
+   {
+    "t": "Số trang",
+    "step": 4
+   },
+   {
+    "t": "Chưa ai kiểm tra",
+    "step": 5
+   }
+  ]
+ },
+ {
+  "kind": "stack",
+  "title": "Đoạn giữa hay bị bỏ sót",
+  "items": [
+   {
+    "t": "Đầu tài liệu",
+    "s": "dùng khá tốt",
+    "step": 1
+   },
+   {
+    "t": "Giữa tài liệu",
+    "s": "dùng kém hơn",
+    "step": 2
+   },
+   {
+    "t": "Cuối tài liệu",
+    "s": "lại khá tốt",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "stack",
+  "title": "Sai một bước, sai cả chuỗi",
+  "items": [
+   {
+    "t": "Bước 1",
+    "s": "đúng",
+    "step": 1
+   },
+   {
+    "t": "Bước 2",
+    "s": "sai một chút",
+    "step": 2
+   },
+   {
+    "t": "Bước 3",
+    "s": "sai theo",
+    "step": 3
+   },
+   {
+    "t": "Lời giải",
+    "s": "đọc vẫn trơn tru",
+    "step": 4
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Cửa sổ ngữ cảnh",
+  "items": [
+   {
+    "t": "Dán đúng chương",
+    "s": "bỏ phần thừa",
+    "step": 1
+   },
+   {
+    "t": "Hỏi ở cuối",
+    "s": "sau phần tài liệu",
+    "step": 2
+   },
+   {
+    "t": "Trích nguyên văn",
+    "s": "để dò lại được",
+    "step": 3
+   }
+  ]
+ }
+]

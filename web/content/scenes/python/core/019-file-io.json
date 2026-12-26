@@ -1,0 +1,42 @@
+[
+ {
+  "kind": "flow",
+  "title": "with và open",
+  "items": [
+   {
+    "t": "with open(...)",
+    "step": 1
+   },
+   {
+    "t": "as file",
+    "step": 2
+   },
+   {
+    "t": "tự đóng file",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "boxes",
+  "title": "Đã đọc tới cuối file",
+  "items": [
+   {
+    "t": "dòng 1",
+    "step": 0
+   },
+   {
+    "t": "dòng 2",
+    "step": 0
+   },
+   {
+    "t": "dòng 3",
+    "step": 0
+   },
+   {
+    "t": "hết",
+    "step": 1
+   }
+  ]
+ }
+]

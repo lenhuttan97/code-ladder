@@ -1,0 +1,30 @@
+[
+ {
+  "kind": "flow",
+  "title": "init và self",
+  "items": [
+   {
+    "t": "tạo đối tượng trống",
+    "step": 1
+   },
+   {
+    "t": "gọi __init__(self, ...)",
+    "step": 2
+   },
+   {
+    "t": "self.name = name",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "boxes",
+  "title": "Hai tên, một đối tượng",
+  "items": [
+   {
+    "t": "Box: 9",
+    "step": 1
+   }
+  ]
+ }
+]

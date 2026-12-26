@@ -1,0 +1,107 @@
+[
+ {
+  "kind": "flow",
+  "title": "Năm chặng, khoảng 60 phút",
+  "items": [
+   {
+    "t": "Chọn",
+    "s": "5 phút",
+    "step": 1
+   },
+   {
+    "t": "Hiểu",
+    "s": "15 phút",
+    "step": 2
+   },
+   {
+    "t": "Bị hỏi",
+    "s": "10 phút",
+    "step": 3
+   },
+   {
+    "t": "Dạy lại, tra",
+    "s": "20 phút",
+    "step": 4
+   },
+   {
+    "t": "Không có AI",
+    "s": "10 phút",
+    "step": 5
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Hai chặng nào không dùng AI?",
+  "items": [
+   {
+    "t": "Chọn",
+    "step": 1
+   },
+   {
+    "t": "Hiểu",
+    "step": 2
+   },
+   {
+    "t": "Bị hỏi",
+    "step": 3
+   },
+   {
+    "t": "Dạy lại",
+    "step": 4
+   },
+   {
+    "t": "Chặng cuối",
+    "step": 5
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Bí thì đừng mở chatbot vội",
+  "items": [
+   {
+    "t": "Để dấu hỏi",
+    "step": 1
+   },
+   {
+    "t": "Viết tiếp",
+    "step": 2
+   },
+   {
+    "t": "Nhớ thêm 1 phút",
+    "step": 3
+   },
+   {
+    "t": "Mới mở ra so",
+    "step": 4
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Kể năm chặng, kèm một câu dặn",
+  "items": [
+   {
+    "t": "Chặng 1",
+    "step": 1
+   },
+   {
+    "t": "Chặng 2",
+    "step": 2
+   },
+   {
+    "t": "Chặng 3",
+    "step": 3
+   },
+   {
+    "t": "Chặng 4",
+    "step": 4
+   },
+   {
+    "t": "Chặng 5",
+    "step": 5
+   }
+  ]
+ }
+]

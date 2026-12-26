@@ -1,0 +1,141 @@
+[
+ {
+  "kind": "stack",
+  "title": "Ba bên trong một kết nối",
+  "items": [
+   {
+    "t": "Ứng dụng AI",
+    "s": "nơi bạn trò chuyện",
+    "step": 1
+   },
+   {
+    "t": "MCP server",
+    "s": "chương trình đứng giữa",
+    "step": 2
+   },
+   {
+    "t": "Dịch vụ thật",
+    "s": "nơi giữ dữ liệu",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "\"Chiều mai tôi có rảnh không?\"",
+  "items": [
+   {
+    "t": "Hỏi danh sách",
+    "s": "\"anh có công cụ gì?\"",
+    "step": 1
+   },
+   {
+    "t": "Chọn công cụ",
+    "s": "xem lịch, ngày mai",
+    "step": 2
+   },
+   {
+    "t": "Gửi yêu cầu",
+    "s": "có thể hỏi bạn cho phép",
+    "step": 3
+   },
+   {
+    "t": "Lấy dữ liệu",
+    "s": "từ lịch thật",
+    "step": 4
+   },
+   {
+    "t": "Trả lời",
+    "s": "\"bận 14–15 giờ, sau đó rảnh\"",
+    "step": 5
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Vẫn là nghĩ, làm, xem",
+  "loop": true,
+  "items": [
+   {
+    "t": "Nghĩ",
+    "s": "cần xem lịch ngày mai",
+    "step": 1
+   },
+   {
+    "t": "Làm",
+    "s": "đi qua đường MCP",
+    "step": 2
+   },
+   {
+    "t": "Xem",
+    "s": "bận từ 14 giờ",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "\"Tháng này tôi tiêu bao nhiêu?\"",
+  "items": [
+   {
+    "t": "Ứng dụng chat",
+    "s": "nơi bạn gõ câu hỏi",
+    "step": 1
+   },
+   {
+    "t": "Server bảng tính",
+    "s": "chương trình đứng giữa",
+    "step": 2
+   },
+   {
+    "t": "Bảng chi tiêu",
+    "s": "dịch vụ thật, giữ số liệu",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Hai kết nối đi cùng nhau",
+  "items": [
+   {
+    "t": "Trang web lạ",
+    "s": "giấu một câu lệnh",
+    "step": 1
+   },
+   {
+    "t": "Mô hình đọc trúng",
+    "step": 2
+   },
+   {
+    "t": "Kết nối email",
+    "s": "có sẵn quyền gửi",
+    "step": 3
+   },
+   {
+    "t": "Ghi chú đi mất",
+    "step": 4
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Mở phần kết nối ra xem",
+  "items": [
+   {
+    "t": "Mở phần kết nối",
+    "s": "Connectors, Kết nối, Tích hợp",
+    "step": 1
+   },
+   {
+    "t": "Chọn một kết nối",
+    "step": 2
+   },
+   {
+    "t": "Ghi lại các quyền",
+    "s": "thừa quyền nào thì bỏ",
+    "step": 3
+   }
+  ]
+ }
+]

@@ -1,0 +1,38 @@
+[
+ {
+  "kind": "flow",
+  "title": "Dùng module csv",
+  "items": [
+   {
+    "t": "split: 3 mảnh, sai",
+    "step": 1
+   },
+   {
+    "t": "ngoặc kép bọc ô",
+    "step": 2
+   },
+   {
+    "t": "dùng module csv",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Ví dụ chính",
+  "items": [
+   {
+    "t": "menu.csv",
+    "step": 1
+   },
+   {
+    "t": "lọc, đổi giá",
+    "step": 2
+   },
+   {
+    "t": "menu.json",
+    "step": 3
+   }
+  ]
+ }
+]

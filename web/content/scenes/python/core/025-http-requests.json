@@ -1,0 +1,23 @@
+[
+ {
+  "kind": "stack",
+  "title": "Kiểm rồi mới đọc",
+  "items": [
+   {
+    "t": "httpx.get",
+    "s": "có phản hồi",
+    "step": 1
+   },
+   {
+    "t": "raise_for_status",
+    "s": "mã lỗi thì dừng ở đây",
+    "step": 2
+   },
+   {
+    "t": "response.json()",
+    "s": "đọc nội dung",
+    "step": 3
+   }
+  ]
+ }
+]

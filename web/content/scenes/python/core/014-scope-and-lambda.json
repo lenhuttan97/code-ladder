@@ -1,0 +1,24 @@
+[
+ {
+  "kind": "stack",
+  "title": "Tìm tên từ trong ra ngoài",
+  "items": [
+   {
+    "t": "trong hàm",
+    "step": 1
+   },
+   {
+    "t": "hàm bao ngoài",
+    "step": 2
+   },
+   {
+    "t": "mức file",
+    "step": 3
+   },
+   {
+    "t": "tên có sẵn",
+    "step": 4
+   }
+  ]
+ }
+]

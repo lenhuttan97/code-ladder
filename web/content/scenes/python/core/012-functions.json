@@ -1,0 +1,68 @@
+[
+ {
+  "kind": "flow",
+  "title": "def và lời gọi",
+  "items": [
+   {
+    "t": "def: ghi nhớ tên",
+    "step": 1
+   },
+   {
+    "t": "gặp lời gọi()",
+    "step": 2
+   },
+   {
+    "t": "chạy thân hàm",
+    "step": 3
+   },
+   {
+    "t": "quay về chỗ gọi",
+    "step": 4
+   }
+  ]
+ },
+ {
+  "kind": "boxes",
+  "title": "area(5, 3): ghép theo vị trí",
+  "items": [
+   {
+    "t": "5",
+    "s": "đầu",
+    "step": 0
+   },
+   {
+    "t": "3",
+    "s": "sau",
+    "step": 0
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Đáp án không elif",
+  "items": [
+   {
+    "t": "4 < 6: đúng",
+    "step": 1
+   },
+   {
+    "t": "return 0: thoát",
+    "step": 2
+   },
+   {
+    "t": "Không cần elif",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "boxes",
+  "title": "Hai lời gọi, một list",
+  "items": [
+   {
+    "t": "cùng 1 list",
+    "step": 1
+   }
+  ]
+ }
+]

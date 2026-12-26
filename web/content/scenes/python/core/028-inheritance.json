@@ -1,0 +1,41 @@
+[
+ {
+  "kind": "flow",
+  "title": "Thứ tự tìm",
+  "items": [
+   {
+    "t": "tìm trong Car",
+    "step": 1
+   },
+   {
+    "t": "lên Vehicle",
+    "step": 2
+   },
+   {
+    "t": "không thấy: lỗi",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "stack",
+  "title": "Con không có thì tìm ở cha",
+  "items": [
+   {
+    "t": "Motorbike",
+    "s": "chỉ có pass",
+    "step": 1
+   },
+   {
+    "t": "Vehicle",
+    "s": "biển số, label, fee",
+    "step": 2
+   },
+   {
+    "t": "15000",
+    "s": "phí ba giờ",
+    "step": 3
+   }
+  ]
+ }
+]

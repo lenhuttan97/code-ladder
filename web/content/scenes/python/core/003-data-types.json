@@ -1,0 +1,133 @@
+[
+ {
+  "kind": "boxes",
+  "title": "Một khối hay hai khối?",
+  "items": [
+   {
+    "t": "42",
+    "s": "số",
+    "step": 1
+   },
+   {
+    "t": "4",
+    "s": "chữ",
+    "step": 2
+   },
+   {
+    "t": "2",
+    "s": "chữ",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Kiểu dữ liệu là gì",
+  "items": [
+   {
+    "t": "Giá trị",
+    "step": 1
+   },
+   {
+    "t": "Kiểu của nó",
+    "step": 2
+   },
+   {
+    "t": "Làm được gì",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Hỏi máy kiểu gì",
+  "items": [
+   {
+    "t": "type(20)",
+    "s": "đưa giá trị vào",
+    "step": 1
+   },
+   {
+    "t": "Máy xét kiểu",
+    "step": 2
+   },
+   {
+    "t": "class 'int'",
+    "s": "đây là số nguyên",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Đổi kiểu để tính",
+  "items": [
+   {
+    "t": "age_text: \"12\"",
+    "step": 1
+   },
+   {
+    "t": "int() đổi ra 12",
+    "step": 2
+   },
+   {
+    "t": "Cộng 1: 13",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Đáp án điểm",
+  "items": [
+   {
+    "t": "float(\"9.5\")",
+    "step": 1
+   },
+   {
+    "t": "+ 0.5",
+    "step": 2
+   },
+   {
+    "t": "10.0",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Gắn dấu chấm than",
+  "items": [
+   {
+    "t": "age là số 12",
+    "step": 1
+   },
+   {
+    "t": "str(age)",
+    "step": 2
+   },
+   {
+    "t": "\"12!\"",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Đọc lỗi kiểu",
+  "items": [
+   {
+    "t": "Đọc tên lỗi",
+    "step": 1
+   },
+   {
+    "t": "Xem số dòng",
+    "step": 2
+   },
+   {
+    "t": "Hỏi bằng type()",
+    "step": 3
+   }
+  ]
+ }
+]

@@ -1,0 +1,38 @@
+[
+ {
+  "kind": "flow",
+  "title": "Đọc từ dưới lên",
+  "items": [
+   {
+    "t": "dòng cuối: loại lỗi",
+    "step": 1
+   },
+   {
+    "t": "trên đó: dòng code",
+    "step": 2
+   },
+   {
+    "t": "trên nữa: nơi gọi",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "boxes",
+  "title": "Dòng có mũi tên",
+  "items": [
+   {
+    "t": "dòng 1",
+    "step": 0
+   },
+   {
+    "t": "dòng 2",
+    "step": 1
+   },
+   {
+    "t": "dòng 3",
+    "step": 0
+   }
+  ]
+ }
+]

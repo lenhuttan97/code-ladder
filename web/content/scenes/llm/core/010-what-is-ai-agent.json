@@ -1,0 +1,113 @@
+[
+ {
+  "kind": "flow",
+  "title": "Quy trình cố định",
+  "items": [
+   {
+    "t": "Tìm quán",
+    "step": 1
+   },
+   {
+    "t": "Lọc theo món",
+    "step": 2
+   },
+   {
+    "t": "Gửi danh sách",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "AI làm việc bằng công cụ",
+  "items": [
+   {
+    "t": "Mô hình viết ra",
+    "s": "\"muốn dùng công cụ đọc lịch\"",
+    "step": 1
+   },
+   {
+    "t": "Ứng dụng thực hiện",
+    "s": "gọi đúng công cụ đó",
+    "step": 2
+   },
+   {
+    "t": "Kết quả thật",
+    "s": "trả lại cho mô hình",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Vòng lặp của agent",
+  "loop": true,
+  "items": [
+   {
+    "t": "Nghĩ",
+    "s": "bước tiếp theo nên là gì?",
+    "step": 1
+   },
+   {
+    "t": "Làm",
+    "s": "gọi một công cụ",
+    "step": 2
+   },
+   {
+    "t": "Xem",
+    "s": "đọc kết quả thật",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Tìm vé xe về quê",
+  "items": [
+   {
+    "t": "Tìm nhà xe",
+    "step": 1
+   },
+   {
+    "t": "Xem giá, giờ",
+    "s": "có nhà xe đã hết vé",
+    "step": 2
+   },
+   {
+    "t": "So nhà xe còn lại",
+    "step": 3
+   },
+   {
+    "t": "Dừng, hỏi bạn",
+    "s": "trước khi đặt và trả tiền",
+    "step": 4
+   }
+  ]
+ },
+ {
+  "kind": "stack",
+  "title": "Đọc nhầm một ngày",
+  "items": [
+   {
+    "t": "Đọc nhầm ngày",
+    "s": "mùng 6 thành mùng 9",
+    "step": 1
+   },
+   {
+    "t": "Tìm vé",
+    "s": "ngày mùng 9",
+    "step": 2
+   },
+   {
+    "t": "Đặt phòng",
+    "s": "đêm mùng 9",
+    "step": 3
+   },
+   {
+    "t": "Báo cả nhà",
+    "s": "về mùng 9",
+    "step": 4
+   }
+  ]
+ }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "kind": "boxes",
+  "title": "Kích hoạt đổi gì",
+  "items": [
+   {
+    "t": "của máy",
+    "step": 0
+   },
+   {
+    "t": ".venv",
+    "step": 1
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Cách tìm nguyên nhân",
+  "items": [
+   {
+    "t": "sys.executable",
+    "step": 1
+   },
+   {
+    "t": "pip --version",
+    "step": 2
+   },
+   {
+    "t": "kích hoạt lại",
+    "step": 3
+   }
+  ]
+ }
+]

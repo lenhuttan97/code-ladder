@@ -1,0 +1,91 @@
+[
+ {
+  "kind": "flow",
+  "title": "Tìm web",
+  "items": [
+   {
+    "t": "Tìm vài trang",
+    "s": "trên web",
+    "step": 1
+   },
+   {
+    "t": "Đưa AI đọc",
+    "s": "thêm tin mới",
+    "step": 2
+   },
+   {
+    "t": "Mở nguồn",
+    "s": "bạn xem ngày đăng",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Chạy code để tính",
+  "items": [
+   {
+    "t": "Viết phép tính",
+    "s": "bằng code",
+    "step": 1
+   },
+   {
+    "t": "Máy chạy",
+    "s": "tính thật, không đoán",
+    "step": 2
+   },
+   {
+    "t": "Đọc kết quả",
+    "s": "trả lời cho bạn",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "stack",
+  "title": "Hỏi theo đúng thứ tự",
+  "items": [
+   {
+    "t": "Gửi đi được không?",
+    "s": "không: dừng ở đây",
+    "step": 1
+   },
+   {
+    "t": "Cần tin mới?",
+    "s": "có: bật tìm web",
+    "step": 2
+   },
+   {
+    "t": "Dựa vào tài liệu?",
+    "s": "có: đưa file vào",
+    "step": 3
+   },
+   {
+    "t": "Nhiều bước?",
+    "s": "có: bật suy luận",
+    "step": 4
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Còn một bước cuối",
+  "items": [
+   {
+    "t": "AI lọc danh sách",
+    "s": "theo điểm, khối, học phí",
+    "step": 1
+   },
+   {
+    "t": "Mở lại file gốc",
+    "s": "của trường",
+    "step": 2
+   },
+   {
+    "t": "So từng dòng điểm",
+    "s": "rồi mới điền",
+    "step": 3
+   }
+  ]
+ }
+]

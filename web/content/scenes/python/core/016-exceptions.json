@@ -1,0 +1,41 @@
+[
+ {
+  "kind": "stack",
+  "title": "a bắt được lỗi của c",
+  "items": [
+   {
+    "t": "c",
+    "s": "lỗi xảy ra ở đây",
+    "step": 1
+   },
+   {
+    "t": "b",
+    "s": "không có try",
+    "step": 2
+   },
+   {
+    "t": "a",
+    "s": "có try: bắt được",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Không báo gì, hoá đơn sai",
+  "items": [
+   {
+    "t": "-1 thành giá",
+    "step": 1
+   },
+   {
+    "t": "raise ngay",
+    "step": 2
+   },
+   {
+    "t": "không lờ đi được",
+    "step": 3
+   }
+  ]
+ }
+]

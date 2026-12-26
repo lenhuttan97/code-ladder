@@ -22,3 +22,6 @@ export interface Lesson extends LessonSource {
 export interface TrackLevel { level: Level; name: string; goal: string; lessons: Lesson[] }
 export interface Track { group: string; track: string; url: string; levels: TrackLevel[] }
 export interface Catalog { tracks: Track[] }
+
+export interface SceneItem { t: string; s?: string; step: number }  // step 0 is visible from the start
+export interface Scene { kind: "flow" | "stack" | "boxes"; title: string; loop?: boolean; items: SceneItem[] }

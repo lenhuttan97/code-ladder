@@ -1,0 +1,34 @@
+[
+ {
+  "kind": "flow",
+  "title": "Kiểm rồi mới sửa",
+  "items": [
+   {
+    "t": "gán trước: dở",
+    "step": 1
+   },
+   {
+    "t": "kiểm trước",
+    "step": 2
+   },
+   {
+    "t": "gán ở dòng cuối",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "boxes",
+  "title": "Hai tên, một dict",
+  "items": [
+   {
+    "t": "dict",
+    "step": 0
+   },
+   {
+    "t": "+ Lan",
+    "step": 1
+   }
+  ]
+ }
+]

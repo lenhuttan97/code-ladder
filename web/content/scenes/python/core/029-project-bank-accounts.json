@@ -1,0 +1,23 @@
+[
+ {
+  "kind": "stack",
+  "title": "Rút trước, gửi sau",
+  "items": [
+   {
+    "t": "source.withdraw",
+    "s": "nguồn rút",
+    "step": 1
+   },
+   {
+    "t": "Thiếu tiền?",
+    "s": "báo lỗi, dừng ở đây",
+    "step": 2
+   },
+   {
+    "t": "target.deposit",
+    "s": "đích gửi",
+    "step": 3
+   }
+  ]
+ }
+]

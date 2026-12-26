@@ -1,0 +1,49 @@
+[
+ {
+  "kind": "flow",
+  "title": "Tách việc trước đã",
+  "items": [
+   {
+    "t": "Chọn đề tài",
+    "step": 1
+   },
+   {
+    "t": "Tìm số liệu",
+    "step": 2
+   },
+   {
+    "t": "Viết nháp",
+    "step": 3
+   },
+   {
+    "t": "Sửa câu",
+    "step": 4
+   },
+   {
+    "t": "Trình bày",
+    "step": 5
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "AI giỏi rồi, mình khỏi học?",
+  "items": [
+   {
+    "t": "Hiểu việc",
+    "s": "nhờ tự học, tự làm",
+    "step": 1
+   },
+   {
+    "t": "Bắt được lỗi",
+    "s": "kiểm tra nhanh hơn",
+    "step": 2
+   },
+   {
+    "t": "Giao nhiều hơn",
+    "s": "mà vẫn an toàn",
+    "step": 3
+   }
+  ]
+ }
+]

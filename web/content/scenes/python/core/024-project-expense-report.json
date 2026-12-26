@@ -1,0 +1,45 @@
+[
+ {
+  "kind": "flow",
+  "title": "Bốn bước",
+  "items": [
+   {
+    "t": "đọc",
+    "step": 1
+   },
+   {
+    "t": "làm sạch",
+    "step": 2
+   },
+   {
+    "t": "tính",
+    "step": 3
+   },
+   {
+    "t": "ghi: report.json",
+    "step": 4
+   }
+  ]
+ },
+ {
+  "kind": "boxes",
+  "title": "sys.argv có 3 chuỗi",
+  "items": [
+   {
+    "t": "report",
+    "s": "0",
+    "step": 1
+   },
+   {
+    "t": "CSV",
+    "s": "1",
+    "step": 2
+   },
+   {
+    "t": "JSON",
+    "s": "2",
+    "step": 3
+   }
+  ]
+ }
+]

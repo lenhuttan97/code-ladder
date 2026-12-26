@@ -1,0 +1,92 @@
+[
+ {
+  "kind": "flow",
+  "title": "Tìm một bài báo trong một phút",
+  "items": [
+   {
+    "t": "“Tên bài”",
+    "s": "trong ngoặc kép",
+    "step": 1
+   },
+   {
+    "t": "Nơi xuất bản",
+    "s": "ưu tiên trang này",
+    "step": 2
+   },
+   {
+    "t": "Tìm trong trang",
+    "s": "gõ con số cần dò",
+    "step": 3
+   },
+   {
+    "t": "Đọc trọn câu",
+    "s": "không chỉ con số",
+    "step": 4
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Tính thử bằng số thật",
+  "items": [
+   {
+    "t": "100.000 đồng",
+    "s": "giá ban đầu",
+    "step": 1
+   },
+   {
+    "t": "110.000 đồng",
+    "s": "tăng 10%",
+    "step": 2
+   },
+   {
+    "t": "99.000 đồng",
+    "s": "giảm 10% của 110.000",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "stack",
+  "title": "Vẫn phải trả 25.000",
+  "items": [
+   {
+    "t": "100.000",
+    "s": "giá ban đầu",
+    "step": 1
+   },
+   {
+    "t": "50.000",
+    "s": "giảm nửa lần một",
+    "step": 2
+   },
+   {
+    "t": "25.000",
+    "s": "giảm nửa của 50.000",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Hỏi thứ bạn rành nhất",
+  "items": [
+   {
+    "t": "Hỏi thứ mình rành",
+    "step": 1
+   },
+   {
+    "t": "Chọn 3 chi tiết",
+    "step": 2
+   },
+   {
+    "t": "Mở nguồn, ghi lại",
+    "step": 3
+   },
+   {
+    "t": "Thấy chỗ hay trượt",
+    "step": 4
+   }
+  ]
+ }
+]

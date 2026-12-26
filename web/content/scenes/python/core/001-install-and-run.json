@@ -1,0 +1,127 @@
+[
+ {
+  "kind": "flow",
+  "title": "Nhắc lại: bếp ăn",
+  "items": [
+   {
+    "t": "Công thức",
+    "s": "file .py",
+    "step": 1
+   },
+   {
+    "t": "Đầu bếp",
+    "s": "trình thông dịch",
+    "step": 2
+   },
+   {
+    "t": "Cài Python",
+    "s": "mời đầu bếp",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Một dòng, một lời chào",
+  "items": [
+   {
+    "t": "print(\"Xin chào\")",
+    "s": "bạn viết",
+    "step": 1
+   },
+   {
+    "t": "Chạy",
+    "s": "máy đọc và làm",
+    "step": 2
+   },
+   {
+    "t": "Xin chào",
+    "s": "trên màn hình",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Lỡ máy không thấy?",
+  "items": [
+   {
+    "t": "Không thấy lệnh",
+    "step": 1
+   },
+   {
+    "t": "Mở cửa sổ mới",
+    "s": "thử lại",
+    "step": 2
+   },
+   {
+    "t": "Cài lại, bật PATH",
+    "s": "danh sách chỗ tìm lệnh",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Viết lời chào đầu tiên",
+  "items": [
+   {
+    "t": "hello.py",
+    "s": "file mới",
+    "step": 1
+   },
+   {
+    "t": "print(\"Xin chào\")",
+    "s": "một dòng code",
+    "step": 2
+   },
+   {
+    "t": "Chạy file",
+    "s": "trong terminal",
+    "step": 3
+   },
+   {
+    "t": "Xin chào",
+    "s": "không có dấu nháy",
+    "step": 4
+   }
+  ]
+ },
+ {
+  "kind": "stack",
+  "title": "Xin chào trước, Tạm biệt sau",
+  "items": [
+   {
+    "t": "print(\"Xin chào\")",
+    "s": "dòng 1 chạy trước",
+    "step": 1
+   },
+   {
+    "t": "print(\"Tạm biệt\")",
+    "s": "xong dòng 1 mới tới",
+    "step": 2
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Đọc lỗi ba bước",
+  "items": [
+   {
+    "t": "Tên lỗi",
+    "s": "loại gì",
+    "step": 1
+   },
+   {
+    "t": "Số dòng và dấu ^",
+    "s": "ở đâu",
+    "step": 2
+   },
+   {
+    "t": "Lời giải thích",
+    "s": "sửa sao",
+    "step": 3
+   }
+  ]
+ }
+]

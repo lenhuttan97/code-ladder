@@ -1,0 +1,125 @@
+[
+ {
+  "kind": "flow",
+  "title": "input hỏi và chờ",
+  "items": [
+   {
+    "t": "Hỏi tên",
+    "step": 1
+   },
+   {
+    "t": "Đứng chờ Enter",
+    "step": 2
+   },
+   {
+    "t": "Đưa lại dòng đã gõ",
+    "step": 3
+   },
+   {
+    "t": "Bỏ dấu xuống dòng",
+    "step": 4
+   }
+  ]
+ },
+ {
+  "kind": "boxes",
+  "title": "Hai khối chữ thành một số",
+  "items": [
+   {
+    "t": "2",
+    "s": "chữ",
+    "step": 1
+   },
+   {
+    "t": "0",
+    "s": "chữ",
+    "step": 1
+   },
+   {
+    "t": "20",
+    "s": "số",
+    "step": 2
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Chương trình đầu tiên",
+  "items": [
+   {
+    "t": "Hỏi tên, hỏi tuổi",
+    "step": 1
+   },
+   {
+    "t": "Đổi tuổi ra số",
+    "step": 2
+   },
+   {
+    "t": "In: tuổi năm sau",
+    "step": 3
+   },
+   {
+    "t": "{age + 1}",
+    "step": 4
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Đáp án tổng và tích",
+  "items": [
+   {
+    "t": "int ở câu 1",
+    "step": 1
+   },
+   {
+    "t": "int ở câu 2",
+    "step": 2
+   },
+   {
+    "t": "Sau đó tính luôn",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Điểm cộng thêm",
+  "items": [
+   {
+    "t": "float(input(...))",
+    "step": 1
+   },
+   {
+    "t": "Cộng 0.5",
+    "step": 2
+   },
+   {
+    "t": "7.5 thành 8.0",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Đáp án hoá đơn",
+  "items": [
+   {
+    "t": "int quanh input",
+    "step": 1
+   },
+   {
+    "t": "float quanh input",
+    "step": 2
+   },
+   {
+    "t": "Nhân trong { }",
+    "step": 3
+   },
+   {
+    "t": "Tổng: 37.5",
+    "step": 4
+   }
+  ]
+ }
+]

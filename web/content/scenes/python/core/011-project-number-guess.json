@@ -1,0 +1,161 @@
+[
+ {
+  "kind": "flow",
+  "title": "Vòng lặp trò chơi",
+  "items": [
+   {
+    "t": "while True:",
+    "step": 1
+   },
+   {
+    "t": "Đọc và đổi ra số",
+    "step": 2
+   },
+   {
+    "t": "So với secret",
+    "step": 3
+   },
+   {
+    "t": "Đúng thì break",
+    "step": 4
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Đáp án quên break",
+  "items": [
+   {
+    "t": "In Đúng rồi",
+    "step": 1
+   },
+   {
+    "t": "Lại hỏi tiếp mãi",
+    "step": 2
+   },
+   {
+    "t": "Thêm break",
+    "step": 3
+   },
+   {
+    "t": "Lỡ chạy: Ctrl-C",
+    "step": 4
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Nhớ lịch sử đoán",
+  "items": [
+   {
+    "t": "guesses = []",
+    "step": 1
+   },
+   {
+    "t": "append mỗi lần",
+    "step": 2
+   },
+   {
+    "t": "len = số lần đoán",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "boxes",
+  "title": "guesses nhớ ba lần đoán",
+  "items": [
+   {
+    "t": "50",
+    "s": "lần 1",
+    "step": 1
+   },
+   {
+    "t": "10",
+    "s": "lần 2",
+    "step": 2
+   },
+   {
+    "t": "16",
+    "s": "lần 3",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Đáp án số trùng",
+  "items": [
+   {
+    "t": "guess in guesses",
+    "step": 1
+   },
+   {
+    "t": "In lời nhắc",
+    "step": 2
+   },
+   {
+    "t": "continue",
+    "step": 3
+   },
+   {
+    "t": "Không thêm trùng",
+    "step": 4
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Đáp án ván thắng",
+  "items": [
+   {
+    "t": "25: lớn hơn",
+    "step": 1
+   },
+   {
+    "t": "41: đúng sau 2 lần",
+    "step": 2
+   },
+   {
+    "t": "Không in Hết lượt",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "boxes",
+  "title": "Hết lượt: số bí mật là 41",
+  "items": [
+   {
+    "t": "10",
+    "s": "lượt 1",
+    "step": 1
+   },
+   {
+    "t": "20",
+    "s": "lượt 2",
+    "step": 1
+   },
+   {
+    "t": "30",
+    "s": "lượt 3",
+    "step": 1
+   },
+   {
+    "t": "40",
+    "s": "lượt 4",
+    "step": 1
+   },
+   {
+    "t": "50",
+    "s": "lượt 5",
+    "step": 1
+   },
+   {
+    "t": "41",
+    "s": "bí mật",
+    "step": 2
+   }
+  ]
+ }
+]

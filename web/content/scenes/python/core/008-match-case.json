@@ -1,0 +1,59 @@
+[
+ {
+  "kind": "flow",
+  "title": "Cấu trúc match",
+  "items": [
+   {
+    "t": "match giá trị:",
+    "step": 1
+   },
+   {
+    "t": "case mẫu:",
+    "step": 2
+   },
+   {
+    "t": "Lệnh thụt thêm",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "stack",
+  "title": "7 điểm dừng ở case hai",
+  "items": [
+   {
+    "t": "case s if s >= 8",
+    "s": "mẫu khớp, guard sai",
+    "step": 1
+   },
+   {
+    "t": "case s if s >= 6",
+    "s": "đúng: in Khá",
+    "step": 2
+   },
+   {
+    "t": "case _",
+    "s": "không xét nữa",
+    "step": 3
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "title": "Đáp án điểm bốn",
+  "items": [
+   {
+    "t": "Guard 8: sai",
+    "step": 1
+   },
+   {
+    "t": "Xuống case cuối",
+    "step": 2
+   },
+   {
+    "t": "Cần cố gắng",
+    "step": 3
+   }
+  ]
+ }
+]

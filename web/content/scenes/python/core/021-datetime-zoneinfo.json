@@ -1,0 +1,20 @@
+[
+ {
+  "kind": "flow",
+  "title": "Windows cần tzdata",
+  "items": [
+   {
+    "t": "Windows",
+    "step": 1
+   },
+   {
+    "t": "thiếu dữ liệu giờ",
+    "step": 2
+   },
+   {
+    "t": "cài tzdata",
+    "step": 3
+   }
+  ]
+ }
+]
