@@ -87,4 +87,5 @@ Bộ cũ `tools/lesson-l2/`, `tools/lesson-l3/`, `tools/lesson-l4/` giữ để 
 | python/core 012 | ngắn | `python/L1-junior/python-core-012-functions-tiktok.mp4` | chờ Q duyệt |
 | python/core 021 | dài | `python/L1-junior/python-core-021-datetime-zoneinfo-youtube.mp4` | chờ Q duyệt, có `.srt` |
 | python/core 022 | ngắn | `python/L1-junior/python-core-022-virtualenv-and-pip-tiktok.mp4` | chờ Q duyệt |
+| python/core 023 | ngắn | `python/L1-junior/python-core-023-uv-basics-tiktok.mp4` | chờ Q duyệt |
 | mọi cảnh | 9:16 | `demo/gallery.mp4` | mẫu |
