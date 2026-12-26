@@ -14,11 +14,11 @@
 
 | Task | Nội dung | Trạng thái |
 |---|---|---|
-| 1 | Khung dự án và đọc roadmap | chưa |
-| 2 | Đọc bài, quiz, code, link video | chưa |
-| 3 | Ghép Catalog | chưa |
-| 4 | Token, khung trang, giao diện, Giới thiệu, 404 | chưa |
-| 5 | Trang chủ và trang track (cái thang) | chưa |
+| 1 | Khung dự án và đọc roadmap | xong |
+| 2 | Đọc bài, quiz, code, link video | xong |
+| 3 | Ghép Catalog | xong |
+| 4 | Token, khung trang, giao diện, Giới thiệu, 404 | xong |
+| 5 | Trang chủ và trang track (cái thang) | xong |
 | 6 | Trang bài: nội dung markdown | chưa |
 | 7 | Trang bài: code, quiz, video, điều hướng | chưa |
 | 8 | Dialog miễn trừ | chưa |
@@ -113,8 +113,8 @@ Duyệt plan là duyệt cài các gói này (đều MIT, trừ TypeScript Apach
 **Interfaces:**
 - Produces: `interface RoadmapParser { parse(group: string, track: string, markdown: string): Roadmap }`; scripts `dev`, `build`, `test` (`vitest run`), `typecheck` (`tsc --noEmit`).
 
-- [ ] **Step 1:** `npm init`, cài các gói ở mục "Phụ thuộc", `engines.node: "22.x"`, `next.config.ts` với `output: "export"` và `images.unoptimized: true`.
-- [ ] **Step 2:** viết test. Đầu vào là chuỗi roadmap ngắn chép đúng định dạng thật.
+- [x] **Step 1:** `npm init`, cài các gói ở mục "Phụ thuộc", `engines.node: "22.x"`, `next.config.ts` với `output: "export"` và `images.unoptimized: true`.
+- [x] **Step 2:** viết test. Đầu vào là chuỗi roadmap ngắn chép đúng định dạng thật.
 
 ```ts
 it("reads level heading, goal and rows", () => {
@@ -128,8 +128,8 @@ it("accepts level headings with a suffix", ...)       // "## L4 — Master (tùy
 it("parses every roadmap in the repository", ...)     // 24 file, mỗi file ít nhất một level có rows
 ```
 
-- [ ] **Step 3:** `npm test` → FAIL. Viết `MarkdownRoadmapParser`: heading `^## (L[0-4]) — (\w+)`, dòng `^Mục tiêu bậc:`, bảng có tiêu đề `#`, tách ô ở `|` không có `\` đứng trước, ô bài `` `slug` — title `` với slug `[A-Za-z0-9-]+`. Gặp `##` khác thì ra khỏi level.
-- [ ] **Step 4:** `npm test && npm run typecheck` → PASS. Commit `feat(web): scaffold and roadmap parser`.
+- [x] **Step 3:** `npm test` → FAIL. Viết `MarkdownRoadmapParser`: heading `^## (L[0-4]) — (\w+)`, dòng `^Mục tiêu bậc:`, bảng có tiêu đề `#`, tách ô ở `|` không có `\` đứng trước, ô bài `` `slug` — title `` với slug `[A-Za-z0-9-]+`. Gặp `##` khác thì ra khỏi level.
+- [x] **Step 4:** `npm test && npm run typecheck` → PASS. Commit `feat(web): scaffold and roadmap parser`.
 
 ### Task 2: Đọc bài, quiz, code, link video
 
@@ -142,7 +142,7 @@ it("parses every roadmap in the repository", ...)     // 24 file, mỗi file ít
 - Consumes: `types.ts`.
 - Produces: `interface LessonReader { readAll(): LessonSource[] }`; `new FsLessonReader(repoRoot: string)`; `youtubeId(url: string | null): string | null`; `tiktokUrl(url: string | null): string | null`. Lỗi là `Error` có đường dẫn file trong message.
 
-- [ ] **Step 1:** viết test.
+- [x] **Step 1:** viết test.
 
 ```ts
 it("takes track, number and slug from the path, not from frontmatter", ...)  // frontmatter "track: java" → track "core"
@@ -159,9 +159,9 @@ it.each([["https://youtu.be/abc123DEF45"], ["https://www.youtube.com/watch?v=abc
 it("returns null for null and throws for another host or a bad id", ...)
 ```
 
-- [ ] **Step 2:** chạy → FAIL. Viết code. Quiz: phần trước `<details>` là câu hỏi, phần sau `<summary>Đáp án gợi ý</summary>` là đáp án; mỗi mục bắt đầu bằng `^N. ` ở cột 0, ngoài khối code.
-- [ ] **Step 3:** thêm test `reads all lessons in the repository` (đọc repo thật: số bài = số `lesson.md` không `draft`; không throw). Chạy → PASS; lỗi ở bài thật thì báo Q, không sửa bài.
-- [ ] **Step 4:** commit `feat(web): read lessons, quizzes and code`.
+- [x] **Step 2:** chạy → FAIL. Viết code. Quiz: phần trước `<details>` là câu hỏi, phần sau `<summary>Đáp án gợi ý</summary>` là đáp án; mỗi mục bắt đầu bằng `^N. ` ở cột 0, ngoài khối code.
+- [x] **Step 3:** thêm test `reads all lessons in the repository` (đọc repo thật: số bài = số `lesson.md` không `draft`; không throw). Chạy → PASS; lỗi ở bài thật thì báo Q, không sửa bài.
+- [x] **Step 4:** commit `feat(web): read lessons, quizzes and code`.
 
 ### Task 3: Ghép Catalog
 
@@ -173,7 +173,7 @@ it("returns null for null and throws for another host or a bad id", ...)
 - Consumes: `RoadmapParser`, `LessonReader`.
 - Produces: `interface CatalogBuilder { build(): Catalog }`; `compose.ts` export `getCatalog(): Catalog` (cache trong module, `repoRoot = path.join(process.cwd(), "..")`); `visibleLevels(levels: TrackLevel[]): TrackLevel[]`; `lessonUrl(group, track, number, slug): string` → `/java/core/001-jdk-setup`.
 
-- [ ] **Step 1:** viết test với parser và reader giả đưa qua constructor.
+- [x] **Step 1:** viết test với parser và reader giả đưa qua constructor.
 
 ```ts
 it("orders lessons by roadmap and hides unwritten rows", ...)
@@ -187,8 +187,8 @@ it("links a written prerequisite and leaves a missing one as plain label", () =>
 it("takes the lesson goal from the roadmap row", ...)
 ```
 
-- [ ] **Step 2:** FAIL → viết → PASS. Thêm test trên repo thật: tổng bài trong catalog = số bài `FsLessonReader` đọc.
-- [ ] **Step 3:** commit `feat(web): build lesson catalog`.
+- [x] **Step 2:** FAIL → viết → PASS. Thêm test trên repo thật: tổng bài trong catalog = số bài `FsLessonReader` đọc.
+- [x] **Step 3:** commit `feat(web): build lesson catalog`.
 
 ### Task 4: Token, khung trang, giao diện, Giới thiệu, 404
 
@@ -199,11 +199,11 @@ it("takes the lesson goal from the roadmap row", ...)
 **Interfaces:**
 - Produces: biến CSS `--bg --surface --text --muted --link --line --ok --warn --err`; `vi` (object chữ); `<SiteHeader trail={{label: string, url?: string}[]} />`.
 
-- [ ] **Step 1:** test đọc `tokens.css`, tính tương phản mọi cặp `--text/--muted/--link/--ok/--warn/--err` trên `--bg` và `--surface` ở cả hai giao diện, `expect(ratio).toBeGreaterThanOrEqual(4.5)`.
-- [ ] **Step 2:** viết token đúng bảng màu trong spec. Giao diện: `:root` là light; `@media (prefers-color-scheme: dark)` cho dark khi không có `data-theme`; `[data-theme="dark"|"light"]` ghi đè. Cả bảng cú pháp `#0a1422` không đổi theo giao diện.
-- [ ] **Step 3:** `layout.tsx`: `lang="vi"`, script inline trong `<head>` đọc `localStorage.theme` (bọc `try`) để không chớp màu, link "Bỏ qua tới nội dung", header, footer một dòng lưu ý + link `/gioi-thieu`. `ThemeSwitch`: ba lựa chọn Sáng, Tối, Theo máy; lưu lỗi thì vẫn đổi trong phiên. Font qua `next/font/local`.
-- [ ] **Step 4:** trang Giới thiệu chép khối "Miễn trừ trách nhiệm" của `README.md`, đổi "nội dung trong repo này" thành "nội dung trên web này", không nêu điều khoản dùng lại. 404: mascot `oops`, nút "Về trang chủ".
-- [ ] **Step 5:** `npm test && npm run build` → PASS. Mở bằng `playwright-cli`: đổi ba giao diện, reload giữ lựa chọn, console không lỗi. Commit `feat(web): design tokens and page shell`.
+- [x] **Step 1:** test đọc `tokens.css`, tính tương phản mọi cặp `--text/--muted/--link/--ok/--warn/--err` trên `--bg` và `--surface` ở cả hai giao diện, `expect(ratio).toBeGreaterThanOrEqual(4.5)`.
+- [x] **Step 2:** viết token đúng bảng màu trong spec. Giao diện: `:root` là light; `@media (prefers-color-scheme: dark)` cho dark khi không có `data-theme`; `[data-theme="dark"|"light"]` ghi đè. Cả bảng cú pháp `#0a1422` không đổi theo giao diện.
+- [x] **Step 3:** `layout.tsx`: `lang="vi"`, script inline trong `<head>` đọc `localStorage.theme` (bọc `try`) để không chớp màu, link "Bỏ qua tới nội dung", header, footer một dòng lưu ý + link `/gioi-thieu`. `ThemeSwitch`: ba lựa chọn Sáng, Tối, Theo máy; lưu lỗi thì vẫn đổi trong phiên. Font qua `next/font/local`.
+- [x] **Step 4:** trang Giới thiệu chép khối "Miễn trừ trách nhiệm" của `README.md`, đổi "nội dung trong repo này" thành "nội dung trên web này", không nêu điều khoản dùng lại. 404: mascot `oops`, nút "Về trang chủ".
+- [x] **Step 5:** `npm test && npm run build` → PASS. Mở bằng `playwright-cli`: đổi ba giao diện, reload giữ lựa chọn, console không lỗi. Commit `feat(web): design tokens and page shell`.
 
 ### Task 5: Trang chủ và trang track
 
@@ -215,10 +215,10 @@ it("takes the lesson goal from the roadmap row", ...)
 - Consumes: `getCatalog()`, token, `vi`.
 - Produces: route `/<group>/<track>`; `<Ladder levels={TrackLevel[]} currentUrl?: string compact?: boolean />` (Task 7 dùng bản `compact`).
 
-- [ ] **Step 1:** trang chủ: tên web, một câu giới thiệu, track theo nhóm (tên, số bài, level có bài).
-- [ ] **Step 2:** trang track với `generateStaticParams`, `dynamicParams = false`, `generateMetadata` (title, description); thang theo bố cục trong spec; level rỗng một dòng mờ "chưa có bài".
-- [ ] **Step 3:** `npm run build` → PASS; `out/` có trang cho đúng các track có bài. Kiểm bằng `playwright-cli` ở 360 px và 1280 px: `queue/core` có dòng "chưa có bài" ở L2.
-- [ ] **Step 4:** commit `feat(web): home and track pages`. **Dừng: Q xem giao diện trước khi làm tiếp.**
+- [x] **Step 1:** trang chủ: tên web, một câu giới thiệu, track theo nhóm (tên, số bài, level có bài).
+- [x] **Step 2:** trang track với `generateStaticParams`, `dynamicParams = false`, `generateMetadata` (title, description); thang theo bố cục trong spec; level rỗng một dòng mờ "chưa có bài".
+- [x] **Step 3:** `npm run build` → PASS; `out/` có trang cho đúng các track có bài. Kiểm bằng `playwright-cli` ở 360 px và 1280 px: `queue/core` có dòng "chưa có bài" ở L2.
+- [x] **Step 4:** commit `feat(web): home and track pages`. **Dừng: Q xem giao diện trước khi làm tiếp.**
 
 ### Task 6: Trang bài, nội dung markdown
 
