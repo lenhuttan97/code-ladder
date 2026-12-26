@@ -4,7 +4,7 @@ track: python/core
 level: L1
 prereqs:
   - tracks/python/core/L1-junior/017-modules-and-stdlib
-status: verified
+status: recorded
 scene3d: null
 sources:
   - https://docs.python.org/3/library/datetime.html  # date, datetime, timedelta, naive/aware, strftime, utcnow lỗi thời
