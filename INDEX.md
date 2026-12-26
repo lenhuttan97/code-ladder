@@ -92,4 +92,5 @@ Bộ cũ `tools/lesson-l2/`, `tools/lesson-l3/`, `tools/lesson-l4/` giữ để 
 | python/core 013 | ngắn | `python/L1-junior/python-core-013-tuples-dicts-sets-tiktok.mp4` | chờ Q duyệt |
 | python/core 024 | ngắn | `python/L1-junior/python-core-024-project-expense-report-tiktok.mp4` | chờ Q duyệt |
 | python/core 023 | dài | `python/L1-junior/python-core-023-uv-basics-youtube.mp4` | chờ Q duyệt, có `.srt` |
+| python/core 012 | dài | `python/L1-junior/python-core-012-functions-youtube.mp4` | chờ Q duyệt, có `.srt` |
 | mọi cảnh | 9:16 | `demo/gallery.mp4` | mẫu |
