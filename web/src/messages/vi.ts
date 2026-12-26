@@ -18,6 +18,7 @@ export const vi = {
   goHome: "Về trang chủ",
   noLessons: "chưa có bài",
   menu: "Menu",
+  collapseSidebar: "Thu gọn hoặc mở thanh bên",
   onThisPage: "Trên trang này",
   tracksTitle: "Lộ trình",
   columns: { track: "Track", lessons: "Số bài", levels: "Level", number: "Số", lesson: "Bài", goal: "Mục tiêu" },

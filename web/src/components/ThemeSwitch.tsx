@@ -25,11 +25,14 @@ export function ThemeSwitch() {
   }
 
   return (
-    <label className="theme-switch">
-      {vi.theme.label}{" "}
-      <select value={theme} onChange={(event) => choose(event.target.value as Theme)}>
-        {(["light", "dark", "system"] as const).map((value) => <option key={value} value={value}>{vi.theme[value]}</option>)}
-      </select>
-    </label>
+    <fieldset className="theme-switch">
+      <legend className="visually-hidden">{vi.theme.label}</legend>
+      {(["light", "dark", "system"] as const).map((value) => (
+        <label key={value}>
+          <input type="radio" name="theme" value={value} checked={theme === value} onChange={() => choose(value)} />
+          <span>{vi.theme[value]}</span>
+        </label>
+      ))}
+    </fieldset>
   );
 }

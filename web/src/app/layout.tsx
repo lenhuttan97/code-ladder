@@ -8,8 +8,8 @@ import "../styles/globals.css";
 const body = localFont({ src: "../fonts/Inter-VF.ttf", variable: "--font-body", display: "swap" });
 const mono = localFont({ src: "../fonts/JetBrainsMono-VF.ttf", variable: "--font-mono", display: "swap" });
 
-// Runs before the first paint so a saved theme never flashes.
-const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+// Runs before the first paint so a saved theme or sidebar width never flashes.
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("sidebar")==="collapsed")document.documentElement.dataset.sidebar="collapsed"}catch(e){}`;
 
 export const metadata: Metadata = {
   title: { default: vi.siteName, template: `%s | ${vi.siteName}` },

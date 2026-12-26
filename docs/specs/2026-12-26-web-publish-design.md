@@ -191,6 +191,9 @@ số bài. Font tự chứa trong web (giấy phép OFL).
 - Header cố định 64 px: tên web, "Giới thiệu", chọn giao diện.
 - Sidebar trái 288 px: ngoài track là danh sách track theo nhóm; trong track là nút quay lại,
   tên track và danh sách bài theo level.
+- Sidebar thu gọn được theo chiều ngang (nút ở đầu sidebar, còn 68 px, lựa chọn được nhớ) và
+  theo chiều dọc (mỗi nhóm hoặc level gập được).
+- Chân trang luôn ở đáy màn hình khi trang ngắn.
 - Cột nội dung tối đa 800 px.
 - Cột "Trên trang này" bên phải ở trang track và trang bài.
 - Dưới 1100 px: sidebar mở bằng hàng "Menu" dưới header, cột phải ẩn.
@@ -207,7 +210,7 @@ số bài. Font tự chứa trong web (giấy phép OFL).
 | Quiz | mỗi câu một mục, nút "Xem đáp án" và "Ẩn đáp án" |
 | Trình bước (đợt 2) | khung tỉ lệ cố định, nút "Trước" và "Tiếp", "bước 2/5"; không tự chạy |
 | Video | khung 16:9 giữ chỗ sẵn, không làm trang nhảy |
-| Đổi giao diện | ba lựa chọn: Sáng, Tối, Theo máy |
+| Đổi giao diện | ba nút radio trong một khung bo tròn: Sáng, Tối, Theo máy |
 | Dialog miễn trừ | dùng `<dialog>` gốc, mascot, tiêu đề, câu lưu ý, nút "Tôi đã hiểu", link "Giới thiệu"; focus vào nút; Esc tính là đã hiểu |
 | 404 | mascot `oops`, nút "Về trang chủ" |
 
