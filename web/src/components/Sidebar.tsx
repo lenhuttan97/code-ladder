@@ -1,25 +1,53 @@
 import Link from "next/link";
 import type { Track } from "../content/types";
 import { vi } from "../messages/vi";
-import { Ladder } from "./Ladder";
 
 // A popover on narrow screens; CSS turns it into a fixed column on wide ones.
-export function Sidebar({ tracks, current, currentUrl }: { tracks: Track[]; current: Track; currentUrl?: string }) {
+export function Sidebar({ tracks, current, currentUrl }: { tracks: Track[]; current?: Track; currentUrl?: string }) {
   return (
     <>
-      <button type="button" className="sidebar-button" popoverTarget="sidebar">{vi.lessonList}</button>
-      <nav id="sidebar" className="sidebar" popover="auto" aria-label={vi.lessonList}>
-        <ul>
-          {tracks.map((track) => (
-            <li key={track.url}>
-              <Link href={track.url} aria-current={!currentUrl && track.url === current.url ? "page" : undefined}>
-                {vi.trackName(track.group, track.track)}
-              </Link>
-              {track.url === current.url && <Ladder levels={track.levels} currentUrl={currentUrl} compact />}
-            </li>
-          ))}
-        </ul>
+      <button type="button" className="sidebar-button" popoverTarget="sidebar">
+        <span aria-hidden="true">☰</span> {vi.menu}
+      </button>
+      <nav id="sidebar" className="sidebar" popover="auto" aria-label={vi.menu}>
+        {current ? <Lessons track={current} currentUrl={currentUrl} /> : <Tracks tracks={tracks} />}
       </nav>
+    </>
+  );
+}
+
+function Tracks({ tracks }: { tracks: Track[] }) {
+  return [...Map.groupBy(tracks, (track) => track.group)].map(([group, list]) => (
+    <section key={group}>
+      <p className="sidebar-heading">{vi.groups[group] ?? group}</p>
+      <ul>
+        {list.map((track) => <li key={track.url}><Link href={track.url}>{track.track}</Link></li>)}
+      </ul>
+    </section>
+  ));
+}
+
+function Lessons({ track, currentUrl }: { track: Track; currentUrl?: string }) {
+  return (
+    <>
+      <div className="sidebar-title">
+        <Link href="/" aria-label={vi.goHome}>‹</Link>
+        <Link href={track.url}>{vi.trackName(track.group, track.track)}</Link>
+      </div>
+      {track.levels.map(({ level, name, lessons }) => (
+        <section key={level}>
+          <p className="sidebar-heading">{level} {name}</p>
+          {lessons.length === 0 ? <p className="sidebar-empty">{vi.noLessons}</p> : (
+            <ul>
+              {lessons.map((lesson) => (
+                <li key={lesson.url}>
+                  <Link href={lesson.url} aria-current={lesson.url === currentUrl ? "page" : undefined}>{lesson.title}</Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))}
     </>
   );
 }

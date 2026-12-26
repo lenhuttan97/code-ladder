@@ -17,7 +17,10 @@ export const vi = {
   notFound: "Không tìm thấy trang này.",
   goHome: "Về trang chủ",
   noLessons: "chưa có bài",
-  lessonList: "Danh sách bài",
+  menu: "Menu",
+  onThisPage: "Trên trang này",
+  tracksTitle: "Lộ trình",
+  columns: { track: "Track", lessons: "Số bài", levels: "Level", number: "Số", lesson: "Bài", goal: "Mục tiêu" },
   lessonCount: (count: number) => `${count} bài`,
   groups: {
     java: "Java", python: "Python", nodejs: "Node.js", database: "Database", queue: "Queue",

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Ladder } from "../../../components/Ladder";
-import { Sidebar } from "../../../components/Sidebar";
-import { SiteHeader } from "../../../components/SiteHeader";
+import { DocsShell } from "../../../components/DocsShell";
+import { LevelList } from "../../../components/LevelList";
 import { getCatalog } from "../../../content/compose";
 import { vi } from "../../../messages/vi";
 
@@ -22,16 +21,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function TrackPage({ params }: Props) {
   const { track, name } = await find(params);
   return (
-    <>
-      <SiteHeader />
-      <div className="with-sidebar">
-        <Sidebar tracks={getCatalog().tracks} current={track} />
-        <main id="content">
-          <h1>{name}</h1>
-          <Ladder levels={track.levels} />
-        </main>
-      </div>
-    </>
+    <DocsShell
+      tracks={getCatalog().tracks}
+      current={track}
+      toc={track.levels.map((level) => ({ id: level.level, text: `${level.level} ${level.name}` }))}
+    >
+      <h1>{name}</h1>
+      <LevelList levels={track.levels} />
+    </DocsShell>
   );
 }
 

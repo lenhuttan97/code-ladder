@@ -5,7 +5,6 @@ import { SiteFooter } from "../components/SiteFooter";
 import { vi } from "../messages/vi";
 import "../styles/globals.css";
 
-const display = localFont({ src: "../fonts/EBGaramond-VF.ttf", variable: "--font-display", display: "swap" });
 const body = localFont({ src: "../fonts/Inter-VF.ttf", variable: "--font-body", display: "swap" });
 const mono = localFont({ src: "../fonts/JetBrainsMono-VF.ttf", variable: "--font-mono", display: "swap" });
 
@@ -20,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="vi" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="vi" className={`${body.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

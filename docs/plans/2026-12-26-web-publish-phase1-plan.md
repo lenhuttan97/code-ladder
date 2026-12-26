@@ -24,6 +24,12 @@
 | 8 | Dialog miễn trừ | chưa |
 | 9 | Link đã công bố, kiểm bản xuất, Vercel, tài liệu | chưa |
 
+## Thay đổi sau Task 5: kiểu Vercel Docs
+
+`Ladder` đã bỏ. Task 6 và 7 dựng trang bài bằng `DocsShell({ tracks, current, currentUrl, toc, children })`:
+sidebar (`Sidebar`), nội dung, cột "Trên trang này" (`Toc`, nhận `headings` của `MarkdownRenderer`).
+Không tạo `TrackSidebar`. Màu và bố cục theo spec hiện tại.
+
 ## Kiến trúc
 
 ```

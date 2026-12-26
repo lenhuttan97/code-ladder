@@ -159,87 +159,43 @@ Dialog hiện ở mọi trang, có một nút "Tôi đã hiểu":
 Loại: web đọc tài liệu học, không phải trang quảng cáo. Việc chính của mỗi trang là đọc bài và
 biết mình đang ở đâu trên lộ trình. Người dùng chính: mở từ app YouTube hoặc TikTok trên điện thoại.
 
-**Điểm nhận diện duy nhất: cái thang.** Level L0–L4 là thứ tự thật, nên trang track vẽ một
-đường dọc liền với mỗi level là một bậc thang, bài nằm trên bậc của nó. Trang bài có một thang
-thu nhỏ chỉ level hiện tại. Mọi phần còn lại giữ yên tĩnh.
+Kiểu dáng bám theo Vercel Docs (https://vercel.com/docs, xem ngày 2026-12-26): nền trung
+tính, chữ và link đen trắng không màu nhấn, đường kẻ mảnh, bảng thay cho thẻ.
 
 #### Màu
 
-Token hai lớp: màu gốc, rồi token theo vai trò (`--bg`, `--surface`, `--text`, `--muted`,
-`--link`, `--line`, `--ok`, `--warn`, `--err`). Trang chỉ dùng token vai trò.
+Một khung màu cho cả web, chỉ khác light và dark. Trang chỉ dùng token vai trò.
 
-| Vai trò | Dark (lấy từ theme video) | Light |
+| Vai trò | Light | Dark |
 |---|---|---|
-| `--bg` | `#0f1b2d` | `#f5f8fc` |
-| `--surface` | `#17283f` | `#ffffff` |
-| `--text` | `#e8eef7` | `#0f1b2d` |
-| `--muted` | `#93a6c2` | `#4d607d` |
-| `--link` | `#4fc3f7` | `#1f5fbf` |
+| `--bg` | `#fafafa` | `#0a0a0a` |
+| `--surface` | `#ffffff` | `#111111` |
+| `--hover` | `#ebebeb` | `#1f1f1f` |
+| `--text`, `--link` | `#171717` | `#ededed` |
+| `--muted` | `#666666` | `#a1a1a1` |
+| `--line` | `#eaeaea` | `#2e2e2e` |
+| `--ok` | `#146c43` | `#3ddc84` |
+| `--warn` | `#805500` | `#ffc857` |
+| `--err` | `#b4232f` | `#ff5c6c` |
 
-Toàn web dùng một khung màu duy nhất, chỉ khác giữa light và dark; không có màu riêng theo
-ngôn ngữ hay track. Thang, dấu level và viền nhấn dùng `--link`.
-
-| Trạng thái | Dark | Light |
-|---|---|---|
-| `--ok` | `#3ddc84` | `#146c43` |
-| `--warn` | `#ffc857` | `#805500` |
-| `--err` | `#ff5c6c` | `#b4232f` |
-| `--line` | `rgba(147,166,194,0.22)` | `rgba(15,27,45,0.14)` |
-
-Các cặp chữ trên nền đã tính đạt tương phản tối thiểu 4.5:1 (`--line` là đường kẻ trang trí,
-không phải chữ).
-
-Khối code luôn nền tối (`#0a1422`) ở cả hai giao diện, dùng đúng bảng màu cú pháp VS Code
-Dark Modern như trong video, để người xem video nhận ra ngay.
+Cặp chữ trên nền đạt tương phản tối thiểu 4.5:1. Link trong nội dung có gạch chân.
+Khối code luôn nền tối, dùng bảng màu cú pháp VS Code Dark Modern như trong video.
 
 #### Chữ
 
-| Vai trò | Font | Cỡ |
-|---|---|---|
-| Tiêu đề | EB Garamond | 32 / 24 / 20 px (điện thoại: 28 / 22 / 19) |
-| Nội dung | Inter | 17 px, giãn dòng 1.7, tối đa 70 ký tự mỗi dòng |
-| Code, sơ đồ ASCII | JetBrains Mono | 14–15 px; sơ đồ giãn dòng 1.35, tắt ligature |
-
-Font tự chứa trong web (giấy phép OFL), không gọi Google Fonts.
+Inter cho tiêu đề (đậm 550, khoảng cách chữ âm) và nội dung 16 px; JetBrains Mono cho code và
+số bài. Font tự chứa trong web (giấy phép OFL).
 
 #### Bố cục
 
-Một cột đọc, căn trái. Khoảng cách theo bội số của 4 px. Không chia nội dung thành thẻ bo góc
-giống nhau; dùng khoảng trắng và đường kẻ khi cần tách.
-
-Trang track:
-
-```
-python / core
-│
-●─ L0 Beginner  đọc và chạy được chương trình đơn giản
-│    000  Python là gì
-│    001  Cài đặt Python
-│
-●─ L1 Junior    ...
-│    012  ...
-```
-
-Trang track và trang bài có sidebar: danh sách mọi track, track đang xem mở ra theo thang
-level. Từ 1100 px sidebar là cột trái cố định; hẹp hơn mở bằng nút "Danh sách bài".
-
-Trang bài, từ 1100 px:
-
-```
-┌ header: Code Ladder · track · nút giao diện ─────────────┐
-│ danh sách bài   │ tiêu đề, level, bài học trước │ mục    │
-│ cùng track      │ video (khi có)                │ trong  │
-│ (thang thu nhỏ) │ nội dung · sơ đồ · code       │ bài    │
-│                 │ quiz                          │        │
-│                 │ ← bài trước     bài sau →     │        │
-└──────────────────────────────────────────────────────────┘
-```
-
-Dưới 1100 px chỉ còn cột giữa: danh sách bài mở bằng nút "Danh sách bài", mục trong bài thu
-thành một khối gập ở đầu bài.
-
-Trang chủ: tên web, một câu giới thiệu, rồi danh sách track theo nhóm (tên, số bài, các level
-đã có). Không có ảnh bìa lớn, không có khẩu hiệu.
+- Header cố định 64 px: tên web, "Giới thiệu", chọn giao diện.
+- Sidebar trái 288 px: ngoài track là danh sách track theo nhóm; trong track là nút quay lại,
+  tên track và danh sách bài theo level.
+- Cột nội dung tối đa 800 px.
+- Cột "Trên trang này" bên phải ở trang track và trang bài.
+- Dưới 1100 px: sidebar mở bằng hàng "Menu" dưới header, cột phải ẩn.
+- Trang chủ: tên web, một câu giới thiệu, bảng lộ trình (track, số bài, level).
+- Trang track: mỗi level một mục, bảng bài (số, bài, mục tiêu).
 
 #### Thành phần
 
@@ -249,7 +205,7 @@ Trang chủ: tên web, một câu giới thiệu, rồi danh sách track theo nh
 | File code ví dụ | mỗi file một mục gập được, file đầu mở sẵn |
 | Bảng | cuộn ngang trong khung của nó |
 | Quiz | mỗi câu một mục, nút "Xem đáp án" và "Ẩn đáp án" |
-| Trình bước (2D, 3D) | khung tỉ lệ cố định, nút "Trước" và "Tiếp", "bước 2/5", câu lời đọc ở dưới; không tự chạy |
+| Trình bước (đợt 2) | khung tỉ lệ cố định, nút "Trước" và "Tiếp", "bước 2/5"; không tự chạy |
 | Video | khung 16:9 giữ chỗ sẵn, không làm trang nhảy |
 | Đổi giao diện | ba lựa chọn: Sáng, Tối, Theo máy |
 | Dialog miễn trừ | dùng `<dialog>` gốc, mascot, tiêu đề, câu lưu ý, nút "Tôi đã hiểu", link "Giới thiệu"; focus vào nút; Esc tính là đã hiểu |
