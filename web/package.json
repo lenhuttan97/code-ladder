@@ -8,7 +8,10 @@
   },
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/links.mjs check",
     "build": "next build",
+    "link": "node scripts/links.mjs add",
+    "test:export": "CHECK_EXPORT=1 vitest run test/export.test.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
