@@ -4,7 +4,7 @@ track: python/core
 level: L1
 prereqs:
   - tracks/python/core/L0-beginner/010-lists
-status: verified
+status: recorded
 scene3d: null
 sources:
   - https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences  # tuple, tách tuple
