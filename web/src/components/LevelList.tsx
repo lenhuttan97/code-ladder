@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { TrackLevel } from "../content/types";
+import { inlineCode } from "../lib/inline";
 import { vi } from "../messages/vi";
 
 export function LevelList({ levels }: { levels: TrackLevel[] }) {
@@ -16,8 +17,8 @@ export function LevelList({ levels }: { levels: TrackLevel[] }) {
             {lessons.map((lesson) => (
               <tr key={lesson.url}>
                 <td className="number">{lesson.number}</td>
-                <td><Link href={lesson.url}>{lesson.title}</Link></td>
-                <td className="muted">{lesson.goal}</td>
+                <td><Link href={lesson.url}>{inlineCode(lesson.title)}</Link></td>
+                <td className="muted">{inlineCode(lesson.goal)}</td>
               </tr>
             ))}
           </tbody>

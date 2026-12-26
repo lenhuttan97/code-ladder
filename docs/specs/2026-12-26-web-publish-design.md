@@ -191,13 +191,14 @@ số bài. Font tự chứa trong web (giấy phép OFL).
 - Header cố định 64 px: tên web, "Giới thiệu", chọn giao diện.
 - Sidebar trái 288 px: ngoài track là danh sách track theo nhóm; trong track là nút quay lại,
   tên track và danh sách bài theo level.
-- Sidebar thu gọn được theo chiều ngang (nút ở đầu sidebar, còn 68 px, lựa chọn được nhớ) và
+- Sidebar thu gọn được theo chiều ngang (nút ở đầu sidebar, còn 68 px, chỉ hiện icon nhóm hoặc level, lựa chọn được nhớ) và
   theo chiều dọc (mỗi nhóm hoặc level gập được).
 - Chân trang luôn ở đáy màn hình khi trang ngắn.
 - Cột nội dung tối đa 800 px.
 - Cột "Trên trang này" bên phải ở trang track và trang bài.
 - Dưới 1100 px: sidebar mở bằng hàng "Menu" dưới header, cột phải ẩn.
-- Trang chủ: tên web, một câu giới thiệu, bảng lộ trình (track, số bài, level).
+- Trang chủ: giới thiệu, số bài và số track, mục đích, bảng lộ trình (track, số bài, level),
+  các bậc, cấu trúc một bài học, cách học.
 - Trang track: mỗi level một mục, bảng bài (số, bài, mục tiêu).
 
 #### Thành phần

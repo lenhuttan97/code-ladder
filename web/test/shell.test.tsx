@@ -22,3 +22,14 @@ it("makes every sidebar section foldable and the sidebar itself collapsible", ()
     expect(html).toContain("sidebar-collapse");
   }
 });
+
+it("keeps an icon rail for the collapsed sidebar", () => {
+  const home = renderToStaticMarkup(<Sidebar tracks={[track]} />);
+  expect(home).toContain('class="rail"');
+  expect(home).toContain('src="/icons/java.svg"');
+  expect(home).toContain('title="Java"');
+
+  const inside = renderToStaticMarkup(<Sidebar tracks={[track]} current={track} />);
+  expect(inside).toContain('href="/java/core#L0"');
+  expect(inside).toContain('title="L0 Beginner"');
+});
