@@ -24,7 +24,7 @@ sửa lệnh đọc sai ở 023 ngắn (`python3 main.py`). Tất cả vẫn 0 `
 
 | Bài | Video ngắn | Video dài | Kết quả kiểm |
 |---|---|---|---|
-| 012 functions | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 67 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 628 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo; 6 snippet khớp `.expected` |
+| 012 functions | **xong**, 66.4 s, -14.0 LUFS, -3.8 dBTP, lead duyệt 2026-12-26, chờ Q | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 628 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo; 6 snippet khớp `.expected` |
 | 013 tuples-dicts-sets | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 62 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 601 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
 | 014 scope-and-lambda | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 62 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 559 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
 | 015 sorting-with-key | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 61 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 582 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
