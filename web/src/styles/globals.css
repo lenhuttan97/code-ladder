@@ -55,3 +55,22 @@ button, select {
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+
+.track-list { list-style: none; padding: 0; margin: 0; }
+.track-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; border-bottom: 1px solid var(--line); }
+.track-list a { display: inline-flex; align-items: center; min-height: 44px; min-width: 12ch; }
+
+.ladder, .ladder ul { list-style: none; margin: 0; padding: 0; }
+.rung { position: relative; padding: 0 0 24px 28px; border-left: 2px solid var(--link); margin-left: 7px; }
+.rung::before { content: ""; position: absolute; left: -8px; top: 0.55em; width: 14px; height: 14px; border-radius: 50%; background: var(--link); }
+.rung-empty { border-left-style: dashed; }
+.rung-empty::before { background: var(--bg); border: 2px solid var(--link); }
+.rung h2 { margin: 0 0 4px; }
+.rung p { margin: 0 0 8px; }
+.rung a { display: flex; gap: 12px; align-items: baseline; min-height: 44px; padding-block: 8px; text-decoration: none; }
+.rung a:hover { text-decoration: underline; }
+.rung a[aria-current="page"] { font-weight: 600; color: var(--text); }
+.lesson-number { font: 14px var(--font-mono), monospace; color: var(--muted); }
+.ladder-compact { font-size: 15px; }
+.ladder-compact .rung h2 { font-size: 17px; }
+.rung p::first-letter { text-transform: uppercase; }

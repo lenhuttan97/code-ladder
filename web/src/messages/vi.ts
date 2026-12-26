@@ -16,4 +16,12 @@ export const vi = {
   ],
   notFound: "Không tìm thấy trang này.",
   goHome: "Về trang chủ",
+  noLessons: "chưa có bài",
+  lessonCount: (count: number) => `${count} bài`,
+  groups: {
+    java: "Java", python: "Python", nodejs: "Node.js", database: "Database", queue: "Queue",
+    react: "React", "react-native": "React Native", llm: "LLM", dsa: "DSA", git: "Git",
+  } as Record<string, string>,
+  trackName: (group: string, track: string) => `${vi.groups[group] ?? group} ${track}`,
+  trackDescription: (name: string, count: number) => `${name}: ${count} bài học theo lộ trình, có quiz và code ví dụ.`,
 };
