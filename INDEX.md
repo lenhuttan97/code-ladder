@@ -76,4 +76,5 @@ Bộ cũ `tools/lesson-l2/`, `tools/lesson-l3/`, `tools/lesson-l4/` giữ để 
 | python/core 006 | dài | `python/L0-beginner/python-core-006-input-and-cast-youtube.mp4` | chờ Q duyệt, có `.srt` |
 | python/core 008 | ngắn | `python/L0-beginner/python-core-008-match-case-tiktok.mp4` | chờ Q duyệt |
 | python/core 008 | dài | `python/L0-beginner/python-core-008-match-case-youtube.mp4` | chờ Q duyệt, có `.srt` |
+| python/core 007 | dài | `python/L0-beginner/python-core-007-conditionals-youtube.mp4` | chờ Q duyệt, có `.srt` |
 | mọi cảnh | 9:16 | `demo/gallery.mp4` | mẫu |
