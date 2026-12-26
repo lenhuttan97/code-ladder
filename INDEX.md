@@ -83,4 +83,5 @@ Bộ cũ `tools/lesson-l2/`, `tools/lesson-l3/`, `tools/lesson-l4/` giữ để 
 | python/core 011 | ngắn | `python/L0-beginner/python-core-011-project-number-guess-tiktok.mp4` | chờ Q duyệt |
 | python/core 010 | dài | `python/L0-beginner/python-core-010-lists-youtube.mp4` | chờ Q duyệt, có `.srt` |
 | python/core 011 | dài | `python/L0-beginner/python-core-011-project-number-guess-youtube.mp4` | chờ Q duyệt, có `.srt` |
+| python/core 021 | ngắn | `python/L1-junior/python-core-021-datetime-zoneinfo-tiktok.mp4` | chờ Q duyệt |
 | mọi cảnh | 9:16 | `demo/gallery.mp4` | mẫu |
