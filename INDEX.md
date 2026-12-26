@@ -79,4 +79,5 @@ Bộ cũ `tools/lesson-l2/`, `tools/lesson-l3/`, `tools/lesson-l4/` giữ để 
 | python/core 007 | dài | `python/L0-beginner/python-core-007-conditionals-youtube.mp4` | chờ Q duyệt, có `.srt` |
 | python/core 009 | dài | `python/L0-beginner/python-core-009-loops-youtube.mp4` | chờ Q duyệt, có `.srt` |
 | python/core 009 | ngắn | `python/L0-beginner/python-core-009-loops-tiktok.mp4` | chờ Q duyệt |
+| python/core 010 | ngắn | `python/L0-beginner/python-core-010-lists-tiktok.mp4` | chờ Q duyệt |
 | mọi cảnh | 9:16 | `demo/gallery.mp4` | mẫu |

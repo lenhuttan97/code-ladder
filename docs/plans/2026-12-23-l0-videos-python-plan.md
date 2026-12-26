@@ -107,5 +107,5 @@ Bài khác: lead quyết định khi soát kịch bản và ghi thêm vào bản
 | 007 conditionals | **xong**, 60.9 s, -14.0 LUFS, -4.3 dBTP, lead duyệt 2026-12-25, chờ Q | **xong**, 488.2 s, -14.0 LUFS, -4.0 dBTP, lead duyệt 2026-12-26, chờ Q | `check_storyboard` thoát 0, không in dòng nào |
 | 008 match-case | **xong**, 64.7 s, -14.0 LUFS, -4.4 dBTP, lead duyệt 2026-12-26, chờ Q | **xong**, 514.5 s, -14.0 LUFS, -4.1 dBTP, lead duyệt 2026-12-26, chờ Q | `check_storyboard` thoát 0, không in dòng nào |
 | 009 loops | **xong**, 62.1 s, -14.0 LUFS, -4.6 dBTP, lead duyệt 2026-12-26, chờ Q | **xong**, 494.0 s, -14.0 LUFS, -3.7 dBTP, lead duyệt 2026-12-26, chờ Q | `check_storyboard` thoát 0, không in dòng nào |
-| 010 lists | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 63 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 534 s | `check_storyboard` thoát 0, không in dòng nào |
+| 010 lists | **xong**, 64.5 s, -14.0 LUFS, -4.3 dBTP, lead duyệt 2026-12-26, chờ Q | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 534 s | `check_storyboard` thoát 0, không in dòng nào |
 | 011 project-number-guess | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 66 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 538 s | `check_storyboard` thoát 0, không in dòng nào |
