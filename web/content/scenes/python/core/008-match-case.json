@@ -1,0 +1,78 @@
+[
+ {
+  "kind": "flow",
+  "title": "Cấu trúc match",
+  "items": [
+   {
+    "t": "match giá trị:",
+    "step": 1
+   },
+   {
+    "t": "case mẫu:",
+    "step": 2
+   },
+   {
+    "t": "Lệnh thụt thêm",
+    "step": 3
+   }
+  ],
+  "section": {
+   "heading": "1. match chọn nhánh đầu tiên khớp",
+   "n": 1
+  }
+ },
+ {
+  "kind": "stack",
+  "title": "7 điểm dừng ở case hai",
+  "items": [
+   {
+    "t": "case s if s >= 8",
+    "s": "mẫu khớp, guard sai",
+    "step": 1,
+    "c": "err"
+   },
+   {
+    "t": "case s if s >= 6",
+    "s": "đúng: in Khá",
+    "step": 2,
+    "c": "ok"
+   },
+   {
+    "t": "case _",
+    "s": "không xét nữa",
+    "step": 3,
+    "c": "warn"
+   }
+  ],
+  "answer": true,
+  "section": {
+   "heading": "3. Guard: thêm điều kiện cho case",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "Đáp án điểm bốn",
+  "items": [
+   {
+    "t": "Guard 8: sai",
+    "step": 1,
+    "c": "err"
+   },
+   {
+    "t": "Xuống case cuối",
+    "step": 2
+   },
+   {
+    "t": "Cần cố gắng",
+    "step": 3,
+    "c": "ok"
+   }
+  ],
+  "answer": true,
+  "section": {
+   "heading": "Cùng làm (We Do): we_do_traffic.py",
+   "n": 1
+  }
+ }
+]

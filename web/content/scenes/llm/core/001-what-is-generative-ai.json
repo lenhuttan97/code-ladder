@@ -1,0 +1,234 @@
+[
+ {
+  "kind": "flow",
+  "title": "Năm phần của video",
+  "items": [
+   {
+    "t": "AI là gì?",
+    "step": 1
+   },
+   {
+    "t": "Tính ra sao?",
+    "step": 2
+   },
+   {
+    "t": "Hai kiểu AI",
+    "step": 3
+   },
+   {
+    "t": "Vì sao bùng nổ?",
+    "step": 4
+   },
+   {
+    "t": "Vì sao vẫn sai?",
+    "step": 5
+   }
+  ],
+  "section": {
+   "heading": "Giải thích",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "Học máy, từng bước một",
+  "items": [
+   {
+    "t": "Ví dụ có nhãn",
+    "s": "hàng nghìn lá thư",
+    "step": 0
+   },
+   {
+    "t": "Huấn luyện",
+    "s": "xem rồi chỉnh dần",
+    "step": 1
+   },
+   {
+    "t": "Mô hình",
+    "s": "phần mềm đã học",
+    "step": 2
+   },
+   {
+    "t": "Thư mới",
+    "s": "vẫn chấm được",
+    "step": 3
+   }
+  ],
+  "section": {
+   "heading": "1. AI là gì?",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "Chấm điểm ≠ quyết định",
+  "items": [
+   {
+    "t": "Mô hình",
+    "s": "chấm 88%",
+    "step": 0
+   },
+   {
+    "t": "So với vạch",
+    "s": "88 nhỏ hơn 95",
+    "step": 1
+   },
+   {
+    "t": "Quyết định",
+    "s": "ở lại hộp thư",
+    "step": 2,
+    "c": "ok"
+   }
+  ],
+  "note": "số minh hoạ",
+  "answer": true,
+  "section": {
+   "heading": "2. Bên trong AI: tính khả năng rồi chọn",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "Khách khen hay chê?",
+  "items": [
+   {
+    "t": "Chấm bài",
+    "s": "khen 70%, chê 30%",
+    "step": 1
+   },
+   {
+    "t": "Dán nhãn khen",
+    "s": "70 vượt vạch 60: truyền thống",
+    "step": 2,
+    "c": "5"
+   },
+   {
+    "t": "Viết lại lời khen",
+    "s": "nội dung mới: tạo sinh",
+    "step": 3,
+    "c": "2"
+   }
+  ],
+  "note": "số minh hoạ",
+  "section": {
+   "heading": "3. Hai kiểu AI: truyền thống và tạo sinh",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "LLM: đoán, gắn, đoán tiếp",
+  "loop": true,
+  "items": [
+   {
+    "t": "Đọc câu đang có",
+    "step": 0
+   },
+   {
+    "t": "Chọn một mẩu chữ",
+    "step": 1
+   },
+   {
+    "t": "Gắn vào cuối",
+    "step": 2
+   }
+  ],
+  "section": {
+   "heading": "3. Hai kiểu AI: truyền thống và tạo sinh",
+   "n": 1
+  }
+ },
+ {
+  "kind": "boxes",
+  "title": "Mỗi vòng thêm một mẩu",
+  "items": [
+   {
+    "t": "trời",
+    "step": 0,
+    "c": "1"
+   },
+   {
+    "t": "rất",
+    "step": 0,
+    "c": "1"
+   },
+   {
+    "t": "nóng",
+    "s": "vòng 1",
+    "step": 1,
+    "c": "2"
+   },
+   {
+    "t": "nên",
+    "s": "vòng 2",
+    "step": 2,
+    "c": "3"
+   },
+   {
+    "t": "?",
+    "s": "vòng 3",
+    "step": 3,
+    "c": "6"
+   }
+  ],
+  "section": {
+   "heading": "3. Hai kiểu AI: truyền thống và tạo sinh",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "Không phải chuyện mới",
+  "items": [
+   {
+    "t": "Thống kê",
+    "s": "từ những năm 1990",
+    "step": 1
+   },
+   {
+    "t": "Mạng nơ-ron",
+    "s": "xét nghĩa theo ngữ cảnh",
+    "step": 2
+   },
+   {
+    "t": "Đoạn văn dài",
+    "s": "vẫn đuối",
+    "step": 3,
+    "c": "warn"
+   }
+  ],
+  "section": {
+   "heading": "4. Vì sao AI tạo sinh bùng nổ",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "Thiếu bước kiểm tra",
+  "items": [
+   {
+    "t": "Tính xác suất",
+    "step": 0
+   },
+   {
+    "t": "Chọn chữ",
+    "step": 1
+   },
+   {
+    "t": "Có thật không?",
+    "s": "không có bước này",
+    "step": 2,
+    "c": "err"
+   },
+   {
+    "t": "Viết ra",
+    "s": "trôi chảy, chưa chắc đúng",
+    "step": 3
+   }
+  ],
+  "section": {
+   "heading": "5. Làm được nhiều, nhưng không tự kiểm tra",
+   "n": 1
+  }
+ }
+]

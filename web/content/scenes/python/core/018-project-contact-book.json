@@ -1,0 +1,60 @@
+[
+ {
+  "kind": "flow",
+  "title": "Kiểm rồi mới sửa",
+  "items": [
+   {
+    "t": "gán trước: dở",
+    "step": 1,
+    "c": "warn"
+   },
+   {
+    "t": "kiểm trước",
+    "step": 2,
+    "c": "ok"
+   },
+   {
+    "t": "gán ở dòng cuối",
+    "step": 3
+   }
+  ],
+  "answer": true,
+  "section": {
+   "heading": "Ví dụ mẫu (I Do), bước 1: phần xử lý",
+   "n": 1
+  }
+ },
+ {
+  "kind": "boxes",
+  "title": "Hai tên, một dict",
+  "items": [
+   {
+    "t": "dict",
+    "step": 0,
+    "c": "1"
+   },
+   {
+    "t": "+ Lan",
+    "step": 1,
+    "c": "ok"
+   }
+  ],
+  "tags": [
+   {
+    "t": "contacts",
+    "on": 0,
+    "step": 2
+   },
+   {
+    "t": "ở ngoài",
+    "on": 0,
+    "step": 3
+   }
+  ],
+  "answer": true,
+  "section": {
+   "heading": "Ví dụ mẫu (I Do), bước 1: phần xử lý",
+   "n": 1
+  }
+ }
+]

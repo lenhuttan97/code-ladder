@@ -1,0 +1,86 @@
+[
+ {
+  "kind": "stack",
+  "title": "Bấm gửi rồi chữ đi đâu?",
+  "items": [
+   {
+    "t": "Máy của bạn",
+    "s": "nơi bạn bấm gửi",
+    "step": 1,
+    "c": "1"
+   },
+   {
+    "t": "Máy chủ",
+    "s": "của nhà cung cấp",
+    "step": 2,
+    "c": "2"
+   },
+   {
+    "t": "Có thể được lưu",
+    "s": "tuỳ công cụ, cài đặt",
+    "step": 3,
+    "c": "warn"
+   }
+  ],
+  "section": {
+   "heading": "1. Trước khi gửi: dữ liệu này có được đưa vào không?",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "Mở cài đặt ra xem",
+  "items": [
+   {
+    "t": "Mở cài đặt",
+    "s": "của chatbot bạn hay dùng",
+    "step": 1
+   },
+   {
+    "t": "Tìm mục dữ liệu",
+    "step": 2
+   },
+   {
+    "t": "Dùng để dạy AI?",
+    "s": "tắt ở đâu?",
+    "step": 3,
+    "c": "6"
+   }
+  ],
+  "section": {
+   "heading": "1. Trước khi gửi: dữ liệu này có được đưa vào không?",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "Lọc hồ sơ xin việc",
+  "items": [
+   {
+    "t": "Lọc hồ sơ",
+    "s": "lệch là mất cơ hội",
+    "step": 1,
+    "c": "warn"
+   },
+   {
+    "t": "Một hồ sơ",
+    "step": 2
+   },
+   {
+    "t": "Đổi một chi tiết",
+    "s": "giới tính, quê quán, tuổi",
+    "step": 3
+   },
+   {
+    "t": "Kết quả đổi theo?",
+    "s": "đừng dùng để đánh giá người",
+    "step": 4,
+    "c": "err"
+   }
+  ],
+  "section": {
+   "heading": "3. Trước khi chia sẻ: có ai bị thiệt không?",
+   "n": 1
+  }
+ }
+]

@@ -103,29 +103,23 @@ Mọi trang có chân trang với một dòng lưu ý và link tới trang Giớ
 
 ### Sơ đồ từ video (đợt 2)
 
-Mỗi bài chỉ lấy cảnh giúp hiểu bài. Mặc định không lấy cảnh nào; mỗi cảnh được lấy phải ghi
-vào một danh sách chọn trong repo.
+Q chốt 2026-12-26: dùng mọi sơ đồ đã làm cho video, không chọn tay. Bài nào sau này có cảnh
+thì chạy lại lệnh xuất để bổ sung.
 
-| Nội dung cần giải thích | Dùng |
-|---|---|
-| Danh sách luật, định nghĩa ngắn | không thêm hình |
-| Cấu trúc hoặc quan hệ cố định | sơ đồ ASCII hoặc Mermaid sẵn có trong bài |
-| Trạng thái đổi qua từng bước | cảnh 2D `board` kiểu `flow`, bấm từng bước |
-| Lớp chồng, chiều sâu, khối di chuyển | cảnh `scene-3d` (`stack`, `boxes`), bấm từng bước |
-
-- Cảnh lấy từ bản video dài. Chỉ vẽ lại `board` kiểu `flow` và `scene-3d`.
-- Người đọc bấm từng bước; mỗi bước hiện chữ của mục đó, kèm chú thích ngắn viết tay trong
-  danh sách chọn nếu cần. Không dùng lời đọc: storyboard chỉ có một đoạn lời cho cả cảnh và
-  viết theo cách phát âm cho giọng máy (ví dụ "a chấm txt").
-- Thiết bị không chạy được WebGL thì thấy nội dung cảnh 3D dưới dạng danh sách.
-- `video-engine/` không lên GitHub, nên cảnh đã chọn được xuất ra một thư mục trong repo này
-  (chạy trên máy Q) rồi mới deploy.
-- Chọn cảnh cho 2–3 bài mẫu, Q xem rồi mới làm tiếp các bài khác. 3D chỉ tải ở trang có cảnh.
-
-Đã xem để tham khảo (2026-12-26): VisuAlgo cho bấm từng bước khi trạng thái thay đổi
-(https://visualgo.net/en/list); javascript.info (https://javascript.info/event-loop) và
-Refactoring Guru (https://refactoring.guru/design-patterns/observer) dùng hình tĩnh cho cấu
-trúc cố định; không trang nào đã đọc dùng 3D.
+- Lấy từ storyboard bản dài: cảnh `board` kiểu `flow` và cảnh `scene-3d` (`stack`, `boxes`).
+  Danh sách và các kiểu khác không lấy.
+- Mỗi sơ đồ nằm cuối mục bài mà nó giải thích. Lệnh xuất chọn mục bằng cách so chữ của cảnh với
+  chữ từng mục, giữ đúng thứ tự của video; không thấy tiêu đề thì sơ đồ nằm cuối bài.
+- Sơ đồ trả lời câu đố (nhãn hoặc tiêu đề "Đáp án", hoặc đứng sau khoảng dừng trong video)
+  đóng sẵn sau nút "Xem đáp án".
+- Nhãn tên trên khối và dòng ghi chú của cảnh được giữ.
+- Mỗi mục trong sơ đồ có màu như trong video (sáu màu, `ok`, `err`, `warn`); đây là chỗ duy
+  nhất web dùng nhiều màu. Người đọc bấm "Trước", "Tiếp". Không có JavaScript
+  thì thấy trọn sơ đồ.
+- Mỗi bước hiện chữ của mục đó. Không dùng lời đọc.
+- Khối 3D vẽ bằng CSS, không cần WebGL hay thư viện.
+- `video-engine/` không lên GitHub, nên cảnh được xuất vào `web/content/scenes/`
+  (`npm run scenes`, chạy trên máy Q) và commit.
 
 ### Miễn trừ trách nhiệm
 
@@ -246,7 +240,7 @@ vẽ các loại cảnh video khác `board` kiểu `flow` và `scene-3d`.
 | Bài không có file code | không có mục code |
 | Quiz không tách được thành cặp câu hỏi và đáp án | build dừng, báo file (453 quiz hiện tại đều tách được) |
 | Frontmatter thiếu hoặc sai | build dừng, báo file |
-| Danh sách chọn trỏ tới cảnh không còn | xuất cảnh dừng, báo bài và cảnh |
+| Storyboard hoặc file cảnh hỏng | lệnh xuất hoặc build dừng, báo file |
 | Link video không phải link YouTube hoặc TikTok hợp lệ | build dừng, báo file |
 | Link không tồn tại | trang 404 có đường về trang chủ |
 
@@ -259,7 +253,7 @@ vẽ các loại cảnh video khác `board` kiểu `flow` và `scene-3d`.
 4. Mở thẳng link một bài thấy đúng tiêu đề và mô tả trong preview.
 5. Đổi light, dark, system có hiệu lực ngay, giữ sau khi tải lại.
 6. Ở 360 px trang không cuộn ngang; khối code và sơ đồ cuộn trong khung của chúng.
-7. (Đợt 2) Trên các bài mẫu có đủ cảnh `flow`, `stack` và `boxes` bấm từng bước được.
+7. (Đợt 2) Bài có cảnh trong video thì hiện đủ cảnh `flow`, `stack`, `boxes`, bấm từng bước được.
 8. Build và deploy được trên Vercel gói miễn phí từ repo, không cần `video-engine/`.
 9. Dialog đúng từng dòng trong bảng ở mục "Miễn trừ trách nhiệm"; đóng được bằng bàn phím.
 10. Bài có `video.youtube` phát được video ngay trên trang; bài chưa có thì không có khung trống.

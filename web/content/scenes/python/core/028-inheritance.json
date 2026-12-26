@@ -1,0 +1,57 @@
+[
+ {
+  "kind": "flow",
+  "title": "Thứ tự tìm",
+  "items": [
+   {
+    "t": "tìm trong Car",
+    "step": 1,
+    "c": "1"
+   },
+   {
+    "t": "lên Vehicle",
+    "step": 2,
+    "c": "2"
+   },
+   {
+    "t": "không thấy: lỗi",
+    "step": 3,
+    "c": "err"
+   }
+  ],
+  "answer": true,
+  "section": {
+   "heading": "1. Lớp cha và lớp con",
+   "n": 1
+  }
+ },
+ {
+  "kind": "stack",
+  "title": "Con không có thì tìm ở cha",
+  "items": [
+   {
+    "t": "Motorbike",
+    "s": "chỉ có pass",
+    "step": 1,
+    "c": "6"
+   },
+   {
+    "t": "Vehicle",
+    "s": "biển số, label, fee",
+    "step": 2,
+    "c": "1"
+   },
+   {
+    "t": "15000",
+    "s": "phí ba giờ",
+    "step": 3,
+    "c": "ok"
+   }
+  ],
+  "answer": true,
+  "section": {
+   "heading": "1. Lớp cha và lớp con",
+   "n": 1
+  }
+ }
+]

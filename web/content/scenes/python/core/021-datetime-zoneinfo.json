@@ -1,0 +1,26 @@
+[
+ {
+  "kind": "flow",
+  "title": "Windows cần tzdata",
+  "items": [
+   {
+    "t": "Windows",
+    "step": 1,
+    "c": "warn"
+   },
+   {
+    "t": "thiếu dữ liệu giờ",
+    "step": 2
+   },
+   {
+    "t": "cài tzdata",
+    "step": 3,
+    "c": "ok"
+   }
+  ],
+  "section": {
+   "heading": "4. zoneinfo",
+   "n": 1
+  }
+ }
+]

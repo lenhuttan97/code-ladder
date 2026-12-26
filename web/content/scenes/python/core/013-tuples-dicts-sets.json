@@ -1,0 +1,125 @@
+[
+ {
+  "kind": "boxes",
+  "title": "Khoá là nhãn, giá trị là hộp",
+  "items": [
+   {
+    "t": "45000",
+    "step": 1,
+    "c": "1"
+   },
+   {
+    "t": "40000",
+    "step": 1,
+    "c": "1"
+   }
+  ],
+  "tags": [
+   {
+    "t": "phở",
+    "on": 0,
+    "step": 2
+   },
+   {
+    "t": "bún",
+    "on": 1,
+    "step": 2
+   }
+  ],
+  "note": "prices[\"phở\"] là 45000",
+  "section": {
+   "heading": "2. Dict: tra giá trị theo khóa",
+   "n": 1
+  }
+ },
+ {
+  "kind": "boxes",
+  "title": "Hai cặp: a là 5, b là 2",
+  "items": [
+   {
+    "t": "1",
+    "step": 0,
+    "c": "1"
+   },
+   {
+    "t": "5",
+    "step": 1,
+    "c": "1"
+   },
+   {
+    "t": "2",
+    "step": 2,
+    "c": "1"
+   }
+  ],
+  "tags": [
+   {
+    "t": "a",
+    "on": 0,
+    "step": 0
+   },
+   {
+    "t": "b",
+    "on": 2,
+    "step": 3
+   },
+   {
+    "t": "a",
+    "on": 1,
+    "step": 1
+   }
+  ],
+  "answer": true,
+  "section": {
+   "heading": "2. Dict: tra giá trị theo khóa",
+   "n": 1
+  }
+ },
+ {
+  "kind": "boxes",
+  "title": "Set giữ ba món",
+  "items": [
+   {
+    "t": "phở",
+    "s": "giữ",
+    "step": 1,
+    "c": "ok"
+   },
+   {
+    "t": "bún",
+    "s": "giữ",
+    "step": 1,
+    "c": "ok"
+   },
+   {
+    "t": "cơm",
+    "s": "giữ",
+    "step": 1,
+    "c": "ok"
+   },
+   {
+    "t": "phở",
+    "s": "bỏ",
+    "step": 2,
+    "c": "warn"
+   },
+   {
+    "t": "phở",
+    "s": "bỏ",
+    "step": 2,
+    "c": "warn"
+   },
+   {
+    "t": "bún",
+    "s": "bỏ",
+    "step": 2,
+    "c": "warn"
+   }
+  ],
+  "answer": true,
+  "section": {
+   "heading": "Ví dụ mẫu (I Do): order_bill.py",
+   "n": 1
+  }
+ }
+]

@@ -1,0 +1,51 @@
+[
+ {
+  "kind": "flow",
+  "title": "Dùng module csv",
+  "items": [
+   {
+    "t": "split: 3 mảnh, sai",
+    "step": 1,
+    "c": "warn"
+   },
+   {
+    "t": "ngoặc kép bọc ô",
+    "step": 2
+   },
+   {
+    "t": "dùng module csv",
+    "step": 3,
+    "c": "ok"
+   }
+  ],
+  "answer": true,
+  "section": {
+   "heading": "1. CSV: một bảng",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "Ví dụ chính",
+  "items": [
+   {
+    "t": "menu.csv",
+    "step": 1,
+    "c": "1"
+   },
+   {
+    "t": "lọc, đổi giá",
+    "step": 2
+   },
+   {
+    "t": "menu.json",
+    "step": 3,
+    "c": "2"
+   }
+  ],
+  "section": {
+   "heading": "Ví dụ mẫu (I Do): menu_to_json.py",
+   "n": 1
+  }
+ }
+]

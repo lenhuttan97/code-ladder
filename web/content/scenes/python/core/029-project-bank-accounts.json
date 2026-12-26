@@ -1,0 +1,30 @@
+[
+ {
+  "kind": "stack",
+  "title": "Rút trước, gửi sau",
+  "items": [
+   {
+    "t": "source.withdraw",
+    "s": "nguồn rút",
+    "step": 1,
+    "c": "1"
+   },
+   {
+    "t": "Thiếu tiền?",
+    "s": "báo lỗi, dừng ở đây",
+    "step": 2,
+    "c": "warn"
+   },
+   {
+    "t": "target.deposit",
+    "s": "đích gửi",
+    "step": 3,
+    "c": "ok"
+   }
+  ],
+  "section": {
+   "heading": "Ví dụ mẫu (I Do), bước 1: các lớp",
+   "n": 1
+  }
+ }
+]

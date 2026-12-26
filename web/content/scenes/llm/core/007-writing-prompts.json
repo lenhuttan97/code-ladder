@@ -1,0 +1,87 @@
+[
+ {
+  "kind": "stack",
+  "title": "Tài liệu trước, yêu cầu sau",
+  "items": [
+   {
+    "t": "Biên bản họp",
+    "s": "dài, đặt trước",
+    "step": 1,
+    "c": "1"
+   },
+   {
+    "t": "Yêu cầu",
+    "s": "ngắn, đặt cuối",
+    "step": 2,
+    "c": "5"
+   },
+   {
+    "t": "Danh sách việc",
+    "s": "người, việc, hạn",
+    "step": 3,
+    "c": "ok"
+   }
+  ],
+  "section": {
+   "heading": "3. Chia đoạn và gắn thẻ",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "Sửa từng vòng",
+  "loop": true,
+  "items": [
+   {
+    "t": "Nhìn kết quả",
+    "s": "chỗ nào chưa được?",
+    "step": 1
+   },
+   {
+    "t": "Tìm chỗ thiếu",
+    "s": "AI đã phải đoán gì?",
+    "step": 2
+   },
+   {
+    "t": "Thêm đúng điều đó",
+    "s": "mỗi vòng một hai chỗ",
+    "step": 3
+   }
+  ],
+  "section": {
+   "heading": "4. Sửa qua từng vòng",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "Prompt chạy tốt thì lưu lại",
+  "items": [
+   {
+    "t": "Chạy tốt",
+    "step": 1,
+    "c": "ok"
+   },
+   {
+    "t": "Chép vào ghi chú",
+    "step": 2,
+    "c": "1"
+   },
+   {
+    "t": "Thay ngày, lý do",
+    "step": 3,
+    "c": "2"
+   },
+   {
+    "t": "Dùng lại",
+    "s": "khung giữ nguyên",
+    "step": 4,
+    "c": "5"
+   }
+  ],
+  "section": {
+   "heading": "Tự làm (You Do)",
+   "n": 1
+  }
+ }
+]

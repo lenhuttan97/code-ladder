@@ -1,0 +1,72 @@
+[
+ {
+  "kind": "flow",
+  "title": "Đọc từ dưới lên",
+  "items": [
+   {
+    "t": "dòng cuối: loại lỗi",
+    "step": 1,
+    "c": "err"
+   },
+   {
+    "t": "trên đó: dòng code",
+    "step": 2,
+    "c": "2"
+   },
+   {
+    "t": "trên nữa: nơi gọi",
+    "step": 3,
+    "c": "3"
+   }
+  ],
+  "answer": true,
+  "section": {
+   "heading": "2. Đọc traceback từ dưới lên",
+   "n": 1
+  }
+ },
+ {
+  "kind": "boxes",
+  "title": "Dòng có mũi tên",
+  "items": [
+   {
+    "t": "dòng 1",
+    "step": 0,
+    "c": "1"
+   },
+   {
+    "t": "dòng 2",
+    "step": 1,
+    "c": "warn"
+   },
+   {
+    "t": "dòng 3",
+    "step": 0,
+    "c": "1"
+   }
+  ],
+  "tags": [
+   {
+    "t": "mũi tên",
+    "on": 0,
+    "step": 0
+   },
+   {
+    "t": "mũi tên",
+    "on": 1,
+    "step": 1
+   },
+   {
+    "t": "mũi tên",
+    "on": 2,
+    "step": 2
+   }
+  ],
+  "note": "Khối mờ là dòng đã chạy xong",
+  "answer": true,
+  "section": {
+   "heading": "4. Dừng lại bằng breakpoint()",
+   "n": 1
+  }
+ }
+]

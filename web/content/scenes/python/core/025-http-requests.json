@@ -1,0 +1,31 @@
+[
+ {
+  "kind": "stack",
+  "title": "Kiểm rồi mới đọc",
+  "items": [
+   {
+    "t": "httpx.get",
+    "s": "có phản hồi",
+    "step": 1,
+    "c": "6"
+   },
+   {
+    "t": "raise_for_status",
+    "s": "mã lỗi thì dừng ở đây",
+    "step": 2,
+    "c": "warn"
+   },
+   {
+    "t": "response.json()",
+    "s": "đọc nội dung",
+    "step": 3,
+    "c": "ok"
+   }
+  ],
+  "answer": true,
+  "section": {
+   "heading": "Ví dụ mẫu (I Do): search_books.py",
+   "n": 1
+  }
+ }
+]

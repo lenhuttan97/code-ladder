@@ -24,6 +24,13 @@ const contrast = (a: string, b: string) => {
   return (hi + 0.05) / (lo + 0.05);
 };
 
+it.each(["light", "dark"])("%s diagram colors stand out from the card", (theme) => {
+  const tokens = block(theme === "light" ? ":root" : ':root[data-theme="dark"]');
+  for (const name of ["--c-1", "--c-2", "--c-3", "--c-4", "--c-5", "--c-6"]) {
+    expect(contrast(tokens[name]!, tokens["--surface"]!)).toBeGreaterThanOrEqual(3);
+  }
+});
+
 describe.each([["light", ":root"], ["dark", ':root[data-theme="dark"]']])("%s tokens", (_, selector) => {
   const tokens = block(selector);
 

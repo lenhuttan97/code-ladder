@@ -1,0 +1,122 @@
+[
+ {
+  "kind": "flow",
+  "title": "Không phải bốn bước một lần",
+  "loop": true,
+  "items": [
+   {
+    "t": "Đánh giá",
+    "s": "thấy lạc đề",
+    "step": 1
+   },
+   {
+    "t": "Mô tả lại",
+    "s": "nói rõ hơn",
+    "step": 2
+   },
+   {
+    "t": "Về mục tiêu",
+    "s": "mình muốn gì?",
+    "step": 3
+   }
+  ],
+  "section": {
+   "heading": "2. Bốn năng lực nối với nhau",
+   "n": 1
+  }
+ },
+ {
+  "kind": "stack",
+  "title": "Một lỗi, ba mươi khách",
+  "items": [
+   {
+    "t": "Ghi nhầm giờ",
+    "s": "9 giờ thành 10 giờ",
+    "step": 1,
+    "c": "warn"
+   },
+   {
+    "t": "Khách 1, 2, 3…",
+    "s": "đều nghe “10 giờ”",
+    "step": 2,
+    "c": "2"
+   },
+   {
+    "t": "Tới khách 30",
+    "s": "vẫn “10 giờ”",
+    "step": 3,
+    "c": "err"
+   },
+   {
+    "t": "Sáng mới biết",
+    "s": "có người đứng trước cửa",
+    "step": 4,
+    "c": "5"
+   }
+  ],
+  "section": {
+   "heading": "3. Ba cách làm việc với AI",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "Sửa dòng nào trước?",
+  "items": [
+   {
+    "t": "Giữ phần số liệu",
+    "s": "không giao cho AI",
+    "step": 1
+   },
+   {
+    "t": "Tự tìm số",
+    "s": "có nguồn để dò lại",
+    "step": 2
+   },
+   {
+    "t": "80% không lọt vào",
+    "s": "chặn ngay từ đầu",
+    "step": 3,
+    "c": "ok"
+   }
+  ],
+  "section": {
+   "heading": "Ví dụ mẫu (I Do): chấm một lần dùng AI",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "Hai mươi thẻ từ vựng",
+  "items": [
+   {
+    "t": "Tự chọn từ",
+    "s": "phân việc rõ: 2 điểm",
+    "step": 1,
+    "c": "ok"
+   },
+   {
+    "t": "Dặn dưới 10 chữ",
+    "s": "mô tả rõ: 2 điểm",
+    "step": 2,
+    "c": "ok"
+   },
+   {
+    "t": "Học luôn",
+    "s": "không đọc lại: 0 điểm",
+    "step": 3,
+    "c": "err"
+   },
+   {
+    "t": "Hai câu sai nghĩa",
+    "s": "tuần sau mới biết",
+    "step": 4,
+    "c": "err"
+   }
+  ],
+  "section": {
+   "heading": "Cùng làm (We Do): chấm tiếp phần còn thiếu",
+   "n": 1
+  }
+ }
+]
