@@ -6,7 +6,7 @@ prereqs:
   - tracks/python/core/L1-junior/020-csv-and-json
   - tracks/python/core/L1-junior/021-datetime-zoneinfo
   - tracks/python/core/L1-junior/023-uv-basics
-status: verified
+status: recorded
 scene3d: null
 sources:
   - https://docs.python.org/3/library/csv.html  # DictReader, line_num
