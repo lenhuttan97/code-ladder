@@ -88,7 +88,7 @@ rồi bản dài.
 | 009 responsible-ai-use | **xong**, 67.1 s, -14.0 LUFS, -4.2 dBTP, lead duyệt 2026-12-26, chờ Q | **xong**, 554.0 s, -14.0 LUFS, -4.1 dBTP, lead duyệt 2026-12-26, chờ Q | ngắn: 67,1 s, `OK: 67 khung, không lỗi`, I=-14.0 LUFS, TP=-3.9 dBTP; dài: 565,6 s, `OK: 566 khung, không lỗi`, I=-14.0 LUFS, TP=-3.1 dBTP, có `.srt` |
 | 010 what-is-ai-agent | xong, chờ Q xem | **xong**, 560.9 s, -14.0 LUFS, -4.0 dBTP, lead duyệt 2026-12-26, chờ Q | ngắn: 65,5 s, `OK: 66 khung, không lỗi`, I=-14.0 LUFS, TP=-3.9 dBTP; dài: 570,5 s, `OK: 571 khung, không lỗi`, I=-14.0 LUFS, TP=-3.3 dBTP, có `.srt` |
 | 011 what-is-mcp | **xong**, 65.7 s, -14.0 LUFS, -4.6 dBTP, lead duyệt 2026-12-26, chờ Q | **xong**, 554.7 s, -14.0 LUFS, -4.1 dBTP, lead duyệt 2026-12-26, chờ Q | ngắn: 65,4 s, `OK: 65 khung, không lỗi`, I=-14.0 LUFS, TP=-4.4 dBTP; dài: 558,8 s, `OK: 559 khung, không lỗi`, I=-14.0 LUFS, TP=-3.3 dBTP, có `.srt` |
-| 012 project-ai-study-buddy | xong, chờ Q xem | **chờ dựng lại**, đang có bản cũ 12-25 | ngắn: 63,3 s, `OK: 63 khung, không lỗi`, I=-14.0 LUFS, TP=-3.6 dBTP; dài: 556,4 s, `OK: 556 khung, không lỗi`, I=-14.0 LUFS, TP=-1.8 dBTP, có `.srt` |
+| 012 project-ai-study-buddy | xong, chờ Q xem | **xong**, 551.9 s, -14.0 LUFS, -4.1 dBTP, lead duyệt 2026-12-26, chờ Q | ngắn: 63,3 s, `OK: 63 khung, không lỗi`, I=-14.0 LUFS, TP=-3.6 dBTP; dài: 556,4 s, `OK: 556 khung, không lỗi`, I=-14.0 LUFS, TP=-1.8 dBTP, có `.srt` |
 
 ## Chạy tiếp 2026-12-24 (thứ tự theo bài)
 
