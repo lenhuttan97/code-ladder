@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import type { Track } from "../content/types";
 import { inlineCode } from "../lib/inline";
 import { vi } from "../messages/vi";
@@ -13,7 +14,10 @@ export function Sidebar({ tracks, current, currentUrl }: { tracks: Track[]; curr
         <span aria-hidden="true">☰</span> {vi.menu}
       </button>
       <nav id="sidebar" className="sidebar" popover="auto" aria-label={vi.menu}>
-        <SidebarCollapse />
+        <div className="sidebar-top">
+          <p>{vi.tracksTitle}</p>
+          <SidebarCollapse />
+        </div>
         <Rail tracks={tracks} current={current} />
         {current ? <Lessons track={current} currentUrl={currentUrl} /> : <Tracks tracks={tracks} />}
       </nav>
@@ -27,27 +31,31 @@ function Rail({ tracks, current }: { tracks: Track[]; current?: Track }) {
     const name = vi.trackName(current.group, current.track);
     return (
       <ul className="rail">
-        <li><Link href="/" title={vi.goHome} aria-label={vi.goHome}>‹</Link></li>
-        <li><Link href={current.url} title={name} aria-label={name}><GroupIcon group={current.group} /></Link></li>
+        <RailItem url="/" label={vi.home.short} mark={<span className="rail-mark">‹</span>} />
+        <RailItem url={current.url} label={current.track} title={name} mark={<GroupIcon group={current.group} />} />
         {current.levels.map(({ level, name: levelName }) => (
-          <li key={level}>
-            <Link href={`${current.url}#${level}`} title={`${level} ${levelName}`}>{level}</Link>
-          </li>
+          <RailItem key={level} url={`${current.url}#${level}`} label={levelName} title={`${level} ${levelName}`} mark={<span className="rail-mark">{level}</span>} />
         ))}
       </ul>
     );
   }
   return (
     <ul className="rail">
-      {[...Map.groupBy(tracks, (track) => track.group)].map(([group, [first]]) => {
-        const name = vi.groups[group] ?? group;
-        return (
-          <li key={group}>
-            <Link href={first!.url} title={name} aria-label={name}><GroupIcon group={group} /></Link>
-          </li>
-        );
-      })}
+      {[...Map.groupBy(tracks, (track) => track.group)].map(([group, [first]]) => (
+        <RailItem key={group} url={first!.url} label={vi.groups[group] ?? group} mark={<GroupIcon group={group} />} />
+      ))}
     </ul>
+  );
+}
+
+function RailItem({ url, label, title, mark }: { url: string; label: string; title?: string; mark: ReactNode }) {
+  return (
+    <li>
+      <Link href={url} title={title ?? label}>
+        {mark}
+        <span className="rail-label">{label}</span>
+      </Link>
+    </li>
   );
 }
 

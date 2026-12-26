@@ -6,6 +6,7 @@ export const vi = {
   about: "Giới thiệu",
   theme: { label: "Giao diện", light: "Sáng", dark: "Tối", system: "Theo máy" },
   home: {
+    short: "Trang chủ",
     start: "Chọn lộ trình",
     lead: "Một người mới tự học lập trình cùng AI, theo lộ trình của riêng mình, rồi ghi lại những gì học được thành bài viết và video.",
     stats: (lessons: number, tracks: number) => `Hiện có ${lessons} bài trong ${tracks} track.`,

@@ -33,3 +33,13 @@ it("keeps an icon rail for the collapsed sidebar", () => {
   expect(inside).toContain('href="/java/core#L0"');
   expect(inside).toContain('title="L0 Beginner"');
 });
+
+it("labels every rail item and heads the column with the collapse button", () => {
+  const home = renderToStaticMarkup(<Sidebar tracks={[track]} />);
+  expect(home).toContain('<span class="rail-label">Java</span>');
+  expect(home).toMatch(/class="sidebar-top"><p[^>]*>Lộ trình<\/p><button/);
+
+  const inside = renderToStaticMarkup(<Sidebar tracks={[track]} current={track} />);
+  expect(inside).toContain('<span class="rail-label">Beginner</span>');
+  expect(inside).toContain('<span class="rail-label">Trang chủ</span>');
+});

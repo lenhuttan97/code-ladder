@@ -191,7 +191,7 @@ số bài. Font tự chứa trong web (giấy phép OFL).
 - Header cố định 64 px: tên web, "Giới thiệu", chọn giao diện.
 - Sidebar trái 288 px: ngoài track là danh sách track theo nhóm; trong track là nút quay lại,
   tên track và danh sách bài theo level.
-- Sidebar thu gọn được theo chiều ngang (nút ở đầu sidebar, còn 68 px, chỉ hiện icon nhóm hoặc level, lựa chọn được nhớ) và
+- Sidebar thu gọn được theo chiều ngang (nút ở đầu sidebar, còn 112 px, mỗi mục là icon kèm nhãn, lựa chọn được nhớ) và
   theo chiều dọc (mỗi nhóm hoặc level gập được).
 - Chân trang luôn ở đáy màn hình khi trang ngắn.
 - Cột nội dung tối đa 800 px.

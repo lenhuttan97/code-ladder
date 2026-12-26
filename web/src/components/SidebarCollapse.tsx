@@ -17,9 +17,8 @@ export function SidebarCollapse() {
 
   return (
     <button type="button" className="sidebar-collapse" aria-label={vi.collapseSidebar} title={vi.collapseSidebar} onClick={toggle}>
-      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <rect x="1.5" y="2.5" width="13" height="11" rx="2" />
-        <path d="M6 2.5v11" />
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="m11 7-5 5 5 5M18 7l-5 5 5 5" />
       </svg>
     </button>
   );
