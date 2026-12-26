@@ -1,5 +1,9 @@
 # Bàn giao: video LLM L0, Python L0 và L1 (dừng ngày 2026-12-26)
 
+> **Chạy tiếp từ 2026-12-26 08:40** (Q): `sonnet-1` kiểm và `t36` dựng Python, `sonnet-2` kiểm và
+> `t37` dựng LLM; đi đúng thứ tự bài (Python 001, 002, 003, 004, 006, 007 dài, rồi 008…). Hai việc
+> soát ở mục 2 đã xong cho 008–029, lead tự làm. Trạng thái từng bài: bảng tiến độ trong plan.
+
 Đọc file này trước, rồi tới bảng tiến độ trong ba plan. Bảng tiến độ là trạng thái thật;
 báo cáo của worker không được tính là bằng chứng.
 

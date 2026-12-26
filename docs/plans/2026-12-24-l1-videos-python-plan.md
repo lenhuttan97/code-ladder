@@ -9,12 +9,16 @@ Spec: [docs/specs/2026-12-24-l1-videos-python.md](../specs/2026-12-24-l1-videos-
 3. [x] 016–018, lead duyệt.
 4. [x] 019–021, lead duyệt.
 5. [x] 022–024, lead duyệt.
-6. [ ] 025–027, lead duyệt.
-7. [ ] 028–029, lead duyệt.
+6. [x] 025–027, lead duyệt.
+7. [x] 028–029, lead duyệt.
 8. [ ] Commit sau mỗi đợt đã duyệt (không push).
 
 Mỗi bản đạt khi `fill_storyboard` không báo từ neo thiếu, `check_storyboard` không in `[LỖI]` hay
 cảnh báo, và các snippet chạy ra đúng `.expected`.
+
+Lead soát lại 008–029 ngày 2026-12-26 trước khi dựng: cảnh đứng yên quá 9 giây được thêm mục
+hoặc câu kết (`board`), các cảnh thiếu đáp án trên hình được sửa (phần lớn thêm `code.title`),
+sửa lệnh đọc sai ở 023 ngắn (`python3 main.py`). Tất cả vẫn 0 `[LỖI]`.
 
 ## Tiến độ
 
