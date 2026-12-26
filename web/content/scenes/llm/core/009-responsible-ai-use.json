@@ -6,19 +6,26 @@
    {
     "t": "Máy của bạn",
     "s": "nơi bạn bấm gửi",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "Máy chủ",
     "s": "của nhà cung cấp",
-    "step": 2
+    "step": 2,
+    "c": "2"
    },
    {
     "t": "Có thể được lưu",
     "s": "tuỳ công cụ, cài đặt",
-    "step": 3
+    "step": 3,
+    "c": "warn"
    }
-  ]
+  ],
+  "section": {
+   "heading": "1. Trước khi gửi: dữ liệu này có được đưa vào không?",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -36,9 +43,14 @@
    {
     "t": "Dùng để dạy AI?",
     "s": "tắt ở đâu?",
-    "step": 3
+    "step": 3,
+    "c": "6"
    }
-  ]
+  ],
+  "section": {
+   "heading": "1. Trước khi gửi: dữ liệu này có được đưa vào không?",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -47,7 +59,8 @@
    {
     "t": "Lọc hồ sơ",
     "s": "lệch là mất cơ hội",
-    "step": 1
+    "step": 1,
+    "c": "warn"
    },
    {
     "t": "Một hồ sơ",
@@ -61,8 +74,13 @@
    {
     "t": "Kết quả đổi theo?",
     "s": "đừng dùng để đánh giá người",
-    "step": 4
+    "step": 4,
+    "c": "err"
    }
-  ]
+  ],
+  "section": {
+   "heading": "3. Trước khi chia sẻ: có ai bị thiệt không?",
+   "n": 1
+  }
  }
 ]

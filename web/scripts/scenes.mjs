@@ -5,8 +5,9 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
-export function parseScenes(storyboard) {
-  return storyboard.split(/^## /m).slice(1).flatMap((block) => {
+// The narration only serves to find the right lesson section; it is never written out.
+export function parseScenes(storyboard, lessonBody = "") {
+  const scenes = storyboard.split(/^## /m).slice(1).flatMap((block) => {
     const type = /^- type: (\S+)/m.exec(block)?.[1];
     if (type !== "board" && type !== "scene-3d") return [];
     const name = block.split("\n")[0];
@@ -19,22 +20,88 @@ export function parseScenes(storyboard) {
     const kind = type === "board" ? slots["board.layout"] : slots["scene-3d.model"];
     if (type === "board" && kind !== "flow") return [];
     const slot = (key) => slots[`${type}.${key}`];
-    return [{
+    const narration = /^- voiceover: (.*)$/m.exec(block)?.[1] ?? "";
+    const words = [slot("title"), narration, ...(slot("items") ?? []).flatMap((i) => [i.t, i.s])].join(" ");
+    return [{ words, scene: {
       kind,
       title: slot("title") ?? "",
       ...(slot("loop") ? { loop: true } : {}),
       items: withSteps(slot("items")),
-    }];
+    } }];
   });
+  const sections = place(scenes.map((s) => s.words), sectionsOf(lessonBody));
+  return scenes.map(({ scene }, i) => (sections[i] ? { ...scene, section: sections[i] } : scene));
+}
+
+// Lesson sections by heading, skipping "Mục tiêu": it names every topic and would attract them all.
+function sectionsOf(body) {
+  const sections = [];
+  const seen = new Map();
+  let fence = false;
+  for (const line of body.split("\n")) {
+    if (/^\s*(```|~~~)/.test(line)) fence = !fence;
+    const heading = fence ? null : /^#{1,6}\s+(.*)$/.exec(line);
+    if (heading) {
+      const text = heading[1].replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/`|\*\*/g, "").trim();
+      seen.set(text, (seen.get(text) ?? 0) + 1);
+      sections.push({ heading: text, n: seen.get(text), text: `${text}\n` });
+    } else if (sections.length) {
+      sections.at(-1).text += `${line}\n`;
+    }
+  }
+  return sections.filter((s) => s.heading !== "Mục tiêu");
+}
+
+function features(text) {
+  const words = text.toLowerCase().match(/[\p{L}\p{M}\p{N}_]+/gu) ?? [];
+  return new Set([...words, ...words.slice(1).map((word, i) => `${words[i]} ${word}`)]);
+}
+
+// Videos follow the lesson, so pick the best sections overall with an order that never goes back.
+function place(scenes, sections) {
+  if (!sections.length) return [];
+  const bags = sections.map((s) => features(s.text));
+  const df = new Map();
+  for (const bag of bags) for (const f of bag) df.set(f, (df.get(f) ?? 0) + 1);
+  const weight = (f) => Math.log(1 + bags.length / (df.get(f) ?? bags.length));
+  const size = bags.map((bag) => Math.sqrt([...bag].reduce((sum, f) => sum + weight(f) ** 2, 0)) || 1);
+
+  let best = bags.map(() => 0);
+  const from = scenes.map((words) => {
+    const wanted = [...features(words)];
+    let lead = 0;
+    const back = [];
+    best = bags.map((bag, j) => {
+      if (best[j] > best[lead]) lead = j;
+      back[j] = lead;
+      return best[lead] + wanted.reduce((sum, f) => sum + (bag.has(f) ? weight(f) ** 2 : 0), 0) / size[j];
+    });
+    return back;
+  });
+
+  let j = best.indexOf(Math.max(...best));
+  const chosen = [];
+  for (let i = scenes.length - 1; i >= 0; i -= 1) {
+    chosen[i] = { heading: sections[j].heading, n: sections[j].n };
+    j = from[i][j];
+  }
+  return chosen;
 }
 
 // Items light up in narration order; items sharing an anchor light up together.
 function withSteps(items) {
   const anchors = [];
-  return items.map(({ t, s, at }) => {
+  return items.map(({ t, s, at, c }) => {
     if (at && !anchors.includes(at)) anchors.push(at);
-    return { t: String(t), ...(s ? { s: String(s) } : {}), step: at ? anchors.indexOf(at) + 1 : 0 };
+    return { t: String(t), ...(s ? { s: String(s) } : {}), step: at ? anchors.indexOf(at) + 1 : 0, ...(c ? { c: String(c) } : {}) };
   });
+}
+
+function lessonBody(web, group, track, lesson) {
+  const dir = path.join(web, "..", "tracks", group, track);
+  const level = readdirSync(dir).find((name) => existsSync(path.join(dir, name, lesson, "lesson.md")));
+  if (!level) throw new Error("no lesson.md for this production");
+  return readFileSync(path.join(dir, level, lesson, "lesson.md"), "utf8").replace(/^---[\s\S]*?\n---/, "");
 }
 
 function main() {
@@ -53,7 +120,7 @@ function main() {
     const [group, track, lesson] = parts;
     let scenes;
     try {
-      scenes = parseScenes(readFileSync(path.join(productions, file), "utf8"));
+      scenes = parseScenes(readFileSync(path.join(productions, file), "utf8"), lessonBody(web, group, track, lesson));
     } catch (error) {
       throw new Error(`${file}: ${error.message}`);
     }

@@ -17,9 +17,14 @@
    },
    {
     "t": "phần tử không đổi",
-    "step": 4
+    "step": 4,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "2. key: so theo cái gì",
+   "n": 1
+  }
  },
  {
   "kind": "boxes",
@@ -28,19 +33,26 @@
    {
     "t": "ổi",
     "s": "2",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "cam",
     "s": "3",
-    "step": 2
+    "step": 2,
+    "c": "1"
    },
    {
     "t": "chuối",
     "s": "5",
-    "step": 3
+    "step": 3,
+    "c": "1"
    }
-  ]
+  ],
+  "section": {
+   "heading": "2. key: so theo cái gì",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -56,9 +68,14 @@
    },
    {
     "t": "bằng mới xét tiếp",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "3. Nhiều tiêu chí: key trả về tuple",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -66,20 +83,28 @@
   "items": [
    {
     "t": "lượt 1: theo tên",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "lượt 2: theo lớp",
-    "step": 2
+    "step": 2,
+    "c": "2"
    },
    {
     "t": "tên vẫn đúng",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    },
    {
     "t": "sau cùng: mạnh nhất",
-    "step": 4
+    "step": 4,
+    "c": "6"
    }
-  ]
+  ],
+  "section": {
+   "heading": "4. Sắp xếp ổn định",
+   "n": 1
+  }
  }
 ]

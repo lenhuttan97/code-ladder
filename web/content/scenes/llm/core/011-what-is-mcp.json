@@ -6,19 +6,26 @@
    {
     "t": "Ứng dụng AI",
     "s": "nơi bạn trò chuyện",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "MCP server",
     "s": "chương trình đứng giữa",
-    "step": 2
+    "step": 2,
+    "c": "3"
    },
    {
     "t": "Dịch vụ thật",
     "s": "nơi giữ dữ liệu",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "2. Ba bên trong một kết nối",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -49,7 +56,11 @@
     "s": "\"bận 14–15 giờ, sau đó rảnh\"",
     "step": 5
    }
-  ]
+  ],
+  "section": {
+   "heading": "3. Một yêu cầu đi như thế nào",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -59,19 +70,26 @@
    {
     "t": "Nghĩ",
     "s": "cần xem lịch ngày mai",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "Làm",
     "s": "đi qua đường MCP",
-    "step": 2
+    "step": 2,
+    "c": "5"
    },
    {
     "t": "Xem",
     "s": "bận từ 14 giờ",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "3. Một yêu cầu đi như thế nào",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -92,7 +110,11 @@
     "s": "dịch vụ thật, giữ số liệu",
     "step": 3
    }
-  ]
+  ],
+  "section": {
+   "heading": "Tự làm (You Do)",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -101,22 +123,30 @@
    {
     "t": "Trang web lạ",
     "s": "giấu một câu lệnh",
-    "step": 1
+    "step": 1,
+    "c": "warn"
    },
    {
     "t": "Mô hình đọc trúng",
-    "step": 2
+    "step": 2,
+    "c": "warn"
    },
    {
     "t": "Kết nối email",
     "s": "có sẵn quyền gửi",
-    "step": 3
+    "step": 3,
+    "c": "err"
    },
    {
     "t": "Ghi chú đi mất",
-    "step": 4
+    "step": 4,
+    "c": "err"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Tự làm (You Do)",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -136,6 +166,10 @@
     "s": "thừa quyền nào thì bỏ",
     "step": 3
    }
-  ]
+  ],
+  "section": {
+   "heading": "Tự làm (You Do)",
+   "n": 1
+  }
  }
 ]

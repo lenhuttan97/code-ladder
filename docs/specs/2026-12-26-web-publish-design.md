@@ -108,7 +108,10 @@ thì chạy lại lệnh xuất để bổ sung.
 
 - Lấy từ storyboard bản dài: cảnh `board` kiểu `flow` và cảnh `scene-3d` (`stack`, `boxes`).
   Danh sách và các kiểu khác không lấy.
-- Trang bài có mục "Sơ đồ" sau nội dung; người đọc bấm "Trước", "Tiếp". Không có JavaScript
+- Mỗi sơ đồ nằm cuối mục bài mà nó giải thích. Lệnh xuất chọn mục bằng cách so chữ của cảnh với
+  chữ từng mục, giữ đúng thứ tự của video; không thấy tiêu đề thì sơ đồ nằm cuối bài.
+- Mỗi mục trong sơ đồ có màu như trong video (sáu màu, `ok`, `err`, `warn`); đây là chỗ duy
+  nhất web dùng nhiều màu. Người đọc bấm "Trước", "Tiếp". Không có JavaScript
   thì thấy trọn sơ đồ.
 - Mỗi bước hiện chữ của mục đó. Không dùng lời đọc.
 - Khối 3D vẽ bằng CSS, không cần WebGL hay thư viện.

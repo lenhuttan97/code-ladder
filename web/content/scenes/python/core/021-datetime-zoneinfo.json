@@ -5,7 +5,8 @@
   "items": [
    {
     "t": "Windows",
-    "step": 1
+    "step": 1,
+    "c": "warn"
    },
    {
     "t": "thiếu dữ liệu giờ",
@@ -13,8 +14,13 @@
    },
    {
     "t": "cài tzdata",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "4. zoneinfo",
+   "n": 1
+  }
  }
 ]

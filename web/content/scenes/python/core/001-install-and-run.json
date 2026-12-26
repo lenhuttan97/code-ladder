@@ -16,9 +16,14 @@
    {
     "t": "Cài Python",
     "s": "mời đầu bếp",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Giải thích",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -37,9 +42,14 @@
    {
     "t": "Xin chào",
     "s": "trên màn hình",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Giải thích",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -47,7 +57,8 @@
   "items": [
    {
     "t": "Không thấy lệnh",
-    "step": 1
+    "step": 1,
+    "c": "err"
    },
    {
     "t": "Mở cửa sổ mới",
@@ -57,9 +68,14 @@
    {
     "t": "Cài lại, bật PATH",
     "s": "danh sách chỗ tìm lệnh",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "1. Cài Python và kiểm tra",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -83,9 +99,14 @@
    {
     "t": "Xin chào",
     "s": "không có dấu nháy",
-    "step": 4
+    "step": 4,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Ví dụ mẫu (I Do): hello.py",
+   "n": 1
+  }
  },
  {
   "kind": "stack",
@@ -94,14 +115,20 @@
    {
     "t": "print(\"Xin chào\")",
     "s": "dòng 1 chạy trước",
-    "step": 1
+    "step": 1,
+    "c": "ok"
    },
    {
     "t": "print(\"Tạm biệt\")",
     "s": "xong dòng 1 mới tới",
-    "step": 2
+    "step": 2,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Ví dụ mẫu (I Do): hello.py",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -122,6 +149,10 @@
     "s": "sửa sao",
     "step": 3
    }
-  ]
+  ],
+  "section": {
+   "heading": "4. Chạy file mà máy không thấy file",
+   "n": 1
+  }
  }
 ]

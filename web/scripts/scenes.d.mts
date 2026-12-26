@@ -1,1 +1,1 @@
-export function parseScenes(storyboard: string): import("../src/content/types").Scene[];
+export function parseScenes(storyboard: string, lessonBody?: string): import("../src/content/types").Scene[];

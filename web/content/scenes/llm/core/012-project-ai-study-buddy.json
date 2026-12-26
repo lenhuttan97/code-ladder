@@ -26,9 +26,14 @@
    {
     "t": "Không có AI",
     "s": "10 phút",
-    "step": 5
+    "step": 5,
+    "c": "6"
    }
-  ]
+  ],
+  "section": {
+   "heading": "2. Năm chặng",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -36,25 +41,34 @@
   "items": [
    {
     "t": "Chọn",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "Hiểu",
-    "step": 2
+    "step": 2,
+    "c": "2"
    },
    {
     "t": "Bị hỏi",
-    "step": 3
+    "step": 3,
+    "c": "3"
    },
    {
     "t": "Dạy lại",
-    "step": 4
+    "step": 4,
+    "c": "5"
    },
    {
     "t": "Chặng cuối",
-    "step": 5
+    "step": 5,
+    "c": "4"
    }
-  ]
+  ],
+  "section": {
+   "heading": "2. Năm chặng",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -62,21 +76,29 @@
   "items": [
    {
     "t": "Để dấu hỏi",
-    "step": 1
+    "step": 1,
+    "c": "warn"
    },
    {
     "t": "Viết tiếp",
-    "step": 2
+    "step": 2,
+    "c": "1"
    },
    {
     "t": "Nhớ thêm 1 phút",
-    "step": 3
+    "step": 3,
+    "c": "2"
    },
    {
     "t": "Mới mở ra so",
-    "step": 4
+    "step": 4,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Lỗi hay gặp",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -84,24 +106,33 @@
   "items": [
    {
     "t": "Chặng 1",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "Chặng 2",
-    "step": 2
+    "step": 2,
+    "c": "2"
    },
    {
     "t": "Chặng 3",
-    "step": 3
+    "step": 3,
+    "c": "3"
    },
    {
     "t": "Chặng 4",
-    "step": 4
+    "step": 4,
+    "c": "5"
    },
    {
     "t": "Chặng 5",
-    "step": 5
+    "step": 5,
+    "c": "6"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Lỗi hay gặp",
+   "n": 1
+  }
  }
 ]

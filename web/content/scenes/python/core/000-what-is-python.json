@@ -16,9 +16,14 @@
    {
     "t": "Món ăn",
     "s": "kết quả",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "1. Python là gì?",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -36,7 +41,11 @@
     "t": "Quản trị Amoeba",
     "step": 3
    }
-  ]
+  ],
+  "section": {
+   "heading": "Bối cảnh: bài toán cuối năm 1989",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -55,9 +64,14 @@
    {
     "t": "2/1991",
     "s": "công bố",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Bối cảnh: bài toán cuối năm 1989",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -75,9 +89,14 @@
    {
     "t": "Thông dịch",
     "s": "làm từng lệnh",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Một bước nhớ, nhiều bước bên trong",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -96,9 +115,14 @@
    {
     "t": "CPU hoặc GPU",
     "s": "nơi tính",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Python ra lệnh, C++ và GPU làm phần nặng",
+   "n": 1
+  }
  },
  {
   "kind": "stack",
@@ -107,19 +131,26 @@
    {
     "t": "Python",
     "s": "bạn viết 1 dòng",
-    "step": 1
+    "step": 1,
+    "c": "6"
    },
    {
     "t": "Thư viện C++",
     "s": "nhận lệnh",
-    "step": 2
+    "step": 2,
+    "c": "1"
    },
    {
     "t": "GPU",
     "s": "nhiều phép cùng lúc",
-    "step": 3
+    "step": 3,
+    "c": "5"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Python ra lệnh, C++ và GPU làm phần nặng",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -138,9 +169,14 @@
    {
     "t": "Gọi từ Python",
     "s": "khỏi viết lại",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Bốn nguyên nhân",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -154,9 +190,14 @@
    {
     "t": "2005: NumPy",
     "s": "một nền chung",
-    "step": 2
+    "step": 2,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Bốn nguyên nhân",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -173,8 +214,13 @@
    },
    {
     "t": "Thêm người học",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Bốn nguyên nhân",
+   "n": 1
+  }
  }
 ]

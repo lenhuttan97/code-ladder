@@ -16,9 +16,14 @@
    {
     "t": "Bốn giới hạn",
     "s": "đều từ đây mà ra",
-    "step": 3
+    "step": 3,
+    "c": "warn"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Giải thích",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -42,9 +47,14 @@
    {
     "t": "Có thật không?",
     "s": "không có bước này",
-    "step": 4
+    "step": 4,
+    "c": "err"
    }
-  ]
+  ],
+  "section": {
+   "heading": "2. Hallucination: bịa mà nghe rất thật",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -52,25 +62,34 @@
   "items": [
    {
     "t": "Tên tác giả",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "Năm",
-    "step": 2
+    "step": 2,
+    "c": "2"
    },
    {
     "t": "Tên tạp chí",
-    "step": 3
+    "step": 3,
+    "c": "3"
    },
    {
     "t": "Số trang",
-    "step": 4
+    "step": 4,
+    "c": "5"
    },
    {
     "t": "Chưa ai kiểm tra",
-    "step": 5
+    "step": 5,
+    "c": "err"
    }
-  ]
+  ],
+  "section": {
+   "heading": "2. Hallucination: bịa mà nghe rất thật",
+   "n": 1
+  }
  },
  {
   "kind": "stack",
@@ -79,19 +98,26 @@
    {
     "t": "Đầu tài liệu",
     "s": "dùng khá tốt",
-    "step": 1
+    "step": 1,
+    "c": "ok"
    },
    {
     "t": "Giữa tài liệu",
     "s": "dùng kém hơn",
-    "step": 2
+    "step": 2,
+    "c": "warn"
    },
    {
     "t": "Cuối tài liệu",
     "s": "lại khá tốt",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "3. Cửa sổ ngữ cảnh: bàn làm việc có hạn",
+   "n": 1
+  }
  },
  {
   "kind": "stack",
@@ -100,24 +126,32 @@
    {
     "t": "Bước 1",
     "s": "đúng",
-    "step": 1
+    "step": 1,
+    "c": "ok"
    },
    {
     "t": "Bước 2",
     "s": "sai một chút",
-    "step": 2
+    "step": 2,
+    "c": "err"
    },
    {
     "t": "Bước 3",
     "s": "sai theo",
-    "step": 3
+    "step": 3,
+    "c": "err"
    },
    {
     "t": "Lời giải",
     "s": "đọc vẫn trơn tru",
-    "step": 4
+    "step": 4,
+    "c": "warn"
    }
-  ]
+  ],
+  "section": {
+   "heading": "4. Toán và suy luận nhiều bước",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -136,8 +170,13 @@
    {
     "t": "Trích nguyên văn",
     "s": "để dò lại được",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Cùng làm (We Do): hợp đồng 200 trang",
+   "n": 1
+  }
  }
 ]

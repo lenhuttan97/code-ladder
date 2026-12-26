@@ -32,7 +32,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function LessonPage({ params }: Props) {
   const { track, level, lesson } = await find(params);
   const markdown = getMarkdownRenderer();
-  const { content, headings } = await markdown.render(lesson.body);
+  const slots = lesson.scenes.map((scene, i) => ({
+    ...(scene.section ?? { heading: "", n: 1 }),
+    node: <SceneStepper key={`${lesson.url}-${i}`} scene={scene} />,
+  }));
+  const { content, headings } = await markdown.render(lesson.body, slots);
   const block = async (text: string) => (await markdown.render(text)).content;
   const files = await Promise.all(lesson.files.map(async ({ path, content: code, language, isSolution }) => (
     { path, isSolution, node: await markdown.highlight(code, language) }
@@ -42,7 +46,6 @@ export default async function LessonPage({ params }: Props) {
   )));
   const toc = [
     ...headings,
-    ...(lesson.scenes.length ? [{ id: "so-do", text: vi.diagrams }] : []),
     ...(files.length ? [{ id: "code-vi-du", text: vi.codeExamples }] : []),
     ...(quiz.length ? [{ id: "quiz", text: vi.quiz }] : []),
   ];
@@ -69,12 +72,6 @@ export default async function LessonPage({ params }: Props) {
           <ul>{toc.map(({ id, text }) => <li key={id}><a href={`#${id}`}>{text}</a></li>)}</ul>
         </details>
         {content}
-        {lesson.scenes.length > 0 && (
-          <section>
-            <h2 id="so-do">{vi.diagrams}</h2>
-            {lesson.scenes.map((scene, i) => <SceneStepper key={`${lesson.url}-${i}`} scene={scene} />)}
-          </section>
-        )}
         <CodeFiles files={files} open={fileToOpen(files, lesson.body)} />
         <Quiz intro={lesson.quizIntro ? await block(lesson.quizIntro) : null} items={quiz} />
         <LessonNav prev={lesson.prev} next={lesson.next} />

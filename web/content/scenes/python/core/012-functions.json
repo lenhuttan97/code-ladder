@@ -5,21 +5,29 @@
   "items": [
    {
     "t": "def: ghi nhớ tên",
-    "step": 1
+    "step": 1,
+    "c": "6"
    },
    {
     "t": "gặp lời gọi()",
-    "step": 2
+    "step": 2,
+    "c": "1"
    },
    {
     "t": "chạy thân hàm",
-    "step": 3
+    "step": 3,
+    "c": "2"
    },
    {
     "t": "quay về chỗ gọi",
-    "step": 4
+    "step": 4,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "1. Định nghĩa rồi gọi",
+   "n": 1
+  }
  },
  {
   "kind": "boxes",
@@ -28,14 +36,20 @@
    {
     "t": "5",
     "s": "đầu",
-    "step": 0
+    "step": 0,
+    "c": "1"
    },
    {
     "t": "3",
     "s": "sau",
-    "step": 0
+    "step": 0,
+    "c": "2"
    }
-  ]
+  ],
+  "section": {
+   "heading": "2. Tham số nhận dữ liệu từ ngoài",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -43,17 +57,23 @@
   "items": [
    {
     "t": "4 < 6: đúng",
-    "step": 1
+    "step": 1,
+    "c": "ok"
    },
    {
     "t": "return 0: thoát",
-    "step": 2
+    "step": 2,
+    "c": "warn"
    },
    {
     "t": "Không cần elif",
     "step": 3
    }
-  ]
+  ],
+  "section": {
+   "heading": "Ví dụ mẫu (I Do): ticket_price.py",
+   "n": 1
+  }
  },
  {
   "kind": "boxes",
@@ -61,8 +81,13 @@
   "items": [
    {
     "t": "cùng 1 list",
-    "step": 1
+    "step": 1,
+    "c": "1"
    }
-  ]
+  ],
+  "section": {
+   "heading": "4. Lấy list làm giá trị mặc định",
+   "n": 1
+  }
  }
 ]

@@ -5,17 +5,24 @@
   "items": [
    {
     "t": "file dài khó tìm",
-    "step": 1
+    "step": 1,
+    "c": "warn"
    },
    {
     "t": "file .py: module",
-    "step": 2
+    "step": 2,
+    "c": "1"
    },
    {
     "t": "import để dùng lại",
-    "step": 3
+    "step": 3,
+    "c": "6"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Giải thích",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -31,9 +38,14 @@
    },
    {
     "t": "lần sau: dùng lại",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "3. import chạy cả file",
+   "n": 1
+  }
  },
  {
   "kind": "boxes",
@@ -42,14 +54,20 @@
    {
     "t": "có sẵn",
     "s": "hàm 1",
-    "step": 0
+    "step": 0,
+    "c": "1"
    },
    {
     "t": "bạn viết",
     "s": "hàm 2",
-    "step": 1
+    "step": 1,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "4. Thư viện chuẩn",
+   "n": 1
+  }
  },
  {
   "kind": "stack",
@@ -58,19 +76,26 @@
    {
     "t": "import random",
     "s": "rồi gọi randint",
-    "step": 1
+    "step": 1,
+    "c": "6"
    },
    {
     "t": "Thư mục của bạn",
     "s": "random.py: lấy ngay",
-    "step": 2
+    "step": 2,
+    "c": "warn"
    },
    {
     "t": "Thư viện chuẩn",
     "s": "randint nằm ở đây",
-    "step": 3
+    "step": 3,
+    "c": "1"
    }
-  ]
+  ],
+  "section": {
+   "heading": "1. Đặt tên file trùng module có sẵn",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -78,16 +103,23 @@
   "items": [
    {
     "t": "tra mục lục",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "đọc mô tả",
-    "step": 2
+    "step": 2,
+    "c": "2"
    },
    {
     "t": "thử list nhỏ",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Tóm tắt",
+   "n": 1
+  }
  }
 ]

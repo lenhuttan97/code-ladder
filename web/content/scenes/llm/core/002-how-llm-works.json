@@ -18,7 +18,11 @@
     "s": "có LLM ở bên trong",
     "step": 3
    }
-  ]
+  ],
+  "section": {
+   "heading": "Giải thích",
+   "n": 1
+  }
  },
  {
   "kind": "boxes",
@@ -26,17 +30,24 @@
   "items": [
    {
     "t": "un",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "watch",
-    "step": 2
+    "step": 2,
+    "c": "2"
    },
    {
     "t": "ed",
-    "step": 3
+    "step": 3,
+    "c": "3"
    }
-  ]
+  ],
+  "section": {
+   "heading": "1. Token: mẩu chữ mà LLM đọc",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -59,7 +70,11 @@
     "t": "Gắn vào cuối",
     "step": 4
    }
-  ]
+  ],
+  "section": {
+   "heading": "2. Vòng lặp đoán token kế tiếp",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -68,19 +83,26 @@
    {
     "t": "Gắn “phở”",
     "s": "vào cuối câu",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "Đọc lại",
     "s": "“Mẹ nấu phở ___”",
-    "step": 2
+    "step": 2,
+    "c": "2"
    },
    {
     "t": "Bảng mới",
     "s": "“bò”, “gà” hợp hơn",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "2. Vòng lặp đoán token kế tiếp",
+   "n": 1
+  }
  },
  {
   "kind": "boxes",
@@ -88,25 +110,34 @@
   "items": [
    {
     "t": "tôi",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "thích",
-    "step": 2
+    "step": 2,
+    "c": "2"
    },
    {
     "t": "học",
-    "step": 3
+    "step": 3,
+    "c": "3"
    },
    {
     "t": "lập",
-    "step": 4
+    "step": 4,
+    "c": "5"
    },
    {
     "t": "trình",
-    "step": 5
+    "step": 5,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "2. Vòng lặp đoán token kế tiếp",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -127,7 +158,11 @@
     "s": "phục vụ người dùng",
     "step": 3
    }
-  ]
+  ],
+  "section": {
+   "heading": "4. Ba giai đoạn: học rộng, học nghề, đi làm",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -149,7 +184,11 @@
     "s": "sửa tham số một chút",
     "step": 3
    }
-  ]
+  ],
+  "section": {
+   "heading": "4. Ba giai đoạn: học rộng, học nghề, đi làm",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -170,6 +209,10 @@
     "s": "tham số vẫn vậy",
     "step": 3
    }
-  ]
+  ],
+  "section": {
+   "heading": "3. \"Tôi sửa lỗi cho nó rồi, mai nó sẽ giỏi hơn\"",
+   "n": 1
+  }
  }
 ]

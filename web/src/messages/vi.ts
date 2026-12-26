@@ -70,7 +70,6 @@ export const vi = {
   previous: "Bài trước",
   next: "Bài sau",
   lessonNav: "Bài trước và bài sau",
-  diagrams: "Sơ đồ",
   stepBack: "Trước",
   stepNext: "Tiếp",
   stepCount: (step: number, total: number) => `bước ${step}/${total}`,

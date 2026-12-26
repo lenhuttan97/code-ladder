@@ -5,20 +5,28 @@
   "items": [
    {
     "t": "trong hàm",
-    "step": 1
+    "step": 1,
+    "c": "6"
    },
    {
     "t": "hàm bao ngoài",
-    "step": 2
+    "step": 2,
+    "c": "1"
    },
    {
     "t": "mức file",
-    "step": 3
+    "step": 3,
+    "c": "3"
    },
    {
     "t": "tên có sẵn",
-    "step": 4
+    "step": 4,
+    "c": "5"
    }
-  ]
+  ],
+  "section": {
+   "heading": "1. Biến cục bộ và biến toàn cục",
+   "n": 1
+  }
  }
 ]

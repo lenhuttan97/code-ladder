@@ -5,17 +5,24 @@
   "items": [
    {
     "t": "tạo đối tượng trống",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "gọi __init__(self, ...)",
-    "step": 2
+    "step": 2,
+    "c": "2"
    },
    {
     "t": "self.name = name",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "2. __init__ và self",
+   "n": 1
+  }
  },
  {
   "kind": "boxes",
@@ -23,8 +30,13 @@
   "items": [
    {
     "t": "Box: 9",
-    "step": 1
+    "step": 1,
+    "c": "1"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Dễ nhầm",
+   "n": 1
+  }
  }
 ]

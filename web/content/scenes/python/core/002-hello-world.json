@@ -5,17 +5,24 @@
   "items": [
    {
     "t": "Lệnh 1: chép tên",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "Lệnh 2: chép lại",
-    "step": 2
+    "step": 2,
+    "c": "1"
    },
    {
     "t": "Sót một chỗ là sai",
-    "step": 3
+    "step": 3,
+    "c": "err"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Giải thích",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -24,19 +31,26 @@
    {
     "t": "name = ...",
     "s": "một dòng duy nhất",
-    "step": 1
+    "step": 1,
+    "c": "6"
    },
    {
     "t": "Dùng name",
     "s": "ở chỗ nào cũng được",
-    "step": 2
+    "step": 2,
+    "c": "6"
    },
    {
     "t": "Sửa một dòng",
     "s": "đổi cả ba chỗ",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Giải thích",
+   "n": 1
+  }
  },
  {
   "kind": "boxes",
@@ -44,13 +58,19 @@
   "items": [
    {
     "t": "20",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "Code Ladder",
-    "step": 2
+    "step": 2,
+    "c": "1"
    }
-  ]
+  ],
+  "section": {
+   "heading": "1. Biến và phép gán",
+   "n": 1
+  }
  },
  {
   "kind": "boxes",
@@ -58,13 +78,19 @@
   "items": [
    {
     "t": "5",
-    "step": 0
+    "step": 0,
+    "c": "1"
    },
    {
     "t": "\"năm\"",
-    "step": 1
+    "step": 1,
+    "c": "1"
    }
-  ]
+  ],
+  "section": {
+   "heading": "1. Biến và phép gán",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -72,21 +98,29 @@
   "items": [
    {
     "t": "age = age + 1",
-    "step": 1
+    "step": 1,
+    "c": "6"
    },
    {
     "t": "Đọc ra 20",
-    "step": 2
+    "step": 2,
+    "c": "1"
    },
    {
     "t": "Cộng thành 21",
-    "step": 3
+    "step": 3,
+    "c": "1"
    },
    {
     "t": "Nhãn sang số mới",
-    "step": 4
+    "step": 4,
+    "c": "6"
    }
-  ]
+  ],
+  "section": {
+   "heading": "1. Biến và phép gán",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -95,19 +129,26 @@
    {
     "t": "5",
     "s": "lúc đầu",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "10",
     "s": "sau khi nhân",
-    "step": 2
+    "step": 2,
+    "c": "1"
    },
    {
     "t": "7",
     "s": "kết quả in ra",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "1. Biến và phép gán",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -115,18 +156,25 @@
   "items": [
    {
     "t": "Ba chuỗi",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "sep=\"-\"",
-    "step": 2
+    "step": 2,
+    "c": "2"
    },
    {
     "t": "A-B-C",
     "s": "chỉ ở giữa",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "3. In nhiều giá trị với print()",
+   "n": 1
+  }
  },
  {
   "kind": "boxes",
@@ -134,13 +182,19 @@
   "items": [
    {
     "t": "trái",
-    "step": 0
+    "step": 0,
+    "c": "1"
    },
    {
     "t": "phải",
-    "step": 0
+    "step": 0,
+    "c": "1"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Cùng làm (We Do): we_do_swap.py",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -148,17 +202,24 @@
   "items": [
    {
     "t": "temp giữ món cũ",
-    "step": 1
+    "step": 1,
+    "c": "6"
    },
    {
     "t": "left lấy của right",
-    "step": 2
+    "step": 2,
+    "c": "1"
    },
    {
     "t": "right lấy của temp",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Cùng làm (We Do): we_do_swap.py",
+   "n": 1
+  }
  },
  {
   "kind": "boxes",
@@ -166,13 +227,19 @@
   "items": [
    {
     "t": "trái",
-    "step": 0
+    "step": 0,
+    "c": "1"
    },
    {
     "t": "phải",
-    "step": 0
+    "step": 0,
+    "c": "1"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Cùng làm (We Do): we_do_swap.py",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -180,17 +247,24 @@
   "items": [
    {
     "t": "SyntaxError",
-    "step": 1
+    "step": 1,
+    "c": "err"
    },
    {
     "t": "class là từ khoá",
-    "step": 2
+    "step": 2,
+    "c": "warn"
    },
    {
     "t": "class_name",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "1. Dùng biến chưa được gán",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -198,17 +272,24 @@
   "items": [
    {
     "t": "NameError ở dòng 1",
-    "step": 1
+    "step": 1,
+    "c": "err"
    },
    {
     "t": "Chưa dán nhãn",
-    "step": 2
+    "step": 2,
+    "c": "warn"
    },
    {
     "t": "Gán trước, in sau",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "1. Dùng biến chưa được gán",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -226,6 +307,10 @@
     "t": "Đúng từng chữ?",
     "step": 3
    }
-  ]
+  ],
+  "section": {
+   "heading": "3. Gõ sai chữ hoa chữ thường",
+   "n": 1
+  }
  }
 ]

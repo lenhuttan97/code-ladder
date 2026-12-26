@@ -6,19 +6,26 @@
    {
     "t": ">= 8: Giỏi",
     "s": "7 chưa đủ",
-    "step": 1
+    "step": 1,
+    "c": "err"
    },
    {
     "t": ">= 6.5: Khá",
     "s": "đúng, dừng ở đây",
-    "step": 2
+    "step": 2,
+    "c": "ok"
    },
    {
     "t": ">= 5: Đạt",
     "s": "không hỏi nữa",
-    "step": 3
+    "step": 3,
+    "c": "warn"
    }
-  ]
+  ],
+  "section": {
+   "heading": "2. elif kiểm tra từ trên xuống",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -34,9 +41,14 @@
    },
    {
     "t": "8 Chẵn, 7 Lẻ",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Tự làm (You Do)",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -52,8 +64,13 @@
    },
    {
     "t": "Thử ngay ranh giới",
-    "step": 3
+    "step": 3,
+    "c": "warn"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Tóm tắt",
+   "n": 1
+  }
  }
 ]

@@ -5,21 +5,29 @@
   "items": [
    {
     "t": "đọc",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "làm sạch",
-    "step": 2
+    "step": 2,
+    "c": "1"
    },
    {
     "t": "tính",
-    "step": 3
+    "step": 3,
+    "c": "2"
    },
    {
     "t": "ghi: report.json",
-    "step": 4
+    "step": 4,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "1. Bốn bước của mọi chương trình xử lý dữ liệu",
+   "n": 1
+  }
  },
  {
   "kind": "boxes",
@@ -28,18 +36,25 @@
    {
     "t": "report",
     "s": "0",
-    "step": 1
+    "step": 1,
+    "c": "6"
    },
    {
     "t": "CSV",
     "s": "1",
-    "step": 2
+    "step": 2,
+    "c": "1"
    },
    {
     "t": "JSON",
     "s": "2",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "4. Đối số dòng lệnh",
+   "n": 1
+  }
  }
 ]

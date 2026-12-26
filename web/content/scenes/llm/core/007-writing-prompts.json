@@ -6,19 +6,26 @@
    {
     "t": "Biên bản họp",
     "s": "dài, đặt trước",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "Yêu cầu",
     "s": "ngắn, đặt cuối",
-    "step": 2
+    "step": 2,
+    "c": "5"
    },
    {
     "t": "Danh sách việc",
     "s": "người, việc, hạn",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "3. Chia đoạn và gắn thẻ",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -40,7 +47,11 @@
     "s": "mỗi vòng một hai chỗ",
     "step": 3
    }
-  ]
+  ],
+  "section": {
+   "heading": "4. Sửa qua từng vòng",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -48,21 +59,29 @@
   "items": [
    {
     "t": "Chạy tốt",
-    "step": 1
+    "step": 1,
+    "c": "ok"
    },
    {
     "t": "Chép vào ghi chú",
-    "step": 2
+    "step": 2,
+    "c": "1"
    },
    {
     "t": "Thay ngày, lý do",
-    "step": 3
+    "step": 3,
+    "c": "2"
    },
    {
     "t": "Dùng lại",
     "s": "khung giữ nguyên",
-    "step": 4
+    "step": 4,
+    "c": "5"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Tự làm (You Do)",
+   "n": 1
+  }
  }
 ]

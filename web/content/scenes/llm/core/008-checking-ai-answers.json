@@ -6,24 +6,32 @@
    {
     "t": "“Tên bài”",
     "s": "trong ngoặc kép",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "Nơi xuất bản",
     "s": "ưu tiên trang này",
-    "step": 2
+    "step": 2,
+    "c": "2"
    },
    {
     "t": "Tìm trong trang",
     "s": "gõ con số cần dò",
-    "step": 3
+    "step": 3,
+    "c": "3"
    },
    {
     "t": "Đọc trọn câu",
     "s": "không chỉ con số",
-    "step": 4
+    "step": 4,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "2. Hai câu hỏi cho mỗi chi tiết",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -42,9 +50,14 @@
    {
     "t": "99.000 đồng",
     "s": "giảm 10% của 110.000",
-    "step": 3
+    "step": 3,
+    "c": "err"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Ví dụ mẫu thứ hai (I Do): lập luận sai",
+   "n": 1
+  }
  },
  {
   "kind": "stack",
@@ -53,19 +66,26 @@
    {
     "t": "100.000",
     "s": "giá ban đầu",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "50.000",
     "s": "giảm nửa lần một",
-    "step": 2
+    "step": 2,
+    "c": "2"
    },
    {
     "t": "25.000",
     "s": "giảm nửa của 50.000",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Ví dụ mẫu thứ hai (I Do): lập luận sai",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -73,20 +93,28 @@
   "items": [
    {
     "t": "Hỏi thứ mình rành",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "Chọn 3 chi tiết",
-    "step": 2
+    "step": 2,
+    "c": "2"
    },
    {
     "t": "Mở nguồn, ghi lại",
-    "step": 3
+    "step": 3,
+    "c": "3"
    },
    {
     "t": "Thấy chỗ hay trượt",
-    "step": 4
+    "step": 4,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Tự làm (You Do)",
+   "n": 1
+  }
  }
 ]

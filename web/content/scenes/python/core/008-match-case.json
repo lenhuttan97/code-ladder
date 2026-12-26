@@ -15,7 +15,11 @@
     "t": "Lệnh thụt thêm",
     "step": 3
    }
-  ]
+  ],
+  "section": {
+   "heading": "1. match chọn nhánh đầu tiên khớp",
+   "n": 1
+  }
  },
  {
   "kind": "stack",
@@ -24,19 +28,26 @@
    {
     "t": "case s if s >= 8",
     "s": "mẫu khớp, guard sai",
-    "step": 1
+    "step": 1,
+    "c": "err"
    },
    {
     "t": "case s if s >= 6",
     "s": "đúng: in Khá",
-    "step": 2
+    "step": 2,
+    "c": "ok"
    },
    {
     "t": "case _",
     "s": "không xét nữa",
-    "step": 3
+    "step": 3,
+    "c": "warn"
    }
-  ]
+  ],
+  "section": {
+   "heading": "3. Guard: thêm điều kiện cho case",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -44,7 +55,8 @@
   "items": [
    {
     "t": "Guard 8: sai",
-    "step": 1
+    "step": 1,
+    "c": "err"
    },
    {
     "t": "Xuống case cuối",
@@ -52,8 +64,13 @@
    },
    {
     "t": "Cần cố gắng",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Cùng làm (We Do): we_do_traffic.py",
+   "n": 1
+  }
  }
 ]

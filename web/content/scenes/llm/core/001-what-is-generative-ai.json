@@ -23,7 +23,11 @@
     "t": "Vì sao vẫn sai?",
     "step": 5
    }
-  ]
+  ],
+  "section": {
+   "heading": "Giải thích",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -49,7 +53,11 @@
     "s": "vẫn chấm được",
     "step": 3
    }
-  ]
+  ],
+  "section": {
+   "heading": "1. AI là gì?",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -68,9 +76,14 @@
    {
     "t": "Quyết định",
     "s": "ở lại hộp thư",
-    "step": 2
+    "step": 2,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "2. Bên trong AI: tính khả năng rồi chọn",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -84,14 +97,20 @@
    {
     "t": "Dán nhãn khen",
     "s": "70 vượt vạch 60: truyền thống",
-    "step": 2
+    "step": 2,
+    "c": "5"
    },
    {
     "t": "Viết lại lời khen",
     "s": "nội dung mới: tạo sinh",
-    "step": 3
+    "step": 3,
+    "c": "2"
    }
-  ]
+  ],
+  "section": {
+   "heading": "3. Hai kiểu AI: truyền thống và tạo sinh",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -110,7 +129,11 @@
     "t": "Gắn vào cuối",
     "step": 2
    }
-  ]
+  ],
+  "section": {
+   "heading": "3. Hai kiểu AI: truyền thống và tạo sinh",
+   "n": 1
+  }
  },
  {
   "kind": "boxes",
@@ -118,28 +141,37 @@
   "items": [
    {
     "t": "trời",
-    "step": 0
+    "step": 0,
+    "c": "1"
    },
    {
     "t": "rất",
-    "step": 0
+    "step": 0,
+    "c": "1"
    },
    {
     "t": "nóng",
     "s": "vòng 1",
-    "step": 1
+    "step": 1,
+    "c": "2"
    },
    {
     "t": "nên",
     "s": "vòng 2",
-    "step": 2
+    "step": 2,
+    "c": "3"
    },
    {
     "t": "?",
     "s": "vòng 3",
-    "step": 3
+    "step": 3,
+    "c": "6"
    }
-  ]
+  ],
+  "section": {
+   "heading": "3. Hai kiểu AI: truyền thống và tạo sinh",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -158,9 +190,14 @@
    {
     "t": "Đoạn văn dài",
     "s": "vẫn đuối",
-    "step": 3
+    "step": 3,
+    "c": "warn"
    }
-  ]
+  ],
+  "section": {
+   "heading": "4. Vì sao AI tạo sinh bùng nổ",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -177,13 +214,18 @@
    {
     "t": "Có thật không?",
     "s": "không có bước này",
-    "step": 2
+    "step": 2,
+    "c": "err"
    },
    {
     "t": "Viết ra",
     "s": "trôi chảy, chưa chắc đúng",
     "step": 3
    }
-  ]
+  ],
+  "section": {
+   "heading": "5. Làm được nhiều, nhưng không tự kiểm tra",
+   "n": 1
+  }
  }
 ]

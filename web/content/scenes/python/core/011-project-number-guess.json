@@ -17,9 +17,14 @@
    },
    {
     "t": "Đúng thì break",
-    "step": 4
+    "step": 4,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "2. Vòng lặp trò chơi",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -27,21 +32,29 @@
   "items": [
    {
     "t": "In Đúng rồi",
-    "step": 1
+    "step": 1,
+    "c": "ok"
    },
    {
     "t": "Lại hỏi tiếp mãi",
-    "step": 2
+    "step": 2,
+    "c": "warn"
    },
    {
     "t": "Thêm break",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    },
    {
     "t": "Lỡ chạy: Ctrl-C",
-    "step": 4
+    "step": 4,
+    "c": "2"
    }
-  ]
+  ],
+  "section": {
+   "heading": "2. Vòng lặp trò chơi",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -49,7 +62,8 @@
   "items": [
    {
     "t": "guesses = []",
-    "step": 1
+    "step": 1,
+    "c": "6"
    },
    {
     "t": "append mỗi lần",
@@ -57,9 +71,14 @@
    },
    {
     "t": "len = số lần đoán",
-    "step": 3
+    "step": 3,
+    "c": "1"
    }
-  ]
+  ],
+  "section": {
+   "heading": "3. Ghi lại lịch sử đoán bằng list",
+   "n": 1
+  }
  },
  {
   "kind": "boxes",
@@ -68,19 +87,26 @@
    {
     "t": "50",
     "s": "lần 1",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "10",
     "s": "lần 2",
-    "step": 2
+    "step": 2,
+    "c": "1"
    },
    {
     "t": "16",
     "s": "lần 3",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Cùng làm (We Do): number_guess.py",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -96,13 +122,19 @@
    },
    {
     "t": "continue",
-    "step": 3
+    "step": 3,
+    "c": "2"
    },
    {
     "t": "Không thêm trùng",
-    "step": 4
+    "step": 4,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Tự làm (You Do)",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -114,13 +146,18 @@
    },
    {
     "t": "41: đúng sau 2 lần",
-    "step": 2
+    "step": 2,
+    "c": "ok"
    },
    {
     "t": "Không in Hết lượt",
     "step": 3
    }
-  ]
+  ],
+  "section": {
+   "heading": "Tự làm (You Do)",
+   "n": 1
+  }
  },
  {
   "kind": "boxes",
@@ -129,33 +166,43 @@
    {
     "t": "10",
     "s": "lượt 1",
-    "step": 1
+    "step": 1,
+    "c": "warn"
    },
    {
     "t": "20",
     "s": "lượt 2",
-    "step": 1
+    "step": 1,
+    "c": "warn"
    },
    {
     "t": "30",
     "s": "lượt 3",
-    "step": 1
+    "step": 1,
+    "c": "warn"
    },
    {
     "t": "40",
     "s": "lượt 4",
-    "step": 1
+    "step": 1,
+    "c": "warn"
    },
    {
     "t": "50",
     "s": "lượt 5",
-    "step": 1
+    "step": 1,
+    "c": "warn"
    },
    {
     "t": "41",
     "s": "bí mật",
-    "step": 2
+    "step": 2,
+    "c": "1"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Tự làm (You Do)",
+   "n": 1
+  }
  }
 ]

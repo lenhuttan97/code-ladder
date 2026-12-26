@@ -16,6 +16,13 @@ it("shows every item in the static page, with step controls and nothing dimmed",
   expect(html).not.toContain("is-waiting");
 });
 
+it("colors items by their own code, else by position", () => {
+  const items = [{ t: "A", step: 0, c: "warn" }, { t: "B", step: 0 }];
+  const html = renderToStaticMarkup(<SceneStepper scene={{ kind: "flow", title: "T", items }} />);
+  expect(html).toContain('class="c-warn"');
+  expect(html).toContain('class="c-2"');
+});
+
 it("has no controls when nothing appears step by step", () => {
   const html = renderToStaticMarkup(<SceneStepper scene={{ kind: "stack", title: "T", items: [{ t: "A", step: 0 }] }} />);
   expect(html).not.toContain("<button");

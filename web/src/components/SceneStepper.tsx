@@ -16,7 +16,7 @@ export function SceneStepper({ scene }: { scene: Scene }) {
       <figcaption>{scene.title}</figcaption>
       <ol className={`scene-${scene.kind}`}>
         {scene.items.map((item, i) => (
-          <li key={i} className={ready && item.step > step ? "is-waiting" : undefined}>
+          <li key={i} className={`c-${item.c ?? (i % 6) + 1}${ready && item.step > step ? " is-waiting" : ""}`}>
             <span className="scene-main">{item.t}</span>
             {item.s && <span className="scene-sub">{item.s}</span>}
           </li>

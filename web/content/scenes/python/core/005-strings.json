@@ -6,34 +6,44 @@
    {
     "t": "P",
     "s": "0",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "y",
     "s": "1",
-    "step": 2
+    "step": 2,
+    "c": "1"
    },
    {
     "t": "t",
     "s": "2",
-    "step": 3
+    "step": 3,
+    "c": "1"
    },
    {
     "t": "h",
     "s": "3",
-    "step": 4
+    "step": 4,
+    "c": "1"
    },
    {
     "t": "o",
     "s": "4",
-    "step": 5
+    "step": 5,
+    "c": "1"
    },
    {
     "t": "n",
     "s": "5",
-    "step": 6
+    "step": 6,
+    "c": "1"
    }
-  ]
+  ],
+  "section": {
+   "heading": "1. Chuỗi là dãy ký tự",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -45,13 +55,19 @@
    },
    {
     "t": "Độ dài: 6",
-    "step": 2
+    "step": 2,
+    "c": "1"
    },
    {
     "t": "Toa cuối: 5",
-    "step": 3
+    "step": 3,
+    "c": "warn"
    }
-  ]
+  ],
+  "section": {
+   "heading": "1. Chuỗi là dãy ký tự",
+   "n": 1
+  }
  },
  {
   "kind": "boxes",
@@ -60,24 +76,32 @@
    {
     "t": "C",
     "s": "0",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "o",
     "s": "1",
-    "step": 2
+    "step": 2,
+    "c": "1"
    },
    {
     "t": "d",
     "s": "2",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    },
    {
     "t": "e",
     "s": "3",
-    "step": 4
+    "step": 4,
+    "c": "1"
    }
-  ]
+  ],
+  "section": {
+   "heading": "1. Chuỗi là dãy ký tự",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -85,7 +109,8 @@
   "items": [
    {
     "t": "Âm 1: n",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "Lùi từng toa",
@@ -93,9 +118,14 @@
    },
    {
     "t": "Âm 6: P",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "1. Chuỗi là dãy ký tự",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -107,13 +137,19 @@
    },
    {
     "t": "Lấy từ toa a",
-    "step": 2
+    "step": 2,
+    "c": "ok"
    },
    {
     "t": "Dừng trước toa b",
-    "step": 3
+    "step": 3,
+    "c": "warn"
    }
-  ]
+  ],
+  "section": {
+   "heading": "1. Chuỗi là dãy ký tự",
+   "n": 1
+  }
  },
  {
   "kind": "boxes",
@@ -122,19 +158,26 @@
    {
     "t": "P",
     "s": "0",
-    "step": 1
+    "step": 1,
+    "c": "ok"
    },
    {
     "t": "y",
     "s": "1",
-    "step": 1
+    "step": 1,
+    "c": "ok"
    },
    {
     "t": "t",
     "s": "2",
-    "step": 2
+    "step": 2,
+    "c": "warn"
    }
-  ]
+  ],
+  "section": {
+   "heading": "1. Chuỗi là dãy ký tự",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -146,13 +189,19 @@
    },
    {
     "t": "Hà Nội",
-    "step": 2
+    "step": 2,
+    "c": "ok"
    },
    {
     "t": "Dấu cách tự đặt",
-    "step": 3
+    "step": 3,
+    "c": "warn"
    }
-  ]
+  ],
+  "section": {
+   "heading": "2. Nối, lặp và so sánh",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -168,9 +217,14 @@
    },
    {
     "t": "Máy tính rồi chèn",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "3. Định dạng bằng f-string",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -178,7 +232,8 @@
   "items": [
    {
     "t": "word[1:]",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "Ghép M vào trước",
@@ -186,9 +241,14 @@
    },
    {
     "t": "Chuỗi mới: Mode",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "4. Chuỗi bất biến",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -196,16 +256,23 @@
   "items": [
    {
     "t": "SyntaxError",
-    "step": 1
+    "step": 1,
+    "c": "err"
    },
    {
     "t": "Thiếu dấu }",
-    "step": 2
+    "step": 2,
+    "c": "warn"
    },
    {
     "t": "Thêm sau name",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "3. Quên dấu ngoặc nhọn trong f-string",
+   "n": 1
+  }
  }
 ]

@@ -5,13 +5,19 @@
   "items": [
    {
     "t": "45000",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "40000",
-    "step": 1
+    "step": 1,
+    "c": "1"
    }
-  ]
+  ],
+  "section": {
+   "heading": "2. Dict: tra giá trị theo khóa",
+   "n": 1
+  }
  },
  {
   "kind": "boxes",
@@ -19,17 +25,24 @@
   "items": [
    {
     "t": "1",
-    "step": 0
+    "step": 0,
+    "c": "1"
    },
    {
     "t": "5",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "2",
-    "step": 2
+    "step": 2,
+    "c": "1"
    }
-  ]
+  ],
+  "section": {
+   "heading": "2. Dict: tra giá trị theo khóa",
+   "n": 1
+  }
  },
  {
   "kind": "boxes",
@@ -38,33 +51,43 @@
    {
     "t": "phở",
     "s": "giữ",
-    "step": 1
+    "step": 1,
+    "c": "ok"
    },
    {
     "t": "bún",
     "s": "giữ",
-    "step": 1
+    "step": 1,
+    "c": "ok"
    },
    {
     "t": "cơm",
     "s": "giữ",
-    "step": 1
+    "step": 1,
+    "c": "ok"
    },
    {
     "t": "phở",
     "s": "bỏ",
-    "step": 2
+    "step": 2,
+    "c": "warn"
    },
    {
     "t": "phở",
     "s": "bỏ",
-    "step": 2
+    "step": 2,
+    "c": "warn"
    },
    {
     "t": "bún",
     "s": "bỏ",
-    "step": 2
+    "step": 2,
+    "c": "warn"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Ví dụ mẫu (I Do): order_bill.py",
+   "n": 1
+  }
  }
 ]

@@ -16,9 +16,14 @@
    {
     "t": "Mở nguồn",
     "s": "bạn xem ngày đăng",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "3. Bốn khả năng thêm vào",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -37,9 +42,14 @@
    {
     "t": "Đọc kết quả",
     "s": "trả lời cho bạn",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "3. Bốn khả năng thêm vào",
+   "n": 1
+  }
  },
  {
   "kind": "stack",
@@ -48,24 +58,32 @@
    {
     "t": "Gửi đi được không?",
     "s": "không: dừng ở đây",
-    "step": 1
+    "step": 1,
+    "c": "5"
    },
    {
     "t": "Cần tin mới?",
     "s": "có: bật tìm web",
-    "step": 2
+    "step": 2,
+    "c": "1"
    },
    {
     "t": "Dựa vào tài liệu?",
     "s": "có: đưa file vào",
-    "step": 3
+    "step": 3,
+    "c": "2"
    },
    {
     "t": "Nhiều bước?",
     "s": "có: bật suy luận",
-    "step": 4
+    "step": 4,
+    "c": "3"
    }
-  ]
+  ],
+  "section": {
+   "heading": "5. Bốn câu hỏi để chọn",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -84,8 +102,13 @@
    {
     "t": "So từng dòng điểm",
     "s": "rồi mới điền",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Ví dụ mẫu (I Do): chọn trường cho em",
+   "n": 1
+  }
  }
 ]

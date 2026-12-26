@@ -5,17 +5,23 @@
   "items": [
    {
     "t": "gán trước: dở",
-    "step": 1
+    "step": 1,
+    "c": "warn"
    },
    {
     "t": "kiểm trước",
-    "step": 2
+    "step": 2,
+    "c": "ok"
    },
    {
     "t": "gán ở dòng cuối",
     "step": 3
    }
-  ]
+  ],
+  "section": {
+   "heading": "Ví dụ mẫu (I Do), bước 1: phần xử lý",
+   "n": 1
+  }
  },
  {
   "kind": "boxes",
@@ -23,12 +29,18 @@
   "items": [
    {
     "t": "dict",
-    "step": 0
+    "step": 0,
+    "c": "1"
    },
    {
     "t": "+ Lan",
-    "step": 1
+    "step": 1,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Ví dụ mẫu (I Do), bước 1: phần xử lý",
+   "n": 1
+  }
  }
 ]

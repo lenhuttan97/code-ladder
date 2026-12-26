@@ -6,24 +6,32 @@
    {
     "t": "táo",
     "s": "0",
-    "step": 0
+    "step": 0,
+    "c": "1"
    },
    {
     "t": "cam",
     "s": "1",
-    "step": 1
+    "step": 1,
+    "c": "ok"
    },
    {
     "t": "chuối",
     "s": "2",
-    "step": 2
+    "step": 2,
+    "c": "1"
    },
    {
     "t": "xoài",
     "s": "-1",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "1. List là dãy có thứ tự",
+   "n": 1
+  }
  },
  {
   "kind": "boxes",
@@ -32,19 +40,26 @@
    {
     "t": "cam",
     "s": "1",
-    "step": 1
+    "step": 1,
+    "c": "ok"
    },
    {
     "t": "chuối",
     "s": "2",
-    "step": 1
+    "step": 1,
+    "c": "ok"
    },
    {
     "t": "xoài",
     "s": "3",
-    "step": 2
+    "step": 2,
+    "c": "warn"
    }
-  ]
+  ],
+  "section": {
+   "heading": "1. List là dãy có thứ tự",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -56,13 +71,19 @@
    },
    {
     "t": "Từ đầu tới cuối",
-    "step": 2
+    "step": 2,
+    "c": "1"
    },
    {
     "t": "Chạy khối mỗi lần",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "3. Duyệt list bằng for",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -70,11 +91,13 @@
   "items": [
    {
     "t": "total = 0",
-    "step": 1
+    "step": 1,
+    "c": "6"
    },
    {
     "t": "Cộng từng điểm",
-    "step": 2
+    "step": 2,
+    "c": "1"
    },
    {
     "t": "total / len(...)",
@@ -82,9 +105,14 @@
    },
    {
     "t": "Tổng 21",
-    "step": 4
+    "step": 4,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "3. Duyệt list bằng for",
+   "n": 1
+  }
  },
  {
   "kind": "boxes",
@@ -92,9 +120,14 @@
   "items": [
    {
     "t": "[1,2,3]",
-    "step": 1
+    "step": 1,
+    "c": "1"
    }
-  ]
+  ],
+  "section": {
+   "heading": "4. Gán list là chia sẻ cùng một list",
+   "n": 1
+  }
  },
  {
   "kind": "boxes",
@@ -102,13 +135,19 @@
   "items": [
    {
     "t": "[1,2]",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "[9,2,3]",
-    "step": 2
+    "step": 2,
+    "c": "2"
    }
-  ]
+  ],
+  "section": {
+   "heading": "4. Gán list là chia sẻ cùng một list",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -116,16 +155,23 @@
   "items": [
    {
     "t": "Sau lần 1: 6",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "Sau lần 2: 14",
-    "step": 2
+    "step": 2,
+    "c": "ok"
    },
    {
     "t": "Sau lần 3: 21",
-    "step": 3
+    "step": 3,
+    "c": "1"
    }
-  ]
+  ],
+  "section": {
+   "heading": "Tóm tắt",
+   "n": 1
+  }
  }
 ]

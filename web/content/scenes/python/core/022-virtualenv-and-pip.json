@@ -5,13 +5,19 @@
   "items": [
    {
     "t": "của máy",
-    "step": 0
+    "step": 0,
+    "c": "1"
    },
    {
     "t": ".venv",
-    "step": 1
+    "step": 1,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "2. Tạo và kích hoạt",
+   "n": 1
+  }
  },
  {
   "kind": "flow",
@@ -19,16 +25,23 @@
   "items": [
    {
     "t": "sys.executable",
-    "step": 1
+    "step": 1,
+    "c": "1"
    },
    {
     "t": "pip --version",
-    "step": 2
+    "step": 2,
+    "c": "2"
    },
    {
     "t": "kích hoạt lại",
-    "step": 3
+    "step": 3,
+    "c": "ok"
    }
-  ]
+  ],
+  "section": {
+   "heading": "2. Đã cài mà vẫn báo không có",
+   "n": 1
+  }
  }
 ]
