@@ -114,7 +114,7 @@ details[open] > .sidebar-heading::after { transform: rotate(90deg); }
   :root[data-sidebar="collapsed"] .sidebar-top p { display: none; }
   :root[data-sidebar="collapsed"] .sidebar-collapse svg { transform: rotate(180deg); }
   :root[data-sidebar="collapsed"] .sidebar > .rail { display: flex; }
-  .toc { display: block; grid-column: 3; position: sticky; top: 64px; padding: 40px 16px; font-size: 14px; }
+  .toc { display: block; grid-column: 3; position: sticky; top: 64px; max-height: calc(100vh - 64px); overflow-y: auto; padding: 40px 16px; font-size: 14px; }
 }
 
 @media (max-width: 600px) {
@@ -176,3 +176,11 @@ summary { cursor: pointer; }
 .disclaimer h2 { margin: 8px 0; }
 .disclaimer button { width: 100%; border: 0; border-radius: 99px; background: var(--text); color: var(--bg); font-weight: 500; }
 .disclaimer a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
+
+/* Browsers without popover (iOS below 17): the list sits above the content instead of covering it. */
+@supports not selector(:popover-open) {
+  @media (max-width: 1099px) {
+    .sidebar { position: static; width: auto; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+    .sidebar-button { display: none; }
+  }
+}

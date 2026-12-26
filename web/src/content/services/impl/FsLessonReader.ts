@@ -7,6 +7,9 @@ import type { LessonReader } from "../lessonReader";
 
 const MAX_CODE_BYTES = 50 * 1024;
 const SKIPPED_DIRS = new Set(["expected", "__pycache__", "node_modules", "target", "build"]);
+// Dot entries are skipped, except the Git files that some lessons are about.
+const KEPT_DOT_ENTRIES = new Set([".github", ".githooks", ".gitignore"]);
+const SOLUTION = /you_?do|(^|\/)(test_)?(answers?|solutions?)[\w-]*\./i;
 const LANGUAGES: Record<string, string> = {
   py: "python", java: "java", js: "javascript", mjs: "javascript", cjs: "javascript", ts: "typescript",
   jsx: "jsx", tsx: "tsx", sql: "sql", sh: "bash", json: "json", html: "html", css: "css",
@@ -105,21 +108,21 @@ function readCode(dir: string, prefix = ""): CodeFile[] {
   if (!existsSync(dir)) return [];
   const files: CodeFile[] = [];
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name.startsWith(".")) continue;
+    if (entry.name.startsWith(".") && !KEPT_DOT_ENTRIES.has(entry.name)) continue;
     const full = path.join(dir, entry.name);
     const relative = prefix + entry.name;
     if (entry.isDirectory()) {
       if (!SKIPPED_DIRS.has(entry.name)) files.push(...readCode(full, `${relative}/`));
       continue;
     }
-    if (!entry.isFile() || /\.(expected|class|pyc)$/.test(entry.name) || statSync(full).size > MAX_CODE_BYTES) continue;
+    if (!entry.isFile() || /\.(expected|class|pyc)$|(^|_)expected\.txt$/.test(entry.name) || statSync(full).size > MAX_CODE_BYTES) continue;
     const bytes = readFileSync(full);
     if (bytes.includes(0)) continue;
     files.push({
       path: relative,
       language: LANGUAGES[path.extname(entry.name).slice(1)] ?? "text",
       content: bytes.toString("utf8"),
-      isSolution: /you_?do/i.test(relative),
+      isSolution: SOLUTION.test(relative),
     });
   }
   return files.sort((a, b) => a.path.localeCompare(b.path));

@@ -73,6 +73,27 @@ describe("FsLessonReader", () => {
     expect(files.map((f) => f.isSolution)).toEqual([false, false, true]);
   });
 
+  it("treats answer and solution files as solutions", () => {
+    const code = `${dir}/code`;
+    const files = read({
+      ...lesson,
+      [`${code}/answers.py`]: "1", [`${code}/test_answers.py`]: "1", [`${code}/solutions.sh`]: "1",
+      [`${code}/demo.py`]: "1",
+    })[0]!.files;
+    expect(files.filter((f) => f.isSolution).map((f) => f.path)).toEqual(["answers.py", "solutions.sh", "test_answers.py"]);
+  });
+
+  it("hides expected output files but keeps the repository config a lesson teaches", () => {
+    const code = `${dir}/code`;
+    const files = read({
+      ...lesson,
+      [`${code}/expected.txt`]: "1", [`${code}/demo_expected.txt`]: "1",
+      [`${code}/.github/workflows/ci.yml`]: "on: push", [`${code}/.githooks/pre-commit`]: "exit 0",
+      [`${code}/.gitignore`]: "dist", [`${code}/.env`]: "TOKEN=x", [`${code}/.venv/pyvenv.cfg`]: "x",
+    })[0]!.files;
+    expect(files.map((f) => f.path).sort()).toEqual([".githooks/pre-commit", ".github/workflows/ci.yml", ".gitignore"]);
+  });
+
   it("reads all lessons in the repository", () => {
     const root = path.resolve(import.meta.dirname, "../..");
     const published = readdirSync(path.join(root, "tracks"), { recursive: true, encoding: "utf8" })
