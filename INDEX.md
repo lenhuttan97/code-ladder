@@ -110,4 +110,5 @@ Bộ cũ `tools/lesson-l2/`, `tools/lesson-l3/`, `tools/lesson-l4/` giữ để 
 | python/core 029 | ngắn | `python/L1-junior/python-core-029-project-bank-accounts-tiktok.mp4` | chờ Q duyệt |
 | python/core 015 | dài | `python/L1-junior/python-core-015-sorting-with-key-youtube.mp4` | chờ Q duyệt, có `.srt` |
 | python/core 028 | dài | `python/L1-junior/python-core-028-inheritance-youtube.mp4` | chờ Q duyệt, có `.srt` |
+| python/core 020 | ngắn | `python/L1-junior/python-core-020-csv-and-json-tiktok.mp4` | chờ Q duyệt |
 | mọi cảnh | 9:16 | `demo/gallery.mp4` | mẫu |
