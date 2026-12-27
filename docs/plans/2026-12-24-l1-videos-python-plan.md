@@ -11,7 +11,7 @@ Spec: [docs/specs/2026-12-24-l1-videos-python.md](../specs/2026-12-24-l1-videos-
 5. [x] 022–024, lead duyệt.
 6. [x] 025–027, lead duyệt.
 7. [x] 028–029, lead duyệt.
-8. [ ] Commit sau mỗi đợt đã duyệt (không push).
+8. [x] Commit sau mỗi đợt đã duyệt (không push).
 
 Mỗi bản đạt khi `fill_storyboard` không báo từ neo thiếu, `check_storyboard` không in `[LỖI]` hay
 cảnh báo, và các snippet chạy ra đúng `.expected`.
