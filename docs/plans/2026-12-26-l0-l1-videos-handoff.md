@@ -1,4 +1,4 @@
-# Bàn giao: video LLM L0, Python L0 và L1 (dừng 2026-12-27, sau bài 025)
+# Bàn giao: video LLM L0, Python L0 và L1 (dựng xong 2026-12-27)
 
 Đọc file này trước, rồi tới bảng tiến độ trong plan. Bảng tiến độ là trạng thái thật; báo cáo
 của worker không được tính là bằng chứng.
@@ -9,29 +9,25 @@ của worker không được tính là bằng chứng.
 
 ## 1. Đang ở đâu
 
-Đợt này có 62 video, đã duyệt 42, còn 20. Tất cả đều là Python L1.
+Đủ 62/62 video đã được lead duyệt, không còn bản nào phải dựng. Việc còn lại là của Q (mục 6).
 
-| Phần | Xong (lead duyệt, chờ Q xem) | Còn lại |
+| Phần | Bài | Trạng thái |
 |---|---|---|
-| LLM L0 | đủ 000–012, cả hai bản | không |
-| Python L0 | đủ 000–011, cả hai bản | không |
-| Python L1 | đủ 012, 013, 014, 021–025, cả hai bản | 015–020, 026–029, cả hai bản |
+| LLM L0 | 000–012, cả hai bản | xong, chờ Q xem |
+| Python L0 | 000–011, cả hai bản | xong, chờ Q xem |
+| Python L1 | 012–029, cả hai bản | xong, chờ Q xem |
 
-Mọi kịch bản còn lại đã được lead soát. Ngày 2026-12-26 lead sửa thêm:
+Đổi trong đợt cuối (2026-12-27):
 
-- Bản dài: cảnh 3D mới ở 017 (24, 31), 018 (15), 019 (47), 026 (24), 029 (25). Bài 020 không có ý nào hợp.
-- Bản ngắn 015–020, 026–029: đổi các cảnh chat và so sánh quá trống, đã đo độ phủ từ 0,60.
+- Cảnh `code` bản 9:16: chữ kết quả to lên cả khi xuống hàng, dòng code cao hơn khi chương trình ngắn.
+- Cảnh `scene-3d`: nhãn không còn bị cắt ở mép trên khi khối bay vào. Bản dài 026 và 027 dựng trước chỗ
+  sửa này nên nhãn vẫn bị cắt khoảng nửa giây.
+- `frame_check` nhanh hơn khoảng 30 lần, số đo như cũ.
+- Sơ đồ trên web đã xuất lại từ kịch bản mới (`npm run scenes` trong `web/`).
 
-### Bài đang dở
+## 2. Làm tiếp
 
-Không có. Q dừng đợt chạy ngày 2026-12-26 sau khi làm nốt 013, 014 và 025 dài.
-
-## 2. Làm tiếp theo thứ tự này
-
-1. Python 026–029 (`sonnet-1` cùng một OpenCode).
-2. Python 015–020 (`sonnet-2` cùng một OpenCode).
-
-Q muốn đi từng bài: xong cả hai bản của một bài rồi mới sang bài sau.
+Không có việc nào đang chờ. Đợt sau (track hoặc mức khác) cần Q chọn; các mục 3–5 vẫn dùng được.
 
 ## 3. Ai làm gì
 
@@ -97,7 +93,9 @@ nhất 3 giây) và 8p (chat có bốn dòng "you" thì dùng `rows`). Ngoài ra
   thành "ven" (022 dài), "Máy giữ nhà" (022 dài, 1:21), "httpx" và "uv run" (023 ngắn), "đâu" (023 dài, 6:36),
   "tiếng động" (024 ngắn, 0:28), "raise for status" và "Key Error" (025 ngắn), "giỏ hàng" (012 dài, cảnh 43),
   "Gọn một chỗ, đỡ lo cả chương trình" (025 dài, 3:54), "Đưa kết quả chứ đâu đưa hàm" (014 dài, 4:24).
+- Nghe thêm, từ ngày 2026-12-27. Bản ngắn: "lặp" (026, cảnh 8), "chứ đâu" (015, cảnh 6), "một trăm, hai mươi và ba"
+  (015, cảnh 8), "trùng" (017, cảnh 6), "w" (019, mọi cảnh), "lệch" (029, cảnh 8), "nhầm" (016, cảnh 6).
+  Bản dài: 015 cảnh 38 và 51, 017 cảnh 5 ("ceil"), 018 cảnh 10 và 40, 019 cảnh 18, 20, 42 và 44, 020 cảnh 8, 13 và 35,
+  026 cảnh 19 và 40, 027 cảnh 9, 028 cảnh 8, 15 và 37 ("isinstance"), 029 cảnh 32 và 44 ("except").
 - Các bản dài ra 8,6–9,8 phút, dưới mức nhắm 10 phút nhưng trên mức tối thiểu 8 phút; lead không kéo dài thêm.
-- Hai thư mục rỗng tên `025*` và `026*` trong `video-engine/productions/python/core/` làm lệnh tìm theo mẫu ra hai
-  kết quả: chờ Q cho phép xoá.
 - LLM 005 (khung 4D) dùng nguồn CC BY-NC-SA 4.0: không bật kiếm tiền cho video này.
