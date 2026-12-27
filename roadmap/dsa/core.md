@@ -28,7 +28,9 @@ Ghi chú:
 - Slug LeetCode được viết tay theo danh sách trên, chưa đối chiếu từng link với leetcode.com (trang trả về 403 cho công cụ tự động). Kiểm tra lại link khi viết từng bài.
 
 ## L0 — Beginner (Phần A: lý thuyết, không code)
-Mục tiêu bậc: hiểu cấu trúc dữ liệu và thuật toán cơ bản. Không có code (video `beginner`).
+Mục tiêu bậc: hiểu cấu trúc dữ liệu và thuật toán cơ bản.
+
+Bậc này không có code (video `beginner`).
 
 | # | Bài | Mục tiêu | Học trước | Nguồn |
 |---|---|---|---|---|

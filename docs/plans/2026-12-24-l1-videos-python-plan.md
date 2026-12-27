@@ -35,7 +35,7 @@ sửa lệnh đọc sai ở 023 ngắn (`python3 main.py`). Tất cả vẫn 0 `
 | 020 csv-and-json | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 63 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 546 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
 | 021 datetime-zoneinfo | **xong**, 68.7 s, -14.0 LUFS, -4.4 dBTP, lead duyệt 2026-12-26, chờ Q | **xong**, 518.0 s, -14.0 LUFS, -4.1 dBTP, lead duyệt 2026-12-26, chờ Q | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
 | 022 virtualenv-and-pip | **xong**, 69.3 s, -14.0 LUFS, -4.1 dBTP, lead duyệt 2026-12-26, chờ Q | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 498 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
-| 023 uv-basics | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 63 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 490 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
+| 023 uv-basics | **xong**, 69.3 s, -14.0 LUFS, -4.4 dBTP, lead duyệt 2026-12-26, chờ Q | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 490 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
 | 024 project-expense-report | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 62 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 503 s | `check_storyboard` 0 `[LỖI]`, 2 cảnh báo `code_without_output` (lead yêu cầu) |
 | 025 http requests | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 62 s | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 509 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
 | 026 debugging | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 62 s | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 576 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |

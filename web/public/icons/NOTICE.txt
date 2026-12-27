@@ -1,0 +1,3 @@
+java.svg, python.svg, nodejs.svg: Devicon (https://github.com/devicons/devicon), MIT License.
+Copyright (c) 2015 konpa. Full text: https://github.com/devicon/devicon/blob/master/LICENSE
+Logos are trademarks of their owners.

@@ -24,7 +24,9 @@ Tên API, tham số và mô hình đổi nhanh. Trước khi viết mỗi bài t
 Giấy phép nguồn: `rlhfbook.com` là CC BY-NC-SA 4.0, chỉ đọc để kiểm chứng, không diễn giải vào video kiếm tiền.
 
 ## L0 — Beginner
-Mục tiêu bậc: hiểu AI tạo sinh làm được gì, không làm được gì, và dùng chatbot hiệu quả, có trách nhiệm. Bậc này không cần biết lập trình; video không có code, demo Python nhỏ (thư viện chuẩn) chỉ là phần tùy chọn.
+Mục tiêu bậc: hiểu AI tạo sinh làm được gì, không làm được gì, và dùng chatbot hiệu quả, có trách nhiệm. Bậc này không cần biết lập trình.
+
+Video bậc này không có code, demo Python nhỏ (thư viện chuẩn) chỉ là phần tùy chọn.
 
 Giấy phép: kênh sẽ bật kiếm tiền, trừ bài `#005` (Q chốt 2026-12-22). Bài đó diễn giải tài liệu AI Fluency nên giữ giấy phép CC BY-NC-SA 4.0, ghi tên tác giả, mở miễn phí; video dài và video ngắn của nó không bật kiếm tiền, không nhận tài trợ. Không dùng file `Framework_for_AI_Fluency_V_1.5.pdf` (CC BY-NC-ND 4.0, không cho diễn giải lại). Các bài L0 khác có thể nhắc tên 4D và trỏ về bài này, nhưng không diễn giải từ AI Fluency; chỉ dùng nguồn ở bảng dưới.
 

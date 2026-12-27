@@ -1,0 +1,39 @@
+{
+  "name": "code-ladder-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "prebuild": "node scripts/links.mjs check",
+    "build": "next build",
+    "postbuild": "npm run test:export",
+    "link": "node scripts/links.mjs add",
+    "test:export": "CHECK_EXPORT=1 vitest run test/export.test.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "hast-util-to-jsx-runtime": "^2.3.7",
+    "mermaid": "^13.0.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "shiki": "^4.8.2",
+    "unified": "^11.0.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "5.9",
+    "vitest": "^5.1.2"
+  }
+}
