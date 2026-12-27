@@ -27,6 +27,34 @@
  },
  {
   "kind": "boxes",
+  "title": "Hai playlist, một list",
+  "items": [
+   {
+    "t": "['Mưa']",
+    "step": 1,
+    "c": "warn"
+   }
+  ],
+  "tags": [
+   {
+    "t": "focus",
+    "on": 0,
+    "step": 2
+   },
+   {
+    "t": "relax",
+    "on": 0,
+    "step": 3
+   }
+  ],
+  "answer": true,
+  "section": {
+   "heading": "4. __str__: đối tượng khi in ra",
+   "n": 1
+  }
+ },
+ {
+  "kind": "boxes",
   "title": "Hai tên, một đối tượng",
   "items": [
    {
@@ -39,12 +67,12 @@
    {
     "t": "a",
     "on": 0,
-    "step": 1
+    "step": 2
    },
    {
     "t": "b",
     "on": 0,
-    "step": 2
+    "step": 3
    }
   ],
   "answer": true,

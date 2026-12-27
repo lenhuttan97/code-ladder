@@ -53,5 +53,65 @@
    "heading": "1. Lớp cha và lớp con",
    "n": 1
   }
+ },
+ {
+  "kind": "stack",
+  "title": "Ghi đè: thấy ở con là dừng",
+  "items": [
+   {
+    "t": "self.hourly_rate",
+    "s": "self là ô tô",
+    "step": 1,
+    "c": "6"
+   },
+   {
+    "t": "Car",
+    "s": "20000: dừng ở đây",
+    "step": 2,
+    "c": "ok"
+   },
+   {
+    "t": "Vehicle",
+    "s": "5000: không hỏi tới",
+    "step": 3,
+    "c": "1"
+   }
+  ],
+  "note": "Xe máy không ghi đè: vẫn 5000",
+  "answer": true,
+  "section": {
+   "heading": "2. Ghi đè",
+   "n": 1
+  }
+ },
+ {
+  "kind": "stack",
+  "title": "Sai tên thì cha trả lời",
+  "items": [
+   {
+    "t": "Bus",
+    "s": "có fees, không có fee",
+    "step": 1,
+    "c": "warn"
+   },
+   {
+    "t": "Vehicle",
+    "s": "có fee: dùng bản này",
+    "step": 2,
+    "c": "1"
+   },
+   {
+    "t": "15000",
+    "s": "giá của cha, không báo",
+    "step": 3,
+    "c": "err"
+   }
+  ],
+  "note": "Viết xong hàm ghi đè: chạy thử một lần",
+  "answer": true,
+  "section": {
+   "heading": "Dễ nhầm",
+   "n": 1
+  }
  }
 ]

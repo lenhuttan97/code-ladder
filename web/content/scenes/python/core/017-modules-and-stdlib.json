@@ -25,30 +25,6 @@
   }
  },
  {
-  "kind": "flow",
-  "title": "import chạy cả file",
-  "items": [
-   {
-    "t": "lần đầu chạy hết",
-    "step": 1
-   },
-   {
-    "t": "print cũng chạy",
-    "step": 2
-   },
-   {
-    "t": "lần sau: dùng lại",
-    "step": 3,
-    "c": "ok"
-   }
-  ],
-  "answer": true,
-  "section": {
-   "heading": "3. import chạy cả file",
-   "n": 1
-  }
- },
- {
   "kind": "boxes",
   "title": "Một tên, một hàm",
   "items": [
@@ -84,7 +60,7 @@
   ],
   "answer": true,
   "section": {
-   "heading": "4. Thư viện chuẩn",
+   "heading": "1. Mỗi file .py là một module",
    "n": 1
   }
  },

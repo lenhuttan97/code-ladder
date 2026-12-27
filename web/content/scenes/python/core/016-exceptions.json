@@ -29,27 +29,37 @@
   }
  },
  {
-  "kind": "flow",
-  "title": "Không báo gì, hoá đơn sai",
+  "kind": "stack",
+  "title": "try ngoài vòng: dừng sớm",
   "items": [
    {
-    "t": "-1 thành giá",
+    "t": "\"3\"",
+    "s": "cộng vào tổng",
     "step": 1,
+    "c": "ok"
+   },
+   {
+    "t": "\"ba\"",
+    "s": "lỗi: thoát vòng lặp",
+    "step": 2,
+    "c": "err"
+   },
+   {
+    "t": "\"-2\"",
+    "s": "không được xét",
+    "step": 3,
     "c": "warn"
    },
    {
-    "t": "raise ngay",
-    "step": 2
-   },
-   {
-    "t": "không lờ đi được",
-    "step": 3,
-    "c": "ok"
+    "t": "\"5\"",
+    "s": "hợp lệ mà bị bỏ",
+    "step": 4,
+    "c": "warn"
    }
   ],
   "answer": true,
   "section": {
-   "heading": "3. raise: tự báo lỗi",
+   "heading": "Ví dụ mẫu (I Do): parse_quantities.py",
    "n": 1
   }
  }

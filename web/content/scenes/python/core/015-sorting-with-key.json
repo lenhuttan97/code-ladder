@@ -56,6 +56,42 @@
   }
  },
  {
+  "kind": "boxes",
+  "title": "Bằng nhau thì giữ thứ tự",
+  "items": [
+   {
+    "t": "a",
+    "s": "gốc 2",
+    "step": 1,
+    "c": "1"
+   },
+   {
+    "t": "d",
+    "s": "gốc 4",
+    "step": 1,
+    "c": "1"
+   },
+   {
+    "t": "bb",
+    "s": "gốc 1",
+    "step": 2,
+    "c": "2"
+   },
+   {
+    "t": "cc",
+    "s": "gốc 3",
+    "step": 2,
+    "c": "2"
+   }
+  ],
+  "note": "gốc 2: đứng thứ hai trong danh sách ban đầu",
+  "answer": true,
+  "section": {
+   "heading": "3. Nhiều tiêu chí: key trả về tuple",
+   "n": 1
+  }
+ },
+ {
   "kind": "flow",
   "title": "Nhiều tiêu chí",
   "items": [

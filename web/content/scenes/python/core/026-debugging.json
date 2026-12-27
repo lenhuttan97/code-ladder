@@ -68,5 +68,47 @@
    "heading": "4. Dừng lại bằng breakpoint()",
    "n": 1
   }
+ },
+ {
+  "kind": "boxes",
+  "title": "Số 4 bị nhảy qua",
+  "items": [
+   {
+    "t": "1",
+    "s": "0",
+    "step": 0,
+    "c": "1"
+   },
+   {
+    "t": "4",
+    "s": "1",
+    "step": 1,
+    "c": "warn"
+   },
+   {
+    "t": "5",
+    "s": "2",
+    "step": 2,
+    "c": "1"
+   }
+  ],
+  "tags": [
+   {
+    "t": "đang xét",
+    "on": 1,
+    "step": 0
+   },
+   {
+    "t": "đang xét",
+    "on": 2,
+    "step": 3
+   }
+  ],
+  "note": "Số ở mặt kệ là chỉ số",
+  "answer": true,
+  "section": {
+   "heading": "Tự làm (You Do)",
+   "n": 1
+  }
  }
 ]
