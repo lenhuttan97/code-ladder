@@ -5,7 +5,7 @@ level: L1
 prereqs:
   - tracks/python/core/L1-junior/016-exceptions
   - tracks/python/core/L1-junior/017-modules-and-stdlib
-status: verified
+status: recorded
 scene3d: null
 sources:
   - https://docs.python.org/3/library/pdb.html  # breakpoint, lệnh n, s, c, p, w, q
