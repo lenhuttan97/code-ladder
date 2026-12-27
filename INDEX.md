@@ -112,4 +112,5 @@ Bộ cũ `tools/lesson-l2/`, `tools/lesson-l3/`, `tools/lesson-l4/` giữ để 
 | python/core 028 | dài | `python/L1-junior/python-core-028-inheritance-youtube.mp4` | chờ Q duyệt, có `.srt` |
 | python/core 020 | ngắn | `python/L1-junior/python-core-020-csv-and-json-tiktok.mp4` | chờ Q duyệt |
 | python/core 016 | dài | `python/L1-junior/python-core-016-exceptions-youtube.mp4` | chờ Q duyệt, có `.srt` |
+| python/core 029 | dài | `python/L1-junior/python-core-029-project-bank-accounts-youtube.mp4` | chờ Q duyệt, có `.srt` |
 | mọi cảnh | 9:16 | `demo/gallery.mp4` | mẫu |
