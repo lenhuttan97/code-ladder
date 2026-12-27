@@ -27,7 +27,7 @@ sửa lệnh đọc sai ở 023 ngắn (`python3 main.py`). Tất cả vẫn 0 `
 | 012 functions | **xong**, 66.4 s, -14.0 LUFS, -3.8 dBTP, lead duyệt 2026-12-26, chờ Q | **xong**, 585.9 s, -14.0 LUFS, -3.6 dBTP, lead duyệt 2026-12-26, chờ Q | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo; 6 snippet khớp `.expected` |
 | 013 tuples-dicts-sets | **xong**, 64.3 s, -14.0 LUFS, -4.5 dBTP, lead duyệt 2026-12-26, chờ Q | **xong**, 555.8 s, -14.0 LUFS, -3.9 dBTP, lead duyệt 2026-12-27, chờ Q | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
 | 014 scope-and-lambda | **xong**, 62.7 s, -14.0 LUFS, -4.4 dBTP, lead duyệt 2026-12-26, chờ Q | **xong**, 520.2 s, -14.0 LUFS, -3.9 dBTP, lead duyệt 2026-12-27, chờ Q | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
-| 015 sorting-with-key | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 61 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 582 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
+| 015 sorting-with-key | **xong**, 65.1 s, -14.0 LUFS, -4.4 dBTP, lead duyệt 2026-12-27, chờ Q | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 582 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
 | 016 exceptions | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 60 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 553 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
 | 017 modules-and-stdlib | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 67 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 504 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
 | 018 project-contact-book | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 67 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 533 s | `check_storyboard` 0 `[LỖI]`, 2 cảnh báo `code_without_output` (lead chấp nhận) |
