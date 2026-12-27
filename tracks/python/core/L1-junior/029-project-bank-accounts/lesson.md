@@ -6,7 +6,7 @@ prereqs:
   - tracks/python/core/L1-junior/026-debugging
   - tracks/python/core/L1-junior/027-classes
   - tracks/python/core/L1-junior/028-inheritance
-status: verified
+status: recorded
 scene3d: null
 sources:
   - https://docs.python.org/3/tutorial/classes.html  # lớp, kế thừa, tên bắt đầu bằng gạch dưới
