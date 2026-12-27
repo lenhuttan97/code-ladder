@@ -31,7 +31,7 @@ sửa lệnh đọc sai ở 023 ngắn (`python3 main.py`). Tất cả vẫn 0 `
 | 016 exceptions | **xong**, 65.7 s, -14.0 LUFS, -4.4 dBTP, lead duyệt 2026-12-27, chờ Q | **xong**, 529.4 s, -14.0 LUFS, -3.4 dBTP, lead duyệt 2026-12-27, chờ Q | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
 | 017 modules-and-stdlib | **xong**, 75.7 s, -14.0 LUFS, -4.2 dBTP, lead duyệt 2026-12-27, chờ Q | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 504 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
 | 018 project-contact-book | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 67 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 533 s | `check_storyboard` 0 `[LỖI]`, 2 cảnh báo `code_without_output` (lead chấp nhận) |
-| 019 file-io | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 62 s | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 518 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
+| 019 file-io | **xong**, 65.8 s, -14.0 LUFS, -4.4 dBTP, lead duyệt 2026-12-27, chờ Q | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 518 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
 | 020 csv-and-json | **xong**, 62.9 s, -14.0 LUFS, -4.6 dBTP, lead duyệt 2026-12-27, chờ Q | kịch bản đạt (lead duyệt 2026-12-24), chưa dựng, ước 546 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
 | 021 datetime-zoneinfo | **xong**, 68.7 s, -14.0 LUFS, -4.4 dBTP, lead duyệt 2026-12-26, chờ Q | **xong**, 518.0 s, -14.0 LUFS, -4.1 dBTP, lead duyệt 2026-12-26, chờ Q | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
 | 022 virtualenv-and-pip | **xong**, 69.3 s, -14.0 LUFS, -4.1 dBTP, lead duyệt 2026-12-26, chờ Q | **xong**, 535.7 s, -14.0 LUFS, -3.9 dBTP, lead duyệt 2026-12-26, chờ Q | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
