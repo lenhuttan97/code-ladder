@@ -4,7 +4,7 @@ track: python/core
 level: L1
 prereqs:
   - tracks/python/core/L1-junior/012-functions
-status: verified
+status: recorded
 scene3d: null
 sources:
   - https://docs.python.org/3/tutorial/errors.html  # try, except, else, finally, raise, ngoại lệ tự định nghĩa
