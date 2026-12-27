@@ -5,7 +5,7 @@ level: L1
 prereqs:
   - tracks/python/core/L1-junior/013-tuples-dicts-sets
   - tracks/python/core/L1-junior/019-file-io
-status: verified
+status: recorded
 scene3d: null
 sources:
   - https://docs.python.org/3/library/csv.html  # DictReader, DictWriter, newline=''
