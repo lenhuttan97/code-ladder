@@ -87,7 +87,7 @@
   "note": "gốc 2: đứng thứ hai trong danh sách ban đầu",
   "answer": true,
   "section": {
-   "heading": "3. Nhiều tiêu chí: key trả về tuple",
+   "heading": "4. Sắp xếp ổn định",
    "n": 1
   }
  },

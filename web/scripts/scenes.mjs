@@ -6,7 +6,8 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 // The narration only serves to find the right lesson section; it is never written out.
-export function parseScenes(storyboard, lessonBody = "") {
+// `picked` maps a scene title to a lesson heading, for videos that run in another order than the lesson.
+export function parseScenes(storyboard, lessonBody = "", picked = {}) {
   const blocks = storyboard.split(/^## /m).slice(1);
   const scenes = blocks.flatMap((block, index) => {
     const type = /^- type: (\S+)/m.exec(block)?.[1];
@@ -34,7 +35,14 @@ export function parseScenes(storyboard, lessonBody = "") {
         ? { answer: true } : {}),
     } }];
   });
-  const sections = place(scenes.map((s) => s.words), sectionsOf(lessonBody));
+  const all = sectionsOf(lessonBody);
+  const sections = place(scenes.map((s) => s.words), all);
+  for (const [title, heading] of Object.entries(picked)) {
+    const i = scenes.findIndex(({ scene }) => scene.title === title);
+    const found = all.find((s) => s.heading === heading);
+    if (i < 0 || !found) throw new Error(`scene-sections.json: no ${i < 0 ? `scene "${title}"` : `section "${heading}"`}`);
+    sections[i] = { heading, n: found.n };
+  }
   return scenes.map(({ scene }, i) => (sections[i] ? { ...scene, section: sections[i] } : scene));
 }
 
@@ -119,6 +127,7 @@ function main() {
   const productions = path.join(engine, "productions");
   if (!existsSync(productions)) throw new Error(`No productions folder at ${productions}. Set VIDEO_ENGINE.`);
 
+  const picked = JSON.parse(readFileSync(path.join(web, "content", "scene-sections.json"), "utf8"));
   // Read everything before replacing the folder, so one bad storyboard loses nothing.
   const found = [];
   for (const file of readdirSync(productions, { recursive: true, encoding: "utf8" }).sort()) {
@@ -127,12 +136,15 @@ function main() {
     const [group, track, lesson] = parts;
     let scenes;
     try {
-      scenes = parseScenes(readFileSync(path.join(productions, file), "utf8"), lessonBody(web, group, track, lesson));
+      const key = `${group}/${track}/${lesson}`;
+      scenes = parseScenes(readFileSync(path.join(productions, file), "utf8"), lessonBody(web, group, track, lesson), picked[key]);
+      delete picked[key];
     } catch (error) {
       throw new Error(`${file}: ${error.message}`);
     }
     if (scenes.length) found.push({ group, track, lesson, scenes });
   }
+  if (Object.keys(picked).length) throw new Error(`scene-sections.json: no storyboard for ${Object.keys(picked).join(", ")}`);
   if (!found.length) throw new Error(`No scenes under ${productions}; content/scenes is left as it was.`);
 
   const target = path.join(web, "content", "scenes");

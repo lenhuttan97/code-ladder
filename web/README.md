@@ -25,6 +25,9 @@ redirects the old path:
 `npm run scenes` copies the flow and 3D scenes of the long videos into `content/scenes/`.
 Run it where `video-engine/` exists (set `VIDEO_ENGINE` in a worktree), then commit the JSON.
 
+A diagram goes under the lesson section it talks about, assuming the video follows the lesson.
+When it does not, name the section by scene title in `content/scene-sections.json`.
+
 ## Video
 
 Set `video.youtube` or `video.tiktok` in a lesson's front matter and redeploy.

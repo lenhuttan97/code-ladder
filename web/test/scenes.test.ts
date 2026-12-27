@@ -43,6 +43,16 @@ describe("parseScenes", () => {
     ]);
   });
 
+  it("lets a hand-picked section win when the video runs in another order", () => {
+    const storyboard = about("Đạp", "bàn đạp làm xích quay bánh sau") + about("Nướng", "nhào bột rồi nướng bánh trong lò");
+    expect(parseScenes(storyboard, lessonBody, { "Nướng": "Bánh mì" })[1]!.section).toEqual({ heading: "Bánh mì", n: 1 });
+  });
+
+  it("stops when a hand-picked scene or section no longer exists", () => {
+    expect(() => parseScenes(about("Đạp", "x"), lessonBody, { "Không có": "Bánh mì" })).toThrow(/Không có/);
+    expect(() => parseScenes(about("Đạp", "x"), lessonBody, { "Đạp": "Mục lạ" })).toThrow(/Mục lạ/);
+  });
+
   it("keeps the colors of the items", () => {
     expect(parseScenes(flow)[0]!.items[3]).toMatchObject({ c: "1" });
   });
