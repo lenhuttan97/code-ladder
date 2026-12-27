@@ -107,4 +107,5 @@ Bộ cũ `tools/lesson-l2/`, `tools/lesson-l3/`, `tools/lesson-l4/` giữ để 
 | python/core 027 | dài | `python/L1-junior/python-core-027-classes-youtube.mp4` | chờ Q duyệt, có `.srt` |
 | python/core 028 | ngắn | `python/L1-junior/python-core-028-inheritance-tiktok.mp4` | chờ Q duyệt |
 | python/core 016 | ngắn | `python/L1-junior/python-core-016-exceptions-tiktok.mp4` | chờ Q duyệt |
+| python/core 029 | ngắn | `python/L1-junior/python-core-029-project-bank-accounts-tiktok.mp4` | chờ Q duyệt |
 | mọi cảnh | 9:16 | `demo/gallery.mp4` | mẫu |
