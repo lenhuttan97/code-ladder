@@ -7,7 +7,7 @@ prereqs:
   - tracks/python/core/L1-junior/015-sorting-with-key
   - tracks/python/core/L1-junior/016-exceptions
   - tracks/python/core/L1-junior/017-modules-and-stdlib
-status: verified
+status: recorded
 scene3d: null
 sources:
   - https://docs.python.org/3/tutorial/modules.html  # tách module
