@@ -38,7 +38,7 @@ sửa lệnh đọc sai ở 023 ngắn (`python3 main.py`). Tất cả vẫn 0 `
 | 023 uv-basics | **xong**, 69.3 s, -14.0 LUFS, -4.4 dBTP, lead duyệt 2026-12-26, chờ Q | **xong**, 552.8 s, -14.0 LUFS, -4.1 dBTP, lead duyệt 2026-12-26, chờ Q | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
 | 024 project-expense-report | **xong**, 61.3 s, -14.0 LUFS, -4.2 dBTP, lead duyệt 2026-12-26, chờ Q | **xong**, 513.7 s, -14.0 LUFS, -4.1 dBTP, lead duyệt 2026-12-26, chờ Q | `check_storyboard` 0 `[LỖI]`, 2 cảnh báo `code_without_output` (lead yêu cầu) |
 | 025 http requests | **xong**, 65.6 s, -14.0 LUFS, -4.4 dBTP, lead duyệt 2026-12-26, chờ Q | **xong**, 540.2 s, -14.0 LUFS, -4.0 dBTP, lead duyệt 2026-12-27, chờ Q | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
-| 026 debugging | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 62 s | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 576 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
+| 026 debugging | **xong**, 63.4 s, -14.0 LUFS, -4.5 dBTP, lead duyệt 2026-12-27, chờ Q | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 576 s | `check_storyboard` 0 `[LỖI]`, 0 cảnh báo |
 | 027 classes | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 63 s | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 526 s | `check_storyboard` 0 `[LỖI]`, 2 cảnh báo `code_without_output` |
 | 028 inheritance | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 66 s | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 492 s | `check_storyboard` 0 `[LỖI]`, 2 cảnh báo `code_without_output` |
 | 029 project-bank-accounts | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 65 s | kịch bản đạt (lead duyệt 2026-12-25), chưa dựng, ước 506 s | `check_storyboard` 0 `[LỖI]`, 4 cảnh báo `code_without_output` |
