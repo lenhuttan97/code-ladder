@@ -102,4 +102,5 @@ Bộ cũ `tools/lesson-l2/`, `tools/lesson-l3/`, `tools/lesson-l4/` giữ để 
 | python/core 014 | dài | `python/L1-junior/python-core-014-scope-and-lambda-youtube.mp4` | chờ Q duyệt, có `.srt` |
 | python/core 026 | ngắn | `python/L1-junior/python-core-026-debugging-tiktok.mp4` | chờ Q duyệt |
 | python/core 015 | ngắn | `python/L1-junior/python-core-015-sorting-with-key-tiktok.mp4` | chờ Q duyệt |
+| python/core 027 | ngắn | `python/L1-junior/python-core-027-classes-tiktok.mp4` | chờ Q duyệt |
 | mọi cảnh | 9:16 | `demo/gallery.mp4` | mẫu |
