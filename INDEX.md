@@ -119,4 +119,5 @@ Bộ cũ `tools/lesson-l2/`, `tools/lesson-l3/`, `tools/lesson-l4/` giữ để 
 | python/core 017 | dài | `python/L1-junior/python-core-017-modules-and-stdlib-youtube.mp4` | chờ Q duyệt, có `.srt` |
 | python/core 020 | dài | `python/L1-junior/python-core-020-csv-and-json-youtube.mp4` | chờ Q duyệt, có `.srt` |
 | python/core 019 | dài | `python/L1-junior/python-core-019-file-io-youtube.mp4` | chờ Q duyệt, có `.srt` |
+| python/core 018 | dài | `python/L1-junior/python-core-018-project-contact-book-youtube.mp4` | chờ Q duyệt, có `.srt` |
 | mọi cảnh | 9:16 | `demo/gallery.mp4` | mẫu |
