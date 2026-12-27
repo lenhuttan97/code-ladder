@@ -4,7 +4,7 @@ track: python/core
 level: L1
 prereqs:
   - tracks/python/core/L1-junior/016-exceptions
-status: verified
+status: recorded
 scene3d: null
 sources:
   - https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files  # open, with, chế độ, đọc từng dòng
