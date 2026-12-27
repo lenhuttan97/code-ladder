@@ -4,7 +4,7 @@ track: python/core
 level: L1
 prereqs:
   - tracks/python/core/L1-junior/016-exceptions
-status: verified
+status: recorded
 scene3d: null
 sources:
   - https://docs.python.org/3/tutorial/classes.html#a-first-look-at-classes  # class, __init__, self, biến lớp và biến đối tượng
