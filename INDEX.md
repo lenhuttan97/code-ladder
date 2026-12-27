@@ -116,4 +116,5 @@ Bộ cũ `tools/lesson-l2/`, `tools/lesson-l3/`, `tools/lesson-l4/` giữ để 
 | python/core 017 | ngắn | `python/L1-junior/python-core-017-modules-and-stdlib-tiktok.mp4` | chờ Q duyệt |
 | python/core 019 | ngắn | `python/L1-junior/python-core-019-file-io-tiktok.mp4` | chờ Q duyệt |
 | python/core 018 | ngắn | `python/L1-junior/python-core-018-project-contact-book-tiktok.mp4` | chờ Q duyệt |
+| python/core 017 | dài | `python/L1-junior/python-core-017-modules-and-stdlib-youtube.mp4` | chờ Q duyệt, có `.srt` |
 | mọi cảnh | 9:16 | `demo/gallery.mp4` | mẫu |
