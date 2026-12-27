@@ -1,0 +1,305 @@
+[
+ {
+  "kind": "flow",
+  "title": "Đáp án số lần",
+  "items": [
+   {
+    "t": "Lần 1: in 2",
+    "step": 1,
+    "c": "1"
+   },
+   {
+    "t": "Lần 2: in 1",
+    "step": 2,
+    "c": "1"
+   },
+   {
+    "t": "0 > 0 sai: dừng",
+    "step": 3,
+    "c": "ok"
+   }
+  ],
+  "answer": true,
+  "section": {
+   "heading": "Giải thích",
+   "n": 1
+  }
+ },
+ {
+  "kind": "boxes",
+  "title": "range(2, 5): ba số",
+  "items": [
+   {
+    "t": "2",
+    "s": "lấy",
+    "step": 1,
+    "c": "ok"
+   },
+   {
+    "t": "3",
+    "s": "lấy",
+    "step": 1,
+    "c": "ok"
+   },
+   {
+    "t": "4",
+    "s": "lấy",
+    "step": 1,
+    "c": "ok"
+   },
+   {
+    "t": "5",
+    "s": "dừng",
+    "step": 2,
+    "c": "warn"
+   }
+  ],
+  "answer": true,
+  "section": {
+   "heading": "2. for và range(): lặp qua một dãy số",
+   "n": 1
+  }
+ },
+ {
+  "kind": "boxes",
+  "title": "range(10, 0, -3)",
+  "items": [
+   {
+    "t": "10",
+    "step": 1,
+    "c": "ok"
+   },
+   {
+    "t": "7",
+    "step": 2,
+    "c": "ok"
+   },
+   {
+    "t": "4",
+    "step": 3,
+    "c": "ok"
+   },
+   {
+    "t": "1",
+    "step": 4,
+    "c": "ok"
+   },
+   {
+    "t": "-2",
+    "s": "bỏ",
+    "step": 5,
+    "c": "warn"
+   }
+  ],
+  "answer": true,
+  "section": {
+   "heading": "2. for và range(): lặp qua một dãy số",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "Cộng dồn",
+  "items": [
+   {
+    "t": "total = 0",
+    "step": 1,
+    "c": "6"
+   },
+   {
+    "t": "total + số mới",
+    "step": 2,
+    "c": "1"
+   },
+   {
+    "t": "Hết vòng: ra tổng",
+    "step": 3,
+    "c": "ok"
+   }
+  ],
+  "section": {
+   "heading": "2. for và range(): lặp qua một dãy số",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "break: thoát luôn",
+  "items": [
+   {
+    "t": "break",
+    "step": 1,
+    "c": "5"
+   },
+   {
+    "t": "Thoát vòng ngay",
+    "step": 2
+   },
+   {
+    "t": "Chạy dòng dưới",
+    "step": 3,
+    "c": "ok"
+   }
+  ],
+  "section": {
+   "heading": "3. break và continue",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "continue: bỏ một lượt",
+  "items": [
+   {
+    "t": "continue",
+    "step": 1,
+    "c": "2"
+   },
+   {
+    "t": "Bỏ phần còn lại",
+    "step": 2,
+    "c": "warn"
+   },
+   {
+    "t": "Sang lần kế",
+    "step": 3,
+    "c": "ok"
+   }
+  ],
+  "section": {
+   "heading": "3. break và continue",
+   "n": 1
+  }
+ },
+ {
+  "kind": "boxes",
+  "title": "break: tổng bằng 10",
+  "items": [
+   {
+    "t": "1",
+    "s": "cộng",
+    "step": 1,
+    "c": "ok"
+   },
+   {
+    "t": "2",
+    "s": "cộng",
+    "step": 1,
+    "c": "ok"
+   },
+   {
+    "t": "3",
+    "s": "cộng",
+    "step": 1,
+    "c": "ok"
+   },
+   {
+    "t": "4",
+    "s": "cộng",
+    "step": 1,
+    "c": "ok"
+   },
+   {
+    "t": "5",
+    "s": "break",
+    "step": 2,
+    "c": "err"
+   },
+   {
+    "t": "6",
+    "s": "bỏ",
+    "step": 3,
+    "c": "warn"
+   },
+   {
+    "t": "7",
+    "s": "bỏ",
+    "step": 3,
+    "c": "warn"
+   }
+  ],
+  "note": "1 + 2 + 3 + 4 = 10",
+  "answer": true,
+  "section": {
+   "heading": "Cùng làm (We Do): we_do_skip_break.py",
+   "n": 1
+  }
+ },
+ {
+  "kind": "boxes",
+  "title": "continue: tổng bằng 23",
+  "items": [
+   {
+    "t": "1",
+    "s": "cộng",
+    "step": 0,
+    "c": "ok"
+   },
+   {
+    "t": "2",
+    "s": "cộng",
+    "step": 0,
+    "c": "ok"
+   },
+   {
+    "t": "3",
+    "s": "cộng",
+    "step": 0,
+    "c": "ok"
+   },
+   {
+    "t": "4",
+    "s": "cộng",
+    "step": 0,
+    "c": "ok"
+   },
+   {
+    "t": "5",
+    "s": "bỏ",
+    "step": 1,
+    "c": "warn"
+   },
+   {
+    "t": "6",
+    "s": "cộng",
+    "step": 2,
+    "c": "ok"
+   },
+   {
+    "t": "7",
+    "s": "cộng",
+    "step": 2,
+    "c": "ok"
+   }
+  ],
+  "note": "1 + 2 + 3 + 4 + 6 + 7 = 23",
+  "answer": true,
+  "section": {
+   "heading": "Cùng làm (We Do): we_do_skip_break.py",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "while True và break",
+  "items": [
+   {
+    "t": "while True:",
+    "step": 1
+   },
+   {
+    "t": "Hỏi người dùng",
+    "step": 2
+   },
+   {
+    "t": "Đúng thì break",
+    "step": 3,
+    "c": "ok"
+   }
+  ],
+  "section": {
+   "heading": "Tóm tắt",
+   "n": 1
+  }
+ }
+]

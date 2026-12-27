@@ -9,7 +9,7 @@ import { createHighlighter, type Highlighter } from "shiki";
 import { unified } from "unified";
 import { CodeBlock } from "../../../components/CodeBlock";
 import { Mermaid } from "../../../components/Mermaid";
-import type { Heading, MarkdownRenderer } from "../markdownRenderer";
+import type { Heading, MarkdownRenderer, Slot } from "../markdownRenderer";
 
 const THEME = "dark-plus";
 const LANGUAGES = [
@@ -22,13 +22,15 @@ export class UnifiedMarkdownRenderer implements MarkdownRenderer {
   private highlighter?: Promise<Highlighter>;
   private readonly parser = unified().use(remarkParse).use(remarkGfm).use(remarkRehype);
 
-  async render(markdown: string): Promise<{ content: ReactNode; headings: Heading[] }> {
+  async render(markdown: string, slots: Slot[] = []): Promise<{ content: ReactNode; headings: Heading[] }> {
     const highlighter = await this.load();
     const tree = (await this.parser.run(this.parser.parse(markdown))) as Root;
     const headings = placeHeadings(tree);
+    placeSlots(tree, slots);
     const content = toJsxRuntime(tree, {
       Fragment, jsx, jsxs,
       components: {
+        "lesson-slot": ({ node }: { node?: Element }) => <>{slots[Number(node!.properties.dataSlot)]!.node}</>,
         pre: ({ node }) => {
           const { code, language } = fence(node!);
           if (language === "mermaid") return <Mermaid code={code} />;
@@ -85,6 +87,20 @@ function placeHeadings(tree: Root): Heading[] {
     headings.push({ id, text, sub: level === 2 });
   }
   return headings;
+}
+
+function placeSlots(tree: Root, slots: Slot[]): void {
+  const holder = (i: number): Element => ({ type: "element", tagName: "lesson-slot", properties: { dataSlot: i }, children: [] });
+  const headings = tree.children.flatMap((node, at) =>
+    node.type === "element" && /^h[1-6]$/.test(node.tagName) ? [{ at, text: textOf(node).trim() }] : [],
+  );
+  const inserts = slots.map((slot, i) => {
+    const match = headings.filter((h) => h.text === slot.heading)[slot.n - 1];
+    const next = match && headings.find((h) => h.at > match.at);
+    return { i, at: next ? next.at : tree.children.length };
+  });
+  // From the back, so earlier positions stay valid and same-section slots keep their order.
+  for (const { i, at } of inserts.sort((a, b) => b.at - a.at || b.i - a.i)) tree.children.splice(at, 0, holder(i));
 }
 
 function textOf(node: Element | ElementContent): string {

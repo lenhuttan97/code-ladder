@@ -20,6 +20,11 @@ redirects the old path:
 { "source": "/java/core/001-old", "destination": "/java/core/001-new", "permanent": true }
 ```
 
+## Diagrams
+
+`npm run scenes` copies the flow and 3D scenes of the long videos into `content/scenes/`.
+Run it where `video-engine/` exists (set `VIDEO_ENGINE` in a worktree), then commit the JSON.
+
 ## Video
 
 Set `video.youtube` or `video.tiktok` in a lesson's front matter and redeploy.

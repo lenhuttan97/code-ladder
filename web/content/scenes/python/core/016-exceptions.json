@@ -1,0 +1,56 @@
+[
+ {
+  "kind": "stack",
+  "title": "a bắt được lỗi của c",
+  "items": [
+   {
+    "t": "c",
+    "s": "lỗi xảy ra ở đây",
+    "step": 1,
+    "c": "err"
+   },
+   {
+    "t": "b",
+    "s": "không có try",
+    "step": 2,
+    "c": "warn"
+   },
+   {
+    "t": "a",
+    "s": "có try: bắt được",
+    "step": 3,
+    "c": "ok"
+   }
+  ],
+  "answer": true,
+  "section": {
+   "heading": "1. try / except: bắt lỗi",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "Không báo gì, hoá đơn sai",
+  "items": [
+   {
+    "t": "-1 thành giá",
+    "step": 1,
+    "c": "warn"
+   },
+   {
+    "t": "raise ngay",
+    "step": 2
+   },
+   {
+    "t": "không lờ đi được",
+    "step": 3,
+    "c": "ok"
+   }
+  ],
+  "answer": true,
+  "section": {
+   "heading": "3. raise: tự báo lỗi",
+   "n": 1
+  }
+ }
+]

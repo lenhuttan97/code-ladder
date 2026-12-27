@@ -45,6 +45,13 @@ describe("UnifiedMarkdownRenderer", () => {
     expect(await html("| a |\n|---|\n| 1 |")).toContain('<div class="table-scroll"><table>');
   });
 
+  it("puts a slot at the end of its section, and at the end of the page when the heading is gone", async () => {
+    const { content } = await renderer.render("## A\n\nmột\n\n## B\n\nhai", [
+      { heading: "A", n: 1, node: <p>sau A</p> }, { heading: "mất", n: 1, node: <p>cuối trang</p> },
+    ]);
+    expect(renderToStaticMarkup(<>{content}</>).replace(/\n/g, "")).toMatch(/một<\/p><p>sau A<\/p><h3[^>]*>B<\/h3><p>hai<\/p><p>cuối trang<\/p>$/);
+  });
+
   it("hands mermaid fences to the Mermaid component", async () => {
     expect(await html("```mermaid\ngraph TD; A-->B\n```")).toContain('class="mermaid-diagram"');
   });

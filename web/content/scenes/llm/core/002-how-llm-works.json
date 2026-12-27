@@ -1,0 +1,219 @@
+[
+ {
+  "kind": "flow",
+  "title": "LLM nằm ở đâu?",
+  "items": [
+   {
+    "t": "AI tạo sinh",
+    "s": "tính xác suất rồi chọn",
+    "step": 1
+   },
+   {
+    "t": "LLM",
+    "s": "loại làm việc với chữ",
+    "step": 2
+   },
+   {
+    "t": "Ứng dụng chat",
+    "s": "có LLM ở bên trong",
+    "step": 3
+   }
+  ],
+  "section": {
+   "heading": "Giải thích",
+   "n": 1
+  }
+ },
+ {
+  "kind": "boxes",
+  "title": "unwatched = 3 token",
+  "items": [
+   {
+    "t": "un",
+    "step": 1,
+    "c": "1"
+   },
+   {
+    "t": "watch",
+    "step": 2,
+    "c": "2"
+   },
+   {
+    "t": "ed",
+    "step": 3,
+    "c": "3"
+   }
+  ],
+  "section": {
+   "heading": "1. Token: mẩu chữ mà LLM đọc",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "Vòng lặp bốn bước",
+  "loop": true,
+  "items": [
+   {
+    "t": "Đọc hết",
+    "step": 1
+   },
+   {
+    "t": "Tính xác suất",
+    "step": 2
+   },
+   {
+    "t": "Chọn một",
+    "step": 3
+   },
+   {
+    "t": "Gắn vào cuối",
+    "step": 4
+   }
+  ],
+  "section": {
+   "heading": "2. Vòng lặp đoán token kế tiếp",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "Mẹ nấu phở ___",
+  "items": [
+   {
+    "t": "Gắn “phở”",
+    "s": "vào cuối câu",
+    "step": 1,
+    "c": "1"
+   },
+   {
+    "t": "Đọc lại",
+    "s": "“Mẹ nấu phở ___”",
+    "step": 2,
+    "c": "2"
+   },
+   {
+    "t": "Bảng mới",
+    "s": "“bò”, “gà” hợp hơn",
+    "step": 3,
+    "c": "ok"
+   }
+  ],
+  "answer": true,
+  "section": {
+   "heading": "2. Vòng lặp đoán token kế tiếp",
+   "n": 1
+  }
+ },
+ {
+  "kind": "boxes",
+  "title": "Ghép từng chữ mà ra",
+  "items": [
+   {
+    "t": "tôi",
+    "step": 1,
+    "c": "1"
+   },
+   {
+    "t": "thích",
+    "step": 2,
+    "c": "2"
+   },
+   {
+    "t": "học",
+    "step": 3,
+    "c": "3"
+   },
+   {
+    "t": "lập",
+    "step": 4,
+    "c": "5"
+   },
+   {
+    "t": "trình",
+    "step": 5,
+    "c": "ok"
+   }
+  ],
+  "section": {
+   "heading": "2. Vòng lặp đoán token kế tiếp",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "Ba giai đoạn",
+  "items": [
+   {
+    "t": "Học phổ thông",
+    "s": "biết rộng",
+    "step": 1
+   },
+   {
+    "t": "Học nghề",
+    "s": "giỏi một việc",
+    "step": 2
+   },
+   {
+    "t": "Đi làm",
+    "s": "phục vụ người dùng",
+    "step": 3
+   }
+  ],
+  "section": {
+   "heading": "4. Ba giai đoạn: học rộng, học nghề, đi làm",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "1. Huấn luyện trước",
+  "loop": true,
+  "items": [
+   {
+    "t": "Đọc",
+    "s": "văn bản khổng lồ",
+    "step": 1
+   },
+   {
+    "t": "Đoán",
+    "s": "token kế tiếp",
+    "step": 2
+   },
+   {
+    "t": "Lệch thì chỉnh",
+    "s": "sửa tham số một chút",
+    "step": 3
+   }
+  ],
+  "section": {
+   "heading": "4. Ba giai đoạn: học rộng, học nghề, đi làm",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "“Bộ nhớ” là tờ ghi chú",
+  "items": [
+   {
+    "t": "Ghi chú",
+    "s": "ứng dụng lưu lại",
+    "step": 1
+   },
+   {
+    "t": "Đưa cho đọc",
+    "s": "mỗi lần trò chuyện",
+    "step": 2
+   },
+   {
+    "t": "Trả lời",
+    "s": "tham số vẫn vậy",
+    "step": 3
+   }
+  ],
+  "section": {
+   "heading": "3. \"Tôi sửa lỗi cho nó rồi, mai nó sẽ giỏi hơn\"",
+   "n": 1
+  }
+ }
+]

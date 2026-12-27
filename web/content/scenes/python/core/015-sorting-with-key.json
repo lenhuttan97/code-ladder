@@ -1,0 +1,112 @@
+[
+ {
+  "kind": "flow",
+  "title": "key là gì",
+  "items": [
+   {
+    "t": "key = một hàm",
+    "step": 1
+   },
+   {
+    "t": "gọi mỗi phần tử",
+    "step": 2
+   },
+   {
+    "t": "so theo kết quả",
+    "step": 3
+   },
+   {
+    "t": "phần tử không đổi",
+    "step": 4,
+    "c": "ok"
+   }
+  ],
+  "section": {
+   "heading": "2. key: so theo cái gì",
+   "n": 1
+  }
+ },
+ {
+  "kind": "boxes",
+  "title": "Xếp theo len của từng chữ",
+  "items": [
+   {
+    "t": "ổi",
+    "s": "2",
+    "step": 1,
+    "c": "1"
+   },
+   {
+    "t": "cam",
+    "s": "3",
+    "step": 2,
+    "c": "1"
+   },
+   {
+    "t": "chuối",
+    "s": "5",
+    "step": 3,
+    "c": "1"
+   }
+  ],
+  "answer": true,
+  "section": {
+   "heading": "2. key: so theo cái gì",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "Nhiều tiêu chí",
+  "items": [
+   {
+    "t": "key trả về tuple",
+    "step": 1
+   },
+   {
+    "t": "so trái sang phải",
+    "step": 2
+   },
+   {
+    "t": "bằng mới xét tiếp",
+    "step": 3,
+    "c": "ok"
+   }
+  ],
+  "section": {
+   "heading": "3. Nhiều tiêu chí: key trả về tuple",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "Phụ trước, chính sau",
+  "items": [
+   {
+    "t": "lượt 1: theo tên",
+    "step": 1,
+    "c": "1"
+   },
+   {
+    "t": "lượt 2: theo lớp",
+    "step": 2,
+    "c": "2"
+   },
+   {
+    "t": "tên vẫn đúng",
+    "step": 3,
+    "c": "ok"
+   },
+   {
+    "t": "sau cùng: mạnh nhất",
+    "step": 4,
+    "c": "6"
+   }
+  ],
+  "answer": true,
+  "section": {
+   "heading": "4. Sắp xếp ổn định",
+   "n": 1
+  }
+ }
+]

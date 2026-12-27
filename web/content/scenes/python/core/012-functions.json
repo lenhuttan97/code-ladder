@@ -1,0 +1,120 @@
+[
+ {
+  "kind": "flow",
+  "title": "def và lời gọi",
+  "items": [
+   {
+    "t": "def: ghi nhớ tên",
+    "step": 1,
+    "c": "6"
+   },
+   {
+    "t": "gặp lời gọi()",
+    "step": 2,
+    "c": "1"
+   },
+   {
+    "t": "chạy thân hàm",
+    "step": 3,
+    "c": "2"
+   },
+   {
+    "t": "quay về chỗ gọi",
+    "step": 4,
+    "c": "ok"
+   }
+  ],
+  "answer": true,
+  "section": {
+   "heading": "1. Định nghĩa rồi gọi",
+   "n": 1
+  }
+ },
+ {
+  "kind": "boxes",
+  "title": "area(5, 3): ghép theo vị trí",
+  "items": [
+   {
+    "t": "5",
+    "s": "đầu",
+    "step": 0,
+    "c": "1"
+   },
+   {
+    "t": "3",
+    "s": "sau",
+    "step": 0,
+    "c": "2"
+   }
+  ],
+  "tags": [
+   {
+    "t": "width",
+    "on": 0,
+    "step": 1
+   },
+   {
+    "t": "height",
+    "on": 1,
+    "step": 2
+   }
+  ],
+  "answer": true,
+  "section": {
+   "heading": "2. Tham số nhận dữ liệu từ ngoài",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "Đáp án không elif",
+  "items": [
+   {
+    "t": "4 < 6: đúng",
+    "step": 1,
+    "c": "ok"
+   },
+   {
+    "t": "return 0: thoát",
+    "step": 2,
+    "c": "warn"
+   },
+   {
+    "t": "Không cần elif",
+    "step": 3
+   }
+  ],
+  "answer": true,
+  "section": {
+   "heading": "Ví dụ mẫu (I Do): ticket_price.py",
+   "n": 1
+  }
+ },
+ {
+  "kind": "boxes",
+  "title": "Hai lời gọi, một list",
+  "items": [
+   {
+    "t": "cùng 1 list",
+    "step": 1,
+    "c": "1"
+   }
+  ],
+  "tags": [
+   {
+    "t": "gọi 1: sữa",
+    "on": 0,
+    "step": 2
+   },
+   {
+    "t": "gọi 2: bánh",
+    "on": 0,
+    "step": 3
+   }
+  ],
+  "section": {
+   "heading": "4. Lấy list làm giá trị mặc định",
+   "n": 1
+  }
+ }
+]

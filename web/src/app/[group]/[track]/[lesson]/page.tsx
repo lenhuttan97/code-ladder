@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CodeFiles } from "../../../../components/CodeFiles";
 import { LessonNav } from "../../../../components/LessonNav";
+import { SceneStepper } from "../../../../components/SceneStepper";
 import { Quiz } from "../../../../components/Quiz";
 import { YouTubeEmbed } from "../../../../components/YouTubeEmbed";
 import { DocsShell } from "../../../../components/DocsShell";
@@ -31,7 +32,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function LessonPage({ params }: Props) {
   const { track, level, lesson } = await find(params);
   const markdown = getMarkdownRenderer();
-  const { content, headings } = await markdown.render(lesson.body);
+  const slots = lesson.scenes.map((scene, i) => ({
+    ...(scene.section ?? { heading: "", n: 1 }),
+    node: <SceneStepper key={`${lesson.url}-${i}`} scene={scene} />,
+  }));
+  const { content, headings } = await markdown.render(lesson.body, slots);
   const block = async (text: string) => (await markdown.render(text)).content;
   const files = await Promise.all(lesson.files.map(async ({ path, content: code, language, isSolution }) => (
     { path, isSolution, node: await markdown.highlight(code, language) }

@@ -1,0 +1,227 @@
+[
+ {
+  "kind": "boxes",
+  "title": "7 bánh chia 2 người",
+  "items": [
+   {
+    "t": "1",
+    "s": "A",
+    "step": 1,
+    "c": "1"
+   },
+   {
+    "t": "2",
+    "s": "A",
+    "step": 1,
+    "c": "1"
+   },
+   {
+    "t": "3",
+    "s": "A",
+    "step": 1,
+    "c": "1"
+   },
+   {
+    "t": "4",
+    "s": "B",
+    "step": 2,
+    "c": "3"
+   },
+   {
+    "t": "5",
+    "s": "B",
+    "step": 2,
+    "c": "3"
+   },
+   {
+    "t": "6",
+    "s": "B",
+    "step": 2,
+    "c": "3"
+   },
+   {
+    "t": "7",
+    "s": "dư",
+    "step": 3,
+    "c": "warn"
+   }
+  ],
+  "section": {
+   "heading": "1. Toán tử số học",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "Phần dư",
+  "items": [
+   {
+    "t": "Dấu %",
+    "step": 1
+   },
+   {
+    "t": "Còn thừa bao nhiêu",
+    "step": 2
+   },
+   {
+    "t": "7 = 2 * 3 + 1",
+    "step": 3,
+    "c": "ok"
+   }
+  ],
+  "section": {
+   "heading": "1. Toán tử số học",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "Lũy thừa",
+  "items": [
+   {
+    "t": "Hai dấu sao",
+    "step": 1
+   },
+   {
+    "t": "7 ** 2",
+    "step": 2,
+    "c": "1"
+   },
+   {
+    "t": "49",
+    "step": 3,
+    "c": "ok"
+   }
+  ],
+  "section": {
+   "heading": "1. Toán tử số học",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "Tiền cũng vậy",
+  "items": [
+   {
+    "t": "70000 / 2",
+    "step": 1,
+    "c": "1"
+   },
+   {
+    "t": "35000.0",
+    "step": 2,
+    "c": "ok"
+   },
+   {
+    "t": "Đuôi .0 là float",
+    "step": 3
+   }
+  ],
+  "section": {
+   "heading": "1. Toán tử số học",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "Máy trả lời đúng sai",
+  "items": [
+   {
+    "t": "Hai giá trị",
+    "step": 1,
+    "c": "1"
+   },
+   {
+    "t": "10 > 3 ?",
+    "step": 2
+   },
+   {
+    "t": "True",
+    "step": 3,
+    "c": "ok"
+   }
+  ],
+  "section": {
+   "heading": "2. Toán tử so sánh và bool",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "Thứ tự khi ghép",
+  "items": [
+   {
+    "t": "Số học",
+    "step": 1
+   },
+   {
+    "t": "So sánh",
+    "step": 2
+   },
+   {
+    "t": "not, and, or",
+    "step": 3
+   },
+   {
+    "t": "Thêm ngoặc cho rõ",
+    "step": 4,
+    "c": "ok"
+   }
+  ],
+  "section": {
+   "heading": "3. Toán tử logic and, or, not",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "Tính hoá đơn",
+  "items": [
+   {
+    "t": "price = 120",
+    "step": 1,
+    "c": "1"
+   },
+   {
+    "t": "quantity = 3",
+    "step": 2,
+    "c": "1"
+   },
+   {
+    "t": "total = 360",
+    "step": 3,
+    "c": "ok"
+   }
+  ],
+  "section": {
+   "heading": "Cùng làm (We Do): we_do_total.py",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "Đáp án giờ",
+  "items": [
+   {
+    "t": "50 // 24 = 2",
+    "step": 1,
+    "c": "1"
+   },
+   {
+    "t": "50 % 24 = 2",
+    "step": 2,
+    "c": "2"
+   },
+   {
+    "t": "2 ngày 2 giờ",
+    "step": 3,
+    "c": "ok"
+   }
+  ],
+  "answer": true,
+  "section": {
+   "heading": "Tự làm (You Do)",
+   "n": 1
+  }
+ }
+]

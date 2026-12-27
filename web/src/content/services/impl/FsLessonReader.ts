@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { tiktokUrl, youtubeId } from "../../../lib/video";
-import type { CodeFile, Level, LessonSource, QuizItem } from "../../types";
+import type { CodeFile, Level, LessonSource, QuizItem, Scene } from "../../types";
 import type { LessonReader } from "../lessonReader";
 
 const MAX_CODE_BYTES = 50 * 1024;
@@ -65,12 +65,29 @@ export class FsLessonReader implements LessonReader {
         group, track, level: level[1] as Level, number: name[1]!, slug: name[2]!,
         title: data.title, status: data.status, prereqs: data.prereqs.map(String),
         body: content.trim(), ...readQuiz(path.join(dir, "quiz.md")), files: readCode(path.join(dir, "code")),
+        scenes: readScenes(path.join(this.repoRoot, "web", "content", "scenes", group, track, `${folder}.json`)),
         youtubeId: youtubeId(video.youtube ?? null), tiktokUrl: tiktokUrl(video.tiktok ?? null),
       };
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       throw new Error(message.includes(dir) ? message : `${file}: ${message}`);
     }
+  }
+}
+
+function readScenes(file: string): Scene[] {
+  if (!existsSync(file)) return [];
+  try {
+    const scenes = JSON.parse(readFileSync(file, "utf8")) as Scene[];
+    for (const { kind, title, items } of scenes) {
+      const known = ["flow", "stack", "boxes"].includes(kind) && typeof title === "string";
+      if (!known || !items.every((i) => typeof i.t === "string" && typeof i.step === "number")) {
+        throw new Error("unexpected scene shape");
+      }
+    }
+    return scenes;
+  } catch (error) {
+    throw new Error(`${file}: ${(error as Error).message}`);
   }
 }
 

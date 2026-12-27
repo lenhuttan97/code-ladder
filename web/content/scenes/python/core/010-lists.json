@@ -1,0 +1,206 @@
+[
+ {
+  "kind": "boxes",
+  "title": "fruits[1] và fruits[-1]",
+  "items": [
+   {
+    "t": "táo",
+    "s": "0",
+    "step": 0,
+    "c": "1"
+   },
+   {
+    "t": "cam",
+    "s": "1",
+    "step": 1,
+    "c": "ok"
+   },
+   {
+    "t": "chuối",
+    "s": "2",
+    "step": 2,
+    "c": "1"
+   },
+   {
+    "t": "xoài",
+    "s": "-1",
+    "step": 3,
+    "c": "ok"
+   }
+  ],
+  "answer": true,
+  "section": {
+   "heading": "1. List là dãy có thứ tự",
+   "n": 1
+  }
+ },
+ {
+  "kind": "boxes",
+  "title": "fruits[1:3] có hai món",
+  "items": [
+   {
+    "t": "cam",
+    "s": "1",
+    "step": 1,
+    "c": "ok"
+   },
+   {
+    "t": "chuối",
+    "s": "2",
+    "step": 1,
+    "c": "ok"
+   },
+   {
+    "t": "xoài",
+    "s": "3",
+    "step": 2,
+    "c": "warn"
+   }
+  ],
+  "answer": true,
+  "section": {
+   "heading": "1. List là dãy có thứ tự",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "Đi qua từng phần tử",
+  "items": [
+   {
+    "t": "for ... in scores",
+    "step": 1
+   },
+   {
+    "t": "Từ đầu tới cuối",
+    "step": 2,
+    "c": "1"
+   },
+   {
+    "t": "Chạy khối mỗi lần",
+    "step": 3,
+    "c": "ok"
+   }
+  ],
+  "section": {
+   "heading": "3. Duyệt list bằng for",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "Tổng và trung bình",
+  "items": [
+   {
+    "t": "total = 0",
+    "step": 1,
+    "c": "6"
+   },
+   {
+    "t": "Cộng từng điểm",
+    "step": 2,
+    "c": "1"
+   },
+   {
+    "t": "total / len(...)",
+    "step": 3
+   },
+   {
+    "t": "Tổng 21",
+    "step": 4,
+    "c": "ok"
+   }
+  ],
+  "section": {
+   "heading": "3. Duyệt list bằng for",
+   "n": 1
+  }
+ },
+ {
+  "kind": "boxes",
+  "title": "Hai tên, một list",
+  "items": [
+   {
+    "t": "[1,2,3]",
+    "step": 1,
+    "c": "1"
+   }
+  ],
+  "tags": [
+   {
+    "t": "a",
+    "on": 0,
+    "step": 1
+   },
+   {
+    "t": "b",
+    "on": 0,
+    "step": 2
+   }
+  ],
+  "answer": true,
+  "section": {
+   "heading": "4. Gán list là chia sẻ cùng một list",
+   "n": 1
+  }
+ },
+ {
+  "kind": "boxes",
+  "title": "Hai tên, hai list",
+  "items": [
+   {
+    "t": "[1,2]",
+    "step": 1,
+    "c": "1"
+   },
+   {
+    "t": "[9,2,3]",
+    "step": 2,
+    "c": "2"
+   }
+  ],
+  "tags": [
+   {
+    "t": "a",
+    "on": 0,
+    "step": 1
+   },
+   {
+    "t": "c",
+    "on": 1,
+    "step": 3
+   }
+  ],
+  "answer": true,
+  "section": {
+   "heading": "4. Gán list là chia sẻ cùng một list",
+   "n": 1
+  }
+ },
+ {
+  "kind": "flow",
+  "title": "Đáp án sau lần hai",
+  "items": [
+   {
+    "t": "Sau lần 1: 6",
+    "step": 1,
+    "c": "1"
+   },
+   {
+    "t": "Sau lần 2: 14",
+    "step": 2,
+    "c": "ok"
+   },
+   {
+    "t": "Sau lần 3: 21",
+    "step": 3,
+    "c": "1"
+   }
+  ],
+  "answer": true,
+  "section": {
+   "heading": "Tóm tắt",
+   "n": 1
+  }
+ }
+]

@@ -1,0 +1,81 @@
+[
+ {
+  "kind": "flow",
+  "title": "with và open",
+  "items": [
+   {
+    "t": "with open(...)",
+    "step": 1,
+    "c": "1"
+   },
+   {
+    "t": "as file",
+    "step": 2,
+    "c": "6"
+   },
+   {
+    "t": "tự đóng file",
+    "step": 3,
+    "c": "ok"
+   }
+  ],
+  "section": {
+   "heading": "1. Mở, dùng, đóng",
+   "n": 1
+  }
+ },
+ {
+  "kind": "boxes",
+  "title": "Đã đọc tới cuối file",
+  "items": [
+   {
+    "t": "dòng 1",
+    "step": 0,
+    "c": "1"
+   },
+   {
+    "t": "dòng 2",
+    "step": 0,
+    "c": "1"
+   },
+   {
+    "t": "dòng 3",
+    "step": 0,
+    "c": "1"
+   },
+   {
+    "t": "hết",
+    "step": 1,
+    "c": "warn"
+   }
+  ],
+  "tags": [
+   {
+    "t": "vị trí",
+    "on": 0,
+    "step": 2
+   },
+   {
+    "t": "vị trí",
+    "on": 1,
+    "step": 3
+   },
+   {
+    "t": "vị trí",
+    "on": 2,
+    "step": 4
+   },
+   {
+    "t": "vị trí",
+    "on": 3,
+    "step": 1
+   }
+  ],
+  "note": "Cất vào biến: text = file.read()",
+  "answer": true,
+  "section": {
+   "heading": "3. Đọc và bảng mã",
+   "n": 1
+  }
+ }
+]

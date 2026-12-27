@@ -11,7 +11,7 @@ video. Quy tắc nằm ở `AGENTS.md`, mục "Reuse and index".
 | Khung code, Docker image cho bài học | `tools/lesson-rest/templates/`, `tools/lesson-rest/img/` | `tools/lesson-rest/README.md` |
 | Tạo, dựng, kiểm video | `video-engine/tools/video_tools/` (`scaffold`, `fill_storyboard`, `check_storyboard`, `build_project`, `retime`, `xfade`, `frame_check`, `loudness`, `srt`, `library`, `retake`, `approve`, `check_voice`: câu đọc lệch lời, `answer_pairs`: phiếu cặp hỏi–đáp, `preview_scenes`: dựng thử vài cảnh, `clean_done`: xoá file dư của bài đã duyệt) | `AGENTS.md`, "Installed tools" |
 | Dựng và render một video bằng hai lệnh; hướng dẫn cho worker và người kiểm | `video-engine/tools/video.sh` (`build`, `render`), `video-engine/tools/lead.sh` (lead: `see`, `snap`, `approve`), `WORKER.md`, `REVIEWER.md` | `video-engine/tools/WORKER.md` |
-| Web công khai bài giảng; lấy link một bài để dán vào mô tả video | `web/` (`npm run dev`, `npm run build`, `npm run link -- <group>/<track>/<nnn>`) | `web/README.md` |
+| Web công khai bài giảng; lấy link một bài để dán vào mô tả video | `web/` (`npm run dev`, `npm run build`, `npm run link -- <group>/<track>/<nnn>`, `npm run scenes` để lấy sơ đồ từ video) | `web/README.md` |
 | Giọng đọc | `video-engine/voice/tts.py` | `video-engine/voice/README.md` |
 | Cắt, ghép footage | `.claude/skills/ffmpeg-skill/` | `AGENTS.md`, "Footage tools" |
 | Vẽ mascot | `video-engine/brand/build_mascot.py` | `video-engine/brand/README.md` |

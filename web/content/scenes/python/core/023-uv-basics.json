@@ -1,0 +1,31 @@
+[
+ {
+  "kind": "stack",
+  "title": "uv add đụng tới đâu",
+  "items": [
+   {
+    "t": "pyproject.toml",
+    "s": "thêm tên package",
+    "step": 1,
+    "c": "ok"
+   },
+   {
+    "t": "uv.lock",
+    "s": "ghi bản chính xác",
+    "step": 2,
+    "c": "ok"
+   },
+   {
+    "t": ".venv",
+    "s": "đổi, nhưng Git bỏ qua",
+    "step": 3,
+    "c": "warn"
+   }
+  ],
+  "answer": true,
+  "section": {
+   "heading": "Tóm tắt",
+   "n": 1
+  }
+ }
+]

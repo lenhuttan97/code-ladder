@@ -9,6 +9,12 @@
   --ok: #146c43;
   --warn: #805500;
   --err: #b4232f;
+  --c-1: #1f5fbf;
+  --c-2: #0b7a5e;
+  --c-3: #6b3fc4;
+  --c-4: #b4235f;
+  --c-5: #b45309;
+  --c-6: #805500;
   color-scheme: light;
 }
 
@@ -23,6 +29,12 @@
   --ok: #3ddc84;
   --warn: #ffc857;
   --err: #ff5c6c;
+  --c-1: #4fa8ff;
+  --c-2: #2ee6b0;
+  --c-3: #b18cff;
+  --c-4: #ff6fae;
+  --c-5: #ff9f43;
+  --c-6: #ffd23f;
   color-scheme: dark;
 }
 
@@ -38,6 +50,12 @@
   --ok: #3ddc84;
   --warn: #ffc857;
   --err: #ff5c6c;
+  --c-1: #4fa8ff;
+  --c-2: #2ee6b0;
+  --c-3: #b18cff;
+  --c-4: #ff6fae;
+  --c-5: #ff9f43;
+  --c-6: #ffd23f;
   color-scheme: dark;
   }
 }
